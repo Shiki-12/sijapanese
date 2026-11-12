@@ -1804,10 +1804,8 @@
         <span class="guru-brand-text">SI<span style="color:var(--guru-primary);">Japanese</span></span>
       </div>
       <span class="badge-master-guru">DASHBOARD GURU</span>
-      <a href="{{ route('home') }}" target="_blank" class="btn-return-app" title="Buka pratinjau tampilan murid di tab baru">
-        <span>Pratinjau Layar Siswa ↗</span>
-      </a>
-      <a href="{{ route('home') }}" class="btn-preset" title="Kembali ke Beranda Siswa" onclick="event.preventDefault(); try{sessionStorage.setItem('sijapanese_active_page','home');sessionStorage.removeItem('sijapanese_active_lesson_id');sessionStorage.removeItem('sijapanese_active_step');}catch(e){} window.location.replace(this.href);">
+      <a href="{{ route('home') }}" class="btn-return-app" style="text-decoration:none;" title="Kembali ke Beranda Siswa" onclick="event.preventDefault(); try{sessionStorage.setItem('sijapanese_active_page','home');sessionStorage.removeItem('sijapanese_active_lesson_id');sessionStorage.removeItem('sijapanese_active_step');}catch(e){} window.location.replace(this.href);">
+        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Beranda</span>
       </a>
     </div>
@@ -1881,9 +1879,6 @@
           <span>Pusat Kendali Kurikulum &amp; Pantauan Belajar Siswa</span>
         </div>
         <h2 class="welcome-title">Selamat datang di Panel Guru, {{ auth()->user()->name }} Sensei</h2>
-        <p class="welcome-desc">
-          Panel ini dirancang berurutan sesuai alur mengajar bahasa Jepang: mulai dari mengatur tingkat level (N5 &bull; N4), membuat modul komik cerita, menyusun bank soal quest, mengelola kosakata mini games, hingga memantau rekap nilai siswa secara otomatis.
-        </p>
       </div>
       <div class="welcome-right">
         <a href="{{ route('home') }}" target="_blank" class="btn-guru-primary" style="text-decoration:none;">

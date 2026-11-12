@@ -1022,10 +1022,34 @@ function handleMateriBack() {
 }
 window.handleMateriBack = handleMateriBack;
 
-// Tombol kembali di header mini games: jika sedang bermain game, kembali ke menu game; jika di menu game, kembali ke beranda
-function handleGamesBack() {
+// Tombol kembali di header mini games: jika sedang bermain game, konfirmasi dulu sebelum kembali ke menu game; jika di menu game, kembali ke beranda
+async function handleGamesBack() {
   const screen = document.getElementById('game-screen');
   if (screen && !screen.classList.contains('hidden') && screen.style.display !== 'none') {
+    if (typeof blastState !== 'undefined' && blastState && blastState.running) {
+      await exitBlastGame(false);
+      return;
+    }
+    if (typeof sushiState !== 'undefined' && sushiState && sushiState.running) {
+      await exitSushiGame();
+      return;
+    }
+    if (typeof msState !== 'undefined' && msState && msState.running) {
+      await exitMonsterGame();
+      return;
+    }
+    if (typeof speedState !== 'undefined' && speedState && speedState.questions && speedState.questions.length > 0 && speedState.current < speedState.questions.length && gameTimer) {
+      await exitSpeedQuizGame();
+      return;
+    }
+    if (typeof flashState !== 'undefined' && flashState && flashState.cards && flashState.cards.length > 0 && flashState.current < flashState.cards.length) {
+      await exitFlashCardGame();
+      return;
+    }
+    if (typeof wbState !== 'undefined' && wbState && wbState.words && wbState.words.length > 0 && wbState.current < wbState.words.length) {
+      await exitWordBuilderGame();
+      return;
+    }
     showGameMenu();
     return;
   }
@@ -3304,6 +3328,111 @@ function unlockGameViewport() {
 window.lockGameViewport = lockGameViewport;
 window.unlockGameViewport = unlockGameViewport;
 
+async function exitBlastGame(toLobby = false) {
+  if (typeof blastState !== 'undefined' && blastState && blastState.running) {
+    const wasPaused = blastState.paused;
+    if (!wasPaused && typeof toggleBlastPause === 'function') toggleBlastPause();
+    const confirmed = await showCustomConfirm({
+      title: 'Keluar Permainan',
+      message: 'Permainan Kana Blast sedang berlangsung. Yakin ingin keluar?',
+      confirmText: 'Keluar',
+      cancelText: 'Lanjut Main',
+      isDanger: false
+    });
+    if (!confirmed) {
+      if (!wasPaused && blastState.paused && typeof toggleBlastPause === 'function') toggleBlastPause();
+      return;
+    }
+  }
+  if (toLobby && typeof renderBlastLobby === 'function') {
+    renderBlastLobby();
+  } else {
+    stopBlastGame();
+    showGameMenu();
+  }
+}
+window.exitBlastGame = exitBlastGame;
+
+async function exitSushiGame() {
+  if (typeof sushiState !== 'undefined' && sushiState && sushiState.running) {
+    const confirmed = await showCustomConfirm({
+      title: 'Keluar Permainan',
+      message: 'Kedai Sushi sedang berlangsung. Yakin ingin keluar ke menu mini games?',
+      confirmText: 'Keluar',
+      cancelText: 'Lanjut Main',
+      isDanger: false
+    });
+    if (!confirmed) return;
+  }
+  if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
+  showGameMenu();
+}
+window.exitSushiGame = exitSushiGame;
+
+async function exitFlashCardGame() {
+  const fs = typeof flashState !== 'undefined' ? flashState : null;
+  const isOngoing = fs && fs.cards && fs.cards.length > 0 && fs.current < fs.cards.length;
+  if (isOngoing) {
+    const confirmed = await showCustomConfirm({
+      title: 'Keluar Flash Card',
+      message: 'Sesi latihan flash card sedang berlangsung. Yakin ingin kembali ke menu?',
+      confirmText: 'Keluar',
+      cancelText: 'Lanjut Belajar',
+      isDanger: false
+    });
+    if (!confirmed) return;
+  }
+  showGameMenu();
+}
+window.exitFlashCardGame = exitFlashCardGame;
+
+async function exitSpeedQuizGame() {
+  const ss = typeof speedState !== 'undefined' ? speedState : null;
+  const isOngoing = ss && ss.questions && ss.questions.length > 0 && ss.current < ss.questions.length;
+  if (isOngoing && gameTimer) {
+    clearInterval(gameTimer);
+    const confirmed = await showCustomConfirm({
+      title: 'Keluar Speed Quiz',
+      message: 'Kuis berwaktu sedang berjalan. Yakin ingin keluar ke menu mini games?',
+      confirmText: 'Keluar',
+      cancelText: 'Lanjut Kuis',
+      isDanger: false
+    });
+    if (!confirmed) {
+      gameTimer = setInterval(() => {
+        ss.timer--;
+        const timerEl = document.getElementById('speed-timer-val');
+        if (timerEl) timerEl.textContent = ss.timer;
+        if (ss.timer <= 0) {
+          clearInterval(gameTimer);
+          showSpeedQuizResult();
+        }
+      }, 1000);
+      return;
+    }
+  }
+  clearInterval(gameTimer);
+  showGameMenu();
+}
+window.exitSpeedQuizGame = exitSpeedQuizGame;
+
+async function exitWordBuilderGame() {
+  const ws = typeof wbState !== 'undefined' ? wbState : null;
+  const isOngoing = ws && ws.words && ws.words.length > 0 && ws.current < ws.words.length;
+  if (isOngoing) {
+    const confirmed = await showCustomConfirm({
+      title: 'Keluar Word Builder',
+      message: 'Tantangan susun kata sedang berlangsung. Yakin ingin kembali ke menu?',
+      confirmText: 'Keluar',
+      cancelText: 'Lanjut Main',
+      isDanger: false
+    });
+    if (!confirmed) return;
+  }
+  showGameMenu();
+}
+window.exitWordBuilderGame = exitWordBuilderGame;
+
 function showGameMenu() {
   unlockGameViewport();
   clearInterval(gameTimer);
@@ -3683,7 +3812,7 @@ function renderFlashCard() {
 
   const topBarHtml = `
     <div class="game-top-bar">
-      <button class="btn-game-back" onclick="showGameMenu()">
+      <button class="btn-game-back" onclick="exitFlashCardGame()">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
@@ -4378,7 +4507,7 @@ function renderSushiScreen() {
 
   const topBarHtml = `
     <div class="game-top-bar">
-      <button class="btn-game-back" onclick="showGameMenu()">
+      <button class="btn-game-back" onclick="exitSushiGame()">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
@@ -4615,7 +4744,7 @@ function renderSpeedQuiz() {
 
   const topBarHtml = `
     <div class="game-top-bar">
-      <button class="btn-game-back" onclick="clearInterval(gameTimer); showGameMenu();">
+      <button class="btn-game-back" onclick="exitSpeedQuizGame()">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
@@ -4812,7 +4941,7 @@ function renderWordBuilder() {
 
   const topBarHtml = `
     <div class="game-top-bar">
-      <button class="btn-game-back" onclick="showGameMenu()">
+      <button class="btn-game-back" onclick="exitWordBuilderGame()">
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
@@ -5349,11 +5478,11 @@ function initBlastBattle() {
       <div class="blast-hud">
         <div class="blast-hud-row-top">
           <div class="blast-hud-left">
-            <button class="blast-hud-btn" onclick="stopBlastGame(); showGameMenu();" title="Kembali ke Menu Game">
+            <button class="blast-hud-btn" onclick="exitBlastGame(false)" title="Kembali ke Menu Game">
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="15 18 9 12 15 6"/></svg>
               <span>Menu Game</span>
             </button>
-            <button class="blast-hud-btn" onclick="renderBlastLobby()" title="Kembali ke Pengaturan">
+            <button class="blast-hud-btn" onclick="exitBlastGame(true)" title="Kembali ke Pengaturan">
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               <span>Lobi</span>
             </button>
@@ -5382,7 +5511,7 @@ function initBlastBattle() {
         </div>
 
         <div class="blast-hud-row-target">
-          <button type="button" class="blast-hud-back-pill" onclick="stopBlastGame(); showGameMenu();" title="Kembali ke Menu Game">
+          <button type="button" class="blast-hud-back-pill" onclick="exitBlastGame(false)" title="Kembali ke Menu Game">
             <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
             <span class="blast-hud-back-text">Kembali</span>
           </button>
