@@ -5382,6 +5382,11 @@ function initBlastBattle() {
         </div>
 
         <div class="blast-hud-row-target">
+          <button type="button" class="blast-hud-back-pill" onclick="stopBlastGame(); showGameMenu();" title="Kembali ke Menu Game">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+            <span class="blast-hud-back-text">Kembali</span>
+          </button>
+
           <div class="blast-timer-pill" id="blast-timer-pill">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/></svg>
             <span id="blast-timer-text">${blastState.timeLeft < 900 ? blastState.timeLeft + 's' : '∞'}</span>
@@ -5389,8 +5394,8 @@ function initBlastBattle() {
 
           <!-- Prominent Holographic Target Banner in HUD -->
           <div class="blast-holo-target-box">
-            <span class="holo-target-label">TARGET:</span>
-            <div style="display:inline-flex; align-items:center; gap:8px;">
+            <div class="holo-target-group">
+              <span class="holo-target-label">TARGET:</span>
               <span class="holo-target-romaji" id="blast-target-romaji">---</span>
               <button type="button" class="blast-target-speaker-btn" id="blast-target-speaker" onclick="speakCurrentBlastTarget()" title="Dengarkan pelafalan target">
                 <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>

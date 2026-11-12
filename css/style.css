@@ -5693,6 +5693,35 @@ body {
   box-sizing: border-box;
   overflow: hidden;
 }
+.blast-hud-back-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #1E293B;
+  border: 1px solid #334155;
+  color: #E2E8F0;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+}
+.blast-hud-back-pill:hover {
+  background: #334155;
+  color: #FFFFFF;
+  border-color: #64748B;
+}
+.holo-target-group {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.holo-target-group .blast-target-speaker-btn {
+  align-self: center;
+}
 .holo-target-label {
   font-size: 0.68rem;
   font-weight: 800;
@@ -5724,7 +5753,7 @@ body {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 140px;
+  max-width: 240px;
   display: inline-block;
   line-height: 1.2;
 }
