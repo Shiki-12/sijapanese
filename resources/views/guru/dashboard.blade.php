@@ -1944,36 +1944,6 @@
          TAB 1: MANAJEMEN KOTAK LEVEL (N5, N4, N3, N2, N1)
          ============================================== -->
     <div class="guru-tab-content active" id="guru-tab-levels">
-            <!-- PRATINJAU VISUAL TATA LETAK DI LAYAR SISWA -->
-      <div class="guru-live-blueprint">
-        <div class="blueprint-header">
-          <span class="blueprint-badge">PRATINJAU TATA LETAK DI LAYAR SISWA</span>
-          <span class="blueprint-sub">Bagian ini menentukan tombol filter level di halaman Materi siswa</span>
-        </div>
-        <div class="blueprint-screen">
-          <div class="screen-navbar-mock">
-            <div>
-              <span class="mock-dot"></span>
-              <span class="mock-title">Menu Materi Pembelajaran Siswa</span>
-            </div>
-            <a href="{{ route('home') }}" target="_blank" class="mock-btn-link">Buka Halaman Siswa ↗</a>
-          </div>
-          <div class="screen-content-mock">
-            <span class="pointer-tag">DATA LEVEL ANDA MUNCUL DI SINI SEBAGAI PILIHAN KELAS:</span>
-            <div class="mock-tabs-row">
-              <div class="mock-level-pill active-pill">N5 Dasar</div>
-              <div class="mock-level-pill">N4 Pemula</div>
-              <div class="mock-level-pill-ghost">+ Level yang Anda tambahkan</div>
-            </div>
-            <div class="mock-cards-wireframe">
-              <div class="wire-card"><span class="wire-title">Modul 1: Aisatsu</span><span class="wire-sub">Di bawah level N5</span></div>
-              <div class="wire-card"><span class="wire-title">Modul 2: Angka &amp; Belanja</span><span class="wire-sub">Di bawah level N5</span></div>
-              <div class="wire-card"><span class="wire-title">Modul 3: Keluarga</span><span class="wire-sub">Di bawah level N5</span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
@@ -2027,45 +1997,6 @@
          TAB 2: MANAJEMEN MODUL PELAJARAN
          ============================================== -->
     <div class="guru-tab-content" id="guru-tab-lessons">
-            <!-- PRATINJAU VISUAL TATA LETAK DI LAYAR SISWA -->
-      <div class="guru-live-blueprint">
-        <div class="blueprint-header">
-          <span class="blueprint-badge">PRATINJAU TATA LETAK DI LAYAR SISWA</span>
-          <span class="blueprint-sub">Modul yang Anda buat otomatis menjadi kartu pelajaran berurutan di menu Materi</span>
-        </div>
-        <div class="blueprint-screen">
-          <div class="screen-navbar-mock">
-            <div>
-              <span class="mock-dot"></span>
-              <span class="mock-title">Daftar Modul &amp; 9 Langkah Belajar Siswa</span>
-            </div>
-            <a href="{{ route('home') }}" target="_blank" class="mock-btn-link">Buka Halaman Siswa ↗</a>
-          </div>
-          <div class="screen-content-mock">
-            <span class="pointer-tag">KARTU MODUL YANG DILIHAT DAN DIJALANKAN SISWA:</span>
-            <div class="mock-lesson-card-preview">
-              <div class="mock-lcard-head">
-                <span class="mock-lcard-badge">MODUL 01</span>
-                <span class="mock-lcard-status">9 Langkah Terstruktur</span>
-              </div>
-              <div class="mock-lcard-body">
-                <strong>[Judul Modul Anda]</strong>
-                <p>Cerita komik 4-panel &bull; Audio dialog asli &bull; Penjelasan kalimat &bull; Latihan quest kuis</p>
-              </div>
-              <div class="mock-steps-mini-bar">
-                <span class="s-dot active">1. Mulai</span>
-                <span class="s-dot">2. Komik</span>
-                <span class="s-dot">3. Audio</span>
-                <span class="s-dot">4. Kalimat</span>
-                <span class="s-dot">...</span>
-                <span class="s-dot quest-step">8. Quest</span>
-                <span class="s-dot">9. Selesai</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
@@ -2190,36 +2121,6 @@
          TAB 3: BANK SOAL QUEST & KUIS INTERAKTIF
          ============================================== -->
     <div class="guru-tab-content" id="guru-tab-quests">
-            <!-- PRATINJAU VISUAL TATA LETAK DI LAYAR SISWA -->
-      <div class="guru-live-blueprint">
-        <div class="blueprint-header">
-          <span class="blueprint-badge">PRATINJAU TATA LETAK DI LAYAR SISWA</span>
-          <span class="blueprint-sub">Soal di bawah ini langsung muncul pada Langkah 8 (Kuis Evaluasi Modul)</span>
-        </div>
-        <div class="blueprint-screen">
-          <div class="screen-navbar-mock">
-            <div>
-              <span class="mock-dot"></span>
-              <span class="mock-title">Langkah 8: Tantangan Quest Kuis Siswa</span>
-            </div>
-            <a href="{{ route('home') }}" target="_blank" class="mock-btn-link">Buka Halaman Siswa ↗</a>
-          </div>
-          <div class="screen-content-mock">
-            <span class="pointer-tag">BENTUK TAMPILAN SOAL DI LAYAR SISWA:</span>
-            <div class="mock-quest-box">
-              <div class="mock-q-header">Pertanyaan: [Pertanyaan Soal yang Anda Masukkan]</div>
-              <div class="mock-q-options">
-                <div class="mock-opt correct-opt">A. [Kunci Jawaban Benar] &bull; Nilai Masuk Otomatis</div>
-                <div class="mock-opt">B. [Pilihan Salah 1]</div>
-                <div class="mock-opt">C. [Pilihan Salah 2]</div>
-                <div class="mock-opt">D. [Pilihan Salah 3]</div>
-              </div>
-              <div class="mock-q-footer">Hasil pilihan siswa langsung dikoreksi sistem dan direkap ke tab Pantauan Nilai</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
@@ -2358,35 +2259,6 @@
          TAB 4: PANTAUAN SISWA & REKAP PENILAIAN LATIHAN
          ============================================== -->
     <div class="guru-tab-content" id="guru-tab-students">
-            <!-- ALUR REKAPITULASI EVALUASI KELAS -->
-      <div class="guru-live-blueprint">
-        <div class="blueprint-header">
-          <span class="blueprint-badge">ALUR REKAPITULASI EVALUASI KELAS</span>
-          <span class="blueprint-sub">Sistem mencatat jawaban siswa tanpa perlu koreksi manual</span>
-        </div>
-        <div class="blueprint-screen">
-          <div class="mock-flow-row">
-            <div class="flow-box">
-              <span class="flow-num">Tahap 1</span>
-              <strong>Siswa Menyelesaikan Modul</strong>
-              <span class="flow-desc">Murid menjawab soal di Langkah 8</span>
-            </div>
-            <span class="flow-connector">&rarr;</span>
-            <div class="flow-box">
-              <span class="flow-num">Tahap 2</span>
-              <strong>Koreksi Otomatis</strong>
-              <span class="flow-desc">Sistem menghitung Benar / Salah</span>
-            </div>
-            <span class="flow-connector">&rarr;</span>
-            <div class="flow-box highlight-flow">
-              <span class="flow-num">Tahap 3</span>
-              <strong>Rekap Nilai Masuk ke Tabel</strong>
-              <span class="flow-desc">Nilai 0-100 &amp; riwayat tersaji di tabel bawah</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
@@ -2681,34 +2553,6 @@
          TAB 5: KELOLA MINI GAMES & BANK SOAL GAME
          ============================================== -->
     <div class="guru-tab-content" id="guru-tab-minigames">
-            <!-- PRATINJAU VISUAL TATA LETAK DI LAYAR SISWA -->
-      <div class="guru-live-blueprint">
-        <div class="blueprint-header">
-          <span class="blueprint-badge">PRATINJAU TATA LETAK DI LAYAR SISWA</span>
-          <span class="blueprint-sub">Bank soal kosakata yang Anda atur otomatis dipakai pada 6 Mini Games</span>
-        </div>
-        <div class="blueprint-screen">
-          <div class="screen-navbar-mock">
-            <div>
-              <span class="mock-dot"></span>
-              <span class="mock-title">Menu Mini Games Edukasi Siswa</span>
-            </div>
-            <a href="{{ route('home') }}" target="_blank" class="mock-btn-link">Buka Menu Games ↗</a>
-          </div>
-          <div class="screen-content-mock">
-            <span class="pointer-tag">6 MODE GAME YANG MENGGUNAKAN BANK KOSAKATA INI:</span>
-            <div class="mock-games-grid">
-              <div class="mock-game-chip">Kana Blast</div>
-              <div class="mock-game-chip">Sky Atk Defense</div>
-              <div class="mock-game-chip">Flash Card</div>
-              <div class="mock-game-chip">Memory Match</div>
-              <div class="mock-game-chip">Speed Quiz</div>
-              <div class="mock-game-chip">Word Builder</div>
-            </div>
-          </div>
-        </div>
-      </div>
-
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
