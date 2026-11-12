@@ -184,16 +184,12 @@ function renderUserWidget() {
   const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'User';
   const avatarPath = currentUser.avatar || 'img/avatar_default.svg';
   const avgScore = getStudentAverageScore();
+  const guruUrl = resolveAuthUrl('guru');
+  const roleLabel = isGuru ? 'Guru Pengajar' : 'Siswa';
 
   container.innerHTML = `
     <div class="nav-auth-wrap">
-      ${isGuru ? `
-        <!-- Badge Pengajar Resmi -->
-        <div class="guru-role-chip" title="Akun Pengajar: Akses Penuh Panel Guru">
-          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/></svg>
-          <span>Sensei / Guru</span>
-        </div>
-      ` : `
+      ${isGuru ? '' : `
         <!-- Skor Akademik Siswa (Skala 0-100, KKM 70) -->
         <div class="academic-score-badge" title="Rata-rata Nilai Evaluasi Akademik (Skala 0 - 100, KKM: 70)">
           <span class="nav-score-label">Rata-rata</span>
@@ -201,17 +197,86 @@ function renderUserWidget() {
         </div>
       `}
 
-      <!-- Bubble Profil (Klik untuk membuka profil peserta & sertifikat) -->
-      <button class="nav-profile-bubble-btn ${isGuru ? 'is-guru' : ''}" onclick="openProfileModal()" title="Profil: ${escapeHtml(currentUser.name)} - Klik untuk melihat rapor &amp; identitas">
-        <div class="bubble-avatar-circle">
-          ${renderAvatarHtml(avatarPath, currentUser.name)}
+      <!-- Bubble Profil + Dropdown Menu -->
+      <div class="nav-profile-dropdown-wrap" id="nav-profile-dropdown-wrap">
+        <button type="button" id="nav-profile-bubble-btn" class="nav-profile-bubble-btn ${isGuru ? 'is-guru' : ''}" onclick="toggleProfileDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Menu Akun: ${escapeHtml(currentUser.name)}">
+          <div class="bubble-avatar-circle">
+            ${renderAvatarHtml(avatarPath, currentUser.name)}
+          </div>
+          <span class="bubble-name-text">${escapeHtml(firstName)}</span>
+          <svg viewBox="0 0 24 24" class="svg-caret-mini"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+
+        <div class="nav-profile-dropdown" id="nav-profile-dropdown" role="menu">
+          <div class="nav-dropdown-header">
+            <div class="nav-dropdown-avatar">
+              ${renderAvatarHtml(avatarPath, currentUser.name)}
+            </div>
+            <div class="nav-dropdown-user-info">
+              <div class="nav-dropdown-name">${escapeHtml(currentUser.name || 'User')}</div>
+              <div class="nav-dropdown-meta">${escapeHtml(roleLabel)}${currentUser.email ? ' &middot; ' + escapeHtml(currentUser.email) : ''}</div>
+            </div>
+          </div>
+
+          <div class="nav-dropdown-divider"></div>
+
+          <button type="button" class="nav-dropdown-item" role="menuitem" onclick="closeProfileDropdown(); openProfileModal();">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Profil Saya</span>
+          </button>
+
+          ${isGuru ? `
+            <a href="${guruUrl}" class="nav-dropdown-item" role="menuitem" onclick="closeProfileDropdown();">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+              <span>Dashboard Guru</span>
+            </a>
+          ` : ''}
+
+          <div class="nav-dropdown-divider"></div>
+
+          <button type="button" class="nav-dropdown-item is-danger" role="menuitem" onclick="closeProfileDropdown(); logoutUser();">
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            <span>Keluar</span>
+          </button>
         </div>
-        <span class="bubble-name-text">${escapeHtml(firstName)}</span>
-        <svg viewBox="0 0 24 24" class="svg-caret-mini"><polyline points="6 9 12 15 18 9"/></svg>
-      </button>
+      </div>
     </div>
   `;
 }
+
+function toggleProfileDropdown(event) {
+  if (event) event.stopPropagation();
+  const dropdown = document.getElementById('nav-profile-dropdown');
+  const btn = document.getElementById('nav-profile-bubble-btn');
+  if (!dropdown || !btn) return;
+
+  const isOpen = dropdown.classList.toggle('show');
+  btn.classList.toggle('dropdown-open', isOpen);
+  btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+}
+
+function closeProfileDropdown() {
+  const dropdown = document.getElementById('nav-profile-dropdown');
+  const btn = document.getElementById('nav-profile-bubble-btn');
+  if (dropdown) dropdown.classList.remove('show');
+  if (btn) {
+    btn.classList.remove('dropdown-open');
+    btn.setAttribute('aria-expanded', 'false');
+  }
+}
+
+document.addEventListener('click', function(event) {
+  const wrap = document.getElementById('nav-profile-dropdown-wrap');
+  if (wrap && !wrap.contains(event.target)) {
+    closeProfileDropdown();
+  }
+});
+
+document.addEventListener('keydown', function(event) {
+  if (event.key === 'Escape') {
+    closeProfileDropdown();
+  }
+});
 
 // ====================================================
 // FUNGSI ANIMASI LOADING TRANSISI TIAP PINDAH LOGIN / AKUN
@@ -938,3 +1003,5 @@ window.handleRegisterSubmit = handleRegisterSubmit;
 window.logoutUser = logoutUser;
 window.openProfileModal = openProfileModal;
 window.closeProfileModal = closeProfileModal;
+window.toggleProfileDropdown = toggleProfileDropdown;
+window.closeProfileDropdown = closeProfileDropdown;

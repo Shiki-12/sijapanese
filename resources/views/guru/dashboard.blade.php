@@ -1807,7 +1807,7 @@
       <a href="{{ route('home') }}" target="_blank" class="btn-return-app" title="Buka pratinjau tampilan murid di tab baru">
         <span>Pratinjau Layar Siswa ↗</span>
       </a>
-      <a href="{{ route('home') }}" class="btn-preset" title="Kembali ke Beranda Siswa" onclick="try{sessionStorage.setItem('sijapanese_active_page','home');sessionStorage.removeItem('sijapanese_active_lesson_id');sessionStorage.removeItem('sijapanese_active_step');}catch(e){}">
+      <a href="{{ route('home') }}" class="btn-preset" title="Kembali ke Beranda Siswa" onclick="event.preventDefault(); try{sessionStorage.setItem('sijapanese_active_page','home');sessionStorage.removeItem('sijapanese_active_lesson_id');sessionStorage.removeItem('sijapanese_active_step');}catch(e){} window.location.replace(this.href);">
         <span>Kembali ke Beranda</span>
       </a>
     </div>

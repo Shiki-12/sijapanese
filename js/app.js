@@ -501,7 +501,9 @@ if ('speechSynthesis' in window) {
 }
 
 // ===== NAVIGATION =====
-function showPage(page) {
+let currentSpaPage = 'home';
+
+function showPage(page, fromPopState = false) {
   try {
     sessionStorage.setItem('sijapanese_active_page', page);
   } catch (e) {}
@@ -551,6 +553,20 @@ function showPage(page) {
   }
 
   window.scrollTo(0, 0);
+
+  // Footer hanya tampil di Beranda dan Materi (tidak di games atau halaman lainnya)
+  const siteFooter = document.querySelector('.site-footer');
+  if (siteFooter) {
+    siteFooter.style.display = (page === 'home' || page === 'materi') ? '' : 'none';
+  }
+
+  // Simpan riwayat SPA agar tombol Back tetap berada di dashboard siswa
+  if (!fromPopState && window.history && window.history.pushState) {
+    if (!window.history.state || window.history.state.page !== page) {
+      window.history.pushState({ page: page }, '', window.location.href);
+    }
+  }
+  currentSpaPage = page;
 
   if (page === 'hiragana') renderCharGrid('hiragana');
   if (page === 'katakana') renderCharGrid('katakana');
@@ -7402,11 +7418,13 @@ window.speakCurrentDailyExample = speakCurrentDailyExample;
 
 // ===== DOM INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
+  let initialPage = 'home';
   try {
     const savedPage = sessionStorage.getItem('sijapanese_active_page');
     const validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
     if (savedPage && savedPage !== 'home' && validPages.includes(savedPage) && document.getElementById('page-' + savedPage)) {
-      showPage(savedPage);
+      initialPage = savedPage;
+      showPage(savedPage, true);
       if (savedPage === 'materi') {
         const savedLesson = sessionStorage.getItem('sijapanese_active_lesson_id');
         const savedStep = sessionStorage.getItem('sijapanese_active_step');
@@ -7415,11 +7433,28 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       }
     } else {
-      showPage('home');
+      showPage('home', true);
     }
   } catch (e) {
-    try { showPage('home'); } catch (err) {}
+    try { showPage('home', true); } catch (err) {}
   }
+
+  // Inisialisasi riwayat SPA & cegah tombol kembali langsung keluar ke dashboard admin (/guru)
+  if (window.history && window.history.replaceState) {
+    const cameFromGuru = /\/guru(\/|$|\?)|guru\.html/i.test(document.referrer || '');
+    window.history.replaceState({ page: initialPage, guardHome: cameFromGuru }, '', window.location.href);
+    if (cameFromGuru) {
+      window.history.pushState({ page: initialPage }, '', window.location.href);
+    }
+  }
+
+  window.addEventListener('popstate', (event) => {
+    const targetPage = (event.state && event.state.page) ? event.state.page : 'home';
+    showPage(targetPage, true);
+    if (event.state && event.state.guardHome && window.history && window.history.pushState) {
+      window.history.pushState({ page: 'home' }, '', window.location.href);
+    }
+  });
 
   // Bersihkan pre-active style setelah showPage aktif
   const pre = document.getElementById('pre-active-style');

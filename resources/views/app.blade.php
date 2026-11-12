@@ -35,7 +35,8 @@
           var savedPage = sessionStorage.getItem('sijapanese_active_page');
           var validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
           if (savedPage && savedPage !== 'home' && validPages.indexOf(savedPage) !== -1) {
-            document.write('<style id="pre-active-style">#page-home { display: none !important; } #page-' + savedPage + ' { display: block !important; }</style>');
+            var footerHide = (savedPage !== 'materi') ? ' .site-footer { display: none !important; }' : '';
+            document.write('<style id="pre-active-style">#page-home { display: none !important; } #page-' + savedPage + ' { display: block !important; }' + footerHide + '</style>');
           } else {
             sessionStorage.setItem('sijapanese_active_page', 'home');
           }
@@ -100,11 +101,6 @@
         </div>
 
         <div class="hero-content">
-          <div class="hero-badge">
-            <span class="badge-dot"></span>
-            <span>Media Pembelajaran Bahasa Jepang</span>
-          </div>
-
           <h1 class="hero-title">
             Belajar Bahasa Jepang<br/>
             Lebih Mudah &amp; Terstruktur

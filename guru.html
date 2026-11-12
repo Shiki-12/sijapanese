@@ -4869,13 +4869,13 @@
       } catch (err) {}
 
       if (window.location.protocol === 'file:') {
-        window.location.href = 'index.html';
+        window.location.replace('index.html');
       } else if (window.location.port === '8000' || window.location.pathname.startsWith('/guru')) {
-        window.location.href = '/';
+        window.location.replace('/');
       } else {
         var path = window.location.pathname;
         var dir = path.substring(0, path.lastIndexOf('/') + 1);
-        window.location.href = dir ? (dir + 'index.html') : 'index.html';
+        window.location.replace(dir ? (dir + 'index.html') : 'index.html');
       }
       return false;
     }
