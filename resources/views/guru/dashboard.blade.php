@@ -340,25 +340,13 @@
       box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .kpi-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 18px rgba(45, 37, 32, 0.08);
+      border-color: #CBD5E1;
     }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-    }
-    .kpi-red::before { background: var(--guru-primary); }
-    .kpi-blue::before { background: var(--guru-indigo); }
-    .kpi-yellow::before { background: var(--guru-amber); }
-    .kpi-green::before { background: var(--guru-matcha); }
-    .kpi-purple::before { background: var(--guru-purple); }
 
     .kpi-label {
       font-size: 0.78rem;
@@ -1790,10 +1778,6 @@
         <span class="guru-brand-text">SI<span style="color:var(--guru-primary);">Japanese</span></span>
       </div>
       <span class="badge-master-guru">DASHBOARD GURU</span>
-      <a href="{{ route('home') }}" class="btn-return-app" style="text-decoration:none;" title="Kembali ke Beranda Siswa" onclick="event.preventDefault(); try{sessionStorage.setItem('sijapanese_active_page','home');sessionStorage.removeItem('sijapanese_active_lesson_id');sessionStorage.removeItem('sijapanese_active_step');}catch(e){} window.location.replace(this.href);">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="15 18 9 12 15 6"/></svg>
-        <span>Kembali ke Beranda</span>
-      </a>
     </div>
 
     <div class="guru-profile-bar">
@@ -1812,7 +1796,7 @@
           <span class="guru-name">
             <span>{{ auth()->user()->name }}</span>
           </span>
-          <span class="guru-role-sub">Guru &bull; Edit</span>
+          <span class="guru-role-sub">Pengajar / Edit</span>
         </div>
       </div>
       <form action="{{ route('logout') }}" method="POST" style="margin:0;">
@@ -1874,27 +1858,27 @@
 
     <!-- KPI STAT CARDS -->
     <section class="guru-kpi-grid">
-      <div class="kpi-card kpi-red">
+      <div class="kpi-card">
         <div class="kpi-label">Siswa Terdaftar</div>
         <div class="kpi-value">{{ $stats['total_students'] }}</div>
         <div class="kpi-sub">Murid yang sedang belajar</div>
       </div>
-      <div class="kpi-card kpi-blue">
+      <div class="kpi-card">
         <div class="kpi-label">Kotak Level Aktif</div>
         <div class="kpi-value">{{ $stats['active_levels'] }} <span style="font-size:1.1rem; color:#94A3B8;">/ {{ $stats['total_levels'] }}</span></div>
         <div class="kpi-sub">N5, N4, dan tingkatan kustom</div>
       </div>
-      <div class="kpi-card kpi-yellow">
+      <div class="kpi-card">
         <div class="kpi-label">Modul Materi</div>
         <div class="kpi-value">{{ $stats['total_lessons'] }}</div>
         <div class="kpi-sub">Total materi kurikulum</div>
       </div>
-      <div class="kpi-card kpi-green">
+      <div class="kpi-card">
         <div class="kpi-label">Bank Soal Quest</div>
         <div class="kpi-value">{{ $stats['total_quests'] }}</div>
         <div class="kpi-sub">Tantangan kuis terpasang</div>
       </div>
-      <div class="kpi-card kpi-purple">
+      <div class="kpi-card">
         <div class="kpi-label">Poin Siswa Tertinggi</div>
         <div class="kpi-value">{{ $stats['highest_score'] }}</div>
         <div class="kpi-sub">Skor pencapaian murid</div>
@@ -2371,7 +2355,7 @@
                     <div style="font-weight:700; color:#1E293B;">{{ $asm->exercise_title }}</div>
                     @if($asm->lesson)
                       <span style="display:inline-block; margin-top:3px; font-size:0.72rem; padding:2px 8px; border-radius:9999px; background:#EFF6FF; color:#1D4ED8; font-weight:700;">
-                        {{ strtoupper($asm->lesson->level->code ?? 'N5') }} &bull; Modul {{ $asm->lesson->lesson_number }}
+                        {{ strtoupper($asm->lesson->level->code ?? 'N5') }} / Modul {{ $asm->lesson->lesson_number }}
                       </span>
                     @endif
                   </td>
@@ -2636,7 +2620,7 @@
         <div class="form-group" style="margin-bottom:1.1rem;">
           <label style="font-weight:800; font-size:0.88rem; color:#334155; display:block; margin-bottom:0.4rem;">Status Hak Akses Akun</label>
           <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.4rem 0.9rem; background:#FEF2F2; border:1.5px solid #FECACA; color:#BA3D27; font-weight:800; font-size:0.82rem; border-radius:9999px;">
-            <span>Guru &bull; Kelola Penuh Seluruh Modul, Tingkat &amp; Soal</span>
+            <span>Hak Akses Guru Pengajar (Kelola Penuh)</span>
           </div>
         </div>
 

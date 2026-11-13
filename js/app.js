@@ -3286,16 +3286,18 @@ function lockGameViewport(gameType) {
         const battleEl = document.getElementById('ms-battle');
         if (battleEl && !battleEl.classList.contains('hidden')) {
           battleEl.style.height = vpHeight + 'px';
-          battleEl.style.top = vpOffsetTop + 'px';
+          battleEl.style.top = '0px';
         }
       } else if (activeGameViewportType === 'kana-blast') {
         const blastEl = document.querySelector('.blast-game-container');
         if (blastEl) {
           blastEl.style.height = vpHeight + 'px';
-          blastEl.style.top = vpOffsetTop + 'px';
+          blastEl.style.top = '0px';
         }
       }
-      window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+      window.scrollTo(0, 0);
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
     };
 
     window.visualViewport.addEventListener('resize', activeVpResizeHandler);
@@ -6522,14 +6524,11 @@ function startMonsterGame() {
 
   const inp = document.getElementById('ms-input');
   if (inp) {
-    inp.focus();
+    try { inp.focus({ preventScroll: true }); } catch (e) { inp.focus(); }
     inp.addEventListener('focus', () => {
       window.scrollTo(0, 0);
-      setTimeout(() => {
-        window.scrollTo(0, 0);
-        document.body.scrollTop = 0;
-        document.documentElement.scrollTop = 0;
-      }, 50);
+      document.body.scrollTop = 0;
+      document.documentElement.scrollTop = 0;
     });
     inp.oninput = (e) => handleMonsterInput(e.target.value);
     inp.onkeydown = (e) => {
@@ -6548,7 +6547,9 @@ function startMonsterGame() {
     }, { passive: false });
     arena.onclick = () => {
       const inputEl = document.getElementById('ms-input');
-      if (inputEl) inputEl.focus();
+      if (inputEl) {
+        try { inputEl.focus({ preventScroll: true }); } catch (e) { inputEl.focus(); }
+      }
     };
   }
 

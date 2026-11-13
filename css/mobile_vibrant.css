@@ -169,13 +169,18 @@ body {
     z-index: 2200 !important;
   }
 
-  /* ===== FOOTER ON MOBILE (SEAMLESS & DOWN AT BOTTOM) ===== */
-  .site-footer {
+  /* ===== FOOTER ON MOBILE (SEAMLESS & ONLY ON HOME) ===== */
+  #page-home .site-footer {
     background: transparent !important;
     border-top: none !important;
     padding: 20px 16px 24px !important;
     margin-top: 36px !important;
     display: block !important;
+  }
+
+  .page:not(#page-home) .site-footer,
+  .site-footer:not(#page-home .site-footer) {
+    display: none !important;
   }
 
   .footer-copy {
@@ -1583,8 +1588,12 @@ html.game-locked,
 body.game-locked {
   overflow: hidden !important;
   position: fixed !important;
-  width: 100% !important;
-  height: 100% !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
   height: 100dvh !important;
   margin: 0 !important;
   padding: 0 !important;
@@ -1593,14 +1602,34 @@ body.game-locked {
   -webkit-overflow-scrolling: auto !important;
 }
 
+body.game-locked .main-wrapper,
+body.game-locked .page,
+body.game-locked .page.active,
+body.game-locked #page-monster,
+body.game-locked #page-games {
+  transform: none !important;
+  animation: none !important;
+  filter: none !important;
+  perspective: none !important;
+  overflow: hidden !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  max-height: 100% !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
 body.game-locked .mobile-bottom-nav,
+body.game-locked .site-footer,
 body.game-locked footer,
-body.game-locked .main-header {
+body.game-locked .main-header,
+body.game-locked .page-header {
   display: none !important;
 }
 
-@media (max-width: 768px) {
-  body.game-locked .navbar {
+@media (max-width: 900px) {
+  body.game-locked .navbar,
+  body.game-locked .mobile-bottom-nav {
     display: none !important;
   }
 
@@ -1611,7 +1640,7 @@ body.game-locked .main-header {
     left: 0 !important;
     right: 0 !important;
     bottom: 0 !important;
-    width: 100% !important;
+    width: 100vw !important;
     height: 100% !important;
     height: 100dvh !important;
     z-index: 99999 !important;

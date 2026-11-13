@@ -7,10 +7,10 @@
   <title>SIJapanese - Belajar Bahasa Jepang Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261112_game_mobile_fix_v3" />
-  <link rel="stylesheet" href="css/materi.css?v=20261112_game_mobile_fix_v3" />
-  <link rel="stylesheet" href="css/auth.css?v=20261112_game_mobile_fix_v3" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261112_game_mobile_fix_v3" />
+  <link rel="stylesheet" href="css/style.css?v=20261113_fix_v4" />
+  <link rel="stylesheet" href="css/materi.css?v=20261113_fix_v4" />
+  <link rel="stylesheet" href="css/auth.css?v=20261113_fix_v4" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261113_fix_v4" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <style>
     html, body {
@@ -295,6 +295,13 @@
             </div>
           </div>
         </div>
+
+        <!-- FOOTER COPYRIGHT (Hanya di Landing Page / Beranda) -->
+        <footer class="site-footer">
+          <div class="footer-inner">
+            <p class="footer-copy">&copy; 2026 SIJapanese. All rights reserved.</p>
+          </div>
+        </footer>
 
         </section>
     </div>
@@ -2425,12 +2432,6 @@
         </div>
       </div>
     </div>
-    <!-- FOOTER COPYRIGHT -->
-    <footer class="site-footer">
-      <div class="footer-inner">
-        <p class="footer-copy">&copy; 2026 SIJapanese. All rights reserved.</p>
-      </div>
-    </footer>
   </div>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR -->
@@ -2683,7 +2684,7 @@
   </script>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=20261112_game_mobile_fix_v3"></script>
+  <script src="js/app.js?v=20261113_fix_v4"></script>
   <script src="js/materi.js?v=20261112_game_mobile_fix_v3"></script>
   <script src="js/auth.js?v=20261112_game_mobile_fix_v3"></script>
 </body>
