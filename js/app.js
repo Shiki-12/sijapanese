@@ -554,10 +554,10 @@ function showPage(page, fromPopState = false) {
 
   window.scrollTo(0, 0);
 
-  // Footer hanya tampil di Beranda dan Materi (tidak di games atau halaman lainnya)
+  // Footer hanya tampil di Landing Page / Beranda (tidak di materi, games, atau modul interaktif lainnya)
   const siteFooter = document.querySelector('.site-footer');
   if (siteFooter) {
-    siteFooter.style.display = (page === 'home' || page === 'materi') ? '' : 'none';
+    siteFooter.style.display = (page === 'home') ? '' : 'none';
   }
 
   // Simpan riwayat SPA agar tombol Back tetap berada di dashboard siswa

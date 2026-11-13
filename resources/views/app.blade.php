@@ -35,7 +35,7 @@
           var savedPage = sessionStorage.getItem('sijapanese_active_page');
           var validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
           if (savedPage && savedPage !== 'home' && validPages.indexOf(savedPage) !== -1) {
-            var footerHide = (savedPage !== 'materi') ? ' .site-footer { display: none !important; }' : '';
+            var footerHide = (savedPage !== 'home') ? ' .site-footer { display: none !important; }' : '';
             document.write('<style id="pre-active-style">#page-home { display: none !important; } #page-' + savedPage + ' { display: block !important; }' + footerHide + '</style>');
           } else {
             sessionStorage.setItem('sijapanese_active_page', 'home');
