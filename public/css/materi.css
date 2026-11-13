@@ -8,7 +8,7 @@
 .materi-page-container {
   max-width: 1060px;
   margin: 0 auto;
-  padding: 1.5rem 1rem 5rem;
+  padding: 1.5rem 1rem 2rem;
 }
 
 .materi-catalog-view {
@@ -381,9 +381,9 @@
 
 .materi-nihongo-catalog-row:hover {
   transform: translateY(-2px);
-  border-color: #EA580C;
+  border-color: #BA5444;
   background: #FFFDFB;
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.08);
+  box-shadow: 0 6px 18px rgba(186, 84, 68, 0.08);
 }
 
 .nihongo-row-num {
@@ -403,9 +403,9 @@
 }
 
 .materi-nihongo-catalog-row:hover .nihongo-row-num {
-  background: #FFF7ED;
-  border-color: #EA580C;
-  color: #EA580C;
+  background: #FAF1EE;
+  border-color: #BA5444;
+  color: #BA5444;
 }
 
 .nihongo-row-num.done {
@@ -460,7 +460,7 @@
 }
 
 .materi-nihongo-catalog-row:hover .nihongo-row-arrow {
-  color: #EA580C;
+  color: #BA5444;
   transform: translateX(3px);
 }
 
@@ -642,8 +642,8 @@
 }
 
 .nihongo-step-tab-btn.active {
-  color: #C2410C;
-  border-bottom-color: #EA580C;
+  color: #9A3F31;
+  border-bottom-color: #BA5444;
   font-weight: 800;
 }
 
@@ -664,9 +664,9 @@
   display: inline-block;
   font-size: 0.76rem;
   font-weight: 800;
-  color: #EA580C;
-  background: #FFF7ED;
-  border: 1px solid #FFEDD5;
+  color: #BA5444;
+  background: #FAF1EE;
+  border: 1px solid #F1D6CF;
   padding: 0.25rem 0.75rem;
   border-radius: 9999px;
   text-transform: uppercase;
@@ -689,36 +689,71 @@
   margin: 0;
 }
 
-/* Bottom Stepper Nav */
+/* Bottom Stepper Nav - Selalu Nyamping di Mobile & Desktop */
 .nihongo-step-bottom-nav {
   display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  margin-bottom: 0.5rem;
+  border-top: 1px solid #E2E8F0;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.step-nav-indicator {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #64748B;
+  text-align: center;
+  width: 100%;
+}
+
+.nihongo-step-nav-actions {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  width: 100%;
+  max-width: 620px;
+  gap: 0.6rem;
   align-items: center;
   justify-content: space-between;
-  margin-top: 2.5rem;
-  padding-top: 1.5rem;
-  border-top: 1.5px solid #E2E8F0;
-  gap: 1rem;
 }
 
 .btn-step-nav-prev,
 .btn-step-nav-next {
+  flex: 1 1 50%;
+  min-width: 0;
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.75rem 1.4rem;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
   border-radius: 9999px;
-  font-size: 0.92rem;
-  font-weight: 800;
+  font-size: 0.84rem;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
   font-family: inherit;
   border: none;
+  box-sizing: border-box;
+  white-space: nowrap;
+}
+
+.btn-step-nav-prev span,
+.btn-step-nav-next span {
+  display: inline-block;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .btn-step-nav-prev {
   background: #F1F5F9;
   color: #334155;
-  border: 1.5px solid #CBD5E1;
+  border: 1px solid #CBD5E1;
 }
 
 .btn-step-nav-prev:hover:not(:disabled) {
@@ -732,21 +767,42 @@
 }
 
 .btn-step-nav-next {
-  background: #EA580C;
+  background: #BA5444;
   color: #FFFFFF;
-  box-shadow: 0 4px 14px rgba(234, 88, 12, 0.25);
+  box-shadow: 0 2px 8px rgba(186, 84, 68, 0.2);
 }
 
 .btn-step-nav-next:hover {
-  background: #C2410C;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.35);
+  background: #9A3F31;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(186, 84, 68, 0.3);
 }
 
-.step-nav-indicator {
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: #64748B;
+@media (max-width: 640px) {
+  .nihongo-step-nav-actions {
+    gap: 0.45rem;
+    flex-wrap: nowrap !important;
+  }
+  .btn-step-nav-prev,
+  .btn-step-nav-next {
+    padding: 0.52rem 0.65rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Level Filter Active Pill - Sesuai Web Palette SIJapanese */
+.materi-level-filter-section .filter-pill.active,
+.materi-level-filter-section .filter-cat-pill.active {
+  background: #BA5444 !important;
+  color: #FFFFFF !important;
+  border-color: #BA5444 !important;
+  box-shadow: 0 2px 8px rgba(186, 84, 68, 0.22);
+}
+
+.materi-level-filter-section .filter-pill.active .pill-count,
+.materi-level-filter-section .filter-cat-pill.active .pill-count {
+  background: rgba(255, 255, 255, 0.24) !important;
+  color: #FFFFFF !important;
 }
 
 /* 5 Vokal Romaji Grid */
@@ -768,9 +824,9 @@
 }
 
 .romaji-vowel-card:hover {
-  border-color: #EA580C;
+  border-color: #BA5444;
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(234, 88, 12, 0.12);
+  box-shadow: 0 6px 18px rgba(186, 84, 68, 0.12);
 }
 
 .romaji-vowel-kana {
@@ -799,9 +855,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: #FFF7ED;
-  color: #C2410C;
-  border: 1px solid #FFEDD5;
+  background: #FAF1EE;
+  color: #9A3F31;
+  border: 1px solid #F1D6CF;
   padding: 0.35rem 0.8rem;
   border-radius: 9999px;
   font-size: 0.78rem;
@@ -811,7 +867,7 @@
 }
 
 .btn-vowel-audio:hover {
-  background: #FFEDD5;
+  background: #F1D6CF;
 }
 
 /* Flashcard Latihan Kosakata Step */
@@ -836,10 +892,10 @@
 }
 
 .latihan-vocab-card:hover {
-  border-color: #EA580C;
+  border-color: #BA5444;
   background: #FFFBF7;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(234, 88, 12, 0.08);
+  box-shadow: 0 4px 12px rgba(186, 84, 68, 0.08);
 }
 
 .latihan-vocab-jp {
@@ -852,7 +908,7 @@
 .latihan-vocab-romaji {
   font-size: 0.82rem;
   font-weight: 700;
-  color: #EA580C;
+  color: #64748B;
 }
 
 .latihan-vocab-meaning {
@@ -873,9 +929,9 @@
 }
 
 .btn-latihan-speaker:hover {
-  background: #EA580C;
+  background: #BA5444;
   color: #FFFFFF;
-  border-color: #EA580C;
+  border-color: #BA5444;
 }
 
 /* ====================================================
@@ -2247,7 +2303,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   flex-wrap: wrap;
 }
 
-.huruf-subtitle .hl-kanji { color: #C2410C; }
+.huruf-subtitle .hl-kanji { color: #9A3F31; }
 .huruf-subtitle .hl-hira  { color: #BE123C; }
 .huruf-subtitle .hl-kata  { color: #0284C7; }
 
@@ -2695,7 +2751,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .kalimat-step-tag {
-  color: #EA580C;
+  color: #BA5444;
   font-size: 0.88rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -2842,7 +2898,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .kalimat-char-bubble.pulse-glow {
   transform: scale(1.18);
-  box-shadow: 0 0 20px rgba(234, 88, 12, 0.5) !important;
+  box-shadow: 0 0 20px rgba(186, 84, 68, 0.5) !important;
   animation: bounceMini 0.4s ease;
 }
 
@@ -3124,7 +3180,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   border-color: #FED7AA;
 }
 .nihongo-kana-cell.cell-hira:hover {
-  border-color: #EA580C;
+  border-color: #BA5444;
 }
 
 .nihongo-kana-cell.cell-kata {
@@ -3153,7 +3209,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .cell-hira .nihongo-kana-char {
-  color: #C2410C;
+  color: #9A3F31;
 }
 
 .cell-kata .nihongo-kana-char {
@@ -3192,8 +3248,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .ko-so-a-do-card:hover {
   transform: translateY(-3px);
-  border-color: #EA580C;
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
+  border-color: #BA5444;
+  box-shadow: 0 8px 24px rgba(186, 84, 68, 0.12);
 }
 
 .ko-so-a-do-tag {
@@ -3202,9 +3258,9 @@ body.is-dragging-gesture .quest-opt-btn * {
   text-transform: uppercase;
   padding: 0.2rem 0.65rem;
   border-radius: 9999px;
-  background: #FFF7ED;
-  color: #C2410C;
-  border: 1px solid #FFEDD5;
+  background: #FAF1EE;
+  color: #9A3F31;
+  border: 1px solid #F1D6CF;
   margin-bottom: 0.6rem;
 }
 
@@ -3219,7 +3275,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .ko-so-a-do-romaji {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #EA580C;
+  color: #64748B;
   margin-bottom: 0.5rem;
 }
 
@@ -3288,18 +3344,18 @@ body.is-dragging-gesture .quest-opt-btn * {
   padding: 0.85rem 1.8rem;
   border-radius: 9999px;
   border: none;
-  background: #F97316;
+  background: #BA5444;
   color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.35);
+  box-shadow: 0 4px 14px rgba(186, 84, 68, 0.35);
   transition: all 0.22s ease;
 }
 .btn-step-orange-next:hover {
-  background: #EA580C;
+  background: #BA5444;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
+  box-shadow: 0 6px 20px rgba(186, 84, 68, 0.45);
 }
 
 @media (max-width: 768px) {
@@ -4184,47 +4240,98 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 
 /* ====================================================
-   SIMPLIFIED LESSON LAYOUT (GAYA NIHONGOTOJAPAN)
-   Simpel, Bersih, Tanpa Ikon / Emoji, Ramah Pemula
+   CLEAN LESSON TOP NAVIGATION HEADER
+   Header datar bersih & rapi tanpa kotak card mengapung
    ==================================================== */
 .lesson-nav-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 1rem 1.4rem;
-  background: #FFFFFF;
-  border: 1.5px solid var(--border, #E4D9CF);
-  border-radius: 16px;
-  margin-bottom: 1.5rem;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.03);
-  flex-wrap: wrap;
+  padding: 0 0 1rem 0;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1.5px solid var(--border, #E4D9CF) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  margin-bottom: 1.25rem;
 }
 
-.lesson-nav-top .btn-back-catalog {
+.lesson-nav-top .btn-back-catalog,
+.btn-back-catalog {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.6rem 1.1rem;
-  border-radius: 10px;
-  background: #FAF6F0;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9999px;
+  background: #FFFFFF;
   border: 1.5px solid #E2D7CC;
   color: #4A3B32;
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   cursor: pointer;
-  transition: all 0.2s;
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(60, 45, 30, 0.05);
+  flex-shrink: 0;
+  align-self: flex-start !important;
+  margin: 0 !important;
 }
 
-.lesson-nav-top .btn-back-catalog:hover {
-  background: #F1E7DD;
+.lesson-nav-top .btn-back-catalog:hover,
+.btn-back-catalog:hover {
+  background: #FAF1EE;
+  border-color: #BA5444;
   color: #BA5444;
+  transform: translateX(-3px);
+  box-shadow: 0 3px 8px rgba(186, 84, 68, 0.12);
+}
+
+.lesson-nav-top .btn-back-catalog svg,
+.btn-back-catalog svg {
+  width: 16px;
+  height: 16px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  transition: transform 0.2s ease;
+}
+
+.lesson-nav-top .btn-back-catalog:hover svg,
+.btn-back-catalog:hover svg {
+  transform: translateX(-2px);
 }
 
 .lesson-top-title {
-  font-size: 1.15rem;
+  flex: 1;
+  text-align: right;
+  font-size: 1.12rem;
   font-weight: 800;
   color: #2D2520;
+  line-height: 1.35;
+  margin: 0;
+}
+
+@media (max-width: 768px) {
+  .lesson-nav-top {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 0.65rem !important;
+    padding: 0 0 0.85rem 0 !important;
+    margin-bottom: 1rem !important;
+  }
+  .lesson-nav-top .btn-back-catalog,
+  .btn-back-catalog {
+    align-self: flex-start !important;
+    margin: 0 !important;
+  }
+  .lesson-top-title {
+    width: 100% !important;
+    text-align: left !important;
+    font-size: 1.05rem !important;
+    line-height: 1.35 !important;
+    margin: 0 !important;
+  }
 }
 
 .lesson-nav-quick-actions {
@@ -4904,7 +5011,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   background: #FFFDF9;
 }
 .card-hiragana:hover {
-  border-color: #F97316;
+  border-color: #BA5444;
 }
 
 .card-katakana {
@@ -4935,7 +5042,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   margin-bottom: 0.8rem;
 }
 
-.card-hiragana .writing-card-badge { background: #FFEDD5; color: #C2410C; }
+.card-hiragana .writing-card-badge { background: #F1D6CF; color: #9A3F31; }
 .card-katakana .writing-card-badge { background: #EFF6FF; color: #1D4ED8; }
 .card-kanji .writing-card-badge { background: #FEE2E2; color: #991B1B; }
 
@@ -4948,7 +5055,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   margin-bottom: 0.35rem;
 }
 
-.card-hiragana .writing-card-main-jp { color: #EA580C; }
+.card-hiragana .writing-card-main-jp { color: #BA5444; }
 .card-katakana .writing-card-main-jp { color: #2563EB; }
 .card-kanji .writing-card-main-jp { color: #BA3D27; }
 
@@ -5256,7 +5363,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 14px rgba(249, 115, 22, 0.08);
+  box-shadow: 0 4px 14px rgba(186, 84, 68, 0.08);
 }
 
 .city-detail-header {
@@ -5399,9 +5506,9 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .kalimat-breakdown-card.active-focus {
-  border-color: #EA580C;
-  background: #FFF7ED;
-  box-shadow: 0 4px 16px rgba(234, 88, 12, 0.15);
+  border-color: #BA5444;
+  background: #FAF1EE;
+  box-shadow: 0 4px 16px rgba(186, 84, 68, 0.15);
   transform: translateY(-2px);
 }
 
@@ -5511,7 +5618,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   border-color: #FED7AA;
 }
 .nihongo-kana-cell.cell-hira:hover {
-  border-color: #EA580C;
+  border-color: #BA5444;
 }
 
 .nihongo-kana-cell.cell-kata {
@@ -5540,7 +5647,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .cell-hira .nihongo-kana-char {
-  color: #C2410C;
+  color: #9A3F31;
 }
 
 .cell-kata .nihongo-kana-char {
@@ -5579,8 +5686,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .ko-so-a-do-card:hover {
   transform: translateY(-3px);
-  border-color: #EA580C;
-  box-shadow: 0 8px 24px rgba(234, 88, 12, 0.12);
+  border-color: #BA5444;
+  box-shadow: 0 8px 24px rgba(186, 84, 68, 0.12);
 }
 
 .ko-so-a-do-tag {
@@ -5589,9 +5696,9 @@ body.is-dragging-gesture .quest-opt-btn * {
   text-transform: uppercase;
   padding: 0.2rem 0.65rem;
   border-radius: 9999px;
-  background: #FFF7ED;
-  color: #C2410C;
-  border: 1px solid #FFEDD5;
+  background: #FAF1EE;
+  color: #9A3F31;
+  border: 1px solid #F1D6CF;
   margin-bottom: 0.6rem;
 }
 
@@ -5606,7 +5713,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .ko-so-a-do-romaji {
   font-size: 0.95rem;
   font-weight: 800;
-  color: #EA580C;
+  color: #64748B;
   margin-bottom: 0.5rem;
 }
 
@@ -5645,4 +5752,79 @@ body.is-dragging-gesture .quest-opt-btn * {
   }
 }
 
+/* ===== FURIGANA & RUBY STYLING ===== */
+ruby {
+  ruby-align: center;
+  ruby-position: over;
+  line-height: 1.85;
+}
 
+rt {
+  font-family: 'Noto Sans JP', sans-serif;
+  font-size: 0.60em;
+  line-height: 1;
+  font-weight: 600;
+  color: #64748B;
+  user-select: none;
+  letter-spacing: 0.02em;
+}
+
+/* ===== KARTU KONSEP PENJELASAN MATERI (ANTI-WALL OF TEXT) ===== */
+.section-intro-text {
+  font-size: 0.95rem;
+  color: #334155;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.section-concept-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 1.1rem 0;
+}
+
+.concept-point-card {
+  background: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+  padding: 0.95rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+  transition: border-color 0.15s ease;
+}
+
+.concept-point-card:hover {
+  border-color: #CBD5E1;
+}
+
+.concept-point-badge {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: #475569;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.concept-point-content {
+  flex: 1;
+  font-size: 0.92rem;
+  color: #334155;
+  line-height: 1.6;
+}
+
+.concept-point-title {
+  font-weight: 800;
+  color: #0F172A;
+  margin-bottom: 0.25rem;
+  font-size: 0.95rem;
+}

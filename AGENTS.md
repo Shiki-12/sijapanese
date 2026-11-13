@@ -41,7 +41,7 @@ SIJapanese is a **Laravel 10 (PHP 8.2)** application with a **vanilla HTML/CSS/E
 
 ## Code Style & Conventions
 
-- **PHP 8.2 / Laravel 10** (from `GEMINI.md`):
+- **PHP 8.2 / Laravel 10**:
   - Always use curly braces `{}` for control structures, even single-line ones.
   - Use explicit return type declarations and parameter type hints on all methods/functions.
   - Use PHP 8 constructor property promotion; avoid empty zero-arg constructors unless private.
@@ -50,13 +50,9 @@ SIJapanese is a **Laravel 10 (PHP 8.2)** application with a **vanilla HTML/CSS/E
   - Use Form Requests for validation, named `route()` helpers for URLs, `config()` instead of `env()`, and `protected $casts = []` (Laravel 10 syntax).
   - Scaffold new files with `php artisan make:<type> --no-interaction`. Write PHPUnit tests (not Pest).
 
-## Repository Rules (`GEMINI.md`)
+## Repository Rules
 
-- **Git workflow for fixes & features**:
-  1. Create a new branch (`fix/<name>` or `feat/<name>`).
-  2. Implement and verify changes without errors.
-  3. Commit with a clear message and push immediately: `git push -u origin <branch>`.
-  4. Provide a direct GitHub Pull Request link in the final response.
+- **Local Development Only**: Lakukan perubahan dan pengujian secara lokal. **JANGAN** membuat branch/commit/push otomatis ke remote GitHub dan **JANGAN** membuat PR, kecuali jika user secara eksplisit meminta push ke GitHub.
 - Do not change dependencies or create extra documentation files unless explicitly requested.
 
 ## UI & Visual Design Rules (Anti-AI Slop)

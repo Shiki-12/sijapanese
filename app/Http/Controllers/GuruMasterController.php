@@ -2,13 +2,14 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\User;
-use App\Models\MateriLevel;
-use App\Models\MateriLesson;
 use App\Models\LessonQuest;
+use App\Models\MateriLesson;
+use App\Models\MateriLevel;
 use App\Models\MinigameConfig;
 use App\Models\MinigameQuestion;
 use App\Models\StudentAssessment;
+use App\Models\User;
+use Database\Seeders\MinigameSeeder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -25,15 +26,15 @@ class GuruMasterController extends Controller
     {
         StudentAssessment::ensureTableExists();
 
-        $levels = MateriLevel::with(['lessons' => function($q) {
+        $levels = MateriLevel::with(['lessons' => function ($q) {
             $q->withCount('quests');
         }])->orderBy('order', 'asc')->get();
 
         $lessons = MateriLesson::with(['level', 'quests'])->orderBy('order', 'asc')->get();
         $quests = LessonQuest::with('lesson.level')->orderBy('id', 'desc')->get();
-        
+
         $students = User::where('role', 'siswa')
-            ->with(['assessments' => function($q) {
+            ->with(['assessments' => function ($q) {
                 $q->orderBy('created_at', 'desc');
             }])
             ->orderBy('score', 'desc')
@@ -47,11 +48,11 @@ class GuruMasterController extends Controller
         if ($assessments->isEmpty() && $students->isNotEmpty()) {
             $firstStudent = $students->first();
             $secondStudent = $students->count() > 1 ? $students->skip(1)->first() : $firstStudent;
-            
+
             StudentAssessment::create([
                 'user_id' => $firstStudent->id,
                 'lesson_id' => 1,
-                'exercise_title' => 'Modul 1: Kedai Ramen Katakana',
+                'exercise_title' => 'Modul 1: Gerbang Jepang & 3 Aksara',
                 'exercise_type' => 'quest',
                 'total_questions' => 5,
                 'correct_count' => 4,
@@ -66,7 +67,7 @@ class GuruMasterController extends Controller
                 StudentAssessment::create([
                     'user_id' => $secondStudent->id,
                     'lesson_id' => 1,
-                    'exercise_title' => 'Modul 1: Kedai Ramen Katakana',
+                    'exercise_title' => 'Modul 1: Gerbang Jepang & 3 Aksara',
                     'exercise_type' => 'quest',
                     'total_questions' => 5,
                     'correct_count' => 5,
@@ -134,7 +135,7 @@ class GuruMasterController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => "Kotak level {$level->name} berhasil ditambahkan!",
-                'level' => $level
+                'level' => $level,
             ]);
         }
 
@@ -163,7 +164,7 @@ class GuruMasterController extends Controller
             ],
         ];
 
-        if (!isset($presets[$preset])) {
+        if (! isset($presets[$preset])) {
             return response()->json(['success' => false, 'message' => 'Preset tidak valid'], 400);
         }
 
@@ -171,10 +172,11 @@ class GuruMasterController extends Controller
         if ($existing) {
             $existing->is_active = true;
             $existing->save();
+
             return response()->json([
                 'success' => true,
                 'message' => "Kotak level {$existing->name} sudah ada dan diaktifkan kembali!",
-                'level' => $existing
+                'level' => $existing,
             ]);
         }
 
@@ -206,7 +208,7 @@ class GuruMasterController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Kotak level {$level->name} berhasil ditambahkan dan langsung aktif di materi siswa!",
-            'level' => $level
+            'level' => $level,
         ]);
     }
 
@@ -234,7 +236,7 @@ class GuruMasterController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => "Level {$level->name} berhasil diperbarui!",
-                'level' => $level
+                'level' => $level,
             ]);
         }
 
@@ -249,7 +251,7 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Kotak level {$name} beserta materinya berhasil dihapus."
+            'message' => "Kotak level {$name} beserta materinya berhasil dihapus.",
         ]);
     }
 
@@ -276,12 +278,12 @@ class GuruMasterController extends Controller
 
         $level = MateriLevel::findOrFail($validated['level_id']);
 
-        $comicPath = !empty($validated['comic_image']) ? trim($validated['comic_image']) : null;
+        $comicPath = ! empty($validated['comic_image']) ? trim($validated['comic_image']) : null;
         if ($request->hasFile('comic_file')) {
             $file = $request->file('comic_file');
-            $filename = 'lesson_new_' . time() . '.' . $file->getClientOriginalExtension();
+            $filename = 'lesson_new_'.time().'.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/lessons'), $filename);
-            $comicPath = 'uploads/lessons/' . $filename;
+            $comicPath = 'uploads/lessons/'.$filename;
         }
 
         $lesson = MateriLesson::create([
@@ -294,8 +296,8 @@ class GuruMasterController extends Controller
             'est_minutes' => $validated['est_minutes'] ?? 15,
             'accent_color' => $validated['accent_color'] ?? $level->accent_color,
             'comic_image' => $comicPath,
-            'audio_text' => !empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
-            'audio_label' => !empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
+            'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
+            'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
             'mascot_tip' => $validated['mascot_tip'] ?? '',
             'num_bg' => '#EFF6FF',
             'order' => $validated['lesson_number'],
@@ -306,7 +308,7 @@ class GuruMasterController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => "Materi '{$lesson->title}' berhasil ditambahkan ke {$level->name}!",
-                'lesson' => $lesson
+                'lesson' => $lesson,
             ]);
         }
 
@@ -348,8 +350,8 @@ class GuruMasterController extends Controller
             'subtitle' => $validated['subtitle'] ?? '',
             'badge' => $validated['badge'] ?? $lesson->badge,
             'est_minutes' => $validated['est_minutes'] ?? $lesson->est_minutes,
-            'audio_text' => !empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
-            'audio_label' => !empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
+            'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
+            'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
             'mascot_tip' => $validated['mascot_tip'] ?? '',
         ];
 
@@ -362,11 +364,11 @@ class GuruMasterController extends Controller
         // Decode existing comic panels if JSON, or map string to panel1
         $comicData = [];
         $isSingleFull = false;
-        if (!empty($lesson->comic_image)) {
+        if (! empty($lesson->comic_image)) {
             $parsed = json_decode($lesson->comic_image, true);
             if (is_array($parsed)) {
                 $comicData = $parsed;
-                if (!empty($comicData['full'])) {
+                if (! empty($comicData['full'])) {
                     $isSingleFull = true;
                 }
             } else {
@@ -380,48 +382,48 @@ class GuruMasterController extends Controller
         } else {
             // 2. Cek upload per panel (Panel 1, 2, 3, 4)
             for ($p = 1; $p <= 4; $p++) {
-                $inputName = 'comic_file_panel' . $p;
+                $inputName = 'comic_file_panel'.$p;
                 if ($request->hasFile($inputName)) {
                     $file = $request->file($inputName);
-                    $filename = 'lesson_' . $lesson->id . '_panel' . $p . '_' . time() . '.' . $file->getClientOriginalExtension();
+                    $filename = 'lesson_'.$lesson->id.'_panel'.$p.'_'.time().'.'.$file->getClientOriginalExtension();
                     $file->move(public_path('uploads/lessons'), $filename);
-                    $comicData['panel' . $p] = 'uploads/lessons/' . $filename;
+                    $comicData['panel'.$p] = 'uploads/lessons/'.$filename;
                 }
 
                 // Cek reset per panel
-                if ($request->input('reset_panel' . $p) === '1' || $request->input('reset_panel' . $p) === 'true') {
-                    unset($comicData['panel' . $p]);
+                if ($request->input('reset_panel'.$p) === '1' || $request->input('reset_panel'.$p) === 'true') {
+                    unset($comicData['panel'.$p]);
                 }
             }
 
             // 3. Cek upload 1 lembar komik penuh (Full Manga Strip)
             if ($request->hasFile('comic_file_full')) {
                 $file = $request->file('comic_file_full');
-                $filename = 'lesson_' . $lesson->id . '_full_' . time() . '.' . $file->getClientOriginalExtension();
+                $filename = 'lesson_'.$lesson->id.'_full_'.time().'.'.$file->getClientOriginalExtension();
                 $file->move(public_path('uploads/lessons'), $filename);
-                $comicData = ['full' => 'uploads/lessons/' . $filename];
+                $comicData = ['full' => 'uploads/lessons/'.$filename];
                 $isSingleFull = true;
             } elseif ($request->hasFile('comic_file')) {
                 // Kompatibilitas dengan input single sebelumnya
                 $file = $request->file('comic_file');
-                $filename = 'lesson_' . $lesson->id . '_' . $targetPanel . '_' . time() . '.' . $file->getClientOriginalExtension();
+                $filename = 'lesson_'.$lesson->id.'_'.$targetPanel.'_'.time().'.'.$file->getClientOriginalExtension();
                 $file->move(public_path('uploads/lessons'), $filename);
 
                 if ($targetPanel === 'full') {
-                    $comicData = ['full' => 'uploads/lessons/' . $filename];
+                    $comicData = ['full' => 'uploads/lessons/'.$filename];
                     $isSingleFull = true;
                 } else {
-                    $comicData[$targetPanel] = 'uploads/lessons/' . $filename;
+                    $comicData[$targetPanel] = 'uploads/lessons/'.$filename;
                 }
             } elseif ($request->filled('comic_template') && $request->input('comic_template') !== '__custom__') {
                 $tmpl = trim($request->input('comic_template'));
-                if (!empty($tmpl)) {
+                if (! empty($tmpl)) {
                     $comicData = ['full' => $tmpl];
                     $isSingleFull = true;
                 }
             } elseif (array_key_exists('comic_image', $validated)) {
-                $val = !empty($validated['comic_image']) ? trim($validated['comic_image']) : null;
-                if ($val && !str_starts_with($val, '{')) {
+                $val = ! empty($validated['comic_image']) ? trim($validated['comic_image']) : null;
+                if ($val && ! str_starts_with($val, '{')) {
                     if ($targetPanel !== 'full') {
                         $comicData[$targetPanel] = $val;
                     } else {
@@ -430,14 +432,16 @@ class GuruMasterController extends Controller
                     }
                 } elseif ($val && str_starts_with($val, '{')) {
                     $parsed = json_decode($val, true);
-                    if (is_array($parsed)) $comicData = $parsed;
+                    if (is_array($parsed)) {
+                        $comicData = $parsed;
+                    }
                 }
             }
 
             // Simpan format yang tepat
             if ($isSingleFull && isset($comicData['full'])) {
                 $updateData['comic_image'] = $comicData['full'];
-            } elseif (!empty($comicData)) {
+            } elseif (! empty($comicData)) {
                 $updateData['comic_image'] = json_encode($comicData);
             } else {
                 $updateData['comic_image'] = null;
@@ -450,7 +454,7 @@ class GuruMasterController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => "Materi '{$lesson->title}' berhasil diperbarui!",
-                'lesson' => $lesson
+                'lesson' => $lesson,
             ]);
         }
 
@@ -465,7 +469,7 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Materi '{$title}' berhasil dihapus."
+            'message' => "Materi '{$title}' berhasil dihapus.",
         ]);
     }
 
@@ -500,12 +504,12 @@ class GuruMasterController extends Controller
 
         $nextNum = (LessonQuest::where('lesson_id', $validated['lesson_id'])->max('question_number') ?? 0) + 1;
 
-        $imageUrl = !empty($validated['image_url']) ? trim($validated['image_url']) : null;
+        $imageUrl = ! empty($validated['image_url']) ? trim($validated['image_url']) : null;
         if ($request->hasFile('image_file')) {
             $file = $request->file('image_file');
-            $filename = 'quest_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $filename = 'quest_'.time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/quests'), $filename);
-            $imageUrl = 'uploads/quests/' . $filename;
+            $imageUrl = 'uploads/quests/'.$filename;
         }
 
         $quest = LessonQuest::create([
@@ -514,8 +518,8 @@ class GuruMasterController extends Controller
             'question' => $validated['question'],
             'badge_text' => $validated['badge_text'] ?: "Soal {$nextNum} • Quest Latihan",
             'image_url' => $imageUrl,
-            'audio_text' => !empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
-            'audio_label' => !empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
+            'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
+            'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
             'options' => $options,
             'explanation' => $validated['explanation'] ?? '',
             'points' => $validated['points'] ?? 25,
@@ -524,12 +528,12 @@ class GuruMasterController extends Controller
         if ($request->wantsJson()) {
             return response()->json([
                 'success' => true,
-                'message' => "Soal quest baru berhasil ditambahkan!",
-                'quest' => $quest
+                'message' => 'Soal quest baru berhasil ditambahkan!',
+                'quest' => $quest,
             ]);
         }
 
-        return back()->with('success', "Soal quest baru berhasil ditambahkan!");
+        return back()->with('success', 'Soal quest baru berhasil ditambahkan!');
     }
 
     public function updateQuest(Request $request, $id)
@@ -567,11 +571,11 @@ class GuruMasterController extends Controller
             'options' => $options,
             'explanation' => $validated['explanation'] ?? '',
             'points' => $validated['points'] ?? $quest->points,
-            'audio_text' => !empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
-            'audio_label' => !empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
+            'audio_text' => ! empty($validated['audio_text']) ? trim($validated['audio_text']) : null,
+            'audio_label' => ! empty($validated['audio_label']) ? trim($validated['audio_label']) : null,
         ];
 
-        if (!empty($validated['lesson_id'])) {
+        if (! empty($validated['lesson_id'])) {
             $updateData['lesson_id'] = $validated['lesson_id'];
         }
 
@@ -579,11 +583,11 @@ class GuruMasterController extends Controller
             $updateData['image_url'] = null;
         } elseif ($request->hasFile('image_file')) {
             $file = $request->file('image_file');
-            $filename = 'quest_' . time() . '_' . uniqid() . '.' . $file->getClientOriginalExtension();
+            $filename = 'quest_'.time().'_'.uniqid().'.'.$file->getClientOriginalExtension();
             $file->move(public_path('uploads/quests'), $filename);
-            $updateData['image_url'] = 'uploads/quests/' . $filename;
+            $updateData['image_url'] = 'uploads/quests/'.$filename;
         } elseif (array_key_exists('image_url', $validated)) {
-            $updateData['image_url'] = !empty($validated['image_url']) ? trim($validated['image_url']) : null;
+            $updateData['image_url'] = ! empty($validated['image_url']) ? trim($validated['image_url']) : null;
         }
 
         $quest->update($updateData);
@@ -592,7 +596,7 @@ class GuruMasterController extends Controller
             return response()->json([
                 'success' => true,
                 'message' => "Soal quest #{$quest->id} berhasil diperbarui!",
-                'quest' => $quest
+                'quest' => $quest,
             ]);
         }
 
@@ -606,7 +610,7 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Soal quest berhasil dihapus."
+            'message' => 'Soal quest berhasil dihapus.',
         ]);
     }
 
@@ -620,7 +624,7 @@ class GuruMasterController extends Controller
 
         $result = [];
         foreach ($configs as $cfg) {
-            $gameQuestions = $questions->where('game_id', $cfg->game_id)->values()->map(function($q) {
+            $gameQuestions = $questions->where('game_id', $cfg->game_id)->values()->map(function ($q) {
                 return [
                     'id' => (string) $q->id,
                     'char' => $q->char,
@@ -671,14 +675,14 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Soal kosakata "' . $q->char . '" berhasil ditambahkan ke database!',
+            'message' => 'Soal kosakata "'.$q->char.'" berhasil ditambahkan ke database!',
             'question' => [
                 'id' => (string) $q->id,
                 'char' => $q->char,
                 'romaji' => $q->romaji,
                 'mean' => $q->meaning,
                 'mode' => $q->sub_mode,
-            ]
+            ],
         ]);
     }
 
@@ -701,14 +705,14 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Soal kosakata "' . $q->char . '" berhasil diperbarui di database!',
+            'message' => 'Soal kosakata "'.$q->char.'" berhasil diperbarui di database!',
             'question' => [
                 'id' => (string) $q->id,
                 'char' => $q->char,
                 'romaji' => $q->romaji,
                 'mean' => $q->meaning,
                 'mode' => $q->sub_mode,
-            ]
+            ],
         ]);
     }
 
@@ -720,7 +724,7 @@ class GuruMasterController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => 'Soal kosakata "' . $char . '" berhasil dihapus dari database!',
+            'message' => 'Soal kosakata "'.$char.'" berhasil dihapus dari database!',
         ]);
     }
 
@@ -779,7 +783,7 @@ class GuruMasterController extends Controller
             $subModes = $cfg->sub_modes ?? [];
             foreach ($subModes as &$sm) {
                 if ($sm['id'] === $validated['submode_id']) {
-                    $sm['active'] = !($sm['active'] ?? true);
+                    $sm['active'] = ! ($sm['active'] ?? true);
                 }
             }
             $cfg->update(['sub_modes' => $subModes]);
@@ -800,7 +804,7 @@ class GuruMasterController extends Controller
 
         $cfg = MinigameConfig::where('game_id', $validated['game_id'])->first();
         if ($cfg) {
-            $subModes = array_values(array_filter($cfg->sub_modes ?? [], function($sm) use ($validated) {
+            $subModes = array_values(array_filter($cfg->sub_modes ?? [], function ($sm) use ($validated) {
                 return $sm['id'] !== $validated['submode_id'];
             }));
             $cfg->update(['sub_modes' => $subModes]);
@@ -814,7 +818,7 @@ class GuruMasterController extends Controller
 
     public function resetMinigameDefault(Request $request)
     {
-        $seeder = new \Database\Seeders\MinigameSeeder();
+        $seeder = new MinigameSeeder;
         $seeder->run();
 
         return response()->json([
@@ -823,4 +827,3 @@ class GuruMasterController extends Controller
         ]);
     }
 }
-

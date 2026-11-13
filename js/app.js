@@ -4091,10 +4091,9 @@ function escapeSushiHtml(str) {
 }
 
 const SUSHI_CUSTOMERS = [
-  { name: 'Kenji', emoji: '👦', title: 'Kenji (Siswa)', phrase: 'Tolong ambilkan piring:' },
-  { name: 'Kiko', emoji: '👧', title: 'Kiko (Pemandu)', phrase: 'Saya mau pesan sushi:' },
-  { name: 'Sensei Tanaka', emoji: '👨‍🏫', title: 'Sensei Tanaka', phrase: 'Sensei mau santap:' },
-  { name: 'Neko Chef', emoji: '🐱', title: 'Neko Chef', phrase: 'Pesanan meja 1:' }
+  { name: 'Rin', role: 'Siswa', avatarImg: 'img/avatar_anggata.svg', initial: 'R', phrase: 'Tolong ambilkan aksara:' },
+  { name: 'Kiko', role: 'Pemandu', avatarImg: 'img/avatar_anggata.svg', initial: 'K', phrase: 'Saya mau pesan aksara:' },
+  { name: 'Sensei Tanaka', role: 'Sensei', avatarImg: 'img/avatar_kucing.svg', initial: 'G', phrase: 'Sensei butuh aksara:' }
 ];
 
 const SUSHI_TYPES = [
@@ -4221,19 +4220,20 @@ function startSushiConveyor(mode = null) {
     mode: m,
     score: 0,
     served: 0,
+    wrongCount: 0,
     streak: 0,
     maxStreak: 0,
     targetItem: null,
     customerIndex: Math.floor(Math.random() * SUSHI_CUSTOMERS.length),
     plates: [],
     pool: pool,
-    speed: 0.17
+    speed: 0.16
   };
 
   sushiNextTarget();
 
   sushiState.plates = [];
-  const initialPositions = [15, 42, 68, 95];
+  const initialPositions = [12, 40, 68, 96];
   initialPositions.forEach((posX, idx) => {
     const isTargetPlate = (idx === 2);
     let item;
@@ -4340,7 +4340,7 @@ function updateSushiPlates(delta) {
       plates.forEach(other => {
         if (!other.served && other.x > maxX) maxX = other.x;
       });
-      p.x = Math.max(105, maxX + 28);
+      p.x = Math.max(105, maxX + 30);
       p.served = false;
       p.wobbling = false;
 
@@ -4391,7 +4391,6 @@ function renderPlateElements() {
     if (el.dataset.char !== p.item.char) {
       el.dataset.char = p.item.char;
       el.innerHTML = `
-        <div class="sushi-food-visual">${p.visual.svg}</div>
         <div class="sushi-dish-base"></div>
         <div class="sushi-tag-placard">
           <span class="sushi-tag-char">${escapeSushiHtml(p.item.char)}</span>
@@ -4431,7 +4430,7 @@ function onSushiPlateClick(plateIndex) {
       chefEl.classList.add('happy');
     }
 
-    showToast(`Oishii! ✨ +${totalGained} Poin (${plate.item.char})`, 'success');
+    showToast(`Tepat! +${totalGained} Poin (${plate.item.char})`, 'success');
 
     sushiNextTarget();
     updateSushiOrderBox();
@@ -4449,6 +4448,7 @@ function onSushiPlateClick(plateIndex) {
 
   } else {
     plate.wobbling = true;
+    sushiState.wrongCount = (sushiState.wrongCount || 0) + 1;
     sushiState.streak = 0;
     updateSushiHud();
 
@@ -4487,8 +4487,10 @@ function updateSushiOrderBox() {
   const targetEl = document.getElementById('sushi-order-target');
   const avatarEl = document.getElementById('sushi-customer-avatar');
 
-  if (avatarEl) avatarEl.textContent = cust.emoji;
-  if (leadEl) leadEl.textContent = `${cust.name}: "${cust.phrase}"`;
+  if (avatarEl) {
+    avatarEl.innerHTML = `<img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" onerror="this.outerHTML='<span class=\\'sushi-customer-initial\\'>${cust.initial}</span>'" />`;
+  }
+  if (leadEl) leadEl.textContent = `${cust.name} (${cust.role}): "${cust.phrase}"`;
   if (targetEl) {
     targetEl.innerHTML = `<span class="target-highlight">${escapeSushiHtml(target.mean)}</span> <span style="font-size:0.85rem; color:var(--text-soft); font-weight:600;">(${escapeSushiHtml(target.romaji)})</span>`;
   }
@@ -4562,10 +4564,10 @@ function renderSushiScreen() {
         <div class="sushi-noren-banner"></div>
 
         <div class="sushi-customer-row">
-          <div class="sushi-chef-customer" id="sushi-customer-avatar">${cust.emoji}</div>
+          <div class="sushi-chef-customer" id="sushi-customer-avatar"><img src="${cust.avatarImg}" alt="${cust.name}" class="sushi-customer-img" onerror="this.outerHTML='<span class=\'sushi-customer-initial\'>${cust.initial}</span>'" /></div>
           <div class="sushi-order-bubble">
             <div class="sushi-order-info">
-              <span class="sushi-order-lead" id="sushi-order-lead">${cust.name}: "${cust.phrase}"</span>
+              <span class="sushi-order-lead" id="sushi-order-lead">${cust.name} (${cust.role}): "${cust.phrase}"</span>
               <div class="sushi-order-target" id="sushi-order-target">
                 <span class="target-highlight">${escapeSushiHtml(target.mean)}</span>
                 <span style="font-size:0.85rem; color:var(--text-soft); font-weight:600;">(${escapeSushiHtml(target.romaji)})</span>
@@ -4581,14 +4583,17 @@ function renderSushiScreen() {
           </div>
         </div>
 
-        <!-- Conveyor Belt -->
+                <!-- Conveyor Belt Track -->
         <div class="sushi-conveyor-outer">
           <div class="sushi-belt-rail-top"></div>
           <div class="sushi-conveyor-belt">
             <div id="sushi-plates-container" style="position:relative; width:100%; height:100%;"></div>
-            <div class="sushi-hint-pill">🥢 Klik piring yang tepat sebelum lewat!</div>
           </div>
           <div class="sushi-belt-rail-bottom"></div>
+        </div>
+        <div class="sushi-conveyor-instruction">
+          <span class="instruction-dot"></span>
+          <span>Ketuk piring sushi dengan aksara yang tepat sebelum piring meluncur lewat</span>
         </div>
       </div>
     </div>
@@ -4602,6 +4607,60 @@ function endSushiConveyor() {
   if (!screen) return;
 
   const served = sushiState.served;
+  const totalAttempts = served + (sushiState.wrongCount || 0);
+  const accuracyPct = totalAttempts > 0 ? Math.round((served / totalAttempts) * 100) : (served > 0 ? 100 : 0);
+  const earnedScore = sushiState.score;
+  const modeLabel = sushiState.mode === 'all' ? 'Semua Aksara' : sushiState.mode;
+
+  // 1. Submit ke Backend API (Laravel SQLite -> Guru Dashboard)
+  try {
+    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+    fetch('/api/auth/assessment', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json',
+        ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
+      },
+      body: JSON.stringify({
+        lesson_id: 996,
+        exercise_title: 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')',
+        exercise_type: 'minigame',
+        total_questions: Math.max(totalAttempts, served, 1),
+        correct_count: served,
+        wrong_count: sushiState.wrongCount || 0,
+        score: accuracyPct,
+        points: earnedScore
+      })
+    }).catch(e => console.warn('Gagal sync assessment minigame ke server:', e));
+  } catch (e) {}
+
+  // 2. Synchronize ke LocalStorage untuk Instant Live Display Dashboard Guru
+  try {
+    const localAssessments = JSON.parse(localStorage.getItem('sijapanese_student_assessments') || '[]');
+    const activeUser = JSON.parse(localStorage.getItem('sijapanese_active_user') || '{}');
+    localAssessments.unshift({
+      id: Date.now(),
+      user_name: activeUser.name || 'Siswa',
+      user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
+      lesson_id: 996,
+      exercise_title: 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')',
+      exercise_type: 'minigame',
+      total_questions: Math.max(totalAttempts, served, 1),
+      correct_count: served,
+      wrong_count: sushiState.wrongCount || 0,
+      score: accuracyPct,
+      grade: accuracyPct >= 85 ? 'A' : (accuracyPct >= 70 ? 'B' : (accuracyPct >= 60 ? 'C' : 'D')),
+      status: accuracyPct >= 60 ? 'lulus' : 'remedial',
+      created_at: new Date().toISOString()
+    });
+    localStorage.setItem('sijapanese_student_assessments', JSON.stringify(localAssessments.slice(0, 50)));
+  } catch (e) {}
+
+  // 3. Update evaluasi siswa global jika ada
+  if (typeof window.recordStudentEvaluation === 'function') {
+    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')');
+  }
   let stars = 1;
   let titleMsg = 'Latihan Bagus!';
   if (served >= 10) {
@@ -4626,31 +4685,49 @@ function endSushiConveyor() {
     </div>
 
     <div class="sushi-receipt-card">
-      <div style="font-size:2.8rem; margin-bottom:8px;">🍣</div>
+      <div class="sushi-receipt-emblem">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="#BA5444" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/>
+          <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/>
+          <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </div>
       <h2 style="font-size:1.4rem; font-weight:900; margin-bottom:4px; color:var(--text);">${titleMsg}</h2>
       <p style="color:var(--text-soft); font-size:0.9rem; margin-bottom:14px;">Kedai Kaitenzushi SI tutup untuk sesi ini. Arigatou Gozaimashita!</p>
 
-      <div style="font-size:1.6rem; color:#F59E0B; margin-bottom:12px;">
-        ${'⭐'.repeat(stars)}${'☆'.repeat(3 - stars)}
+      <div class="sushi-stars-row" style="display:flex; justify-content:center; gap:6px; margin-bottom:14px;">
+        ${Array.from({ length: 3 }).map((_, i) => `
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="${i < stars ? '#F59E0B' : 'none'}" stroke="${i < stars ? '#F59E0B' : '#CBD5E1'}" stroke-width="2">
+            <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>
+          </svg>
+        `).join('')}
       </div>
 
       <div class="sushi-plates-stack">
         ${stackHtml || '<span style="font-size:0.8rem; color:var(--text-soft);">Belum ada piring disajikan</span>'}
       </div>
 
-      <div class="sushi-hud" style="max-width:500px; margin:0 auto 20px;">
+      <div class="sushi-hud" style="max-width:500px; margin:0 auto 16px;">
         <div class="sushi-hud-stat">
           <span class="sushi-hud-label">Piring Disajikan</span>
           <span class="sushi-hud-val">${served}</span>
         </div>
         <div class="sushi-hud-stat">
-          <span class="sushi-hud-label">Max Combo</span>
-          <span class="sushi-hud-val sushi-hud-streak">${sushiState.maxStreak}x</span>
+          <span class="sushi-hud-label">Akurasi Pesanan</span>
+          <span class="sushi-hud-val sushi-hud-streak">${accuracyPct}%</span>
         </div>
         <div class="sushi-hud-stat">
           <span class="sushi-hud-label">Total Skor</span>
           <span class="sushi-hud-val" style="color:var(--green);">${sushiState.score}</span>
         </div>
+      </div>
+
+      <div style="margin-bottom:18px; display:inline-flex; align-items:center; gap:6px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:0.8rem; font-weight:700; padding:6px 14px; border-radius:9999px;">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+        <span>Tersimpan di Buku Nilai Evaluasi Guru</span>
       </div>
 
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">

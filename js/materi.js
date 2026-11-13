@@ -99,1677 +99,2124 @@ function getActiveJapanCities() {
 }
 
 const LESSON_DETAIL_DATA = {
-  1: {
-    id: 1,
-    num: 1,
-    level: 'N5',
-    title: 'Pelajaran 1: Bahasa Jepang Itu Seperti Apa?',
-    subtitle: 'Mengenal 3 Sistem Tulisan (Hiragana, Katakana, Konsep Kanji), Eksplorasi Peta Kota Jepang, dan Salam Sehari-hari (Aisatsu)',
-    estMinutes: 12,
-    rewardPoints: 50,
-    nextLessonId: 2,
-    overview: [
-      'Memahami fungsi 3 sistem aksara: Hiragana (asli), Katakana (serapan), dan konsep simbolik makna Kanji (ideogram).',
-      'Menjelajahi peta kepulauan Jepang dan mengenal 6 kota terkenal: Tokyo, Kyoto, Osaka, Sapporo, Hiroshima, dan Fukuoka.',
-      'Melafalkan 5 vokal murni bahasa Jepang (a - i - u - e - o) dengan jelas dan konsisten.',
-      'Menguasai salam sapaan sesuai waktu (Aisatsu) serta kata ajaib "Sumimasen" dan "Arigatou".'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Mengenal 3 Sistem Aksara Bahasa Jepang',
-        desc: 'Bahasa Jepang menggunakan 3 macam aksara sekaligus dalam satu kalimat yang harmonis. Jangan khawatir, kamu tidak perlu menghafal rumus rumit sekaligus! Pahami peran masing-masing aksara berikut:',
-        writingIntro: true,
-        dialogues: [
-          { jp: 'ひらがな (Hiragana)', romaji: 'Hiragana', meaning: 'Huruf asli Jepang melengkung halus untuk kosakata asli dan partikel tatabahasa. Contoh: ありがとう (terima kasih), ねこ (kucing).', audio: 'ひらがな' },
-          { jp: 'カタカナ (Katakana)', romaji: 'Katakana', meaning: 'Huruf bersudut kaku untuk kata serapan asing dan nama luar negeri. Contoh: パン (roti), コーヒー (kopi), インドネシア (Indonesia).', audio: 'カタカナ' },
-          { jp: '漢字 (Kanji Dasar)', romaji: 'Kanji', meaning: 'Simbol lambang makna / ideogram dari alam kuno. Tiap satu karakter melambangkan makna utuh, bukan sekadar bunyi abjad.', audio: 'かんじ' }
+    "1": {
+        "id": 1,
+        "num": 1,
+        "level": "N5",
+        "title": "Modul 1: Etika, Budaya & Kebiasaan Unik Masyarakat Jepang",
+        "subtitle": "Membangun pemahaman sopan santun dan tata krama dasar masyarakat Jepang sebelum mempelajari bahasa.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 2,
+        "overview": [
+            "Memahami budaya membungkuk (Ojigi) dengan 3 sudut utama: Eshaku (15°), Keirei (30°), dan Saikeirei (45°).",
+            "Menguasai aturan masuk ruangan, area Genkan, sandal ruangan (Surippa), dan pantangan menginjak tikar Tatami.",
+            "Mengetahui etika makan (Itadakimasu, Gochisousama deshita) dan 4 pantangan besar sumpit (Tatebashi, Hiroibashi, Sashibashi, Mayoi-bashi).",
+            "Menerapkan ketertiban ruang publik: Manner Mode di kereta, antrean eskalator Tokyo vs Osaka, dan aturan membawa pulang sampah."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Budaya Membungkuk (Ojigi)",
+                "desc": "Orang Jepang membungkukkan badan untuk menunjukkan rasa hormat, kerendahan hati, dan ketulusan tanpa kontak fisik.\n1. 会釈 (Eshaku - 15°): Sapaan kasual kepada teman sekelas atau saat berpapasan di koridor sekolah/kantor.\n2. 敬礼 (Keirei - 30°): Sapaan formal penuh hormat kepada guru, atasan, orang yang lebih tua, atau tamu kehormatan.\n3. 最敬礼 (Saikeirei - 45°): Permintaan maaf yang sangat berat, rasa terima kasih mendalam, atau penghormatan khusyuk di kuil.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>会釈<rt>えしゃく</rt></ruby> (Eshaku - 15°)",
+                        "romaji": "Eshaku (15 derajat)",
+                        "meaning": "Sapaan kasual kepada teman sekelas atau saat berpapasan di koridor sekolah/kantor.",
+                        "audio": "えしゃく"
+                    },
+                    {
+                        "jp": "<ruby>敬礼<rt>けいれい</rt></ruby> (Keirei - 30°)",
+                        "romaji": "Keirei (30 derajat)",
+                        "meaning": "Sapaan formal penuh hormat kepada guru, atasan, orang yang lebih tua, atau tamu kehormatan.",
+                        "audio": "けいれい"
+                    },
+                    {
+                        "jp": "<ruby>最敬礼<rt>さいけいれい</rt></ruby> (Saikeirei - 45°)",
+                        "romaji": "Saikeirei (45 derajat)",
+                        "meaning": "Permintaan maaf yang sangat berat, rasa terima kasih mendalam, atau penghormatan khusyuk di kuil.",
+                        "audio": "さいけいれい"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Etika Masuk Ruangan & Genkan",
+                "desc": "Masyarakat Jepang membedakan area Soto (luar/kotor) dan Uchi (dalam/bersih).\n1. Area Genkan (玄関): Sepatu luar wajib dilepas di batas pintu masuk dengan ujung sepatu dihadapkan ke arah pintu keluar.\n2. Sandal Ruangan (Surippa): Sandal bersih khusus lantai kayu di dalam rumah atau sekolah.\n3. Tikar Tatami (畳): Lepas sandal ruangan sebelum menginjak Tatami. Hanya boleh melangkah dengan kaus kaki atau kaki telanjang.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>玄関<rt>げんかん</rt></ruby> (Genkan)",
+                        "romaji": "Genkan",
+                        "meaning": "Area pintu masuk tempat melepas sepatu luar.",
+                        "audio": "げんかん"
+                    },
+                    {
+                        "jp": "スリッパ (Surippa)",
+                        "romaji": "Surippa",
+                        "meaning": "Sandal bersih untuk berjalan di lantai kayu dalam ruangan.",
+                        "audio": "スリッパ"
+                    },
+                    {
+                        "jp": "<ruby>畳<rt>たたみ</rt></ruby> (Tatami)",
+                        "romaji": "Tatami",
+                        "meaning": "Tikar jerami tradisional Jepang. Wajib lepas sandal sebelum melangkah ke atasnya.",
+                        "audio": "たたみ"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Etika Makan & Pantangan Sumpit (Hashi)",
+                "desc": "Masyarakat Jepang menjunjung tinggi rasa syukur atas hidangan makanan.\n1. Itadakimasu (いただきます): Diucapkan sebelum makan sebagai tanda terima kasih kepada bahan makanan dan juru masak.\n2. Gochisousama deshita (ごちそうさまでした): Diucapkan setelah makan selesai (Terima kasih atas hidangannya).\n3. Pantangan Tatebashi (立て箸): Dilarang keras menancapkan sumpit tegak lurus di mangkuk nasi (karena menyerupai dupa upacara kematian).\n4. Menyeruput Mi: Menyeruput mi ramen/soba hingga berbunyi dianggap sopan karena menandakan makanan lezat.",
+                "dialogues": [
+                    {
+                        "jp": "いただきます",
+                        "romaji": "Itadakimasu",
+                        "meaning": "Selamat makan (makna harfiah: saya menerima karunia makanan ini).",
+                        "audio": "いただきます"
+                    },
+                    {
+                        "jp": "ごちそうさまでした",
+                        "romaji": "Gochisousama deshita",
+                        "meaning": "Terima kasih atas hidangannya (setelah selesai makan).",
+                        "audio": "ごちそうさまでした"
+                    },
+                    {
+                        "jp": "<ruby>立<rt>た</rt></ruby>て<ruby>箸<rt>ばし</rt></ruby> (Tatebashi)",
+                        "romaji": "Tatebashi",
+                        "meaning": "Pantangan besar: Jangan menancapkan sumpit tegak lurus di mangkuk nasi!",
+                        "audio": "たてばし"
+                    }
+                ]
+            },
+            {
+                "num": 4,
+                "title": "Ketertiban Ruang Publik & Sampah",
+                "desc": "Menjaga kenyamanan orang lain di fasilitas umum adalah prinsip utama warga Jepang.\n1. Manner Mode di Kereta: Ponsel wajib disetel hening dan dilarang berbicara via telepon di dalam gerbong kereta.\n2. Budaya Eskalator: Berdiri diam di sisi kiri di wilayah Tokyo (sisi kanan untuk mendahului), sedangkan di Osaka berdiri di sisi kanan.\n3. Membawa Pulang Sampah: Karena minimnya tempat sampah umum di jalanan, bawa kantong plastik sendiri dan buang sampah di penginapan.",
+                "dialogues": [
+                    {
+                        "jp": "マナーモード (Manaa Moodo)",
+                        "romaji": "Manner Mode",
+                        "meaning": "Mode hening/senyap pada ponsel selama di dalam transportasi umum.",
+                        "audio": "マナーモード"
+                    },
+                    {
+                        "jp": "ゴミ<ruby>箱<rt>ばこ</rt></ruby> (Gomibako)",
+                        "romaji": "Gomibako",
+                        "meaning": "Tempat sampah. Bawa kantong plastik sendiri untuk menyimpan sampah harian.",
+                        "audio": "ごみばこ"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>お辞儀<rt>おじぎ</rt></ruby>",
+                "romaji": "Ojigi",
+                "meaning": "Membungkuk hormat (Eshaku 15°, Keirei 30°, Saikeirei 45°)",
+                "audio": "おじぎ"
+            },
+            {
+                "jp": "<ruby>玄関<rt>げんかん</rt></ruby>",
+                "romaji": "Genkan",
+                "meaning": "Area pintu masuk tempat melepas sepatu luar",
+                "audio": "げんかん"
+            },
+            {
+                "jp": "スリッパ",
+                "romaji": "Surippa",
+                "meaning": "Sandal bersih untuk lantai kayu dalam ruangan",
+                "audio": "スリッパ"
+            },
+            {
+                "jp": "<ruby>畳<rt>たたみ</rt></ruby>",
+                "romaji": "Tatami",
+                "meaning": "Tikar jerami tradisional Jepang (wajib lepas sandal)",
+                "audio": "たたみ"
+            },
+            {
+                "jp": "いただきます",
+                "romaji": "Itadakimasu",
+                "meaning": "Ucapan sebelum makan (Selamat makan)",
+                "audio": "いただきます"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Sensei",
+                "jp": "<ruby>失礼<rt>しつれい</rt></ruby>します。どうぞ、スリッパを<ruby>履<rt>は</rt></ruby>いてください。",
+                "romaji": "Shitsurei shimasu. Douzo, surippa o haite kudasai.",
+                "meaning": "Permisi. Silakan masuk, gunakan sandal ruangan ya.",
+                "audio": "しつれいします。どうぞ、すりっぱをはいてください。"
+            },
+            {
+                "speaker": "Rin",
+                "jp": "ありがとうございます。<ruby>畳<rt>たたみ</rt></ruby>の<ruby>部屋<rt>へや</rt></ruby>ですね。スリッパを<ruby>脱<rt>ぬ</rt></ruby>ぎます！",
+                "romaji": "Arigatou gozaimasu. Tatami no heya desu ne. Surippa o nugimasu!",
+                "meaning": "Terima kasih. Ruangan berlantai tatami ya. Saya lepaskan sandalnya!",
+                "audio": "ありがとうございます。たたみのへやですね。すりっぱをぬぎます！"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Saat bertamu ke rumah teman Jepang dan hendak melangkah ke atas tikar jerami Tatami (畳), apa yang wajib dilakukan pada sandal ruangan (Surippa)?",
+                "options": [
+                    "A. Tetap dipakai",
+                    "B. Dilepas sebelum melangkah dan masuk hanya dengan kaus kaki/kaki telanjang",
+                    "C. Dibalik posisinya",
+                    "D. Dipakai rangkap dua"
+                ],
+                "answer": 1,
+                "explanation": "Tikar Tatami sangat dijaga kebersihannya; sandal ruangan wajib dilepas di tepian Tatami.",
+                "audio": "畳の部屋に入る前に、スリッパを脱いでください。"
+            },
+            {
+                "q": "Mengapa menancapkan sumpit tegak lurus di mangkuk nasi (Tatebashi / 立て箸) dianggap pantangan besar di Jepang?",
+                "options": [
+                    "A. Karena nasinya menjadi dingin",
+                    "B. Karena menyerupai dupa pada upacara pemakaman tradisional",
+                    "C. Karena sumpit bisa patah",
+                    "D. Karena dianggap sombong"
+                ],
+                "answer": 1,
+                "explanation": "Tatebashi hanya dilakukan saat ritual pemakaman Buddha di Jepang, sehingga tabu dilakukan di meja makan biasa.",
+                "audio": "ご飯に箸を立ててはいけませんよ。"
+            },
+            {
+                "q": "Sudut membungkuk Keirei (30°) paling tepat digunakan pada situasi apa?",
+                "options": [
+                    "A. Berpapasan santai dengan teman sebaya di jalan",
+                    "B. Meminta maaf atas kesalahan yang sangat berat",
+                    "C. Menyapa guru, atasan, atau tamu kehormatan secara formal",
+                    "D. Olahraga senam pagi"
+                ],
+                "answer": 2,
+                "explanation": "Keirei (30°) adalah sapaan formal standar penuh rasa hormat kepada guru, atasan, atau mitra bisnis.",
+                "audio": "先生やお客様には、三十度の敬礼でお辞儀をします。"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: 'Konsep Kanji Dasar: Lukisan Makna dari Alam',
-        desc: 'Di tingkat dasar ini, kamu tidak dituntut menghafal ratusan kanji rumit. Kenali bahwa kanji berasal dari gambar alam di sekitar kita:',
-        formula: 'Kanji = Simbol Makna Bergambar (Ideogram)',
-        formulaDesc: 'Cukup pahami bentuk asalnya: bulatan matahari menjadi 日, bulan sabit menjadi 月, pohon menjadi 木, tiga puncak gunung menjadi 山, dan aliran air menjadi 川.',
-        kanjiSymbols: [
-          { kanji: '日', romaji: 'hi / nichi', meaning: 'Matahari / Hari (simbol bulatan matahari dengan garis tengah).', audio: 'ひ' },
-          { kanji: '月', romaji: 'tsuki / getsu', meaning: 'Bulan (simbol lengkungan bulan sabit di langit malam).', audio: 'つき' },
-          { kanji: '木', romaji: 'ki / moku', meaning: 'Pohon (simbol dahan, batang pokok, dan akar yang menancap).', audio: 'き' },
-          { kanji: '山', romaji: 'yama / san', meaning: 'Gunung (simbol tiga puncak gunung yang menjulang tinggi).', audio: 'やま' },
-          { kanji: '川', romaji: 'kawa / sen', meaning: 'Sungai (simbol tiga garis aliran air yang mengalir tenang).', audio: 'かわ' },
-          { kanji: '日本', romaji: 'Nihon', meaning: 'Jepang (gabungan 日 Matahari + 本 Asal Mula = Negeri Matahari Terbit).', audio: 'にほん' }
+    },
+    "2": {
+        "id": 2,
+        "num": 2,
+        "level": "N5",
+        "title": "Modul 2: Mengenal 3 Aksara Jepang (Hiragana, Katakana, Kanji)",
+        "subtitle": "Memahami pembagian peran Hiragana, Katakana, dan Kanji, serta mengenali 15 simbol Kanji dasar di tempat umum.",
+        "estMinutes": 20,
+        "rewardPoints": 50,
+        "nextLessonId": 3,
+        "overview": [
+            "Memahami alasan bahasa Jepang menggunakan 3 jenis huruf sekaligus dalam satu kalimat tanpa spasi.",
+            "Mengenal aksara Hiragana (46 huruf dasar) untuk kosakata asli dan partikel tata bahasa.",
+            "Mengenal aksara Katakana (bersudut tegas) untuk kata serapan asing (Gairaigo) dan nama orang luar negeri.",
+            "Mengenal aksara Kanji dasar untuk lambang makna dan fungsi huruf bantuan Furigana."
         ],
-        dialogues: [
-          { jp: '山 (やま / yama)', romaji: 'yama', meaning: 'Gunung. Contoh terkenal: 富士山 (Fuji-san / Gunung Fuji).', audio: 'やま' },
-          { jp: '川 (かわ / kawa)', romaji: 'kawa', meaning: 'Sungai. Melambangkan air jernih yang mengalir.', audio: 'かわ' },
-          { jp: '日本 (にほん / Nihon)', romaji: 'Nihon', meaning: 'Negara Jepang (Negeri Matahari Terbit).', audio: 'にほん' }
+        "sections": [
+            {
+                "num": 1,
+                "title": "Alasan Bahasa Jepang Memakai 3 Aksara",
+                "desc": "Kalimat bahasa Jepang ditulis bersambung tanpa tanda spasi antar kata.\n1. Kanji (漢字): Menyatakan inti makna kata benda atau kata kerja agar pembaca langsung paham maksudnya.\n2. Hiragana (ひらがな): Menghubungkan fungsi tata bahasa, partikel penunjuk, dan akhiran kata kerja.\n3. Katakana (カタカナ): Menandai kata serapan bahasa asing agar langsung terbaca berbeda dari kata asli Jepang.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>私<rt>わたし</rt></ruby>はコーヒーを<ruby>飲<rt>の</rt></ruby>みます",
+                        "romaji": "Watashi wa koohii o nomimasu",
+                        "meaning": "Saya minum kopi ( 私 = Kanji, は/を/みます = Hiragana, コーヒー = Katakana )",
+                        "audio": "わたしはコーヒーをのみます"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Hiragana (46 Huruf Dasar Asli)",
+                "desc": "Aksara Hiragana berbentuk lentur dan melengkung halus.\n1. 5 Vokal Dasar: あ (a), い (i), う (u), え (e), お (o).\n2. Deret Konsonan: K (か), S (さ), T (た), N (な), H (は), M (ま), Y (や), R (ら), W (わ), dan N tunggal (ん).\n3. Tanda Petik (Tenten ゛) & Lingkaran (Maru ゜): Mengubah bunyi K->G, S->Z, T->D, H->B, dan H->P.",
+                "dialogues": [
+                    {
+                        "jp": "あいうえお",
+                        "romaji": "a - i - u - e - o",
+                        "meaning": "5 vokal murni dasar dalam pelafalan bahasa Jepang.",
+                        "audio": "あいうえお"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Katakana & Modifikasi Bunyi",
+                "desc": "Aksara Katakana berbentuk kaku, lurus, dan bersudut tajam.\n1. Kata Serapan (Gairaigo): Contohnya パン (Pan = Roti), テレビ (Terebi = Televisi), ホテル (Hoteru = Hotel).\n2. Vokal Panjang (Chouon ー): Garis strip mendatar untuk memperpanjang vokal dua ketukan, contoh: コーヒー (Kōhī).\n3. Huruf Mirip Waspada: Pasangan シ (Shi) vs ツ (Tsu), serta ソ (So) vs ン (N).",
+                "dialogues": [
+                    {
+                        "jp": "きって (Kitte) & ホテル (Hoteru)",
+                        "romaji": "Kitte & Hoteru",
+                        "meaning": "Kitte (Prangko - kata asli) vs Hoteru (Hotel - kata serapan Katakana).",
+                        "audio": "きって、ホテル"
+                    }
+                ]
+            },
+            {
+                "num": 4,
+                "title": "Kanji Dasar di Tempat Umum",
+                "desc": "Kanji adalah lambang piktogram makna visual.\n1. Arah & Pintu: 入口 (Iriguchi = Pintu Masuk) dan 出口 (Deguchi = Pintu Keluar).\n2. Simbol Tempat & Fasilitas: 駅 (Eki = Stasiun), 店 (Mise = Toko), 男 (Otoko = Pria), 女 (Onna = Wanita).\n3. Furigana (振り仮名): Huruf Hiragana kecil yang dicetak tepat di atas huruf Kanji sebagai petunjuk cara baca bagi pembelajar pemula.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>入口<rt>いりぐち</rt></ruby> / <ruby>出口<rt>でぐち</rt></ruby>",
+                        "romaji": "Iriguchi / Deguchi",
+                        "meaning": "Pintu Masuk / Pintu Keluar pada fasilitas stasiun dan bandara.",
+                        "audio": "いりぐち、でぐち"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "ひらがな",
+                "romaji": "Hiragana",
+                "meaning": "Aksara asli Jepang bergaris lentur (46 huruf dasar)",
+                "audio": "ひらがな"
+            },
+            {
+                "jp": "カタカナ",
+                "romaji": "Katakana",
+                "meaning": "Aksara bersudut kaku untuk kata serapan asing",
+                "audio": "カタカナ"
+            },
+            {
+                "jp": "<ruby>漢字<rt>かんじ</rt></ruby>",
+                "romaji": "Kanji",
+                "meaning": "Aksara simbol makna asal Tiongkok",
+                "audio": "かんじ"
+            },
+            {
+                "jp": "<ruby>入口<rt>いりぐち</rt></ruby>",
+                "romaji": "Iriguchi",
+                "meaning": "Pintu Masuk",
+                "audio": "いりぐち"
+            },
+            {
+                "jp": "<ruby>出口<rt>でぐち</rt></ruby>",
+                "romaji": "Deguchi",
+                "meaning": "Pintu Keluar",
+                "audio": "でぐち"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "あの<ruby>看板<rt>かんばん</rt></ruby>の<ruby>字<rt>じ</rt></ruby>は<ruby>何<rt>なん</rt></ruby>ですか？",
+                "romaji": "Ano看板no ji wa nan desu ka?",
+                "meaning": "Tulisan di papan reklame itu apa ya?",
+                "audio": "あのかんばんのじはなんですか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "あれは「<ruby>入口<rt>いりぐち</rt></ruby>」ですよ。ひらがなの「いりぐち」と<ruby>読<rt>よ</rt></ruby>みます。",
+                "romaji": "Are wa \"iriguchi\" desu yo. Hiragana no \"iriguchi\" to yomimasu.",
+                "meaning": "Itu \"Pintu Masuk\". Dalam hiragana dibaca \"iriguchi\".",
+                "audio": "あれはいりぐちですよ。ひらがなのいりぐちとよみます。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Aksara manakah yang digunakan secara khusus untuk menuliskan kata serapan dari bahasa asing (seperti Roti, Televisi, dan Kopi)?",
+                "options": [
+                    "A. Hiragana",
+                    "B. Katakana (カタカナ)",
+                    "C. Kanji",
+                    "D. Romaji"
+                ],
+                "answer": 1,
+                "explanation": "Katakana dirancang khusus untuk membedakan kata serapan asing (Gairaigo) dan nama orang luar negeri.",
+                "audio": "外来語はカタカナで書きます。"
+            },
+            {
+                "q": "Apa fungsi utama dari huruf Furigana (振り仮名) yang diletakkan di atas huruf Kanji?",
+                "options": [
+                    "A. Menambah hiasan tulisan kaligrafi",
+                    "B. Memberikan petunjuk cara membaca pelafalan Kanji bagi pemula",
+                    "C. Menunjukkan arti kata dalam bahasa Inggris",
+                    "D. Menggantikan tanda titik kalimat"
+                ],
+                "answer": 1,
+                "explanation": "Furigana adalah huruf kana kecil di atas kanji untuk membantu membaca pelafalan kanji tersebut.",
+                "audio": "ふりがなは漢字の読み方を教えるための仮名です。"
+            }
         ]
-      },
-      {
-        num: 3,
-        title: 'Peta Interaktif: Mengenal Kota-Kota Terkenal di Jepang',
-        desc: 'Jepang adalah negara kepulauan yang membentang dari utara ke selatan dengan 4 pulau utama: Hokkaido, Honshu, Shikoku, dan Kyushu. Klik titik kota pada peta di bawah ini untuk mendengar pelafalannya dan membaca ciri khasnya:',
-        japanMapModule: true
-      },
-      {
-        num: 4,
-        title: '5 Vokal Murni Bahasa Jepang',
-        desc: 'Bahasa Jepang memiliki 5 bunyi vokal yang selalu dibaca jelas dan konsisten tanpa perubahan nada rumit:',
-        dialogues: [
-          { jp: 'あ (a)', romaji: 'a', meaning: 'Seperti huruf "a" pada kata "ayam". Mulut terbuka santai.', audio: 'あ' },
-          { jp: 'い (i)', romaji: 'i', meaning: 'Seperti huruf "i" pada kata "ikan". Sudut bibir melebar.', audio: 'い' },
-          { jp: 'う (u)', romaji: 'u', meaning: 'Seperti huruf "u" pada kata "udang". Bibir tidak moncong maju.', audio: 'う' },
-          { jp: 'え (e)', romaji: 'e', meaning: 'Seperti huruf "e" pada kata "ember".', audio: 'え' },
-          { jp: 'お (o)', romaji: 'o', meaning: 'Seperti huruf "o" pada kata "obat". Bentuk mulut bulat.', audio: 'お' }
+    },
+    "3": {
+        "id": 3,
+        "num": 3,
+        "level": "N5",
+        "title": "Modul 3: Aisatsu (Sapaan Harian, Kata Sakti & Respons Obrolan)",
+        "subtitle": "Menguasai salam waktu, kata sakti multifungsi Sumimasen, etika pamitan, dan respons obrolan alami (Aizuchi).",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 4,
+        "overview": [
+            "Menguasai salam 4 waktu: Ohayou gozaimasu, Konnichiwa, Konbanwa, dan Oyasuminasai.",
+            "Memahami kekuatan 3 fungsi kata sakti Sumimasen (permisi, maaf, dan terima kasih spontan).",
+            "Menggunakan salam aktivitas rumah: Tadaima (saya pulang) dan Okaeri (selamat datang kembali).",
+            "Menerapkan etika salam perpisahan dan respons menyimak lawan bicara (Aizuchi: Sou desu ka, Naruhodo)."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Sapaan Berdasarkan Waktu",
+                "desc": "Masyarakat Jepang menyapa dengan penuh keramahan sesuai waktu pertemuan.\n1. Pagi Hari: おはようございます (Ohayou gozaimasu) secara sopan, atau おはよう (Ohayou) ke sesama teman akrab.\n2. Siang Hari: こんにちは (Konnichiwa) digunakan mulai pukul 10.30 pagi hingga matahari menjelang sore.\n3. Malam Hari: こんばんは (Konbanwa) saat bertemu orang di malam hari.\n4. Sebelum Tidur: おやすみなさい (Oyasuminasai) saat pamit hendak tidur.",
+                "dialogues": [
+                    {
+                        "jp": "おはようございます",
+                        "romaji": "Ohayou gozaimasu",
+                        "meaning": "Selamat pagi (sopan dan formal kepada guru / rekan kerja).",
+                        "audio": "おはようございます"
+                    },
+                    {
+                        "jp": "こんにちは",
+                        "romaji": "Konnichiwa",
+                        "meaning": "Selamat siang / halo (dari siang hingga menjelang sore).",
+                        "audio": "こんにちは"
+                    },
+                    {
+                        "jp": "こんばんは",
+                        "romaji": "Konbanwa",
+                        "meaning": "Selamat malam (saat berpapasan di malam hari).",
+                        "audio": "こんばんは"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Tiga Kata Sakti (Arigatou, Gomennasai, Sumimasen)",
+                "desc": "Kunci kelancaran komunikasi sosial di Jepang terletak pada tiga ungkapan sakti ini.\n1. すみません (Sumimasen): Kata multifungsi penyelamat! Berarti 'Permisi' saat memanggil pelayan, 'Maaf' saat menyenggol orang di stasiun, atau 'Terima kasih' saat dibukakan pintu lift.\n2. ありがとうございます (Arigatou gozaimasu): Terima kasih banyak secara formal dan santun.\n3. ごめんなさい (Gomennasai): Permintaan maaf tulus yang bersifat personal kepada teman dekat atau keluarga.",
+                "dialogues": [
+                    {
+                        "jp": "すみません",
+                        "romaji": "Sumimasen",
+                        "meaning": "Permisi / Maaf / Terima kasih atas bantuannya (kata multifungsi).",
+                        "audio": "すみません"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Ungkapan Harian & Respons Aizuchi",
+                "desc": "Membangun percakapan yang hidup dan responsif.\n1. Pamit Keluar Rumah: 行ってきます (Ittekimasu = Saya berangkat) dijawab 行ってらっしゃい (Itterasshai = Hati-hati di jalan).\n2. Kembali ke Rumah: ただいま (Tadaima = Saya pulang) dijawab おかえりなさい (Okaerinasai = Selamat datang kembali).\n3. Salam Penutup Kerja: お疲れ様でした (Otsukaresama deshita = Terima kasih atas kerja keras hari ini).\n4. Aizuchi: Menyisipkan respons hangat seperti そうですか (Sou desu ka = Begitu ya) agar lawan bicara merasa didengarkan.",
+                "dialogues": [
+                    {
+                        "jp": "お<ruby>疲<rt>つか</rt></ruby>れ<ruby>様<rt>さま</rt></ruby>でした",
+                        "romaji": "Otsukaresama deshita",
+                        "meaning": "Terima kasih atas kerja keras Anda hari ini (salam selesai kerja/sekolah).",
+                        "audio": "おつかれさまでした"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "おはようございます",
+                "romaji": "Ohayou gozaimasu",
+                "meaning": "Selamat pagi (sopan)",
+                "audio": "おはようございます"
+            },
+            {
+                "jp": "こんにちは",
+                "romaji": "Konnichiwa",
+                "meaning": "Selamat siang / halo",
+                "audio": "こんにちは"
+            },
+            {
+                "jp": "すみません",
+                "romaji": "Sumimasen",
+                "meaning": "Permisi / maaf / terima kasih",
+                "audio": "すみません"
+            },
+            {
+                "jp": "ありがとうございます",
+                "romaji": "Arigatou gozaimasu",
+                "meaning": "Terima kasih banyak (sopan)",
+                "audio": "ありがとうございます"
+            },
+            {
+                "jp": "さようなら",
+                "romaji": "Sayounara",
+                "meaning": "Selamat tinggal (perpisahan jangka lama)",
+                "audio": "さようなら"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>東京<rt>とうきょう</rt></ruby><ruby>駅<rt>えき</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きますか？",
+                "romaji": "Sumimasen, kono densha wa Toukyou eki e ikimasu ka?",
+                "meaning": "Permisi, apakah kereta ini menuju ke Stasiun Tokyo?",
+                "audio": "すみません、このでんしゃはとうきょうえきへいきますか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "はい、<ruby>行<rt>い</rt></ruby>きますよ。どうぞ<ruby>乗<rt>の</rt></ruby>ってください。",
+                "romaji": "Hai, ikimasu yo. Douzo notte kudasai.",
+                "meaning": "Ya, menuju ke sana. Silakan naik.",
+                "audio": "はい、いきますよ。どうぞのってください。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Kata manakah yang paling multifungsi dan dapat berarti \"Permisi\" (memanggil pelayan), \"Maaf\" (menyenggol orang), maupun \"Terima kasih\" (dibantu membawa barang)?",
+                "options": [
+                    "A. Sayounara",
+                    "B. Sumimasen (すみません)",
+                    "C. Konnichiwa",
+                    "D. Tadaima"
+                ],
+                "answer": 1,
+                "explanation": "Sumimasen adalah kata sakti dalam interaksi sosial Jepang untuk permisi, maaf, dan terima kasih.",
+                "audio": "「すみません」はとても便利な魔法の言葉です。"
+            },
+            {
+                "q": "Saat seorang anggota keluarga pulang ke rumah dan mengucapkan \"Tadaima\" (ただいま), apa balasan yang tepat dari orang di dalam rumah?",
+                "options": [
+                    "A. Itterasshai",
+                    "B. Okaerinasai (おかえりなさい)",
+                    "C. Sayounara",
+                    "D. Arigatou"
+                ],
+                "answer": 1,
+                "explanation": "Tadaima (Saya pulang) dijawab dengan Okaeri / Okaerinasai (Selamat datang kembali).",
+                "audio": "ただいま！……おかえりなさい！"
+            }
         ]
-      },
-      {
-        num: 5,
-        title: 'Salam Sapaan Berdasarkan Waktu (Aisatsu)',
-        desc: 'Menyapa orang lain adalah pilar kesopanan utama di Jepang. Gunakan sapaan tepat sesuai waktu:',
-        dialogues: [
-          { jp: 'おはよう ございます', romaji: 'Ohayou gozaimasu', meaning: 'Selamat pagi (bentuk sopan). Diucapkan sebelum pukul 10.00 pagi.', audio: 'おはようございます' },
-          { jp: 'こんにちは', romaji: 'Konnichiwa', meaning: 'Halo / Selamat siang. Diucapkan dari jam 10.00 pagi hingga menjelang senja.', audio: 'こんにちは' },
-          { jp: 'こんばんは', romaji: 'Konbanwa', meaning: 'Selamat malam. Diucapkan setelah matahari terbenam.', audio: 'こんばんは' },
-          { jp: 'おやすみなさい', romaji: 'Oyasuminasai', meaning: 'Selamat beristirahat / Selamat tidur.', audio: 'おやすみなさい' }
+    },
+    "4": {
+        "id": 4,
+        "num": 4,
+        "level": "N5",
+        "title": "Modul 4: Kalimat Pengenalan Diri (Jikoshoukai) & Keluarga (Kazoku)",
+        "subtitle": "Menyusun urutan perkenalan diri baku, pola A wa B desu / dewa arimasen, dan sebutan keluarga Uchi vs Soto.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 5,
+        "overview": [
+            "Menyusun struktur baku Jikoshoukai dari salam pembuka hingga penutup sopan.",
+            "Menguasai pola kalimat identifikasi positif (A wa B desu) dan negatif (A wa B ja arimasen).",
+            "Mengajukan pertanyaan identitas lawan bicara menggunakan partikel tanya ka.",
+            "Membedakan sebutan keluarga sendiri (Uchi: Chichi, Haha) vs keluarga orang lain (Soto: Otousan, Okaasan)."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Urutan Jikoshoukai & Honorifik",
+                "desc": "Urutan baku memperkenalkan diri di sekolah atau tempat kerja di Jepang:\n1. Salam Pembuka: はじめまして (Hajimemashite = Salam kenal pertama kali).\n2. Nama & Asal: 私は [Nama] です。インドネシアから来ました (Saya [Nama]. Berasal dari Indonesia).\n3. Pekerjaan / Status: 高校生です (Saya siswa SMA) atau 学生です (Saya mahasiswa).\n4. Salam Penutup: どうぞよろしくお願いします (Douzo yoroshiku onegaishimasu = Mohon bimbingan dan kerja samanya).",
+                "dialogues": [
+                    {
+                        "jp": "はじめまして。<ruby>私<rt>わたし</rt></ruby>はアンディです。",
+                        "romaji": "Hajimemashite. Watashi wa Andi desu.",
+                        "meaning": "Salam kenal. Nama saya Andi.",
+                        "audio": "はじめまして。わたしはアンディです。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Rumus Kalimat Identifikasi Dasar",
+                "desc": "Pola kalimat dasar untuk menyatakan identitas, profesi, atau kebangsaan:\n1. Positif (+): [Topik A] は [Keterangan B] です。\n2. Negatif (-): [Topik A] は [Keterangan B] じゃありません (atau では ありません untuk situasi formal).\n3. Kalimat Tanya (?): Tambahkan partikel か (ka) di akhir kalimat.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>私<rt>わたし</rt></ruby>は<ruby>日本人<rt>にほんじん</rt></ruby>じゃありません。",
+                        "romaji": "Watashi wa Nihonjin ja arimasen.",
+                        "meaning": "Saya bukan orang Jepang.",
+                        "audio": "わたしはにほんじんじゃありません。"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Sebutan Keluarga Sendiri vs Orang Lain",
+                "desc": "Budaya Jepang membedakan konsep Uchi (lingkaran dalam) dan Soto (lingkaran luar):\n1. Keluarga Sendiri (Uchi): Gunakan sebutan merendah saat bercerita ke orang lain, contoh: 父 (Chichi = Ayahku), 母 (Haha = Ibuku), 兄 (Ani = Kakak lakiku).\n2. Keluarga Orang Lain (Soto): Gunakan sebutan kehormatan berakhiran -san, contoh: お父さん (Otousan = Ayah Anda), お母さん (Okaasan = Ibu Anda).\n3. Honorifik Nama: Gunakan akhiran ~san untuk menghormati orang lain. Jangan pernah memberi akhiran ~san pada nama diri sendiri!",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>父<rt>ちち</rt></ruby>は<ruby>先生<rt>せんせい</rt></ruby>じゃありません。",
+                        "romaji": "Chichi wa sensei ja arimasen.",
+                        "meaning": "Ayah saya bukan seorang guru.",
+                        "audio": "ちちはせんせいじゃありません。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>私<rt>わたし</rt></ruby>",
+                "romaji": "Watashi",
+                "meaning": "Saya",
+                "audio": "わたし"
+            },
+            {
+                "jp": "<ruby>学生<rt>がくせい</rt></ruby>",
+                "romaji": "Gakusei",
+                "meaning": "Siswa / Mahasiswa",
+                "audio": "がくせい"
+            },
+            {
+                "jp": "<ruby>会社員<rt>かいしゃいん</rt></ruby>",
+                "romaji": "Kaishain",
+                "meaning": "Karyawan perusahaan",
+                "audio": "かいしゃいん"
+            },
+            {
+                "jp": "<ruby>父<rt>ちち</rt></ruby> / お<ruby>父<rt>とう</rt></ruby>さん",
+                "romaji": "Chichi / Otousan",
+                "meaning": "Ayahku / Ayah Anda",
+                "audio": "ちち、おとうさん"
+            },
+            {
+                "jp": "<ruby>母<rt>はは</rt></ruby> / お<ruby>母<rt>かあ</rt></ruby>さん",
+                "romaji": "Haha / Okaasan",
+                "meaning": "Ibuku / Ibu Anda",
+                "audio": "はは、おかあさん"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "はじめまして、リンです。インドネシアの<ruby>学生<rt>がくせい</rt></ruby>です。",
+                "romaji": "Hajimemashite, Rin desu. Indoneshia no gakusei desu.",
+                "meaning": "Salam kenal, saya Rin. Siswa dari Indonesia.",
+                "audio": "はじめまして、リンです。インドネシアのがくせいです。"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "はじめまして、田中です。どうぞよろしくお<ruby>願<rt>ねが</rt></ruby>いします。",
+                "romaji": "Hajimemashite, Tanaka desu. Douzo yoroshiku onegaishimasu.",
+                "meaning": "Salam kenal, saya Tanaka. Senang berkenalan denganmu.",
+                "audio": "はじめまして、たなかです。どうぞよろしくおねがいします。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Bagaimana kalimat bahasa Jepang yang tepat untuk menyatakan bentuk negatif \"Saya bukan seorang guru\"?",
+                "options": [
+                    "A. Watashi wa sensei desu",
+                    "B. Watashi wa sensei ja arimasen (私は先生じゃありません)",
+                    "C. Watashi wa sensei deshita",
+                    "D. Watashi wa sensei ka"
+                ],
+                "answer": 1,
+                "explanation": "Bentuk negatif dari \"desu\" adalah \"ja arimasen\" (atau \"dewa arimasen\").",
+                "audio": "私は先生じゃありません。学生です。"
+            },
+            {
+                "q": "Saat menceritakan tentang ayah kandungmu sendiri kepada rekan kerja di kantor, sebutan manakah yang paling sopan menurut tata krama Uchi-Soto?",
+                "options": [
+                    "A. Otousan",
+                    "B. Chichi (父)",
+                    "C. Papa-san",
+                    "D. Sensei"
+                ],
+                "answer": 1,
+                "explanation": "Kepada orang luar (Soto), keluarga sendiri (Uchi) disebut dengan istilah merendah: Chichi (Ayahku).",
+                "audio": "父は会社員です。"
+            }
         ]
-      },
-      {
-        num: 6,
-        title: 'Dua Kata Ajaib: Sumimasen & Arigatou',
-        desc: 'Dua ungkapan paling sakti yang wajib dikuasai untuk berkomunikasi di Jepang:',
-        formula: 'すみません (Sumimasen) = Permisi / Maaf / Tolong',
-        formulaDesc: 'Bisa digunakan saat memanggil pelayan di restoran, tidak sengaja menyenggol orang di stasiun, atau meminta jalan di tempat ramai.',
-        dialogues: [
-          { jp: 'すみません！', romaji: 'Sumimasen!', meaning: 'Permisi! (Memanggil perhatian pelayan atau orang lain).', audio: 'すみません' },
-          { jp: 'ありがとう ございます', romaji: 'Arigatou gozaimasu', meaning: 'Terima kasih banyak (bentuk sopan santun).', audio: 'ありがとうございます' },
-          { jp: 'いいえ、どういたしまして', romaji: 'Iie, douitashimashite', meaning: 'Sama-sama / Tidak apa-apa.', audio: 'いいえどういたしまして' }
+    },
+    "5": {
+        "id": 5,
+        "num": 5,
+        "level": "N5",
+        "title": "Modul 5: Kata Tunjuk & Kehidupan Sekolah (Benda di Kelas)",
+        "subtitle": "Menguasai kata tunjuk Kore/Sore/Are vs Kono/Sono/Ano, perlengkapan sekolah, dan partikel kepemilikan No.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 6,
+        "overview": [
+            "Memahami sistem Ko-So-A-Do posisi benda terhadap pembicara dan lawan bicara.",
+            "Membedakan kata ganti mandiri (Kore/Sore/Are) dengan pengikut kata benda (Kono/Sono/Ano).",
+            "Menguasai kosakata perlengkapan sekolah dan benda di dalam kelas.",
+            "Menanyakan kepemilikan benda menggunakan partikel No (Dare no [benda] desu ka)."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Kata Tunjuk Benda Kore, Sore, Are",
+                "desc": "Sistem penunjuk benda dalam bahasa Jepang terbagi berdasarkan posisi pembicara dan lawan bicara:\n1. これ (Kore): 'Ini' (benda berada di dekat pembicara).\n2. それ (Sore): 'Itu' (benda berada di dekat lawan bicara).\n3. あれ (Are): 'Itu jauh' (benda berada jauh dari pembicara maupun lawan bicara).\n4. どれ (Dore): 'Yang mana?' (kata tanya pilihan).",
+                "dialogues": [
+                    {
+                        "jp": "これは<ruby>何<rt>なん</rt></ruby>ですか？",
+                        "romaji": "Kore wa nan desu ka?",
+                        "meaning": "Apakah ini? (benda di dekat saya)",
+                        "audio": "これはなんですか？"
+                    },
+                    {
+                        "jp": "そのかばんは<ruby>誰<rt>だれ</rt></ruby>のですか？",
+                        "romaji": "Sono kaban wa dare no desu ka?",
+                        "meaning": "Tas itu milik siapa? (tas di dekatmu)",
+                        "audio": "そのかばんはだれのですか？"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Lokasi & Ruang Kelas",
+                "desc": "Kata tunjuk tempat dan nama ruangan di lingkungan sekolah:\n1. Penunjuk Tempat: ここ (Koko = Di sini), そこ (Soko = Di situ), あそこ (Asoko = Di sana), どこ (Doko = Di mana).\n2. Fasilitas Sekolah: 教室 (Kyoushitsu = Ruang Kelas), 図書館 (Toshokan = Perpustakaan), トイレ (Toire = Toilet).\n3. Benda di Meja: 本 (Hon = Buku), ノート (Nooto = Buku Catatan), 鉛筆 (Enpitsu = Pensil), 消しゴム (Keshigomu = Penghapus).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>図書館<rt>としょかん</rt></ruby>はどこですか？",
+                        "romaji": "Toshokan wa doko desu ka?",
+                        "meaning": "Di manakah perpustakaan?",
+                        "audio": "としょかんはどこですか？"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "これ / それ / あれ",
+                "romaji": "Kore / Sore / Are",
+                "meaning": "Ini / Itu / Itu jauh",
+                "audio": "これ、それ、あれ"
+            },
+            {
+                "jp": "この / その / あの",
+                "romaji": "Kono / Sono / Ano",
+                "meaning": "... ini / ... itu / ... itu jauh (+ Benda)",
+                "audio": "この、その、あの"
+            },
+            {
+                "jp": "<ruby>本<rt>ほん</rt></ruby>",
+                "romaji": "Hon",
+                "meaning": "Buku",
+                "audio": "ほん"
+            },
+            {
+                "jp": "かばん",
+                "romaji": "Kaban",
+                "meaning": "Tas",
+                "audio": "かばん"
+            },
+            {
+                "jp": "<ruby>教室<rt>きょうしつ</rt></ruby>",
+                "romaji": "Kyoushitsu",
+                "meaning": "Ruang kelas",
+                "audio": "きょうしつ"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "これは<ruby>田中<rt>たなか</rt></ruby><ruby>先生<rt>せんせい</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>ですか？",
+                "romaji": "Kore wa Tanaka sensei no hon desu ka?",
+                "meaning": "Apakah ini buku milik Sensei Tanaka?",
+                "audio": "これはたなかせんせいのほんですか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "いいえ、それは<ruby>私<rt>わたし</rt></ruby>のじゃありません。<ruby>図書館<rt>としょかん</rt></ruby>の<ruby>本<rt>ほん</rt></ruby>ですよ。",
+                "romaji": "Iie, sore wa watashi no ja arimasen. Toshokan no hon desu yo.",
+                "meaning": "Bukan, itu bukan milik saya. Itu buku perpustakaan lho.",
+                "audio": "いいえ、それはわたしのではじゃありません。としょかんのほんですよ。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Jika benda yang ingin kamu tanyakan berada jauh di seberang sana (jauh dari dirimu maupun lawan bicaramu), kata tunjuk apa yang digunakan?",
+                "options": [
+                    "A. Kore",
+                    "B. Sore",
+                    "C. Are (あれ)",
+                    "D. Kono"
+                ],
+                "answer": 2,
+                "explanation": "Are digunakan untuk menunjuk benda yang posisinya jauh dari pembicara maupun lawan bicara.",
+                "audio": "あれは誰のかばんですか？"
+            },
+            {
+                "q": "Perbedaan aturan tata bahasa manakah yang paling tepat antara \"Kore\" dengan \"Kono\"?",
+                "options": [
+                    "A. Keduanya sama persis tanpa perbedaan",
+                    "B. Kore berdiri sendiri sebagai kata ganti, sedangkan Kono wajib langsung diikuti kata benda (Kono + Benda)",
+                    "C. Kore hanya untuk manusia",
+                    "D. Kono hanya untuk hewan"
+                ],
+                "answer": 1,
+                "explanation": "Kore berdiri mandiri (Kore wa hon desu), sedangkan Kono wajib menempel pada kata benda (Kono hon wa watashi no desu).",
+                "audio": "この本は面白いですよ。"
+            }
         ]
-      }
-    ],
-    vocabList: [
-      { jp: 'おはよう', romaji: 'ohayou', meaning: 'Selamat pagi (santai)', audio: 'おはよう' },
-      { jp: 'こんにちは', romaji: 'konnichiwa', meaning: 'Halo / Selamat siang', audio: 'こんにちは' },
-      { jp: 'こんばんは', romaji: 'konbanwa', meaning: 'Selamat malam', audio: 'こんばんは' },
-      { jp: 'ありがとう', romaji: 'arigatou', meaning: 'Terima kasih', audio: 'ありがとう' },
-      { jp: 'すみません', romaji: 'sumimasen', meaning: 'Permisi / Maaf', audio: 'すみません' },
-      { jp: 'さようなら', romaji: 'sayounara', meaning: 'Selamat tinggal', audio: 'さようなら' },
-      { jp: 'とうきょう', romaji: 'Tokyo', meaning: 'Ibu kota Tokyo (東京)', audio: 'とうきょう' },
-      { jp: 'きょうと', romaji: 'Kyoto', meaning: 'Kota budaya Kyoto (京都)', audio: 'きょうと' },
-      { jp: 'おおさか', romaji: 'Osaka', meaning: 'Kota kuliner Osaka (大阪)', audio: 'おおさか' },
-      { jp: 'さっぽろ', romaji: 'Sapporo', meaning: 'Kota salju Sapporo (札幌)', audio: 'さっぽろ' },
-      { jp: 'ひろしま', romaji: 'Hiroshima', meaning: 'Kota perdamaian Hiroshima (広島)', audio: 'ひろしま' },
-      { jp: 'ふくおか', romaji: 'Fukuoka', meaning: 'Kota gerbang selatan Fukuoka (福岡)', audio: 'ふくおか' },
-      { jp: 'やま', romaji: 'yama', meaning: 'Gunung (kanji: 山)', audio: 'やま' },
-      { jp: 'かわ', romaji: 'kawa', meaning: 'Sungai (kanji: 川)', audio: 'かわ' },
-      { jp: 'にほん', romaji: 'Nihon', meaning: 'Negara Jepang (kanji: 日本)', audio: 'にほん' }
-    ],
-    cultureTip: 'Saat mengucapkan salam, membungkukkan badan sedikit (sekitar 15 derajat yang disebut Ojigi) adalah etika kesopanan yang sangat dijunjung tinggi oleh masyarakat Jepang.',
-    quiz: [
-      {
-        q: 'Bahasa Jepang memiliki 3 jenis aksara. Aksara yang digunakan khusus untuk menulis kata serapan dari bahasa asing (seperti roti, kopi, hotel) adalah...',
-        options: [
-          'Hiragana (ひらがな)',
-          'Katakana (カタカナ)',
-          'Kanji (漢字)',
-          'Romaji (Alfabet Latin)'
+    },
+    "6": {
+        "id": 6,
+        "num": 6,
+        "level": "N5",
+        "title": "Modul 6: Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+        "subtitle": "Memahami batas tegas benda mati vs makhluk hidup, pola letak posisi benda, dan menanyakan ketersediaan fasilitas.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 7,
+        "overview": [
+            "Memahami perbedaan mutlak Arimasu (benda mati/tanaman) vs Imasu (makhluk bernyawa/manusia/hewan).",
+            "Menguasai pola kalimat keberadaan: [Tempat] ni [Subjek] ga arimasu/imasu.",
+            "Menanyakan fasilitas umum: Wi-Fi ga arimasu ka? (Apakah ada Wi-Fi?).",
+            "Menguasai 6 posisi relatif: Atas (Ue), Bawah (Shita), Depan (Mae), Belakang (Ushiro), Dalam (Naka), Sebelah (Tonari)."
         ],
-        correctIndex: 1,
-        explanation: 'Katakana diciptakan khusus untuk menulis kata serapan luar negeri, nama negara asing, dan nama orang non-Jepang.'
-      },
-      {
-        q: 'Huruf kanji dasar "山" diambil dari lukisan alam apa dan bagaimana membacanya?',
-        options: [
-          'Melambangkan sungai, dibaca Kawa',
-          'Melambangkan matahari, dibaca Hi',
-          'Melambangkan tiga puncak gunung, dibaca Yama',
-          'Melambangkan pohon, dibaca Ki'
+        "sections": [
+            {
+                "num": 1,
+                "title": "Perbedaan Mutlak Arimasu vs Imasu",
+                "desc": "Bahasa Jepang membedakan kata keberadaan secara ketat:\n1. あります (Arimasu): Khusus benda mati, tanaman, dan hal abstrak (seperti uang, waktu, tiket, Wi-Fi, kunci).\n2. います (Imasu): Khusus makhluk bernyawa yang bergerak atas kehendak sendiri (manusia, kucing, anjing, serangga).\n3. Bentuk Negatif: ありません (Arimasen = Tidak ada benda) dan いません (Imasen = Tidak ada orang/hewan).",
+                "dialogues": [
+                    {
+                        "jp": "お<ruby>金<rt>かね</rt></ruby>がありません。",
+                        "romaji": "Okane ga arimasen.",
+                        "meaning": "Tidak ada uang / Saya tidak punya uang.",
+                        "audio": "おかねがありません。"
+                    },
+                    {
+                        "jp": "<ruby>教室<rt>きょうしつ</rt></ruby>に<ruby>先生<rt>せんせい</rt></ruby>がいます。",
+                        "romaji": "Kyoushitsu ni sensei ga imasu.",
+                        "meaning": "Di dalam kelas ada guru.",
+                        "audio": "きょうしつにせんせいがいます。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Fasilitas & Posisi Letak Benda",
+                "desc": "Menanyakan letak fasilitas dan posisi ruang:\n1. Menanyakan Fasilitas: Wi-Fi が ありますか？ (Apakah ada Wi-Fi?) atau 英語のメニューがありますか？ (Apakah ada menu bahasa Inggris?).\n2. 6 Posisi Ruang: 上 (Ue = Atas), 下 (Shita = Bawah), 前 (Mae = Depan), 後ろ (Ushiro = Belakang), 中 (Naka = Dalam), 隣 (Tonari = Sebelah/Samping).\n3. Rumus Posisi: 机の上に本があります (Di atas meja ada buku).",
+                "dialogues": [
+                    {
+                        "jp": "トイレはあそこにあります。",
+                        "romaji": "Toire wa asoko ni arimasu.",
+                        "meaning": "Toilet ada di sebelah sana.",
+                        "audio": "トイレはあそこにあります。"
+                    }
+                ]
+            }
         ],
-        correctIndex: 2,
-        explanation: 'Kanji 山 (yama) merupakan piktogram dari bentuk tiga puncak gunung yang menjulang tinggi.'
-      },
-      {
-        q: 'Kota di Jepang yang terkenal dengan julukan "Dapur Negeri Jepang", keramahan warganya, dan kuliner Takoyaki adalah...',
-        options: [
-          'Tokyo (とうきょう)',
-          'Osaka (おおさか)',
-          'Sapporo (さっぽろ)',
-          'Hiroshima (ひろしま)'
+        "vocabList": [
+            {
+                "jp": "あります",
+                "romaji": "Arimasu",
+                "meaning": "Ada (benda mati/tanaman)",
+                "audio": "あります"
+            },
+            {
+                "jp": "います",
+                "romaji": "Imasu",
+                "meaning": "Ada (makhluk hidup/orang/hewan)",
+                "audio": "います"
+            },
+            {
+                "jp": "<ruby>上<rt>うえ</rt></ruby> / <ruby>下<rt>した</rt></ruby>",
+                "romaji": "Ue / Shita",
+                "meaning": "Atas / Bawah",
+                "audio": "うえ、した"
+            },
+            {
+                "jp": "<ruby>前<rt>まえ</rt></ruby> / <ruby>後<rt>うし</rt></ruby>ろ",
+                "romaji": "Mae / Ushiro",
+                "meaning": "Depan / Belakang",
+                "audio": "まえ、うしろ"
+            },
+            {
+                "jp": "<ruby>隣<rt>となり</rt></ruby>",
+                "romaji": "Tonari",
+                "meaning": "Sebelah / Samping",
+                "audio": "となり"
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Osaka terkenal sebagai kota kuliner terbesar (Tenka no Daidokoro) dan asal muasal Takoyaki.'
-      },
-      {
-        q: 'Sapaan apa yang tepat diucapkan saat kamu bertemu guru atau rekan pada pukul 08.00 pagi?',
-        options: [
-          'Ohayou gozaimasu (おはよう ございます)',
-          'Konnichiwa (こんにちは)',
-          'Konbanwa (こんばんは)',
-          'Oyasuminasai (おやすみなさい)'
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、このカフェに<ruby>無料<rt>むりょう</rt></ruby>Wi-Fiがありますか？",
+                "romaji": "Sumimasen, kono kafe ni muryou Wi-Fi ga arimasu ka?",
+                "meaning": "Permisi, apakah di kafe ini ada Wi-Fi gratis?",
+                "audio": "すみません、このカフェにむりょうワイファイがありますか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "はい、ありますよ。パスワードはあそこの<ruby>壁<rt>かべ</rt></ruby>にあります。",
+                "romaji": "Hai, arimasu yo. Pasuwaado wa asoko no kabe ni arimasu.",
+                "meaning": "Ya, ada. Kata sandinya ada di dinding sebelah sana.",
+                "audio": "はい、ありますよ。パスワードはあそこのかべにあります。"
+            }
         ],
-        correctIndex: 0,
-        explanation: 'Ohayou gozaimasu digunakan untuk menyapa di pagi hari sebelum pukul 10.00.'
-      },
-      {
-        q: 'Ketika kamu ingin memanggil pelayan di restoran atau minta izin lewat di jalan ramai, kata apa yang paling tepat digunakan?',
-        options: [
-          'Sayounara (さようなら)',
-          'Sumimasen (すみません)',
-          'Itadakimasu (いただきます)',
-          'Iie (いいえ)'
-        ],
-        correctIndex: 1,
-        explanation: 'Sumimasen adalah kata sopan santun serbaguna untuk memanggil perhatian sekaligus meminta maaf.'
-      },
-      {
-        q: 'Ibu kota metropolitan modern Jepang yang menjadi pusat pemerintahan, teknologi, dan Menara Tokyo adalah...',
-        options: [
-          'Kyoto (きょうと)',
-          'Tokyo (とうきょう)',
-          'Fukuoka (ふくおか)',
-          'Sapporo (さっぽろ)'
-        ],
-        correctIndex: 1,
-        explanation: 'Tokyo (東京) adalah ibu kota resmi negara Jepang.'
-      }
-    ]
-  },
-
-  2: {
-    id: 2,
-    num: 2,
-    level: 'N5',
-    title: 'Pelajaran 2: Mengenal Huruf Hiragana (ひらがな)',
-    subtitle: 'Huruf Dasar, Huruf Tenten, Huruf Maru, dan Huruf Gabungan',
-    estMinutes: 12,
-    rewardPoints: 50,
-    nextLessonId: 3,
-    overview: [
-      'Memahami fungsi aksara Hiragana untuk kata asli dan tata bahasa Jepang.',
-      'Mengenal 46 huruf dasar baris A-Ka-Sa-Ta-Na-Ha-Ma-Ya-Ra-Wa.',
-      'Mengetahui perubahan bunyi menggunakan tanda titik dua (tenten) dan lingkaran kecil (maru).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Apa Itu Hiragana?',
-        desc: 'Hiragana adalah huruf asli Jepang yang berbentuk melengkung halus dan lentur. Hiragana digunakan untuk menulis kosakata asli bahasa Jepang serta partikel penyambung kalimat. Total ada 46 huruf dasar.',
-        dialogues: [
-          { jp: 'あ・い・う・え・お', romaji: 'a - i - u - e - o', meaning: 'Baris vokal dasar.', audio: 'あいうえお' },
-          { jp: 'か・き・く・け・こ', romaji: 'ka - ki - ku - ke - ko', meaning: 'Baris konsonan K.', audio: 'かきくけこ' },
-          { jp: 'さ・し・す・せ・そ', romaji: 'sa - shi - su - se - so', meaning: 'Baris konsonan S (ingat: shi bukan si).', audio: 'さしすせそ' },
-          { jp: 'た・ち・つ・て・と', romaji: 'ta - chi - tsu - te - to', meaning: 'Baris konsonan T (ingat: chi dan tsu).', audio: 'たちつてと' }
+        "quiz": [
+            {
+                "q": "Kata keberadaan manakah yang tepat untuk melengkapi kalimat \"Di halaman ada kucing (Neko)\"?",
+                "options": [
+                    "A. Niwa ni neko ga arimasu",
+                    "B. Niwa ni neko ga imasu (庭に猫がいます)",
+                    "C. Niwa ni neko desu",
+                    "D. Niwa ni neko ga ikimasu"
+                ],
+                "answer": 1,
+                "explanation": "Kucing adalah makhluk hidup bernyawa, sehingga wajib menggunakan kata \"Imasu\".",
+                "audio": "庭にかわいい猫がいます。"
+            },
+            {
+                "q": "Bagaimana cara menanyakan secara sopan kepada staf hotel: \"Apakah ada Wi-Fi di kamar ini?\"",
+                "options": [
+                    "A. Wi-Fi ga imasu ka?",
+                    "B. Wi-Fi ga arimasu ka? (Wi-Fiがありますか？)",
+                    "C. Wi-Fi desu ka?",
+                    "D. Wi-Fi wa doko imasu ka?"
+                ],
+                "answer": 1,
+                "explanation": "Wi-Fi adalah fasilitas/benda mati, sehingga menggunakan kata tanya \"Arimasu ka\".",
+                "audio": "部屋にWi-Fiがありますか？"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: 'Perubahan Bunyi: Huruf Tenten & Maru',
-        desc: 'Beberapa huruf Hiragana bisa diubah bunyinya dengan menambahkan tanda kecil di kanan atas huruf:',
-        formula: 'Tenten (゛) = Bunyi Tebal | Maru (゜) = Bunyi P',
-        formulaDesc: 'Tenten mengubah K menjadi G, S menjadi Z, T menjadi D, dan H menjadi B. Maru hanya dipasang pada baris H untuk mengubahnya menjadi P.',
-        dialogues: [
-          { jp: 'か (ka) -> が (ga)', romaji: 'ka -> ga', meaning: 'Contoh tenten: かぎ (kagi - kunci).', audio: 'かぎ' },
-          { jp: 'さ (sa) -> ざ (za)', romaji: 'sa -> za', meaning: 'Contoh tenten: ざっし (zasshi - majalah).', audio: 'ざっし' },
-          { jp: 'は (ha) -> ば (ba)', romaji: 'ha -> ba', meaning: 'Contoh tenten: かばん (kaban - tas).', audio: 'かばん' },
-          { jp: 'は (ha) -> ぱ (pa)', romaji: 'ha -> pa', meaning: 'Contoh maru: きっぷ (kippu - tiket).', audio: 'きっぷ' }
+    },
+    "7": {
+        "id": 7,
+        "num": 7,
+        "level": "N5",
+        "title": "Modul 7: Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+        "subtitle": "Membedakan I-Keiyoushi vs Na-Keiyoushi, aturan konjugasi negatif/lampau, dan kata penegas Totemo & Amari.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 8,
+        "overview": [
+            "Memahami dua kelompok kata sifat: I-Keiyoushi (akhiran -i asli) dan Na-Keiyoushi.",
+            "Menguasai konjugasi perubahan bentuk negatif: Oishii -> Oishikunai desu.",
+            "Memahami pengecualian kata sifat Ii (baik) -> Negatif menjadi Yokunai desu.",
+            "Menggunakan kata keterangan penguat Totemo (sangat) dan peredam Amari (tidak begitu... wajib negatif)."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Dua Rumpun Kata Sifat (I vs Na)",
+                "desc": "Kata sifat bahasa Jepang terbagi menjadi dua golongan dengan pola perubahan berbeda:\n1. I-Keiyoushi (Kata Sifat -I): Berakhiran huruf 'i' asli, contoh: 美味しい (Oishii = Enak), 高い (Takai = Mahal/Tinggi), 安い (Yasui = Murah), 寒い (Samui = Dingin cuaca).\n2. Na-Keiyoushi (Kata Sifat -NA): Tidak berakhiran 'i' (atau 'i' kanji), contoh: 静か (Shizuka = Tenang), 有名 (Yuumei = Terkenal), 便利 (Benri = Praktis), きれい (Kirei = Cantik/Bersih).\n3. Saat Menyifati Benda: Oishii ramen (Ramen enak), Shizuka-na heya (Kamar yang tenang).",
+                "dialogues": [
+                    {
+                        "jp": "このラーメンはとても<ruby>美味<rt>おい</rt></ruby>しいです。",
+                        "romaji": "Kono raamen wa totemo oishii desu.",
+                        "meaning": "Ramen ini sangat lezat.",
+                        "audio": "このラーメンはとてもおいしいです。"
+                    },
+                    {
+                        "jp": "このホテルは<ruby>静<rt>しず</rt></ruby>かです。",
+                        "romaji": "Kono hoteru wa shizuka desu.",
+                        "meaning": "Hotel ini tenang dan nyaman.",
+                        "audio": "このホテルはしずかです。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Konjugasi Bentuk Negatif & Penegas",
+                "desc": "Aturan perubahan bentuk negatif untuk kata sifat:\n1. Negatif I-Keiyoushi: Coret huruf 'i' paling belakang, ganti dengan 'kunai desu'. Contoh: 高い (Takai) -> 高くないです (Takakunai desu = Tidak mahal).\n2. Pengecualian Khusus: Kata いい (Ii = Bagus/Baik) bentuk negatifnya menjadi よくないです (Yokunai desu = Tidak bagus).\n3. Negatif Na-Keiyoushi: Tambahkan 'ja arimasen'. Contoh: 静か (Shizuka) -> 静かじゃありません (Shizuka ja arimasen = Tidak tenang).\n4. Kata Penegas: とても (Totemo = Sangat) untuk kalimat positif, dan あまり (Amari = Tidak begitu) wajib diikuti predikat negatif.",
+                "dialogues": [
+                    {
+                        "jp": "このかばんは<ruby>高<rt>たか</rt></ruby>くないです。",
+                        "romaji": "Kono kaban wa takakunai desu.",
+                        "meaning": "Tas ini tidak mahal (murah).",
+                        "audio": "このかばんはたかくないです。"
+                    },
+                    {
+                        "jp": "この<ruby>部屋<rt>へや</rt></ruby>はあまり<ruby>静<rt>しず</rt></ruby>かじゃありません。",
+                        "romaji": "Kono heya wa amari shizuka ja arimasen.",
+                        "meaning": "Kamar ini tidak begitu tenang (agak bising).",
+                        "audio": "このへやはあまりしずかじゃありません。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>美味<rt>おい</rt></ruby>しい",
+                "romaji": "Oishii",
+                "meaning": "Enak / Lezat",
+                "audio": "おいしい"
+            },
+            {
+                "jp": "<ruby>高<rt>たか</rt></ruby>い / <ruby>安<rt>やす</rt></ruby>い",
+                "romaji": "Takai / Yasui",
+                "meaning": "Mahal / Murah",
+                "audio": "たかい、やすい"
+            },
+            {
+                "jp": "<ruby>静<rt>しず</rt></ruby>か",
+                "romaji": "Shizuka",
+                "meaning": "Tenang / Sunyi",
+                "audio": "しずか"
+            },
+            {
+                "jp": "<ruby>有名<rt>ゆうめい</rt></ruby>",
+                "romaji": "Yuumei",
+                "meaning": "Terkenal / Populer",
+                "audio": "ゆうめい"
+            },
+            {
+                "jp": "とても / あまり",
+                "romaji": "Totemo / Amari",
+                "meaning": "Sangat (+) / Tidak begitu (-)",
+                "audio": "とても、あまり"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "このお<ruby>寿司<rt>すし</rt></ruby>はとても<ruby>美味<rt>おい</rt></ruby>しいですね！",
+                "romaji": "Kono osushi wa totemo oishii desu ne!",
+                "meaning": "Sushi ini sangat enak ya!",
+                "audio": "このおすしはとてもおいしいですね！"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "そうですね。そして<ruby>値段<rt>ねだん</rt></ruby>もあまり<ruby>高<rt>たか</rt></ruby>くないですよ。",
+                "romaji": "Sou desu ne. Soshite nedan mo amari takakunai desu yo.",
+                "meaning": "Benar sekali. Dan harganya juga tidak begitu mahal lho.",
+                "audio": "そうですね。そしてねだんもあまりたかくないですよ。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Bagaimana bentuk negatif yang tepat dari kata sifat \"Samui\" (寒い = Dingin cuaca)?",
+                "options": [
+                    "A. Samui ja arimasen",
+                    "B. Samukunai desu (寒くないです)",
+                    "C. Samude arimasen",
+                    "D. Samunai desu"
+                ],
+                "answer": 1,
+                "explanation": "Samui adalah I-Keiyoushi; huruf -i terakhir diganti menjadi -kunai desu (Samukunai desu).",
+                "audio": "今日はあまり寒くないです。"
+            },
+            {
+                "q": "Bentuk negatif pengecualian dari kata sifat \"Ii\" (いい = Bagus/Baik) adalah...",
+                "options": [
+                    "A. Iikunai desu",
+                    "B. Yokunai desu (よくないです)",
+                    "C. Ii ja arimasen",
+                    "D. Iikatta desu"
+                ],
+                "answer": 1,
+                "explanation": "Kata sifat Ii memiliki akar kata Yoi, sehingga bentuk negatifnya berubah menjadi Yokunai desu.",
+                "audio": "天気がよくないですね。"
+            }
         ]
-      },
-      {
-        num: 3,
-        title: 'Huruf Gabungan (Ya, Yu, Yo Kecil)',
-        desc: 'Huruf vokal "i" (seperti ki, shi, chi, ni, hi, mi, ri) bisa digabungkan dengan huruf ya, yu, yo berukuran kecil untuk menghasilkan satu ketukan bunyi baru:',
-        dialogues: [
-          { jp: 'き (ki) + ゃ (ya kecil) = きゃ (kya)', romaji: 'kya', meaning: 'Contoh: きゃく (kyaku - tamu/pelanggan).', audio: 'きゃく' },
-          { jp: 'し (shi) + ゅ (yu kecil) = しゅ (shu)', romaji: 'shu', meaning: 'Contoh: しゅくだい (shukudai - pekerjaan rumah).', audio: 'しゅくだい' },
-          { jp: 'ち (chi) + ょ (yo kecil) = ちょ (cho)', romaji: 'cho', meaning: 'Contoh: ちょっと (chotto - sebentar).', audio: 'ちょっと' }
+    },
+    "8": {
+        "id": 8,
+        "num": 8,
+        "level": "N5",
+        "title": "Modul 8: Kesukaan (Suki/Kirai), Hobi & Kemampuan (Dekimasu)",
+        "subtitle": "Menyatakan rasa suka/tidak suka, ragam hobi dalam bahasa Jepang, dan kemampuan awal dengan kata kerja Dekimasu.",
+        "estMinutes": 15,
+        "rewardPoints": 50,
+        "nextLessonId": 9,
+        "overview": [
+            "Menyatakan kesukaan dan ketidaksukaan dengan partikel ga: [Benda] ga suki / kirai desu.",
+            "Memahami tingkatan intensitas: Daisuki (sangat suka) hingga Daikirai (sangat benci).",
+            "Mengenal kosakata hobi: Dokusho (membaca), Ryokou (traveling), Eiga (menonton film).",
+            "Menyatakan kemampuan bahasa dan keterampilan dasar dengan kata Dekimasu."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Kesukaan Suki & Kirai",
+                "desc": "Menyatakan hal yang disukai dan tidak disukai menggunakan partikel penanda objek rasa が (ga):\n1. Suka: [Benda] が 好きです (Suki desu = Suka). Contoh: 日本のアニメが好きです (Suka anime Jepang).\n2. Sangat Suka: 大好きです (Daisuki desu = Sangat suka).\n3. Kurang Suka: あまり好きじゃありません (Amari suki ja arimasen = Tidak begitu suka - lebih sopan daripada kata Kirai).\n4. Hobi: 私の趣味は [Hobi] です (Watashi no shumi wa ... desu). Contoh: 旅行 (Ryokou = Traveling), 読書 (Dokusho = Membaca buku).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>私<rt>わたし</rt></ruby>はアニメが<ruby>大好<rt>だいす</rt></ruby>きです。",
+                        "romaji": "Watashi wa anime ga daisuki desu.",
+                        "meaning": "Saya sangat suka anime Jepang.",
+                        "audio": "わたしはアニメがだいすきです。"
+                    },
+                    {
+                        "jp": "<ruby>私<rt>わたし</rt></ruby>の<ruby>趣味<rt>しゅみ</rt></ruby>は<ruby>旅行<rt>りょこう</rt></ruby>です。",
+                        "romaji": "Watashi no shumi wa ryokou desu.",
+                        "meaning": "Hobi saya adalah bepergian/traveling.",
+                        "audio": "わたしのしゅみはりょこうです。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Kemampuan Dasar Dekimasu",
+                "desc": "Menyatakan kemampuan atau keterampilan menggunakan kata kerja potensial できます (Dekimasu):\n1. Rumus: [Keahlian] が できます (ga dekimasu).\n2. Contoh Bahasa: 日本語が少しできます (Nihongo ga sukoshi dekimasu = Saya bisa sedikit bahasa Jepang).\n3. Olahraga & Musik: サッカーができます (Bisa bermain sepak bola), ピアノができます (Bisa bermain piano).\n4. Belum Bisa: まだできません (Mada dekimasen = Belum bisa).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>日本語<rt>にほんご</rt></ruby>が<ruby>少<rt>すこ</rt></ruby>しできます。",
+                        "romaji": "Nihongo ga sukoshi dekimasu.",
+                        "meaning": "Saya bisa sedikit berbahasa Jepang.",
+                        "audio": "にほんごがすこしできます。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>好<rt>す</rt></ruby>き / <ruby>嫌<rt>きら</rt></ruby>い",
+                "romaji": "Suki / Kirai",
+                "meaning": "Suka / Tidak suka",
+                "audio": "すき、きらい"
+            },
+            {
+                "jp": "<ruby>大好<rt>だいす</rt></ruby>き",
+                "romaji": "Daisuki",
+                "meaning": "Sangat suka",
+                "audio": "だいすき"
+            },
+            {
+                "jp": "<ruby>趣味<rt>しゅみ</rt></ruby>",
+                "romaji": "Shumi",
+                "meaning": "Hobi / Kegemaran",
+                "audio": "しゅみ"
+            },
+            {
+                "jp": "<ruby>読書<rt>どくしょ</rt></ruby>",
+                "romaji": "Dokusho",
+                "meaning": "Membaca buku",
+                "audio": "どくしょ"
+            },
+            {
+                "jp": "できます",
+                "romaji": "Dekimasu",
+                "meaning": "Bisa / Mampu melakukan",
+                "audio": "できます"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Sensei",
+                "jp": "リンさんは<ruby>日本<rt>にほん</rt></ruby><ruby>料理<rt>りょうり</rt></ruby>が<ruby>好<rt>す</rt></ruby>きですか？",
+                "romaji": "Rin-san wa Nihon ryouri ga suki desu ka?",
+                "meaning": "Apakah Rin suka masakan Jepang?",
+                "audio": "リンさんはにほんりょうりがすきですか？"
+            },
+            {
+                "speaker": "Rin",
+                "jp": "はい、ラーメンが<ruby>大好<rt>だいす</rt></ruby>きです！",
+                "romaji": "Hai, raamen ga daisuki desu!",
+                "meaning": "Ya, saya sangat suka ramen!",
+                "audio": "はい、ラーメンがだいすきです！"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Partikel apakah yang wajib diletakkan sebelum kata \"Suki desu\" untuk menandai hal yang disukai?",
+                "options": [
+                    "A. Partikel o (を)",
+                    "B. Partikel ga (が)",
+                    "C. Partikel ni (に)",
+                    "D. Partikel de (で)"
+                ],
+                "answer": 1,
+                "explanation": "Kata sifat Suki/Kirai dan kata kerja Dekimasu selalu dipasangkan dengan partikel ga (が).",
+                "audio": "私は日本のアニメが好きです。"
+            },
+            {
+                "q": "Bagaimana kalimat yang sopan dan rendah hati untuk menyampaikan \"Saya bisa berbicara sedikit bahasa Jepang\"?",
+                "options": [
+                    "A. Nihongo ga dekimasen",
+                    "B. Nihongo ga sukoshi dekimasu (日本語が少しできます)",
+                    "C. Nihongo o hanashimasu",
+                    "D. Nihongo ga jouzu desu"
+                ],
+                "answer": 1,
+                "explanation": "Ungkapan \"Nihongo ga sukoshi dekimasu\" (Bisa sedikit bahasa Jepang) sangat ramah dan lazim digunakan pemula.",
+                "audio": "日本語が少しできます。"
+            }
         ]
-      }
-    ],
-    vocabList: [
-      { jp: 'あさ', romaji: 'asa', meaning: 'Pagi hari', audio: 'あさ' },
-      { jp: 'ねこ', romaji: 'neko', meaning: 'Kucing', audio: 'ねこ' },
-      { jp: 'いぬ', romaji: 'inu', meaning: 'Anjing', audio: 'いぬ' },
-      { jp: 'さくら', romaji: 'sakura', meaning: 'Bunga sakura', audio: 'さくら' },
-      { jp: 'みず', romaji: 'mizu', meaning: 'Air minum', audio: 'みず' },
-      { jp: 'かぎ', romaji: 'kagi', meaning: 'Kunci', audio: 'かぎ' },
-      { jp: 'やま', romaji: 'yama', meaning: 'Gunung', audio: 'やま' },
-      { jp: 'すし', romaji: 'sushi', meaning: 'Makanan sushi', audio: 'すし' }
-    ],
-    cultureTip: 'Orang Jepang menulis Hiragana dengan urutan coretan (stroke order) tertentu dari atas ke bawah dan dari kiri ke kanan agar bentuk hurufnya rapi dan seimbang.',
-    quiz: [
-      {
-        q: 'Manakah di bawah ini kata yang berarti "Kucing" dalam Hiragana?',
-        options: [
-          'ねこ (neko)',
-          'いぬ (inu)',
-          'さくら (sakura)',
-          'あさ (asa)'
+    },
+    "9": {
+        "id": 9,
+        "num": 9,
+        "level": "N5",
+        "title": "Modul 9: Angka, Harga Yen, Jam & Kalender (Hari & Tanggal)",
+        "subtitle": "Sistem bilangan besar (Sen/Man), bertransaksi harga Yen, membaca waktu jam/menit, dan nama hari/tanggal.",
+        "estMinutes": 20,
+        "rewardPoints": 50,
+        "nextLessonId": 10,
+        "overview": [
+            "Menguasai sistem bilangan Jepang 1 s.d. 10.000 dengan satuan Man (sepuluh ribu).",
+            "Bertransaksi belanja dan menanyakan harga: Kore wa ikura desu ka?.",
+            "Membaca satuan waktu: Jam (Ji) dan Menit (Pun/Fun) beserta pengecualian Yo-ji, Shichi-ji, Ku-ji.",
+            "Menghafal 7 nama hari unsur alam dan penanggalan kalender hari ke-1 s.d. ke-10 (Tsuitachi s.d. Tooka)."
         ],
-        correctIndex: 0,
-        explanation: 'ねこ (neko) berarti kucing. Sedangkan いぬ (inu) adalah anjing.'
-      },
-      {
-        q: 'Tanda dua garis kecil (゛) pada huruf Hiragana dinamakan tanda apa dan apa fungsinya?',
-        options: [
-          'Tanda Maru, mengubah huruf jadi bunyi P',
-          'Tanda Tenten, mengubah bunyi konsonan jadi lebih tebal (seperti K jadi G)',
-          'Tanda Panjang, memperpanjang vokal',
-          'Tanda Tanya, membuat kalimat tanya'
+        "sections": [
+            {
+                "num": 1,
+                "title": "Angka Dasar, Satuan Man & Harga Yen",
+                "desc": "Sistem hitungan angka dalam bahasa Jepang berbasis kelipatan 4 digit nol (万 = Man = 10.000):\n1. Satuan Utama: 百 (Hyaku = 100), 千 (Sen = 1.000), 万 (Man = 10.000). Contoh: 20.000 Yen dibaca 二万円 (Ni-man En).\n2. Mata Uang Yen (円): Dilafalkan 'En' (bukan yen). Menanyakan harga: これはいくらですか？ (Kore wa ikura desu ka? = Berapa harganya ini?).\n3. Pembayaran: [Nominal] 円になります (En ni narimasu = Totalnya menjadi ... Yen).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>三千六百円<rt>さんぜんろっぴゃくえん</rt></ruby>になります。",
+                        "romaji": "Sanzen roppyaku-en ni narimasu.",
+                        "meaning": "Total belanjanya menjadi 3.600 Yen.",
+                        "audio": "さんぜんろっぴゃくえんになります。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Jam, Menit & 7 Hari Alam",
+                "desc": "Membaca penunjuk waktu jam dan hari dalam sepekan:\n1. Pengecualian Jam (時): Jam 4 = 四時 (Yo-ji, bukan Yon-ji), Jam 7 = 七時 (Shichi-ji), Jam 9 = 九時 (Ku-ji, bukan Kyuu-ji). Jam setengah = 半 (Han), contoh: 4:30 = 四時半 (Yo-ji han).\n2. 7 Hari Elemen Alam: 月曜日 (Getsuyoubi = Bulan/Senin), 火曜日 (Kayoubi = Api/Selasa), 水曜日 (Suiyoubi = Air/Rabu), 木曜日 (Mokuyoubi = Kayu/Kamis), 金曜日 (Kinyoubi = Emas/Jumat), 土曜日 (Doyoubi = Tanah/Sabtu), 日曜日 (Nichiyoubi = Matahari/Minggu).\n3. Kalender Hari 1-10: Tsuitachi (1), Futsuka (2), Mikka (3), Yokka (4), Itsuka (5), Muika (6), Nanoka (7), Youka (8), Kokonoka (9), Tooka (10).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>今<rt>いま</rt></ruby>、<ruby>何時<rt>なんじ</rt></ruby>ですか？……<ruby>四時半<rt>よじはん</rt></ruby>です。",
+                        "romaji": "Ima, nanji desu ka? ... Yoji han desu.",
+                        "meaning": "Sekarang jam berapa? ... Jam 4 lewat 30 menit (setengah lima).",
+                        "audio": "いま、なんじですか？……よじはんですよ。"
+                    }
+                ]
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Tanda tenten (゛) mengubah bunyi konsonan menjadi tebal, contohnya か (ka) menjadi が (ga).'
-      },
-      {
-        q: 'Bagaimana cara membaca kata "みず" yang berarti air?',
-        options: [
-          'Misu',
-          'Mizu',
-          'Niku',
-          'Kawa'
+        "vocabList": [
+            {
+                "jp": "<ruby>百<rt>ひゃく</rt></ruby> / <ruby>千<rt>せん</rt></ruby> / <ruby>万<rt>まん</rt></ruby>",
+                "romaji": "Hyaku / Sen / Man",
+                "meaning": "Ratusan (100) / Ribuan (1.000) / Puluh Ribuan (10.000)",
+                "audio": "ひゃく、せん、まん"
+            },
+            {
+                "jp": "<ruby>円<rt>えん</rt></ruby>",
+                "romaji": "En",
+                "meaning": "Mata uang Yen Jepang",
+                "audio": "えん"
+            },
+            {
+                "jp": "<ruby>何時<rt>なんじ</rt></ruby>",
+                "romaji": "Nanji",
+                "meaning": "Jam berapa?",
+                "audio": "なんじ"
+            },
+            {
+                "jp": "<ruby>月曜日<rt>げつようび</rt></ruby>",
+                "romaji": "Getsuyoubi",
+                "meaning": "Hari Senin",
+                "audio": "げつようび"
+            },
+            {
+                "jp": "<ruby>日曜日<rt>にちようび</rt></ruby>",
+                "romaji": "Nichiyoubi",
+                "meaning": "Hari Minggu",
+                "audio": "にちようび"
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Huruf す diberi tenten menjadi ず (zu), sehingga dibaca "Mizu".'
-      },
-      {
-        q: 'Berapa jumlah total huruf dasar dalam aksara Hiragana?',
-        options: [
-          '26 huruf',
-          '46 huruf',
-          '100 huruf',
-          '104 huruf'
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、このお<ruby>土産<rt>みやげ</rt></ruby>はいくらですか？",
+                "romaji": "Sumimasen, kono omiyage wa ikura desu ka?",
+                "meaning": "Permisi, oleh-oleh ini berapa harganya?",
+                "audio": "すみません、このおみやげはいくらですか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "それは<ruby>千二百円<rt>せんにひゃくえん</rt></ruby>ですよ。",
+                "romaji": "Sore wa sen ni-hyaku en desu yo.",
+                "meaning": "Itu harganya 1.200 Yen.",
+                "audio": "それはせんにひゃくえんですよ。"
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Huruf dasar Hiragana berjumlah 46 huruf dari vokal A sampai N.'
-      }
-    ]
-  },
-
-  3: {
-    id: 3,
-    num: 3,
-    level: 'N5',
-    title: 'Pelajaran 3: Mengenal Huruf Katakana (カタカナ)',
-    subtitle: 'Aksara Kata Serapan Asing, Nama Orang/Negara, dan Tanda Panjang (ー)',
-    estMinutes: 12,
-    rewardPoints: 50,
-    nextLessonId: 4,
-    overview: [
-      'Memahami fungsi Katakana khusus untuk kata serapan asing dari luar Jepang.',
-      'Mengenal bentuk huruf bersudut tegas dan lurus.',
-      'Memahami tanda garis panjang (ー) untuk memperpanjang vokal dua ketukan.'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Fungsi Utama Katakana',
-        desc: 'Katakana memiliki jumlah bunyi yang sama persis dengan Hiragana (46 huruf dasar), namun bentuknya bersudut kaku dan lurus. Katakana dipakai khusus untuk: kata serapan bahasa asing, nama orang non-Jepang, nama negara asing, dan menu kuliner modern.',
-        dialogues: [
-          { jp: 'パン', romaji: 'pan', meaning: 'Roti (serapan bahasa Portugis pão).', audio: 'パン' },
-          { jp: 'バス', romaji: 'basu', meaning: 'Bus (serapan bahasa Inggris bus).', audio: 'バス' },
-          { jp: 'ホテル', romaji: 'hoteru', meaning: 'Hotel (serapan bahasa Inggris hotel).', audio: 'ホテル' },
-          { jp: 'インドネシア', romaji: 'Indoneshia', meaning: 'Indonesia (nama negara).', audio: 'インドネシア' }
+        "quiz": [
+            {
+                "q": "Bagaimana cara membaca angka jam 04:00 (Jam 4 tepat) yang benar dalam bahasa Jepang?",
+                "options": [
+                    "A. Yon-ji",
+                    "B. Yo-ji (よじ / 四時)",
+                    "C. Shi-ji",
+                    "D. Nana-ji"
+                ],
+                "answer": 1,
+                "explanation": "Jam 4 dibaca Yo-ji (pengecualian, bukan Yon-ji ataupun Shi-ji).",
+                "audio": "今は四時ちょうどです。"
+            },
+            {
+                "q": "Uang nominal 50.000 Yen dalam bahasa Jepang dilafalkan sebagai...",
+                "options": [
+                    "A. Go-sen En",
+                    "B. Go-man En (五万円)",
+                    "C. Go-juu Sen En",
+                    "D. Hyaku-man En"
+                ],
+                "answer": 1,
+                "explanation": "Karena Jepang menggunakan satuan Man (10.000), 50.000 adalah 5 lembar Man = Go-man En.",
+                "audio": "全部で五万円になります。"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: 'Tanda Vokal Panjang (ー)',
-        desc: 'Dalam Katakana, jika ada vokal yang dibaca panjang dua ketukan, digunakan tanda garis strip datar (ー):',
-        formula: 'Tanda (ー) = Bunyi vokal dibaca 2 ketukan',
-        formulaDesc: 'Jangan dibaca pendek! Contoh: コーヒー dibaca Kōhī (panjang), bukan Kohi.',
-        dialogues: [
-          { jp: 'コーヒー', romaji: 'kōhī', meaning: 'Kopi (coffee). Dilafalkan panjang.', audio: 'コーヒー' },
-          { jp: 'ラーメン', romaji: 'rāmen', meaning: 'Mie ramen. Huruf "ra" dibaca panjang.', audio: 'ラーメン' },
-          { jp: 'タクシー', romaji: 'takushī', meaning: 'Taksi (taxi). Huruf "shi" dibaca panjang.', audio: 'タクシー' }
+    },
+    "10": {
+        "id": 10,
+        "num": 10,
+        "level": "N5",
+        "title": "Modul 10: Aktivitas Harian, Kata Kerja Dasar & Fungsi Partikel",
+        "subtitle": "Logika 6 partikel esensial (wa, o, e, de, ni, to), perubahan waktu kata kerja (-masu/-mashita), dan rutinitas harian.",
+        "estMinutes": 20,
+        "rewardPoints": 50,
+        "nextLessonId": 11,
+        "overview": [
+            "Memahami fungsi 6 partikel esensial: wa (topik), o (objek), e (arah tujuan), de (alat/tempat aksi), ni (waktu/tujuan tiba), to (teman/dan).",
+            "Menguasai konjugasi 4 bentuk waktu kata kerja: -masu, -masen, -mashita, -masen deshita.",
+            "Menyusun kalimat rutinitas sehari-hari dari bangun pagi hingga tidur malam.",
+            "Menanyakan aktivitas orang lain: Nani o shimasu ka? (Sedang/akan melakukan apa?)."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Logika 6 Partikel Dasar",
+                "desc": "Partikel menentukan peran tata bahasa setiap kata dalam kalimat bahasa Jepang:\n1. は (wa): Penanda topik utama kalimat.\n2. を (o): Penanda objek langsung aksi, contoh: ラーメンを食べます (Ramen o tabemasu = Makan ramen).\n3. へ (e) / に (ni): Penanda arah tujuan pergi, contoh: 学校へ行きます (Gakkou e ikimasu = Pergi ke sekolah).\n4. で (de): Penanda sarana transportasi atau tempat berlangsungnya aksi, contoh: バスで行きます (Pergi dengan bus).\n5. に (ni): Penanda waktu pasti (berangka), contoh: 七時に起きます (Bangun pada jam 7).\n6. と (to): Berarti 'bersama orang' atau 'dan', contoh: 友達と (Bersama teman).",
+                "dialogues": [
+                    {
+                        "jp": "バスで<ruby>学校<rt>がっこう</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きます。",
+                        "romaji": "Basu de gakkou e ikimasu.",
+                        "meaning": "Pergi ke sekolah dengan naik bus.",
+                        "audio": "バスでがっこうへいきます。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Perubahan Waktu Kata Kerja (~masu vs ~mashita)",
+                "desc": "Konjugasi 4 bentuk waktu pada kata kerja sopan:\n1. Positif Sekarang / Akan Datang: ~ます (~masu), contoh: 食べます (Tabemasu = Makan/akan makan).\n2. Negatif Sekarang: ~ません (~masen), contoh: 食べません (Tabemasen = Tidak makan).\n3. Positif Lampau: ~ました (~mashita), contoh: 食べました (Tabemashita = Sudah makan).\n4. Negatif Lampau: ~ませんでした (~masen deshita), contoh: 食べませんでした (Tabemasen deshita = Kemarin tidak makan).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>昨日<rt>きのう</rt></ruby>、<ruby>秋葉原<rt>あきはばら</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きました。",
+                        "romaji": "Kinou, Akihabara e ikimashita.",
+                        "meaning": "Kemarin saya sudah pergi ke Akihabara.",
+                        "audio": "きのう、あきはばらへいきました。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>行<rt>い</rt></ruby>きます",
+                "romaji": "Ikimasu",
+                "meaning": "Pergi",
+                "audio": "いきます"
+            },
+            {
+                "jp": "<ruby>食<rt>た</rt></ruby>べます",
+                "romaji": "Tabemasu",
+                "meaning": "Makan",
+                "audio": "たべます"
+            },
+            {
+                "jp": "<ruby>飲<rt>の</rt></ruby>みます",
+                "romaji": "Nomimasu",
+                "meaning": "Minum",
+                "audio": "のみます"
+            },
+            {
+                "jp": "<ruby>買<rt>か</rt></ruby>います",
+                "romaji": "Kaimasu",
+                "meaning": "Membeli",
+                "audio": "かいます"
+            },
+            {
+                "jp": "<ruby>見<rt>み</rt></ruby>ます",
+                "romaji": "Mimasu",
+                "meaning": "Melihat / Menonton",
+                "audio": "みます"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Sensei",
+                "jp": "<ruby>昨日<rt>きのう</rt></ruby>の<ruby>夜<rt>よる</rt></ruby>、<ruby>何<rt>なに</rt></ruby>をしましたか？",
+                "romaji": "Kinou no yoru, nani o shimashita ka?",
+                "meaning": "Kemarin malam melakukan apa?",
+                "audio": "きのうのよる、なにをしましたか？"
+            },
+            {
+                "speaker": "Rin",
+                "jp": "<ruby>友達<rt>ともだち</rt></ruby>とラーメンを<ruby>食<rt>た</rt></ruby>べました！",
+                "romaji": "Tomodachi to raamen o tabemashita!",
+                "meaning": "Saya makan ramen bersama teman!",
+                "audio": "ともだちとラーメンをたべました！"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Partikel apakah yang tepat untuk melengkapi kalimat objek makanan: \"Ramen [ ? ] tabemasu\"?",
+                "options": [
+                    "A. Partikel wa (は)",
+                    "B. Partikel o (を)",
+                    "C. Partikel de (で)",
+                    "D. Partikel e (へ)"
+                ],
+                "answer": 1,
+                "explanation": "Partikel を (o) digunakan khusus untuk menandai objek langsung dari suatu kata kerja aksi.",
+                "audio": "美味しいラーメンを食べます。"
+            },
+            {
+                "q": "Bagaimana bentuk lampau negatif untuk mengatakan \"Kemarin saya tidak pergi\"?",
+                "options": [
+                    "A. Kinou ikimasen",
+                    "B. Kinou ikimashita",
+                    "C. Kinou ikimasen deshita (昨日行きませんでした)",
+                    "D. Kinou iku ja arimasen"
+                ],
+                "answer": 2,
+                "explanation": "Bentuk lampau negatif kata kerja diakhiri dengan -masen deshita (Ikimasen deshita).",
+                "audio": "昨日はどこへも行きませんでした。"
+            }
         ]
-      }
-    ],
-    vocabList: [
-      { jp: 'ラーメン', romaji: 'rāmen', meaning: 'Mie ramen', audio: 'ラーメン' },
-      { jp: 'コーヒー', romaji: 'kōhī', meaning: 'Kopi', audio: 'コーヒー' },
-      { jp: 'ホテル', romaji: 'hoteru', meaning: 'Hotel', audio: 'ホテル' },
-      { jp: 'トイレ', romaji: 'toire', meaning: 'Toilet / Kamar kecil', audio: 'トイレ' },
-      { jp: 'パン', romaji: 'pan', meaning: 'Roti', audio: 'パン' },
-      { jp: 'バス', romaji: 'basu', meaning: 'Bus', audio: 'バス' },
-      { jp: 'テレビ', romaji: 'terebi', meaning: 'Televisi', audio: 'テレビ' },
-      { jp: 'インドネシア', romaji: 'Indoneshia', meaning: 'Negara Indonesia', audio: 'インドネシア' }
-    ],
-    cultureTip: 'Nama orang Indonesia seperti "Budi" atau "Siti" wajib ditulis menggunakan Katakana: ブディ (Budi) dan シティ (Shiti).',
-    quiz: [
-      {
-        q: 'Kapan huruf Katakana digunakan dalam bahasa Jepang?',
-        options: [
-          'Hanya untuk menulis partikel tata bahasa',
-          'Khusus untuk kata serapan asing, nama negara, dan nama orang luar negeri',
-          'Hanya digunakan pada zaman kuno',
-          'Hanya digunakan untuk buku cerita anak-anak'
+    },
+    "11": {
+        "id": 11,
+        "num": 11,
+        "level": "N5",
+        "title": "Modul 11: Keinginan (\"Ingin\"), Ajakan (\"Ayo\") & Izin/Larangan (\"Boleh / Tidak Boleh\")",
+        "subtitle": "Menyatakan keinginan benda (Hoshii) vs aksi (~tai), kalimat ajakan bersama (~masenka/~mashou), dan rambu larangan.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 12,
+        "overview": [
+            "Membedakan keinginan benda (ga hoshii desu) vs keinginan melakukan aksi (kata kerja bentuk ~tai desu).",
+            "Mengajak orang lain secara santun: ~masen ka (maukah bersama?) dan ~mashou (ayo lakukan!).",
+            "Meminta izin melakukan sesuatu: ~te mo ii desu ka? (Bolehkah saya...?).",
+            "Mengetahui kalimat larangan tegas (~te wa ikemasen / Dame desu) dan 5 Kanji rambu larangan wisata."
         ],
-        correctIndex: 1,
-        explanation: 'Katakana digunakan khusus untuk menyerap kosakata luar negeri dan menulis nama orang/tempat asing.'
-      },
-      {
-        q: 'Tanda strip datar (ー) pada kata "コーヒー" berfungsi untuk...',
-        options: [
-          'Membuat kalimat tanya',
-          'Memperpanjang bunyi vokal dua ketukan',
-          'Tanda jeda berhenti',
-          'Menghapus huruf sebelumnya'
+        "sections": [
+            {
+                "num": 1,
+                "title": "Ingin Benda (Hoshii) vs Ingin Aksi (~tai)",
+                "desc": "Menyatakan keinginan dalam bahasa Jepang dibedakan menurut objeknya:\n1. Ingin Memiliki Benda: [Benda] が ほしいです (ga hoshii desu). Contoh: 新しいカメラがほしいです (Ingin kamera baru).\n2. Ingin Melakukan Aksi: Coret akhiran '~masu' pada kata kerja, ganti dengan '~たいです (~tai desu)'. Contoh: 行きます -> 行きたいです (Ikitai desu = Ingin pergi), 食べます -> 食べたいです (Tabetai desu = Ingin makan).\n3. Bentuk Negatif: ~たくないです (~takunai desu = Tidak ingin melakukan).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>日本<rt>にほん</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです！",
+                        "romaji": "Nihon e ikitai desu!",
+                        "meaning": "Saya ingin pergi berlibur ke Jepang!",
+                        "audio": "にほんへいきたいです！"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Kalimat Ajakan & Meminta Izin",
+                "desc": "Mengajak rekan dan meminta izin dengan sopan santun:\n1. Ajakan Santun: ~ませんか (~masen ka? = Maukah bersama-sama...?). Contoh: 一緒に行きませんか？ (Issho ni ikimasen ka? = Maukah pergi bersama?).\n2. Ajakan Bersemangat: ~ましょう (~mashou = Ayo lakukan!). Contoh: 食べましょう！ (Ayo makan!).\n3. Meminta Izin: ~てもいいですか (~te mo ii desu ka? = Bolehkah saya...?). Contoh: 写真を撮ってもいいですか？ (Shashin o totte mo ii desu ka? = Bolehkah memotret foto?).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>写真<rt>しゃしん</rt></ruby>を<ruby>撮<rt>と</rt></ruby>ってもいいですか？",
+                        "romaji": "Shashin o totte mo ii desu ka?",
+                        "meaning": "Bolehkah saya mengambil foto di sini?",
+                        "audio": "しゃしんをとってもいいですか？"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Rambu Larangan Wisata Kinshi",
+                "desc": "Aturan larangan di tempat umum dan simbol rambu Kanji:\n1. Menyatakan Larangan: だめです (Dame desu = Tidak boleh) atau ~てはいけません (~te wa ikemasen = Dilarang keras melakukan).\n2. Rambu Kanji 禁止 (Kinshi = Dilarang / Prohibited):\n   - 撮影禁止 (Satsuei Kinshi = Dilarang memotret foto/video).\n   - 飲食禁止 (Inshoku Kinshi = Dilarang makan dan minum).\n   - 立入禁止 (Tachiiri Kinshi = Dilarang masuk / batas area privat).\n   - 禁煙 (Kinen = Dilarang merokok).",
+                "dialogues": [
+                    {
+                        "jp": "ここは<ruby>撮影禁止<rt>さつえいきんし</rt></ruby>です。",
+                        "romaji": "Koko wa satsuei kinshi desu.",
+                        "meaning": "Di area ini dilarang mengambil foto/video.",
+                        "audio": "ここはさつえいきんしです。"
+                    }
+                ]
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Tanda ー (chōon) berfungsi memperpanjang bunyi vokal dalam huruf Katakana.'
-      },
-      {
-        q: 'Bagaimana kata "Toilet" ditulis dalam Katakana?',
-        options: [
-          'トイレ (toire)',
-          'ホテル (hoteru)',
-          'テレビ (terebi)',
-          'タクシー (takushī)'
+        "vocabList": [
+            {
+                "jp": "ほしい",
+                "romaji": "Hoshii",
+                "meaning": "Ingin / Mau (benda)",
+                "audio": "ほしい"
+            },
+            {
+                "jp": "<ruby>行<rt>い</rt></ruby>きたい",
+                "romaji": "Ikitai",
+                "meaning": "Ingin pergi",
+                "audio": "いきたい"
+            },
+            {
+                "jp": "<ruby>食<rt>た</rt></ruby>べたい",
+                "romaji": "Tabetai",
+                "meaning": "Ingin makan",
+                "audio": "たべたい"
+            },
+            {
+                "jp": "〜ませんか",
+                "romaji": "~masen ka",
+                "meaning": "Maukah bersama-sama...?",
+                "audio": "ませんか"
+            },
+            {
+                "jp": "<ruby>禁止<rt>きんし</rt></ruby>",
+                "romaji": "Kinshi",
+                "meaning": "Larangan / Terlarang",
+                "audio": "きんし"
+            }
         ],
-        correctIndex: 0,
-        explanation: 'Toilet diserap menjadi トイレ (toire).'
-      },
-      {
-        q: 'Manakah penulisan kata "Ramen" yang tepat?',
-        options: [
-          'らーめん (Hiragana)',
-          'ラーメン (Katakana)',
-          'ラメン (tanpa tanda panjang)',
-          'ローメン'
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "<ruby>一緒<rt>いっしょ</rt></ruby>にお<ruby>茶<rt>ちゃ</rt></ruby>を<ruby>飲<rt>の</rt></ruby>みませんか？",
+                "romaji": "Issho ni ocha o nomimasen ka?",
+                "meaning": "Maukah minum teh hijau bersama saya?",
+                "audio": "いっしょにおちゃをのみませんか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "いいですね、ぜひ<ruby>飲<rt>の</rt></ruby>みましょう！",
+                "romaji": "Ii desu ne, zehi nomimashou!",
+                "meaning": "Ide bagus, ayo kita minum teh bersama!",
+                "audio": "いいですね、ぜひのみましょう！"
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Ramen adalah kata serapan dan ditulis dengan Katakana: ラーメン.'
-      }
-    ]
-  },
-
-  4: {
-    id: 4,
-    num: 4,
-    level: 'N5',
-    title: 'Pelajaran 4: Dakuon, Handakuon, Yōon, Chōon, Sokuon',
-    subtitle: 'Setelah gojūon, inilah 5 perubahan kecil yang paling sering bikin bingung',
-    estMinutes: 15,
-    rewardPoints: 50,
-    nextLessonId: 5,
-    overview: [
-      'Memahami Dakuon (tanda tenten ゛) untuk menebalkan konsonan K, S, T, dan H menjadi G, Z, D, dan B.',
-      'Memahami Handakuon (tanda maru ゜) khusus pada deret H untuk menghasilkan bunyi konsonan P.',
-      'Mengenal Yōon (gabungan ya, yu, yo kecil), Chōon (vokal panjang), dan Sokuon (tsu kecil っ penahan konsonan ganda).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Perubahan Bunyi: Tanda Tenten (゛) & Maru (゜)',
-        desc: 'Dengan menambahkan tanda kecil di kanan atas huruf Hiragana atau Katakana, bunyinya berubah menjadi lebih tebal atau bervariasi:',
-        formula: 'Tenten (゛) = G, Z, D, B | Maru (゜) = P',
-        formulaDesc: 'K -> G (か->が), S -> Z (さ->ざ), T -> D (た->だ), H -> B (は->ば), dan H + Maru -> P (は->ぱ).',
-        dialogues: [
-          { jp: 'かぎ (kagi)', romaji: 'kagi', meaning: 'Kunci. Perubahan tenten dari か (ka) menjadi が (ga).', audio: 'かぎ' },
-          { jp: 'ざっし (zasshi)', romaji: 'zasshi', meaning: 'Majalah. Perubahan tenten dari さ (sa) menjadi ざ (za).', audio: 'ざっし' },
-          { jp: 'でんしゃ (densha)', romaji: 'densha', meaning: 'Kereta listrik. Perubahan tenten dari て (te) menjadi で (de).', audio: 'でんしゃ' },
-          { jp: 'きっぷ (kippu)', romaji: 'kippu', meaning: 'Tiket perjalanan. Perubahan maru dari ふ (fu) menjadi ぷ (pu).', audio: 'きっぷ' }
+        "quiz": [
+            {
+                "q": "Bagaimana cara mengubah kata kerja \"Tabemasu\" (Makan) menjadi kalimat yang menyatakan keinginan \"Saya ingin makan sushi\"?",
+                "options": [
+                    "A. Sushi o tabemasen",
+                    "B. Sushi o tabetai desu (寿司を食べたいです)",
+                    "C. Sushi o tabemashita",
+                    "D. Sushi ga taberu desu"
+                ],
+                "answer": 1,
+                "explanation": "Kata kerja bentuk -masu diubah menjadi -tai desu untuk menyatakan keinginan beraktivitas (Tabetai desu).",
+                "audio": "美味しい寿司を食べたいです。"
+            },
+            {
+                "q": "Saat melihat papan rambu dengan tulisan Kanji \"撮影禁止\" (Satsuei Kinshi) di dalam sebuah kuil, apa arti rambu tersebut?",
+                "options": [
+                    "A. Dilarang merokok",
+                    "B. Dilarang mengambil foto / video",
+                    "C. Dilarang membawa makanan dan minuman",
+                    "D. Dilarang masuk"
+                ],
+                "answer": 1,
+                "explanation": "Kanji 撮影 (Satsuei = Memotret) + 禁止 (Kinshi = Larangan) artinya Dilarang Memotret.",
+                "audio": "撮影禁止の場所ではカメラをしまってください。"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: 'Yōon (Huruf Gabungan) & Sokuon (Tsu Kecil っ)',
-        desc: 'Huruf bervokal "i" dapat ditempeli huruf ya, yu, yo kecil untuk menghasilkan satu ketukan bunyi. Sementara itu, huruf tsu kecil (っ) berfungsi menahan satu ketukan jeda untuk konsonan ganda:',
-        formula: 'Yōon = Ki/Shi/Chi + ゃ/ゅ/ょ | Sokuon (っ) = Konsonan Dobel (k/s/t/p)',
-        formulaDesc: 'Contoh: き + ゃ = きゃ (kya). Kata きって (kitte) dibaca dengan jeda mantap pada tsu kecil.',
-        dialogues: [
-          { jp: 'おちゃ (ocha)', romaji: 'ocha', meaning: 'Teh hijau Jepang. Gabungan ち (chi) + ゃ (ya kecil) = ちゃ (cha).', audio: 'おちゃ' },
-          { jp: 'しゅくだい (shukudai)', romaji: 'shukudai', meaning: 'Pekerjaan rumah (PR). Gabungan し (shi) + ゅ (yu kecil) = しゅ (shu).', audio: 'しゅくだい' },
-          { jp: 'きって (kitte)', romaji: 'kitte', meaning: 'Perangko. Huruf っ menahan bunyi huruf "t" satu ketukan.', audio: 'きって' },
-          { jp: 'ちょっと (chotto)', romaji: 'chotto', meaning: 'Sebentar / sedikit. Memiliki yōon ちょ (cho) dan sokuon っと (tto).', audio: 'ちょっと' }
+    },
+    "12": {
+        "id": 12,
+        "num": 12,
+        "level": "N5",
+        "title": "Modul 12: Menanyakan Arah, Posisi & Navigasi Transportasi Jepang",
+        "subtitle": "Menanyakan arah jalan (Doko desu ka), memahami petunjuk navigasi (Massugu/Migi/Hidari), dan kartu kereta Suica/Pasmo.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 13,
+        "overview": [
+            "Menanyakan letak tempat dan fasilitas: [Tempat] wa doko desu ka?.",
+            "Memahami instruksi arah: Massugu (lurus), Migi (kanan), Hidari (kiri), Kado o magaru (belok tikungan).",
+            "Navigasi sistem peron stasiun kereta api Jepang (Bansen) dan kereta lokal vs ekspres.",
+            "Menggunakan kartu pintar transportasi IC Card (Suica/Pasmo) dan memastikan rute tujuan kereta."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Posisi & Kalimat Tanya Arah",
+                "desc": "Menanyakan letak tempat kepada warga atau petugas kepolisian:\n1. Rumus Tanya Arah: [Tempat Tujuan] は どこですか？ (wa doko desu ka? = ... ada di sebelah mana?). Contoh: 駅はどこですか？ (Eki wa doko desu ka? = Stasiun di mana?).\n2. Menanyakan Jarak & Waktu: 歩いて何分ぐらいですか？ (Aruite nan-pun gurai desu ka? = Jalan kaki kira-kira berapa menit?).\n3. Kosakata Arah Pokok: 右 (Migi = Kanan), 左 (Hidari = Kiri), まっすぐ (Massugu = Lurus terus).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>駅<rt>えき</rt></ruby>はどこですか？",
+                        "romaji": "Eki wa doko desu ka?",
+                        "meaning": "Di manakah letak stasiun kereta api?",
+                        "audio": "えきはどこですか？"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Petunjuk Jalan & Navigasi Kereta",
+                "desc": "Memahami instruksi navigasi jalan dan moda transportasi kereta listrik (Densha):\n1. Instruksi Belok: あの信号を右に曲がってください (Ano shingou o migi ni magatte kudasai = Beloklah ke kanan di lampu merah sana).\n2. Membaca Peron Kereta: Nomor peron disebut 番線 (Bansen). Contoh: 2番線 (Ni-bansen = Peron jalur 2).\n3. Tanya Tujuan Kereta: この電車は [Tujuan] に行きますか？ (Kono densha wa ... ni ikimasu ka? = Apakah kereta ini menuju ke ...?).\n4. Kartu Pintar IC Card: Gunakan kartu Suica atau Pasmo untuk tap masuk gerbang tiket otomatis (Kaisatsuguchi).",
+                "dialogues": [
+                    {
+                        "jp": "この<ruby>電車<rt>でんしゃ</rt></ruby>は<ruby>渋谷<rt>しぶや</rt></ruby>に<ruby>行<rt>い</rt></ruby>きますか？",
+                        "romaji": "Kono densha wa Shibuya ni ikimasu ka?",
+                        "meaning": "Apakah kereta ini menuju ke Shibuya?",
+                        "audio": "このでんしゃはしぶやにいきますか？"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>駅<rt>えき</rt></ruby>",
+                "romaji": "Eki",
+                "meaning": "Stasiun kereta api",
+                "audio": "えき"
+            },
+            {
+                "jp": "まっすぐ",
+                "romaji": "Massugu",
+                "meaning": "Lurus terus",
+                "audio": "まっすぐ"
+            },
+            {
+                "jp": "<ruby>右<rt>みぎ</rt></ruby> / <ruby>左<rt>ひだり</rt></ruby>",
+                "romaji": "Migi / Hidari",
+                "meaning": "Kanan / Kiri",
+                "audio": "みぎ、ひだり"
+            },
+            {
+                "jp": "<ruby>電車<rt>でんしゃ</rt></ruby>",
+                "romaji": "Densha",
+                "meaning": "Kereta listrik",
+                "audio": "でんしゃ"
+            },
+            {
+                "jp": "<ruby>切符<rt>きっぷ</rt></ruby>",
+                "romaji": "Kippu",
+                "meaning": "Tiket perjalanan",
+                "audio": "きっぷ"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、<ruby>浅草<rt>あさくさ</rt></ruby><ruby>駅<rt>えき</rt></ruby>はどこですか？",
+                "romaji": "Sumimasen, Asakusa eki wa doko desu ka?",
+                "meaning": "Permisi, stasiun Asakusa ada di sebelah mana?",
+                "audio": "すみません、あさくさえきはどこですか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "この<ruby>道<rt>みち</rt></ruby>をまっすぐ<ruby>行<rt>い</rt></ruby>って、<ruby>交差点<rt>こうさてん</rt></ruby>を<ruby>左<rt>ひだり</rt></ruby>に<ruby>曲<rt>ま</rt></ruby>がってください。",
+                "romaji": "Kono michi o massugu itte, kousaten o hidari ni magatte kudasai.",
+                "meaning": "Jalan lurus di jalan ini, lalu belok kiri di perempatan.",
+                "audio": "このみちをまっすぐいって、こうさてんをひだりにまがってください。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Saat seorang warga Jepang memberi petunjuk arah: \"Migi ni magatte kudasai\", apa arti tindakan yang harus kamu lakukan?",
+                "options": [
+                    "A. Jalan lurus terus",
+                    "B. Belok ke arah Kanan (右)",
+                    "C. Belok ke arah Kiri",
+                    "D. Berhenti sejenak"
+                ],
+                "answer": 1,
+                "explanation": "Migi (右) artinya Kanan, dan Magatte kudasai artinya Silakan belok.",
+                "audio": "次の角を右に曲がってください。"
+            },
+            {
+                "q": "Bagaimana cara memastikan kepada petugas stasiun apakah kereta yang tiba menuju ke Shinjuku?",
+                "options": [
+                    "A. Kono densha wa doko desu ka?",
+                    "B. Kono densha wa Shinjuku ni ikimasu ka? (この電車は新宿に行きますか？)",
+                    "C. Shinjuku densha desu ka?",
+                    "D. Densha ga arimasu ka?"
+                ],
+                "answer": 1,
+                "explanation": "Pola \"Kono densha wa [Tujuan] ni ikimasu ka?\" adalah kalimat baku untuk memastikan rute kereta.",
+                "audio": "この電車は新宿に行きますか？"
+            }
         ]
-      },
-      {
-        num: 3,
-        title: 'Chōon: Vokal Panjang yang Mengubah Makna',
-        desc: 'Di bahasa Jepang, membaca huruf pendek atau panjang dapat mengubah arti kata sepenuhnya. Hati-hati jangan sampai tertukar:',
-        dialogues: [
-          { jp: 'おばさん (obasan) vs おばあさん (obaasan)', romaji: 'obasan vs obaasan', meaning: 'Obasan = Tante/Bibi. Obaasan (panjang) = Nenek.', audio: 'おばあさん' },
-          { jp: 'おじさん (ojisan) vs おじいさん (ojiisan)', romaji: 'ojisan vs ojiisan', meaning: 'Ojisan = Paman. Ojiisan (panjang) = Kakek.', audio: 'おじいさん' },
-          { jp: 'びよういん (biyouin) vs びょういん (byouin)', romaji: 'biyouin vs byouin', meaning: 'Biyouin = Salon kecantikan. Byouin (gabungan) = Rumah sakit.', audio: 'びょういん' }
+    },
+    "13": {
+        "id": 13,
+        "num": 13,
+        "level": "N5",
+        "title": "Modul 13: Survival Kuliner, Restoran & Konbini (Minimarket Jepang)",
+        "subtitle": "Pesan makanan, panduan Halal/alergi (Kanji 豚/牛/鶏/酒), dan 3 pertanyaan kasir minimarket Konbini.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 14,
+        "overview": [
+            "Menjawab jumlah tamu saat masuk restoran: Hitori (1 orang), Futari (2 orang), Sannin (3 orang).",
+            "Memesan makanan dengan sopan: Kore o kudasai (Minta yang ini) dan meminta nota tagihan (Okaikei).",
+            "Mengenali 4 Kanji bahan makanan kritis untuk Halal Awareness: Babi (豚), Sapi (牛), Ayam (鶏), Alkohol (酒).",
+            "Memahami dan merespons 3 pertanyaan standar kasir Konbini: Hangatkan bento, kantong plastik, dan alat makan."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "Masuk Restoran & Memesan Menu",
+                "desc": "Tahapan bertransaksi santap kuliner di restoran Jepang:\n1. Menjawab Jumlah Tamu: 一人 (Hitori = 1 orang), 二人 (Futari = 2 orang), 三人 (San-nin = 3 orang).\n2. Memesan Menu: Tunjuk foto menu lalu ucapkan これをください (Kore o kudasai = Minta yang ini) atau これをお願いします (Kore o onegaishimasu).\n3. Meminta Tagihan: お会計をお願いします (Okaikei o onegaishimasu = Minta nota pembayaran).",
+                "dialogues": [
+                    {
+                        "jp": "これをください。",
+                        "romaji": "Kore o kudasai.",
+                        "meaning": "Tolong berikan menu yang ini.",
+                        "audio": "これをください。"
+                    },
+                    {
+                        "jp": "お<ruby>会計<rt>かいけい</rt></ruby>お<ruby>願<rt>ねが</rt></ruby>いします。",
+                        "romaji": "Okaikei onegaishimasu.",
+                        "meaning": "Tolong nota pembayarannya (minta bon tagihan).",
+                        "audio": "おかいけいおねがいします。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Panduan Daging & Kehalalan (Halal Awareness)",
+                "desc": "Memeriksa komposisi bahan makanan bagi wisatawan Muslim atau orang yang memiliki pantangan alergi:\n1. Kanji Jenis Daging:\n   - 豚肉 (Butaniku): Daging Babi (Waspadai kanji 豚!).\n   - 牛肉 (Gyuuniku): Daging Sapi.\n   - 鶏肉 (Toriniku): Daging Ayam.\n   - 酒 (Sake / Arukooru): Minuman beralkohol atau mirin campuran masak.\n2. Kalimat Tanya Kandungan: これに豚肉は入っていますか？ (Kore ni butaniku wa haitte imasu ka? = Apakah di makanan ini mengandung daging babi?).",
+                "dialogues": [
+                    {
+                        "jp": "これに<ruby>豚肉<rt>ぶたにく</rt></ruby>は<ruby>入<rt>はい</rt></ruby>っていますか？",
+                        "romaji": "Kore ni butaniku wa haitte imasu ka?",
+                        "meaning": "Apakah di makanan ini mengandung daging babi?",
+                        "audio": "これにぶたにくははいっていますか？"
+                    }
+                ]
+            },
+            {
+                "num": 3,
+                "title": "Tiga Pertanyaan Kasir Konbini",
+                "desc": "Kasir minimarket (7-Eleven, Lawson, FamilyMart) selalu menanyakan 3 hal standar berikut:\n1. Memanaskan Bento: お弁当温めますか？ (Obentou atatamemasu ka? = Mau nasinya dihangatkan di microwave?). Jawab: はい、お願いします (Hai, onegaishimasu = Ya tolong) atau そのままでいいです (Biarkan begitu saja).\n2. Kantong Plastik: 袋はご利用ですか？ (Fukuro wa goriyou desu ka? = Butuh kantong plastik berbayar?). Jawab: はい (Ya) atau 大丈夫です (Tidak perlu/sudah ada tas sendiri).\n3. Alat Makan: お箸やスプーンはお付けしますか？ (Ohashi ya supuun wa otsuke shimasu ka? = Mau disertakan sumpit atau sendok?).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>温<rt>あたた</rt></ruby>めますか？……はい、お<ruby>願<rt>ねが</rt></ruby>いします。",
+                        "romaji": "Atatamemasu ka? ... Hai, onegaishimasu.",
+                        "meaning": "Mau dihangatkan? ... Ya, tolong dihangatkan.",
+                        "audio": "あたためますか？……はい、おねがいします。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "これをください",
+                "romaji": "Kore o kudasai",
+                "meaning": "Minta yang ini (saat memesan)",
+                "audio": "これをください"
+            },
+            {
+                "jp": "<ruby>豚肉<rt>ぶたにく</rt></ruby>",
+                "romaji": "Butaniku",
+                "meaning": "Daging Babi",
+                "audio": "ぶたにく"
+            },
+            {
+                "jp": "<ruby>牛肉<rt>ぎゅうにく</rt></ruby>",
+                "romaji": "Gyuuniku",
+                "meaning": "Daging Sapi",
+                "audio": "ぎゅうにく"
+            },
+            {
+                "jp": "<ruby>鶏肉<rt>とりにく</rt></ruby>",
+                "romaji": "Toriniku",
+                "meaning": "Daging Ayam",
+                "audio": "とりにく"
+            },
+            {
+                "jp": "お<ruby>会計<rt>かいけい</rt></ruby>",
+                "romaji": "Okaikei",
+                "meaning": "Nota tagihan pembayaran",
+                "audio": "おかいけい"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、このラーメンに<ruby>豚肉<rt>ぶたにく</rt></ruby>は<ruby>入<rt>はい</rt></ruby>っていますか？",
+                "romaji": "Sumimasen, kono raamen ni butaniku wa haitte imasu ka?",
+                "meaning": "Permisi, apakah ramen ini mengandung daging babi?",
+                "audio": "すみません、このラーメンにぶたにくははいっていますか？"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "いいえ、これは<ruby>鶏肉<rt>とりにく</rt></ruby>スープですよ。どうぞ<ruby>召<rt>め</rt></ruby>し<ruby>上<rt>あ</rt></ruby>がってください。",
+                "romaji": "Iie, kore wa toriniku suupu desu yo. Douzo meshiagatte kudasai.",
+                "meaning": "Bukan, ini sup kaldu daging ayam. Silakan dinikmati.",
+                "audio": "いいえ、これはとりにくスープですよ。どうぞめしあがってください。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Manakah huruf Kanji yang wajib dihindari bagi wisatawan Muslim karena menandakan kandungan daging babi pada label makanan?",
+                "options": [
+                    "A. 牛肉 (Daging Sapi)",
+                    "B. 豚肉 (Daging Babi)",
+                    "C. 鶏肉 (Daging Ayam)",
+                    "D. 魚 (Ikan)"
+                ],
+                "answer": 1,
+                "explanation": "Kanji 豚 (Buta) berarti Babi, sehingga 豚肉 (Butaniku) adalah daging babi.",
+                "audio": "豚肉が入っていないメニューを選びましょう。"
+            },
+            {
+                "q": "Saat kasir Konbini bertanya: \"Atatamemasu ka?\" (温めますか？), tindakan apa yang sedang ditawarkan kepada pembeli?",
+                "options": [
+                    "A. Membungkus barang dengan kertas kado",
+                    "B. Menghangatkan makanan bento menggunakan microwave",
+                    "C. Menukar uang koin kecil",
+                    "D. Membuang struk belanja"
+                ],
+                "answer": 1,
+                "explanation": "Atatamemasu ka berarti \"Apakah makanannya mau dihangatkan?\".",
+                "audio": "お弁当を温めますか？"
+            }
         ]
-      }
-    ],
-    vocabList: [
-      { jp: 'かぎ', romaji: 'kagi', meaning: 'Kunci', audio: 'かぎ' },
-      { jp: 'ざっし', romaji: 'zasshi', meaning: 'Majalah', audio: 'ざっし' },
-      { jp: 'きっぷ', romaji: 'kippu', meaning: 'Tiket', audio: 'きっぷ' },
-      { jp: 'きって', romaji: 'kitte', meaning: 'Perangko', audio: 'きって' },
-      { jp: 'おちゃ', romaji: 'ocha', meaning: 'Teh hijau', audio: 'おちゃ' },
-      { jp: 'ちょっと', romaji: 'chotto', meaning: 'Sebentar / Sedikit', audio: 'ちょっと' },
-      { jp: 'でんしゃ', romaji: 'densha', meaning: 'Kereta listrik', audio: 'でんしゃ' },
-      { jp: 'ひこうき', romaji: 'hikouki', meaning: 'Pesawat terbang', audio: 'ひこうき' }
-    ],
-    cultureTip: 'Saat melafalkan kata dengan tsu kecil (っ) seperti "chotto" atau "kippu", tahan nafas sejenak seolah ada jeda satu ketukan drum sebelum konsonan berikutnya.',
-    quiz: [
-      {
-        q: 'Tanda lingkaran kecil (゜) pada huruf Hiragana dinamakan tanda apa dan apa perubahannya?',
-        options: [
-          'Tanda Tenten, mengubah huruf menjadi bunyi G',
-          'Tanda Maru (Handakuon), mengubah baris H menjadi bunyi P',
-          'Tanda Sokuon, membuat huruf dibaca panjang',
-          'Tanda Tanya'
+    },
+    "14": {
+        "id": 14,
+        "num": 14,
+        "level": "N5",
+        "title": "Modul 14: Belanja, Kendala Bahasa & Situasi Darurat",
+        "subtitle": "Mencoba pakaian (Shichaku), fasilitas bebas pajak (Tax-Free), kalimat penyelamat kendala bahasa, dan pos polisi Kouban.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 15,
+        "overview": [
+            "Meminta izin mencoba pakaian di kamar pas: Shichaku shitemo ii desu ka?.",
+            "Memahami prosedur belanja bebas pajak wisatawan (Tax-Free / Menzei) dengan paspor asli.",
+            "Menguasai kalimat penyelamat saat kesulitan bahasa: Yukkuri hanashite kudasai & Mou ichido.",
+            "Menangani situasi darurat kehilangan barang di pos polisi Kouban (交番)."
         ],
-        correctIndex: 1,
-        explanation: 'Tanda lingkaran kecil disebut Maru (Handakuon), khusus dipasang pada deret H (ha, hi, fu, he, ho) untuk mengubahnya menjadi pa, pi, pu, pe, po.'
-      },
-      {
-        q: 'Manakah penulisan kata "Karcis / Tiket" yang benar menggunakan tanda maru?',
-        options: [
-          'きっぷ (kippu)',
-          'きぶ (kibu)',
-          'ぎっぷ (gippu)',
-          'きつぷ (kitsu pu besar)'
+        "sections": [
+            {
+                "num": 1,
+                "title": "Belanja, Ukuran & Tax-Free",
+                "desc": "Frasa penting saat berbelanja pakaian dan suvenir di Jepang:\n1. Mencoba Baju di Kamar Pas: 試着してもいいですか？ (Shichaku shitemo ii desu ka? = Bolehkah saya mencobanya?).\n2. Menanyakan Ukuran Lain: もっと大きいサイズはありますか？ (Motto ookii saizu wa arimasu ka? = Apakah ada ukuran yang lebih besar?).\n3. Fasilitas Bebas Pajak (Tax-Free): 免税できますか？ (Menzei dekimasu ka? = Apakah bisa bebas pajak?). Syaratnya belanja minimal 5.000 Yen dan wajib menunjukkan paspor fisik asli.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>試着<rt>しちゃく</rt></ruby>してもいいですか？",
+                        "romaji": "Shichaku shitemo ii desu ka?",
+                        "meaning": "Bolehkah saya mencoba pakaian ini di kamar pas?",
+                        "audio": "しちゃくしてもいいですか？"
+                    },
+                    {
+                        "jp": "<ruby>免税<rt>めんぜい</rt></ruby>できますか？",
+                        "romaji": "Menzei dekimasu ka?",
+                        "meaning": "Apakah di toko ini bisa layanan bebas pajak (Tax-Free)?",
+                        "audio": "めんぜいできますか？"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Kendala Bahasa & Pos Polisi (Kouban)",
+                "desc": "Kalimat penyelamat saat lawan bicara berbicara terlalu cepat atau terjadi musibah darurat:\n1. Bicara Perlahan: ゆっくり話してください (Yukkuri hanashite kudasai = Tolong bicara lebih pelan).\n2. Minta Diulang: もう一度お願いします (Mou ichido onegaishimasu = Tolong ulangi sekali lagi).\n3. Kurang Paham: 日本語が少ししかわかりません (Nihongo ga sukoshi shika wakarimasen = Saya hanya paham sedikit bahasa Jepang).\n4. Pos Polisi Kouban (交番): Tempat melapor jika dompet atau paspor tertinggal di kereta/toko: 助けてください！財布をなくしました (Tasukete kudasai! Saifu o nakushimashita = Tolong saya! Dompet saya hilang).",
+                "dialogues": [
+                    {
+                        "jp": "ゆっくり<ruby>話<rt>はな</rt></ruby>してください。",
+                        "romaji": "Yukkuri hanashite kudasai.",
+                        "meaning": "Tolong bicara lebih perlahan (agar saya paham).",
+                        "audio": "ゆっくりはなしてください。"
+                    },
+                    {
+                        "jp": "<ruby>助<rt>たす</rt></ruby>けてください！<ruby>財布<rt>さいふ</rt></ruby>をなくしました。",
+                        "romaji": "Tasukete kudasai! Saifu o nakushimashita.",
+                        "meaning": "Tolong saya! Dompet saya hilang.",
+                        "audio": "たすけてください！さいふをなくしました。"
+                    }
+                ]
+            }
         ],
-        correctIndex: 0,
-        explanation: 'Tiket ditulis きっぷ (kippu) dengan tsu kecil dan pu ber-maru.'
-      },
-      {
-        q: 'Apa fungsi dari huruf "っ" (tsu berukuran kecil) di tengah kata?',
-        options: [
-          'Membuat kalimat menjadi negatif',
-          'Sebagai penahan satu ketukan jeda untuk konsonan ganda (sokuon)',
-          'Mengubah huruf menjadi vokal panjang',
-          'Sebagai penutup kalimat'
+        "vocabList": [
+            {
+                "jp": "<ruby>試着<rt>しちゃく</rt></ruby>",
+                "romaji": "Shichaku",
+                "meaning": "Mencoba pakaian / fitting baju",
+                "audio": "しちゃく"
+            },
+            {
+                "jp": "<ruby>免税<rt>めんぜい</rt></ruby>",
+                "romaji": "Menzei",
+                "meaning": "Bebas Pajak (Tax-Free)",
+                "audio": "めんぜい"
+            },
+            {
+                "jp": "ゆっくり",
+                "romaji": "Yukkuri",
+                "meaning": "Perlahan / Santai",
+                "audio": "ゆっくり"
+            },
+            {
+                "jp": "もう<ruby>一度<rt>いちど</rt></ruby>",
+                "romaji": "Mou ichido",
+                "meaning": "Sekali lagi",
+                "audio": "もういちど"
+            },
+            {
+                "jp": "<ruby>交番<rt>こうばん</rt></ruby>",
+                "romaji": "Kouban",
+                "meaning": "Pos polisi kecil di lingkungan warga",
+                "audio": "こうばん"
+            }
         ],
-        correctIndex: 1,
-        explanation: 'Tsu kecil (sokuon) berfungsi menahan jeda satu ketukan untuk konsonan dobel berikutnya (seperti k, s, t, p).'
-      },
-      {
-        q: 'Manakah pasangan kata yang membedakan arti antara "Bibi/Tante" dengan "Nenek"?',
-        options: [
-          'Obasan (pendek) vs Obaasan (panjang)',
-          'Ojisan vs Ojiisan',
-          'Kitte vs Kippu',
-          'Neko vs Inu'
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "すみません、ゆっくり<ruby>話<rt>はな</rt></ruby>してください。",
+                "romaji": "Sumimasen, yukkuri hanashite kudasai.",
+                "meaning": "Maaf, tolong bicara lebih perlahan.",
+                "audio": "すみません、ゆっくりはなしてください。"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "わかりました。もう<ruby>一度<rt>いちど</rt></ruby>、ゆっくり<ruby>説明<rt>せつめい</rt></ruby>しますね。",
+                "romaji": "Wakarimashita. Mou ichido, yukkuri setsumei shimasu ne.",
+                "meaning": "Baik, saya mengerti. Saya akan jelaskan sekali lagi pelan-pelan ya.",
+                "audio": "わかりました。もういちど、ゆっくりせつめいしますね。"
+            }
         ],
-        correctIndex: 0,
-        explanation: 'Obasan berarti bibi atau tante, sedangkan Obaasan (vokal panjang) berarti nenek.'
-      }
-    ]
-  },
-
-  5: {
-    id: 5,
-    num: 5,
-    level: 'N5',
-    title: 'Pelajaran 5: Salam dan Kalimat Wajib untuk Jalan-Jalan',
-    subtitle: 'Hafalkan satu kalimat utuh, langsung terpakai di Jepang',
-    estMinutes: 18,
-    rewardPoints: 50,
-    nextLessonId: 6,
-    overview: [
-      'Menguasai salam sapaan harian (Aisatsu) sesuai konteks waktu di Jepang.',
-      'Menghafal 3 ungkapan sakti penyelamat traveler: Sumimasen, Onegaishimasu, dan Arigatou gozaimasu.',
-      'Memahami etika memanggil petugas stasiun, kasir konbini, dan pelayan restoran.'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Salam Sapaan Waktu & Kesopanan (Aisatsu)',
-        desc: 'Masyarakat Jepang sangat mengapresiasi orang yang mengucapkan salam dengan ramah dan jelas sesuai waktu:',
-        dialogues: [
-          { jp: 'おはよう ございます', romaji: 'Ohayou gozaimasu', meaning: 'Selamat pagi (sopan). Diucapkan sebelum jam 10 pagi.', audio: 'おはようございます' },
-          { jp: 'こんにちは', romaji: 'Konnichiwa', meaning: 'Selamat siang / Halo. Diucapkan siang hingga sore.', audio: 'こんにちは' },
-          { jp: 'こんばんは', romaji: 'Konbanwa', meaning: 'Selamat malam. Diucapkan setelah hari mulai gelap.', audio: 'こんばんは' },
-          { jp: 'さようなら', romaji: 'Sayounara', meaning: 'Selamat tinggal (berpisah untuk waktu lama).', audio: 'さようなら' }
+        "quiz": [
+            {
+                "q": "Kalimat sakti manakah yang paling tepat diucapkan saat lawan bicara berbicara terlalu cepat dan kamu ingin memintanya mengulang pelan-pelan?",
+                "options": [
+                    "A. Sayounara",
+                    "B. Yukkuri hanashite kudasai (ゆっくり話してください)",
+                    "C. Oishii desu",
+                    "D. Arigatou"
+                ],
+                "answer": 1,
+                "explanation": "Yukkuri hanashite kudasai artinya \"Tolong bicaralah lebih perlahan\".",
+                "audio": "すみません、ゆっくり話してください。"
+            },
+            {
+                "q": "Apa syarat wajib yang harus ditunjukkan oleh wisatawan asing saat ingin mengajukan fasilitas belanja bebas pajak (Tax-Free / Menzei) di kasir toko Jepang?",
+                "options": [
+                    "A. Kartu pelajar",
+                    "B. Paspor fisik asli dengan cap visa turis",
+                    "C. Uang tunai Yen",
+                    "D. Tiket pesawat pulang"
+                ],
+                "answer": 1,
+                "explanation": "Layanan bebas pajak (Menzei) wajib menunjukkan bukti paspor fisik asli kepada kasir.",
+                "audio": "免税にはパスポートが必要です。"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: '3 Kalimat Sakti Penyelamat Jalan-Jalan',
-        desc: 'Cukup kuasai 3 kalimat utuh berikut, kamu sudah bisa bepergian dengan aman dan nyaman di seluruh Jepang:',
-        formula: 'すみません • おねがいします • ありがとうございます',
-        formulaDesc: 'Sumimasen (Permisi/Maaf), Onegaishimasu (Tolong/Minta tolong), Arigatou gozaimasu (Terima kasih banyak).',
-        dialogues: [
-          { jp: 'すみません！', romaji: 'Sumimasen!', meaning: 'Permisi! (Memanggil pelayan di kedai atau meminta jalan di stasiun).', audio: 'すみません' },
-          { jp: 'これ を おねがいします。', romaji: 'Kore o onegai shimasu.', meaning: 'Tolong yang ini ya (saat memesan barang atau tiket).', audio: 'これをおねがいします' },
-          { jp: 'ありがとう ございます！', romaji: 'Arigatou gozaimasu!', meaning: 'Terima kasih banyak atas bantuannya!', audio: 'ありがとうございます' },
-          { jp: 'いいえ、どういたしまして。', romaji: 'Iie, douitashimashite.', meaning: 'Sama-sama / Tidak apa-apa.', audio: 'いいえどういたしまして' }
+    },
+    "15": {
+        "id": 15,
+        "num": 15,
+        "level": "N5",
+        "title": "Modul 15: Jelajah Kota Ikonik & Destinasi Populer Jepang",
+        "subtitle": "Mengenal 4 pulau utama, distrik ikonik Tokyo (Shibuya/Akiba/Asakusa), budaya Kansai (Kyoto/Osaka), dan rusa Nara.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 16,
+        "overview": [
+            "Mengenal 4 pulau utama kepulauan Jepang: Honshu, Hokkaido, Kyushu, Shikoku.",
+            "Menjelajahi distrik populer Tokyo: Shibuya (persimpangan ramai), Akihabara (anime/game), Asakusa (Kuil Sensoji).",
+            "Mengenal daya tarik budaya wilayah Kansai: Kuil kuno Kyoto, kuliner Dotonbori Osaka, dan rusa membungkuk di Nara.",
+            "Menyatakan keinginan berwisata: [Tempat] de [Aktivitas] o shitai desu."
+        ],
+        "sections": [
+            {
+                "num": 1,
+                "title": "4 Pulau Utama & Megapolitan Tokyo",
+                "desc": "Geografi dan distrik metropolitan Tokyo:\n1. 4 Pulau Utama: Hokkaido (utara, dingin dan festival salju), Honshu (terbesar, pusat Tokyo/Kyoto/Osaka), Shikoku (tradisi ziarah kuil), Kyushu (selatan, onsen dan gunung berapi).\n2. Shibuya: Persimpangan jalan tersibuk di dunia (Scramble Crossing) dan patung anjing setia Hachiko.\n3. Akihabara: Pusat belanja elektronik, kultur pop anime, manga, dan video game dunia.\n4. Asakusa: Area tradisional Tokyo dengan gerbang Kaminarimon dan kuil tertua Sensoji.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>秋葉原<rt>あきはばら</rt></ruby>でゲームを<ruby>買<rt>か</rt></ruby>いたいです！",
+                        "romaji": "Akihabara de geemu o kaitai desu!",
+                        "meaning": "Saya ingin membeli video game di Akihabara!",
+                        "audio": "あきはばらでゲームをかいたいです！"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Pesona Budaya Kansai & Rusa Nara",
+                "desc": "Keberagaman budaya dan kuliner di kawasan barat Kansai:\n1. Kyoto: Ibu kota kuno kekaisaran selama 1.000 tahun, terkenal dengan 10.000 gerbang merah Torii di Kuil Fushimi Inari dan Kuil Emas Kinkakuji.\n2. Osaka: Kota kuliner legendaris dengan semboyan 'Kuidaore' (makan sepuasnya), terkenal dengan Takoyaki, Okonomiyaki, dan papan neon Glico di Dotonbori.\n3. Nara: Taman rusa liar jinak (Nara Park) di mana rusa membungkuk hormat kepada pengunjung sebelum diberi biskuit rusa (Shika-senbei).",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>奈良<rt>なら</rt></ruby>の<ruby>鹿<rt>しか</rt></ruby>はお<ruby>辞儀<rt>じぎ</rt></ruby>をします。",
+                        "romaji": "Nara no shika wa ojigi o shimasu.",
+                        "meaning": "Rusa-rusa di Nara membungkukkan badan untuk meminta biskuit.",
+                        "audio": "ならのしかはおじぎをします。"
+                    }
+                ]
+            }
+        ],
+        "vocabList": [
+            {
+                "jp": "<ruby>東京<rt>とうきょう</rt></ruby>",
+                "romaji": "Toukyou",
+                "meaning": "Ibu kota Tokyo",
+                "audio": "とうきょう"
+            },
+            {
+                "jp": "<ruby>京都<rt>きょうと</rt></ruby>",
+                "romaji": "Kyouto",
+                "meaning": "Kota bersejarah Kyoto",
+                "audio": "きょうと"
+            },
+            {
+                "jp": "<ruby>大阪<rt>おおさか</rt></ruby>",
+                "romaji": "Oosaka",
+                "meaning": "Kota kuliner Osaka",
+                "audio": "おおさか"
+            },
+            {
+                "jp": "<ruby>奈良<rt>なら</rt></ruby>",
+                "romaji": "Nara",
+                "meaning": "Kota taman rusa Nara",
+                "audio": "なら"
+            },
+            {
+                "jp": "<ruby>島<rt>しま</rt></ruby>",
+                "romaji": "Shima",
+                "meaning": "Pulau",
+                "audio": "しま"
+            }
+        ],
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "<ruby>今度<rt>こんど</rt></ruby>の<ruby>休<rt>やす</rt></ruby>み、<ruby>京都<rt>きょうと</rt></ruby>と<ruby>奈良<rt>なら</rt></ruby>へ<ruby>行<rt>い</rt></ruby>きたいです！",
+                "romaji": "Kondo no yasumi, Kyouto to Nara e ikitai desu!",
+                "meaning": "Liburan mendatang, saya ingin pergi ke Kyoto dan Nara!",
+                "audio": "こんどのやすみ、きょうととならへいきたいです！"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "<ruby>素晴らしい<rt>すばらしい</rt></ruby>ですね！<ruby>奈良<rt>なら</rt></ruby>で<ruby>鹿<rt>しか</rt></ruby>にせんべいをあげましょう。",
+                "romaji": "Subarashii desu ne! Nara de shika ni senbei o agemashou.",
+                "meaning": "Luar biasa! Mari memberi makan biskuit kepada rusa di Nara.",
+                "audio": "すばらしいですね！ならでしかにせんべいをあげましょう。"
+            }
+        ],
+        "quiz": [
+            {
+                "q": "Distrik di kota Tokyo manakah yang paling terkenal di seluruh dunia sebagai pusat budaya anime, manga, elektronik, dan video game?",
+                "options": [
+                    "A. Ginza",
+                    "B. Akihabara (秋葉原)",
+                    "C. Asakusa",
+                    "D. Roppongi"
+                ],
+                "answer": 1,
+                "explanation": "Akihabara adalah kiblat dunia untuk budaya pop otaku, anime, dan elektronik.",
+                "audio": "秋葉原はアニメやゲームの聖地です。"
+            },
+            {
+                "q": "Perilaku unik apa yang sering dilakukan oleh kawanan rusa liar di Nara Park saat pengunjung memegang biskuit Shika-senbei?",
+                "options": [
+                    "A. Melompat tinggi",
+                    "B. Membungkukkan kepala (Ojigi) untuk meminta makanan",
+                    "C. Menyalak keras",
+                    "D. Berlari menjauh"
+                ],
+                "answer": 1,
+                "explanation": "Rusa-rusa di Nara telah beradaptasi membungkukkan badan (Ojigi) kepada turis untuk meminta biskuit.",
+                "audio": "鹿にお辞儀をすると、鹿もお辞儀を返してくれます。"
+            }
         ]
-      }
-    ],
-    vocabList: [
-      { jp: 'おはようございます', romaji: 'ohayou gozaimasu', meaning: 'Selamat pagi', audio: 'おはようございます' },
-      { jp: 'こんにちは', romaji: 'konnichiwa', meaning: 'Halo / Selamat siang', audio: 'こんにちは' },
-      { jp: 'こんばんは', romaji: 'konbanwa', meaning: 'Selamat malam', audio: 'こんばんは' },
-      { jp: 'すみません', romaji: 'sumimasen', meaning: 'Permisi / Maaf', audio: 'すみません' },
-      { jp: 'おねがいします', romaji: 'onegaishimasu', meaning: 'Tolong bantuannya', audio: 'おねがいします' },
-      { jp: 'ありがとうございます', romaji: 'arigatou gozaimasu', meaning: 'Terima kasih banyak', audio: 'ありがとうございます' },
-      { jp: 'はい', romaji: 'hai', meaning: 'Ya / Benar', audio: 'はい' },
-      { jp: 'いいえ', romaji: 'iie', meaning: 'Tidak / Bukan', audio: 'いいえ' }
-    ],
-    cultureTip: 'Ketika pelayan di restoran Jepang menyajikan pesananmu, cukup balas dengan anggukan kepala ringan dan ucapkan "Arigatou gozaimasu".',
-    quiz: [
-      {
-        q: 'Ungkapan apa yang paling tepat saat kamu ingin meminta pelayan restoran mencatatkan pesananmu?',
-        options: [
-          'Sayounara',
-          'Kore o onegai shimasu (これをおねがいします)',
-          'Oyasuminasai',
-          'Doko desu ka'
+    },
+    "16": {
+        "id": 16,
+        "num": 16,
+        "level": "N5",
+        "title": "Modul 16: Empat Musim (Shiki), Budaya Tradisional & Teknologi Unik Jepang",
+        "subtitle": "Karakteristik 4 musim (Haru/Natsu/Aki/Fuyu), etika Onsen, Kimono vs Yukata, dan tombol Vending Machine.",
+        "estMinutes": 18,
+        "rewardPoints": 50,
+        "nextLessonId": 1,
+        "overview": [
+            "Mengenal pergantian 4 musim di Jepang: Haru (semi), Natsu (panas), Aki (gugur), Fuyu (dingin).",
+            "Memahami tradisi Hanami (piknik sakura) dan festival kembang api musim panas (Hanabi Matsuri).",
+            "Menguasai etika sakral mandi berendam air panas Onsen: wajib cuci badan hingga bersih sebelum masuk kolam.",
+            "Membedakan minuman kaleng Panas (Merah) vs Dingin (Biru) pada mesin otomatis Vending Machine."
         ],
-        correctIndex: 1,
-        explanation: '"Onegai shimasu" berarti tolong/mohon bantuan, sangat tepat dipakai saat memesan barang atau jasa.'
-      },
-      {
-        q: 'Jika tidak sengaja menyenggol tas orang lain di dalam kereta yang padat, kamu segera mengucapkan...',
-        options: [
-          'Sumimasen! (すみません)',
-          'Konnichiwa!',
-          'Itadakimasu!',
-          'Ja arimasen!'
+        "sections": [
+            {
+                "num": 1,
+                "title": "Empat Musim di Jepang (Shiki)",
+                "desc": "Jepang memiliki 4 musim yang sangat khas:\n1. 春 (Haru — Musim Semi: Maret–Mei): Bunga Sakura mekar dan tradisi Hanami (piknik di bawah sakura).\n2. 夏 (Natsu — Musim Panas: Juni–Agustus): Festival Matsuri, pakaian Yukata, dan Hanabi (kembang api).\n3. 秋 (Aki — Musim Gugur: September–November): Daun Momiji berubah merah keemasan dengan udara sejuk.\n4. 冬 (Fuyu — Musim Dingin: Desember–Februari): Salju putih (Yuki), iluminasi kota, dan menghangatkan diri dengan Kotatsu atau Onsen.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>きます。",
+                        "romaji": "Haru ni naru to sakura no hana ga sakimasu.",
+                        "meaning": "Saat musim semi tiba, bunga Sakura bermekaran indah.",
+                        "audio": "はるになるとさくらのはながさきます。"
+                    }
+                ]
+            },
+            {
+                "num": 2,
+                "title": "Gunung Fuji, Onsen & Vending Machine",
+                "desc": "Simbol alam dan teknologi keseharian masyarakat Jepang:\n1. Gunung Fuji (富士山): Puncak tertinggi di Jepang (3.776 mdpl), selalu disebut 'Fujisan' (bukan Fujiyama).\n2. Etika Berendam Onsen (温泉): Wajib membasuh dan menyabuni seluruh tubuh hingga bersih di area pancuran sebelum masuk berendam ke kolam. Handuk tidak boleh dicelupkan ke air kolam.\n3. Pakaian Tradisional: Kimono (baju sutra formal berlapis) vs Yukata (baju katun tipis untuk musim panas dan ryokan).\n4. Vending Machine (自動販売機): Tombol berlabel MERAH (あたたかい / Atatakai) untuk minuman hangat/panas, sedangkan label BIRU (つめたい / Tsumetai) untuk minuman dingin segar.",
+                "dialogues": [
+                    {
+                        "jp": "<ruby>赤<rt>あか</rt></ruby>いボタンは<ruby>温<rt>あたた</rt></ruby>かい<ruby>飲<rt>の</rt></ruby>み<ruby>物<rt>もの</rt></ruby>です。",
+                        "romaji": "Akai botan wa atatakai nomimono desu.",
+                        "meaning": "Tombol berlabel merah menyajikan minuman dalam keadaan hangat/panas.",
+                        "audio": "あかいボタンはあたたかいのみものです。"
+                    }
+                ]
+            }
         ],
-        correctIndex: 0,
-        explanation: 'Sumimasen adalah kata maaf sekaligus permisi yang paling universal digunakan di ruang publik Jepang.'
-      },
-      {
-        q: 'Kapan waktu yang tepat untuk mengucapkan "Konnichiwa"?',
-        options: [
-          'Tengah malam buta',
-          'Subuh sebelum matahari terbit',
-          'Siang hari mulai pukul 10.00 hingga menjelang petang',
-          'Saat hendak tidur'
+        "vocabList": [
+            {
+                "jp": "<ruby>春<rt>はる</rt></ruby> / <ruby>夏<rt>なつ</rt></ruby> / <ruby>秋<rt>あき</rt></ruby> / <ruby>冬<rt>ふゆ</rt></ruby>",
+                "romaji": "Haru / Natsu / Aki / Fuyu",
+                "meaning": "Semi / Panas / Gugur / Dingin (4 Musim Shiki)",
+                "audio": "はる、なつ、あき、ふゆ"
+            },
+            {
+                "jp": "<ruby>桜<rt>さくら</rt></ruby> / <ruby>花見<rt>はなみ</rt></ruby>",
+                "romaji": "Sakura / Hanami",
+                "meaning": "Bunga Sakura / Piknik menikmati Sakura (Maret-April)",
+                "audio": "さくら、はなみ"
+            },
+            {
+                "jp": "<ruby>富士山<rt>ふじさん</rt></ruby> / <ruby>温泉<rt>おんせん</rt></ruby>",
+                "romaji": "Fujisan / Onsen",
+                "meaning": "Gunung Fuji / Pemandian Air Panas Alami",
+                "audio": "ふじさん、おんせん"
+            },
+            {
+                "jp": "<ruby>自動販売機<rt>じどうはんばいき</rt></ruby>",
+                "romaji": "Jidouhanbaiki",
+                "meaning": "Mesin Penjual Minuman Otomatis (Vending Machine)",
+                "audio": "じどうはんばいき"
+            },
+            {
+                "jp": "<ruby>冷<rt>つめ</rt></ruby>たい / あたたかい",
+                "romaji": "Tsumetai / Atatakai",
+                "meaning": "Dingin (Label Biru) / Hangat-Panas (Label Merah)",
+                "audio": "つめたい、あたたかい"
+            }
         ],
-        correctIndex: 2,
-        explanation: 'Konnichiwa adalah sapaan umum pada siang hari hingga sebelum hari gelap.'
-      },
-      {
-        q: 'Bagaimana cara membalas ucapan terima kasih "Arigatou gozaimasu" secara sopan?',
-        options: [
-          'Hai, sou desu',
-          'Iie, douitashimashite (いいえ、どういたしまして)',
-          'Sayounara',
-          'Mata ashita'
+        "kaiwa": [
+            {
+                "speaker": "Rin",
+                "jp": "<ruby>冬<rt>ふゆ</rt></ruby>の<ruby>日本<rt>にほん</rt></ruby>はとても<ruby>寒<rt>さむ</rt></ruby>いですね！",
+                "romaji": "Fuyu no Nihon wa totemo samui desu ne!",
+                "meaning": "Jepang di musim dingin sangat dingin ya!",
+                "audio": "ふゆのにほんはとてもさむいですね！"
+            },
+            {
+                "speaker": "Sensei",
+                "jp": "あそこの<ruby>自動販売機<rt>じどうはんばいき</rt></ruby>で<ruby>温<rt>あたた</rt></ruby>かいコーヒーを<ruby>買<rt>か</rt></ruby>いましょう。<ruby>赤<rt>あか</rt></ruby>いボタンが「あたたかい」ですよ。",
+                "romaji": "Asoko no jidouhanbaiki de atatakai koohii o kaimashou. Akai botan ga \"atatakai\" desu yo.",
+                "meaning": "Ayo beli kopi hangat di vending machine sana. Tombol merah itu artinya \"hangat/panas\" lho.",
+                "audio": "あそこのじどうはんばいきであたたかいコーヒーをかいましょう。あかいボタンがあたたかいですよ。"
+            }
         ],
-        correctIndex: 1,
-        explanation: '"Iie, douitashimashite" artinya sama-sama / tidak perlu dipikirkan.'
-      }
-    ]
-  },
-
-  6: {
-    id: 6,
-    num: 6,
-    level: 'N5',
-    title: 'Pelajaran 6: わたしは リンです',
-    subtitle: 'Kalimat Jepang Pertamamu: AはBです',
-    estMinutes: 25,
-    rewardPoints: 50,
-    nextLessonId: 7,
-    overview: [
-      'Menguasai struktur kalimat paling fundamental dalam tata bahasa Jepang: [Topik] は [Penjelas] です.',
-      'Memahami aturan mutlak bahwa huruf は dibaca "WA" saat menjadi partikel.',
-      'Membuat bentuk penyangkalan negatif (ja arimasen) dan kalimat tanya (desu ka).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Pola Kalimat Dasar: A は B です',
-        desc: 'Kalimat bahasa Jepang meletakkan topik di awal diikuti partikel は (wa), dan ditutup dengan kata penutup sopan です (desu):',
-        formula: '[Subjek / Topik] は [Predikat] です',
-        formulaDesc: 'Artinya: "A adalah B". Huruf は di sini bertindak sebagai partikel penanda topik dan WAJIB dibaca "WA".',
-        dialogues: [
-          { jp: 'わたし は リン です。', romaji: 'Watashi wa Rin desu.', meaning: 'Saya adalah Rin.', audio: 'わたしはリンです' },
-          { jp: 'わたし は がくせい です。', romaji: 'Watashi wa gakusei desu.', meaning: 'Saya adalah seorang murid / pelajar.', audio: 'わたしはがくせいです' },
-          { jp: 'たなかさん は せんせい です。', romaji: 'Tanaka-san wa sensei desu.', meaning: 'Tuan Tanaka adalah seorang guru.', audio: 'たなかさんはせんせいです' },
-          { jp: 'わたし は インドネシアじん です。', romaji: 'Watashi wa Indoneshia-jin desu.', meaning: 'Saya adalah orang Indonesia (-jin menandakan kewarganegaraan).', audio: 'わたしはインドネシアじんです' }
+        "quiz": [
+            {
+                "q": "Jika kamu berkunjung ke Jepang pada bulan April untuk melihat mekarnya bunga Sakura, kamu datang pada musim apa?",
+                "options": [
+                    "A. Natsu (Musim Panas)",
+                    "B. Aki (Musim Gugur)",
+                    "C. Fuyu (Musim Dingin)",
+                    "D. Haru (春 — Musim Semi)"
+                ],
+                "answer": 3,
+                "explanation": "Bunga Sakura mekar pada musim semi (Haru) sekitar akhir Maret hingga April.",
+                "audio": "春になると桜の花が美しく咲きます。"
+            },
+            {
+                "q": "Saat membeli minuman di Vending Machine Jepang pada musim dingin, bagaimana cara memilih minuman kaleng yang disajikan dalam keadaan PANAS/HANGAT?",
+                "options": [
+                    "A. Memilih tombol berlabel Merah (あたたかい / Atatakai)",
+                    "B. Memilih tombol berlabel Biru (冷たい / Tsumetai)",
+                    "C. Semua minuman dijual dingin",
+                    "D. Memanaskan kaleng di atas kompor"
+                ],
+                "answer": 0,
+                "explanation": "Label Merah (あたたかい / Atatakai) menandakan minuman disajikan hangat/panas dari dalam mesin, sedangkan label Biru (Tsumetai) untuk minuman dingin.",
+                "audio": "温かい飲み物は赤いボタンを押してくださいね。"
+            },
+            {
+                "q": "Apa aturan etika paling utama sebelum masuk berendam ke dalam kolam air panas Onsen di Jepang?",
+                "options": [
+                    "A. Memakai sepatu",
+                    "B. Mencuci dan membilas seluruh tubuh hingga bersih di area pancuran sebelum masuk ke kolam",
+                    "C. Menuangkan sabun ke dalam kolam",
+                    "D. Merendam handuk di air kolam"
+                ],
+                "answer": 1,
+                "explanation": "Setiap pengunjung wajib menyabuni dan membilas tubuh hingga bersih terlebih dahulu sebelum masuk ke kolam Onsen.",
+                "audio": "温泉に入る前に、体をしっかり洗ってからお湯に入りましょう。"
+            }
         ]
-      },
-      {
-        num: 2,
-        title: 'Bentuk Negatif & Kalimat Tanya',
-        desc: 'Untuk mengatakan "bukan", ganti desu dengan ja arimasen. Untuk bertanya, tambahkan partikel "ka" di akhir kalimat:',
-        formula: '[Negatif] じゃ ありません | [Tanya] ですか？',
-        formulaDesc: 'Contoh: Gakusei ja arimasen (bukan murid). Gakusei desu ka? (Apakah seorang murid?).',
-        dialogues: [
-          { jp: 'わたし は せんせい じゃ ありません。', romaji: 'Watashi wa sensei ja arimasen.', meaning: 'Saya bukan seorang guru.', audio: 'わたしはせんせいじゃありません' },
-          { jp: 'あなた は がくせい ですか？', romaji: 'Anata wa gakusei desu ka?', meaning: 'Apakah Anda seorang pelajar?', audio: 'あなたはがくせいですか' },
-          { jp: 'はい、がくせい です。', romaji: 'Hai, gakusei desu.', meaning: 'Ya, benar seorang pelajar.', audio: 'はいがくせいです' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'わたし', romaji: 'watashi', meaning: 'Saya / Aku', audio: 'わたし' },
-      { jp: 'あなた', romaji: 'anata', meaning: 'Anda / Kamu', audio: 'あなた' },
-      { jp: 'せんせい', romaji: 'sensei', meaning: 'Guru / Dosen', audio: 'せんせい' },
-      { jp: 'がくせい', romaji: 'gakusei', meaning: 'Murid / Pelajar', audio: 'gakusei' },
-      { jp: 'にほんじん', romaji: 'nihonjin', meaning: 'Orang Jepang', audio: 'にほんじん' },
-      { jp: 'なまえ', romaji: 'namae', meaning: 'Nama', audio: 'なまえ' },
-      { jp: 'です', romaji: 'desu', meaning: 'Adalah (sopan)', audio: 'です' },
-      { jp: 'じゃありません', romaji: 'ja arimasen', meaning: 'Bukan (negatif sopan)', audio: 'じゃありません' }
-    ],
-    cultureTip: 'Orang Jepang jarang sekali menyebut kata "Anata" saat berbicara langsung. Lebih sopan memanggil langsung nama lawan bicara ditambah akhiran "-san", contohnya "Tanaka-san".',
-    quiz: [
-      {
-        q: 'Bagaimana cara membaca huruf "は" dalam kalimat "わたし は リン です"?',
-        options: [
-          'Dibaca "ha"',
-          'Dibaca "wa"',
-          'Dibaca "ba"',
-          'Tidak dibaca'
-        ],
-        correctIndex: 1,
-        explanation: 'Ketika huruf は berfungsi sebagai partikel penanda topik, bunyinya wajib dibaca "WA".'
-      },
-      {
-        q: 'Manakah susunan kalimat yang benar untuk menyatakan "Saya adalah murid"?',
-        options: [
-          'わたし は がくせい です (Watashi wa gakusei desu)',
-          'がくせい は わたし です',
-          'わたし がくせい です は',
-          'わたし は せんせい です'
-        ],
-        correctIndex: 0,
-        explanation: 'Pola yang benar adalah [Subjek] は [Predikat] です: Watashi wa gakusei desu.'
-      },
-      {
-        q: 'Bagaimana cara mengubah kalimat pernyataan menjadi kalimat tanya dalam bahasa Jepang?',
-        options: [
-          'Menambahkan kata "ka" di akhir kalimat pernyataan',
-          'Menukar posisi subjek dan predikat',
-          'Menambahkan tanda seru di depan',
-          'Mengganti kata desu menjadi arimasen'
-        ],
-        correctIndex: 0,
-        explanation: 'Cukup tambahkan partikel "ka" di akhir kalimat, contohnya: "Anata wa gakusei desu ka?".'
-      },
-      {
-        q: 'Apa bentuk negatif santun dari kalimat "Watashi wa nihonjin desu"?',
-        options: [
-          'Watashi wa nihonjin desu ka',
-          'Watashi wa nihonjin ja arimasen (わたしは にほんじん じゃありません)',
-          'Watashi wa nihonjin kudasai',
-          'Watashi wa gakusei desu'
-        ],
-        correctIndex: 1,
-        explanation: 'Bentuk negatif santun mengubah kata "desu" menjadi "ja arimasen" (bukan).'
-      }
-    ]
-  },
-  7: {
-    id: 7,
-    num: 7,
-    level: 'N5',
-    title: 'Pelajaran 7: これ・この・の',
-    subtitle: 'Payungku yang Mana?',
-    estMinutes: 18,
-    rewardPoints: 50,
-    nextLessonId: 8,
-    overview: [
-      'Membedakan kata tunjuk benda mandiri: これ (Kore - Ini), それ (Sore - Itu), あれ (Are - Itu Jauh), dan どれ (Dore - Yang mana).',
-      'Menggunakan kata penunjuk penjelas: この (Kono), その (Sono), あの (Ano) + Kata Benda.',
-      'Menyatakan kepemilikan menggunakan partikel の (no): "watashi no kasa" (payung milik saya).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Kata Tunjuk Benda: Kore, Sore, Are, Dore',
-        desc: 'Pemilihan kata tunjuk benda didasarkan pada jarak posisi benda terhadap si pembicara dan si lawan bicara:',
-        formula: 'これ (dekat pembicara) • それ (dekat pendengar) • あれ (jauh dari keduanya) • どれ (mana)',
-        formulaDesc: 'Kore, Sore, Are berdiri sendiri sebagai kata ganti benda dan langsung diikuti partikel は.',
-        dialogues: [
-          { jp: 'これ は ほん です。', romaji: 'Kore wa hon desu.', meaning: 'Ini adalah buku (ada di dekat saya).', audio: 'これはほんです' },
-          { jp: 'それ は かばん です。', romaji: 'Sore wa kaban desu.', meaning: 'Itu adalah tas (ada di dekat Anda).', audio: 'それはかばんです' },
-          { jp: 'あれ は なんですか？', romaji: 'Are wa nan desu ka?', meaning: 'Itu apa ya? (posisinya jauh di sana).', audio: 'あれはなんですか' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Penjelas Kono + Benda & Partikel Kepemilikan の (No)',
-        desc: 'Jika ingin menyebutkan benda secara langsung, gunakan Kono/Sono/Ano yang wajib ditempeli kata benda. Partikel の menyatakan kepemilikan:',
-        formula: 'この [Benda] • [Pemilik] の [Benda]',
-        formulaDesc: 'Contoh: Kono kasa (payung ini). Watashi no kasa (payung milik saya).',
-        dialogues: [
-          { jp: 'この かさ は わたし の です。', romaji: 'Kono kasa wa watashi no desu.', meaning: 'Payung ini adalah milik saya.', audio: 'このかさはわたしのです' },
-          { jp: 'それ は だれ の かさ ですか？', romaji: 'Sore wa dare no kasa desu ka?', meaning: 'Itu payung milik siapa ya?', audio: 'それはだれのかさですか' },
-          { jp: 'リンさん の ほん です。', romaji: 'Rin-san no hon desu.', meaning: 'Buku milik Rin.', audio: 'リンさんのほんです' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'これ', romaji: 'kore', meaning: 'Ini (dekat pembicara)', audio: 'これ' },
-      { jp: 'それ', romaji: 'sore', meaning: 'Itu (dekat pendengar)', audio: 'それ' },
-      { jp: 'あれ', romaji: 'are', meaning: 'Itu (jauh dari keduanya)', audio: 'あれ' },
-      { jp: 'どれ', romaji: 'dore', meaning: 'Yang mana?', audio: 'どれ' },
-      { jp: 'この', romaji: 'kono', meaning: '... ini (penjelas benda)', audio: 'この' },
-      { jp: 'その', romaji: 'sono', meaning: '... itu (penjelas benda)', audio: 'その' },
-      { jp: 'あの', romaji: 'ano', meaning: '... itu jauh (penjelas benda)', audio: 'あの' },
-      { jp: 'かさ', romaji: 'kasa', meaning: 'Payung', audio: 'かさ' },
-      { jp: 'ほん', romaji: 'hon', meaning: 'Buku', audio: 'ほん' },
-      { jp: 'だれ', romaji: 'dare', meaning: 'Siapa', audio: 'だれ' }
-    ],
-    cultureTip: 'Di Jepang, payung plastik bening (Biniiru-gasa) sangat populer dan sering tertukar di rak payung toko. Memberi gantungan penanda pada gagang payungmu adalah ide cemerlang!',
-    quiz: [
-      {
-        q: 'Jika sebuah benda dipegang oleh teman bicaramu, kata tunjuk apa yang harus kamu pakai?',
-        options: [
-          'Kore (これ)',
-          'Sore (それ)',
-          'Are (あれ)',
-          'Dore (どれ)'
-        ],
-        correctIndex: 1,
-        explanation: 'Sore (それ) dipakai untuk benda yang posisinya berada di dekat lawan bicara.'
-      },
-      {
-        q: 'Apa perbedaan mendasar antara kata "Kore" dengan "Kono"?',
-        options: [
-          'Kore bisa berdiri sendiri, sedangkan Kono wajib langsung diikuti kata benda (contoh: Kono hon)',
-          'Kore untuk orang, Kono untuk hewan',
-          'Kore bermakna jauh, Kono bermakna dekat',
-          'Tidak ada perbedaan'
-        ],
-        correctIndex: 0,
-        explanation: 'Kore berdiri sendiri (Kore wa...), sedangkan Kono wajib menempel pada kata benda (Kono hon wa...).'
-      },
-      {
-        q: 'Bagaimana cara mengatakan "Buku milik saya" dalam bahasa Jepang?',
-        options: [
-          'Watashi wa hon desu',
-          'Watashi no hon (わたしの ほん)',
-          'Kono watashi hon',
-          'Hon no watashi'
-        ],
-        correctIndex: 1,
-        explanation: 'Partikel の berfungsi menghubungkan pemilik dan kepemilikannya: Watashi no hon (Buku milik saya).'
-      },
-      {
-        q: 'Apa arti dari pertanyaan "Sore wa dare no kasa desu ka?"',
-        options: [
-          'Di mana letak payung itu?',
-          'Berapa harga payung itu?',
-          'Itu payung milik siapa ya?',
-          'Apakah ini payung baru?'
-        ],
-        correctIndex: 2,
-        explanation: 'Dare no (milik siapa) + kasa (payung) = payung milik siapa?'
-      }
-    ]
-  },
-
-  8: {
-    id: 8,
-    num: 8,
-    level: 'N5',
-    title: 'Pelajaran 8: なに・だれ・どこ・いつ+も',
-    subtitle: 'Apa • Siapa • Di Mana • Kapan + Juga',
-    estMinutes: 18,
-    rewardPoints: 50,
-    nextLessonId: 9,
-    overview: [
-      'Menguasai 4 pilar kata tanya bahasa Jepang: なに (Apa), だれ (Siapa), どこ (Di mana), dan いつ (Kapan).',
-      'Memahami fungsi partikel も (mo) saat digabungkan dengan kata tanya untuk membentuk arti menyeluruh.',
-      'Membedakan arti afirmatif menyeluruh dan negatif mutlak (tidak ke mana pun, tidak ada siapa pun).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: '4 Pilar Kata Tanya: Nani, Dare, Doko, Itsu',
-        desc: 'Untuk mencari informasi penting saat berada di Jepang, gunakan 4 kata tanya pokok berikut:',
-        dialogues: [
-          { jp: 'これ は なん ですか？', romaji: 'Kore wa nan desu ka?', meaning: 'Ini apa ya? (なに / なん = Apa).', audio: '这是什么' },
-          { jp: 'あの ひと は だれ ですか？', romaji: 'Ano hito wa dare desu ka?', meaning: 'Orang di sebelah sana itu siapa ya? (だれ = Siapa).', audio: 'あのひとはだれですか' },
-          { jp: 'えき は どこ ですか？', romaji: 'Eki wa doko desu ka?', meaning: 'Stasiun kereta api ada di mana? (どこ = Di mana).', audio: 'えきはどこですか' },
-          { jp: 'テスト は いつ ですか？', romaji: 'Tesuto wa itsu desu ka?', meaning: 'Ujiannya kapan ya? (いつ = Kapan).', audio: 'テストはいつですか' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Kekuatan Partikel も (Mo): Makna Menyeluruh',
-        desc: 'Ketika kata tanya dipadukan dengan partikel も (mo), artinya berubah menjadi cakupan menyeluruh (siapa pun, di mana pun, selalu):',
-        formula: 'どこも (Di mana pun) • だれも (Siapa pun) • いつも (Selalu)',
-        formulaDesc: 'Jika diikuti kalimat negatif, artinya menjadi penolakan total (tidak ada siapa pun, tidak ke mana pun).',
-        dialogues: [
-          { jp: 'きょう は どこも いきません。', romaji: 'Kyou wa dokomo ikimasen.', meaning: 'Hari ini saya tidak pergi ke mana pun.', audio: 'きょうはどこもいきません' },
-          { jp: 'きょうしつ に だれも いません。', romaji: 'Kyoushitsu ni daremo imasen.', meaning: 'Di dalam kelas tidak ada siapa pun.', audio: 'きょうしつにだれもいません' },
-          { jp: 'リンさん は いつも げんき です。', romaji: 'Rin-san wa itsumo genki desu.', meaning: 'Rin selalu bersemangat ceria!', audio: 'リンさんはいつもげんきです' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'なに / なん', romaji: 'nani / nan', meaning: 'Apa', audio: 'なに' },
-      { jp: 'だれ', romaji: 'dare', meaning: 'Siapa', audio: 'だれ' },
-      { jp: 'どこ', romaji: 'doko', meaning: 'Di mana', audio: 'どこ' },
-      { jp: 'いつ', romaji: 'itsu', meaning: 'Kapan', audio: 'いつ' },
-      { jp: 'いつも', romaji: 'itsumo', meaning: 'Selalu', audio: 'いつも' },
-      { jp: 'どこも', romaji: 'dokomo', meaning: 'Di mana pun (dengan negatif: tidak ke mana pun)', audio: 'どこも' },
-      { jp: 'だれも', romaji: 'daremo', meaning: 'Siapa pun (dengan negatif: tak ada siapa pun)', audio: 'だれも' },
-      { jp: 'ひと', romaji: 'hito', meaning: 'Orang', audio: 'ひと' }
-    ],
-    cultureTip: 'Di Jepang, bertanya nama orang asing secara santun diawali dengan kata "Shitsurei desu ga, o-namae wa?" (Permisi, dengan siapa nama Anda?).',
-    quiz: [
-      {
-        q: 'Manakah kata tanya yang tepat untuk menanyakan waktu "Kapan"?',
-        options: [
-          'Nani (なに)',
-          'Dare (だれ)',
-          'Doko (どこ)',
-          'Itsu (いつ)'
-        ],
-        correctIndex: 3,
-        explanation: 'Itsu (いつ) adalah kata tanya yang berarti "kapan".'
-      },
-      {
-        q: 'Apa arti dari kalimat "Kyou wa dokomo ikimasen"?',
-        options: [
-          'Hari ini saya pergi ke mana-mana',
-          'Hari ini saya tidak pergi ke mana pun',
-          'Hari ini saya tidak punya teman',
-          'Hari ini jam berapa'
-        ],
-        correctIndex: 1,
-        explanation: 'Dokomo + predikat negatif (ikimasen) berarti "tidak pergi ke mana pun".'
-      },
-      {
-        q: 'Kata apa yang digunakan untuk bertanya "Orang itu siapa ya?"',
-        options: [
-          'Ano hito wa dare desu ka',
-          'Ano hito wa nan desu ka',
-          'Ano hito wa doko desu ka',
-          'Ano hito wa itsu desu ka'
-        ],
-        correctIndex: 0,
-        explanation: 'Kata "dare" digunakan khusus untuk menanyakan identitas orang (siapa).'
-      },
-      {
-        q: 'Apa arti kata "Itsumo"?',
-        options: [
-          'Kemarin',
-          'Selalu',
-          'Tidak pernah',
-          'Kadang-kadang'
-        ],
-        correctIndex: 1,
-        explanation: 'Itsumo (いつも) berarti "selalu".'
-      }
-    ]
-  },
-
-  9: {
-    id: 9,
-    num: 9,
-    level: 'N5',
-    title: 'Pelajaran 9: トイレは あそこですよ',
-    subtitle: 'Di Stasiun: Sini • Situ • Sana',
-    estMinutes: 18,
-    rewardPoints: 50,
-    nextLessonId: 10,
-    overview: [
-      'Menunjuk lokasi tempat: ここ (Koko - Sini), そこ (Soko - Situ), あそこ (Asoko - Sana), dan どこ (Doko - Mana).',
-      'Menanyakan letak fasilitas penting: "... wa doko desu ka?".',
-      'Memahami fungsi partikel penegas よ (Yo) yang ramah untuk menginfokan hal baru.'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Kata Tunjuk Tempat: Koko, Soko, Asoko, Doko',
-        desc: 'Sama seperti pola Kore-Sore-Are, penunjuk lokasi juga memakai kaidah jarak fisik Ko-So-A-Do:',
-        formula: 'ここ (Di sini) • そこ (Di situ) • あそこ (Di sana) • どこ (Di mana)',
-        formulaDesc: 'Koko (dekat saya), Soko (dekat Anda), Asoko (jauh di seberang sana), Doko (kata tanya lokasi).',
-        dialogues: [
-          { jp: 'ここ は えき です。', romaji: 'Koko wa eki desu.', meaning: 'Di sini adalah stasiun kereta.', audio: 'ここはえきです' },
-          { jp: 'そこ は ロビー です。', romaji: 'Soko wa robī desu.', meaning: 'Di situ adalah ruang lobi.', audio: 'そこはロビーです' },
-          { jp: 'あそこ は コンビニ です。', romaji: 'Asoko wa konbini desu.', meaning: 'Di seberang sana adalah minimarket.', audio: 'あそこはコンビニです' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Kalimat Penyelamat: "... wa doko desu ka?" & Partikel よ (Yo)',
-        desc: 'Saat kamu butuh mencari toilet atau loket tiket, tanyakan ke petugas dengan pola santun ini. Partikel よ (yo) di akhir jawaban memberi tahu informasi baru dengan ramah:',
-        formula: '[Nama Tempat] は どこですか？ ... ですよ',
-        dialogues: [
-          { jp: 'すみません、トイレ は どこ ですか？', romaji: 'Sumimasen, toire wa doko desu ka?', meaning: 'Permisi, toilet ada di sebelah mana ya?', audio: 'すみませんトイレはどこですか' },
-          { jp: 'トイレ は あそこ ですよ！', romaji: 'Toire wa asoko desu yo!', meaning: 'Toilet ada di sebelah sana lho!', audio: 'トイレはあそこですよ' },
-          { jp: 'まっすぐ いって ください。', romaji: 'Massugu itte kudasai.', meaning: 'Silakan jalan lurus ke depan.', audio: 'まっすぐいってください' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'ここ', romaji: 'koko', meaning: 'Di sini', audio: 'ここ' },
-      { jp: 'そこ', romaji: 'soko', meaning: 'Di situ', audio: 'そこ' },
-      { jp: 'あそこ', romaji: 'asoko', meaning: 'Di sana (jauh)', audio: 'あそこ' },
-      { jp: 'どこ', romaji: 'doko', meaning: 'Di mana', audio: 'どこ' },
-      { jp: 'トイレ', romaji: 'toire', meaning: 'Toilet', audio: 'トイレ' },
-      { jp: 'えき', romaji: 'eki', meaning: 'Stasiun kereta', audio: 'えき' },
-      { jp: 'コンビニ', romaji: 'konbini', meaning: 'Minimarket 24 jam', audio: 'コンビニ' },
-      { jp: 'まっすぐ', romaji: 'massugu', meaning: 'Lurus', audio: 'まっすぐ' }
-    ],
-    cultureTip: 'Toilet umum di stasiun Jepang selalu terawat bersih tanpa biaya dan dilengkapi tombol semprotan air otomatis (Washlet).',
-    quiz: [
-      {
-        q: 'Bagaimana cara menanyakan letak toilet kepada petugas secara santun?',
-        options: [
-          'Toire wa ikura desu ka?',
-          'Toire wa doko desu ka? (トイレは どこですか？)',
-          'Toire wa nan desu ka?',
-          'Toire o kudasai'
-        ],
-        correctIndex: 1,
-        explanation: 'Pola bertanya letak tempat adalah [Tempat] + wa doko desu ka?.'
-      },
-      {
-        q: 'Jika petugas menjawab "Toire wa asoko desu yo", di manakah posisi toilet tersebut?',
-        options: [
-          'Di sini tepat di depan kita',
-          'Di saku pakaian',
-          'Di seberang sana yang posisinya agak jauh',
-          'Toilet sedang ditutup'
-        ],
-        correctIndex: 2,
-        explanation: 'Asoko (あそこ) menandakan lokasi yang posisinya jauh dari kedua belah pihak.'
-      },
-      {
-        q: 'Apa fungsi partikel "よ" (yo) pada akhir kalimat "Asoko desu yo"?',
-        options: [
-          'Memberikan penegasan informasi baru kepada pendengar dengan ramah',
-          'Membuat kalimat menjadi pertanyaan',
-          'Menyatakan kemarahan',
-          'Menghapus kata sebelumnya'
-        ],
-        correctIndex: 0,
-        explanation: 'Partikel penegas よ (yo) dipakai untuk menginformasikan hal yang belum diketahui lawan bicara.'
-      },
-      {
-        q: 'Apa arti dari petunjuk jalan "Massugu itte kudasai"?',
-        options: [
-          'Silakan belok ke kanan',
-          'Silakan belok ke kiri',
-          'Silakan jalan lurus',
-          'Silakan naik tangga'
-        ],
-        correctIndex: 2,
-        explanation: 'Massugu (まっすぐ) berarti "lurus".'
-      }
-    ]
-  },
-
-  10: {
-    id: 10,
-    num: 10,
-    level: 'N5',
-    title: 'Pelajaran 10: いくらですか',
-    subtitle: 'Angka dan Harga',
-    estMinutes: 20,
-    rewardPoints: 50,
-    nextLessonId: 11,
-    overview: [
-      'Menghafal penyebutan angka ratusan (hyaku), ribuan (sen), hingga sepuluh ribu (man).',
-      'Menanyakan harga barang saat belanja suvenir: "... wa ikura desu ka?".',
-      'Mengenal mata uang Jepang: Yen (えん / en).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Angka Besar: Ratusan, Ribuan, & Puluhan Ribu',
-        desc: 'Nominal uang di Jepang memakai kelipatan ratusan dan ribuan. Perhatikan perubahan bunyi pada beberapa angka khusus:',
-        formula: '百 (ひゃく / hyaku = 100) • 千 (せん / sen = 1.000) • 万 (まん / man = 10.000)',
-        dialogues: [
-          { jp: 'さんびゃく えん (300円)', romaji: 'sanbyaku en', meaning: '300 Yen. Perhatikan bunyi bervariasi: sanbyaku.', audio: 'さんびゃくえん' },
-          { jp: 'せん えん (1.000円)', romaji: 'sen en', meaning: '1.000 Yen (lembaran uang seribu yen).', audio: 'せんえん' },
-          { jp: 'ごせん えん (5.000円)', romaji: 'gosen en', meaning: '5.000 Yen.', audio: 'ごせんえん' },
-          { jp: 'いちまん えん (10.000円)', romaji: 'ichiman en', meaning: '10.000 Yen (pecahan uang kertas terbesar).', audio: 'いちまんえん' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Menanyakan Harga di Toko: Ikura desu ka?',
-        desc: 'Tunjuk barang suvenir yang kamu inginkan dan tanyakan harganya dengan percaya diri:',
-        formula: '[Benda] は いくら ですか？ ... えん です',
-        dialogues: [
-          { jp: 'すみません、これ は いくら ですか？', romaji: 'Sumimasen, kore wa ikura desu ka?', meaning: 'Permisi, barang ini harganya berapa ya?', audio: 'すみませんこれはいくらですか' },
-          { jp: 'はっぴゃく えん です。', romaji: 'Happyaku en desu.', meaning: 'Harganya 800 Yen.', audio: 'はっぴゃくえんです' },
-          { jp: 'じゃ、これ を ください。', romaji: 'Ja, kore o kudasai.', meaning: 'Kalau begitu, saya beli yang ini tolong.', audio: 'じゃこれをください' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'いくら', romaji: 'ikura', meaning: 'Berapa harganya', audio: 'いくら' },
-      { jp: 'えん', romaji: 'en', meaning: 'Mata uang Yen (円)', audio: 'えん' },
-      { jp: 'ひゃく', romaji: 'hyaku', meaning: 'Seratus (100)', audio: 'ひゃく' },
-      { jp: 'せん', romaji: 'sen', meaning: 'Seribu (1.000)', audio: 'せん' },
-      { jp: 'まん', romaji: 'man', meaning: 'Sepuluh ribu (10.000)', audio: 'まん' },
-      { jp: 'おみやげ', romaji: 'omiyage', meaning: 'Oleh-oleh / Suvenir', audio: 'おみやげ' },
-      { jp: 'おつり', romaji: 'otsuri', meaning: 'Uang kembalian', audio: 'おつり' },
-      { jp: 'レシート', romaji: 'reshīto', meaning: 'Struk bukti belanja', audio: 'レシート' }
-    ],
-    cultureTip: 'Saat membayar uang di kasir Jepang, letakkan uang tunai atau kartu di atas nampan kecil biru/perak (tsurisen-torei), jangan langsung diberikan ke tangan kasir.',
-    quiz: [
-      {
-        q: 'Jika kasir minimarket menyebutkan "Sen happyaku en", berapakah nominal harga tersebut?',
-        options: [
-          '800 Yen',
-          '1.800 Yen',
-          '18.000 Yen',
-          '10.800 Yen'
-        ],
-        correctIndex: 1,
-        explanation: 'Sen (1.000) + happyaku (800) = 1.800 Yen.'
-      },
-      {
-        q: 'Kata apa yang digunakan khusus untuk menanyakan harga barang?',
-        options: [
-          'Nan-ji',
-          'Ikura (いくら)',
-          'Doko',
-          'Itsu'
-        ],
-        correctIndex: 1,
-        explanation: 'Ikura (いくら) digunakan khusus untuk menanyakan harga barang.'
-      },
-      {
-        q: 'Pecahan uang kertas terbesar di Jepang bernilai 10.000 Yen. Bagaimana cara membacanya?',
-        options: [
-          'Juu-sen en',
-          'Ichiman en (いちまん えん)',
-          'Hyakuman en',
-          'Sen-man en'
-        ],
-        correctIndex: 1,
-        explanation: 'Sepuluh ribu dalam bahasa Jepang memiliki satuan sendiri yaitu "Man", sehingga 10.000 dibaca "Ichiman en".'
-      },
-      {
-        q: 'Apa ungkapan yang tepat saat kamu memutuskan untuk membeli barang tersebut setelah mendengar harganya?',
-        options: [
-          'Sayounara',
-          'Kore o kudasai (これ を ください)',
-          'Doko desu ka',
-          'Sumimasen'
-        ],
-        correctIndex: 1,
-        explanation: '"Kore o kudasai" berarti "Tolong berikan saya yang ini / saya beli yang ini".'
-      }
-    ]
-  },
-
-  11: {
-    id: 11,
-    num: 11,
-    level: 'N5',
-    title: 'Pelajaran 11: だんごは なんぽんですか',
-    subtitle: 'Menghitung Benda: Kata Bantu Bilangan「と・だけ」',
-    estMinutes: 25,
-    rewardPoints: 50,
-    nextLessonId: 12,
-    overview: [
-      'Menghitung benda panjang silinder (hon/pon/bon) seperti dango tusuk, pena, dan botol.',
-      'Menghubungkan dua benda dengan partikel と (to = dan).',
-      'Membatasi jumlah pesanan dengan kata だけ (dake = hanya / saja).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Menghitung Benda Batang Panjang: Hon, Pon, Bon',
-        desc: 'Di bahasa Jepang, benda dihitung dengan kata bantu bilangan sesuai bentuknya. Benda panjang dan ramping memakai 本 (ほん / hon):',
-        formula: '1本 (ippon) • 2本 (nihon) • 3本 (sanbon) • 何本 (nanbon)',
-        dialogues: [
-          { jp: 'だんご を にほん ください。', romaji: 'Dango o nihon kudasai.', meaning: 'Tolong dango dua tusuk.', audio: 'だんごをにほんください' },
-          { jp: 'ペン は なんぼん ありますか？', romaji: 'Pen wa nanbon arimasu ka?', meaning: 'Pena ada berapa batang?', audio: 'ペンはなんぼんありますか' },
-          { jp: 'さんぼん あります。', romaji: 'Sanbon arimasu.', meaning: 'Ada tiga batang.', audio: 'さんぼんあります' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Partikel と (Dan) dan Pembatas だけ (Hanya)',
-        desc: 'Gunakan partikel と untuk menggabungkan benda, dan kata だけ jika kamu hanya menginginkan jumlah tertentu saja:',
-        formula: 'A と B (A dan B) • [Jumlah] だけ (Hanya ...)',
-        dialogues: [
-          { jp: 'だんご と おちゃ を ください。', romaji: 'Dango to ocha o kudasai.', meaning: 'Tolong dango dan teh hijau.', audio: 'だんごとおちゃをください' },
-          { jp: 'ひとつ だけ ください。', romaji: 'Hitotsu dake kudasai.', meaning: 'Tolong satu buah saja.', audio: 'ひとつだけください' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'だんご', romaji: 'dango', meaning: 'Kue dango tusuk', audio: 'だんご' },
-      { jp: 'いっぽん', romaji: 'ippon', meaning: '1 batang / tusuk', audio: 'いっぽん' },
-      { jp: 'にほん', romaji: 'nihon', meaning: '2 batang / tusuk', audio: 'にほん' },
-      { jp: 'さんぼん', romaji: 'sanbon', meaning: '3 batang / tusuk', audio: 'さんぼん' },
-      { jp: 'なんぼん', romaji: 'nanbon', meaning: 'Berapa batang / tusuk?', audio: 'なんぼん' },
-      { jp: 'と', romaji: 'to', meaning: 'Dan (penyambung kata benda)', audio: 'と' },
-      { jp: 'だけ', romaji: 'dake', meaning: 'Hanya / Saja', audio: 'だけ' },
-      { jp: 'おちゃ', romaji: 'ocha', meaning: 'Teh hijau', audio: 'おちゃ' }
-    ],
-    cultureTip: 'Mitarashi Dango adalah jajanan pasar legendaris Jepang berupa bola ketan kenyal yang dibakar lalu dilumuri saus karamel kecap asin manis yang harum.',
-    quiz: [
-      {
-        q: 'Kata bantu bilangan apa yang digunakan untuk menghitung benda batang silinder panjang (seperti tusuk sate dango atau pulpen)?',
-        options: [
-          'Mai (まい)',
-          'Hon / Pon / Bon (ほん / ぽん / ぼん)',
-          'Dai (だい)',
-          'Satsu (さつ)'
-        ],
-        correctIndex: 1,
-        explanation: 'Hon/Pon/Bon (本) adalah kata bantu bilangan khusus untuk benda panjang dan ramping.'
-      },
-      {
-        q: 'Bagaimana cara menyebut "3 tusuk dango" dalam bahasa Jepang?',
-        options: [
-          'Dango san-hon',
-          'Dango sanbon (だんご さんぼん)',
-          'Dango san-mai',
-          'Dango san-nin'
-        ],
-        correctIndex: 1,
-        explanation: 'Angka 3 dipadukan dengan hon mengalami perubahan bunyi menjadi "sanbon".'
-      },
-      {
-        q: 'Partikel apa yang digunakan untuk menghubungkan dua benda seperti "Dango dan Teh hijau"?',
-        options: [
-          'Partikel は (wa)',
-          'Partikel と (to)',
-          'Partikel の (no)',
-          'Partikel を (o)'
-        ],
-        correctIndex: 1,
-        explanation: 'Partikel と (to) berarti "dan" untuk menghubungkan kata benda.'
-      },
-      {
-        q: 'Apa arti kalimat "Hitotsu dake kudasai"?',
-        options: [
-          'Tolong minta semuanya',
-          'Tolong minta satu buah saja',
-          'Tolong jangan berikan apa pun',
-          'Berapa harganya satu'
-        ],
-        correctIndex: 1,
-        explanation: 'Hitotsu (satu buah) + dake (hanya/saja) + kudasai (tolong berikan).'
-      }
-    ]
-  },
-
-  12: {
-    id: 12,
-    num: 12,
-    level: 'N5',
-    title: 'Pelajaran 12: みずを かいます',
-    subtitle: 'Kata Kerja Pertama: Beli Tiket, Beli Air',
-    estMinutes: 20,
-    rewardPoints: 50,
-    nextLessonId: 13,
-    overview: [
-      'Mengenal bentuk kata kerja sopan berakhiran -ます (-masu).',
-      'Memahami partikel を (o) sebagai penanda sasaran objek perbuatan.',
-      'Mempraktikkan kegiatan berbelanja harian: kaimasu (membeli), nomimasu (minum), tabemasu (makan).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Kata Kerja Berakhiran -masu & Partikel を (o)',
-        desc: 'Dalam tata bahasa Jepang, kata kerja selalu diletakkan di paling ujung akhir kalimat. Benda yang menjadi objek tindakan dihubungkan dengan partikel を (o):',
-        formula: '[Objek Sasaran] を [Kata Kerja] ます',
-        formulaDesc: 'Partikel を ditulis dengan huruf "wo" tetapi mutlak dilafalkan sebagai "O".',
-        dialogues: [
-          { jp: 'みず を かいます。', romaji: 'Mizu o kaimasu.', meaning: 'Membeli air minum.', audio: 'みずをかいます' },
-          { jp: 'きっぷ を かいます。', romaji: 'Kippu o kaimasu.', meaning: 'Membeli tiket perjalanan di loket.', audio: 'きっぷをかいます' },
-          { jp: 'パン を たべます。', romaji: 'Pan o tabemasu.', meaning: 'Memakan roti.', audio: 'パンをたべます' },
-          { jp: 'おちゃ を のみます。', romaji: 'Ocha o nomimasu.', meaning: 'Meminum teh hijau.', audio: 'おちゃをのみます' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Bertanya Kegiatan: "Nani o shimasu ka?"',
-        desc: 'Untuk menanyakan apa yang sedang atau akan dilakukan oleh seseorang, gunakan pola pertanyaan berikut:',
-        formula: 'なに を しますか？ (Nani o shimasu ka?)',
-        dialogues: [
-          { jp: 'なに を かいますか？', romaji: 'Nani o kaimasu ka?', meaning: 'Mau beli apa ya?', audio: 'なにをかいますか' },
-          { jp: 'ジュース を かいます。', romaji: 'Jūsu o kaimasu.', meaning: 'Mau membeli jus buah.', audio: 'ジュースをかいます' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'かいます', romaji: 'kaimasu', meaning: 'Membeli', audio: 'かいます' },
-      { jp: 'のみます', romaji: 'nomimasu', meaning: 'Meminum', audio: 'のみます' },
-      { jp: 'たべます', romaji: 'tabemasu', meaning: 'Memakan', audio: 'たべます' },
-      { jp: 'します', romaji: 'shimasu', meaning: 'Melakukan / Mengerjakan', audio: 'します' },
-      { jp: 'みず', romaji: 'mizu', meaning: 'Air minum', audio: 'みず' },
-      { jp: 'きっぷ', romaji: 'kippu', meaning: 'Tiket', audio: 'きっぷ' },
-      { jp: 'パン', romaji: 'pan', meaning: 'Roti', audio: 'パン' },
-      { jp: 'なにを', romaji: 'nani o', meaning: 'Apa yang...', audio: 'なにを' }
-    ],
-    cultureTip: 'Mesin penjual minuman otomatis (Jidouhanbaiki) bertebaran di setiap sudut jalan Jepang, menyediakan minuman dingin (Tsumetai / tombol biru) dan minuman panas (Atatakai / tombol merah).',
-    quiz: [
-      {
-        q: 'Partikel apa yang bertugas menandai objek sasaran dalam kalimat "Mizu ... kaimasu"?',
-        options: [
-          'Partikel は (wa)',
-          'Partikel を (o)',
-          'Partikel の (no)',
-          'Partikel に (ni)'
-        ],
-        correctIndex: 1,
-        explanation: 'Partikel を (o) digunakan untuk menandai objek sasaran yang dikenai kata kerja.'
-      },
-      {
-        q: 'Bagaimana penulisan kalimat "Membeli tiket" yang tepat?',
-        options: [
-          'Kippu o kaimasu (きっぷ を かいます)',
-          'Kippu wa kaimasu',
-          'Kaimasu o kippu',
-          'Kippu no kaimasu'
-        ],
-        correctIndex: 0,
-        explanation: 'Susunan kalimat Jepang adalah [Objek] + を + [Kata Kerja]: Kippu o kaimasu.'
-      },
-      {
-        q: 'Apa arti dari pertanyaan "Nani o kaimasu ka?"',
-        options: [
-          'Di mana kamu beli barang ini?',
-          'Mau membeli apa?',
-          'Berapa harga barang ini?',
-          'Kapan kamu membelinya?'
-        ],
-        correctIndex: 1,
-        explanation: 'Nani (apa) + o kaimasu ka (yang akan dibeli?) = Mau beli apa?'
-      },
-      {
-        q: 'Kata kerja manakah yang berarti "Meminum"?',
-        options: [
-          'Tabemasu (たべます)',
-          'Nomimasu (のみます)',
-          'Kaimasu (かいます)',
-          'Shimasu (します)'
-        ],
-        correctIndex: 1,
-        explanation: 'Nomimasu (のみます) berarti minum, sedangkan Tabemasu adalah makan.'
-      }
-    ]
-  },
-
-  13: {
-    id: 13,
-    num: 13,
-    level: 'N5',
-    title: 'Pelajaran 13: ラーメンを ください',
-    subtitle: 'Minta Ramen, ya!',
-    estMinutes: 18,
-    rewardPoints: 50,
-    nextLessonId: 14,
-    overview: [
-      'Memesan makanan dan minuman di kedai restoran: "... o kudasai".',
-      'Menyebutkan jumlah porsi: ひとつ (hitotsu - 1) dan ふたつ (futatsu - 2).',
-      'Etika sebelum dan sesudah menyantap hidangan di Jepang.'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Memesan Makanan & Jumlah Porsi di Restoran',
-        desc: 'Di kedai ramen atau restoran Jepang, kamu cukup menyebutkan menu makanan lalu menambahkan kata sakti "kudasai":',
-        formula: '[Makanan] を [Jumlah Porsi] ください',
-        formulaDesc: 'Hitotsu (1 mangkok/porsi), Futatsu (2 mangkok/porsi), Mittsu (3 mangkok/porsi).',
-        dialogues: [
-          { jp: 'ラーメン を ひとつ ください。', romaji: 'Rāmen o hitotsu kudasai.', meaning: 'Tolong ramennya satu porsi.', audio: 'ラーメンをひとつください' },
-          { jp: 'おみず を ふたつ ください。', romaji: 'Omizu o futatsu kudasai.', meaning: 'Minta air putih dingin dua gelas tolong.', audio: 'おみずをふたつください' },
-          { jp: 'これ を ください。', romaji: 'Kore o kudasai.', meaning: 'Tolong yang ini (sambil menunjuk buku menu).', audio: 'これをください' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Etika Bersyukur: Itadakimasu & Gochisousama',
-        desc: 'Masyarakat Jepang menjunjung tinggi rasa syukur terhadap bahan makanan dan jerih payah koki yang memasak:',
-        dialogues: [
-          { jp: 'いただきます！', romaji: 'Itadakimasu!', meaning: 'Selamat makan! (Diucapkan sebelum menyendok makanan pertama).', audio: 'いただきます' },
-          { jp: 'おいしい です！', romaji: 'Oishii desu!', meaning: 'Enak dan lezat sekali!', audio: 'おいしいです' },
-          { jp: 'ごちそうさま でした！', romaji: 'Gochisousama deshita!', meaning: 'Terima kasih banyak atas hidangannya (setelah selesai makan).', audio: 'ごちそうさまでした' },
-          { jp: 'おかいけい を おねがいします。', romaji: 'Okaikei o onegai shimasu.', meaning: 'Minta bon pembayarannya tolong.', audio: 'おかいけいをおねがいします' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'ラーメン', romaji: 'rāmen', meaning: 'Mie ramen', audio: 'ラーメン' },
-      { jp: 'ください', romaji: 'kudasai', meaning: 'Tolong berikan...', audio: 'ください' },
-      { jp: 'ひとつ', romaji: 'hitotsu', meaning: 'Satu porsi / buah', audio: 'ひとつ' },
-      { jp: 'ふたつ', romaji: 'futatsu', meaning: 'Dua porsi / buah', audio: 'ふたつ' },
-      { jp: 'おいしい', romaji: 'oishii', meaning: 'Enak / Lezat', audio: 'おいしい' },
-      { jp: 'おかいけい', romaji: 'okaikei', meaning: 'Bon kasir / Tagihan', audio: 'おかいけい' },
-      { jp: 'いただきます', romaji: 'itadakimasu', meaning: 'Selamat makan', audio: 'いただきます' },
-      { jp: 'ごちそうさまでした', romaji: 'gochisousama deshita', meaning: 'Terima kasih atas hidangannya', audio: 'ごちそうさまでした' }
-    ],
-    cultureTip: 'Menyeruput mie ramen dengan suara nyaring (slurping) di Jepang bukan tindakan tidak sopan, melainkan pujian kepada koki bahwa kuah ramennya sangat nikmat!',
-    quiz: [
-      {
-        q: 'Bagaimana cara memesan ramen 1 porsi secara sopan kepada pelayan kedai?',
-        options: [
-          'Ramen wa ikura desu ka',
-          'Rāmen o hitotsu kudasai (ラーメンを ひとつ ください)',
-          'Ramen wa doko desu ka',
-          'Ramen ja arimasen'
-        ],
-        correctIndex: 1,
-        explanation: 'Pola memesan hidangan adalah [Nama Makanan] + o + [Jumlah] + kudasai.'
-      },
-      {
-        q: 'Ungkapan apa yang wajib diucapkan tepat sebelum mulai menyantap makanan di Jepang?',
-        options: [
-          'Gochisousama deshita',
-          'Itadakimasu (いただきます)',
-          'Sayounara',
-          'Oyasuminasai'
-        ],
-        correctIndex: 1,
-        explanation: '"Itadakimasu" diucapkan sebelum makan sebagai tanda syukur dan menghormati hidangan.'
-      },
-      {
-        q: 'Jika ingin meminta bon pembayaran di kasir restoran, ungkapan apa yang dikatakan?',
-        options: [
-          'Okaikei o onegai shimasu (おかいけいを おねがいします)',
-          'Konnichiwa',
-          'Sumimasen doko desu ka',
-          'Oishii desu'
-        ],
-        correctIndex: 0,
-        explanation: '"Okaikei o onegai shimasu" artinya "Tolong minta bon pembayarannya".'
-      },
-      {
-        q: 'Apa arti kata "Futatsu" dalam pemesanan makanan?',
-        options: [
-          '1 porsi',
-          '2 porsi / buah',
-          '3 porsi',
-          'Gratis'
-        ],
-        correctIndex: 1,
-        explanation: 'Hitotsu = 1 buah, Futatsu = 2 buah, Mittsu = 3 buah.'
-      }
-    ]
-  },
-
-  14: {
-    id: 14,
-    num: 14,
-    level: 'N5',
-    title: 'Pelajaran 14: ラーメンを ください【Ulasan 1】',
-    subtitle: '【Ulasan 1】Perkenalan Diri • Belanja • Pesan Makanan',
-    estMinutes: 25,
-    rewardPoints: 60,
-    nextLessonId: 15,
-    overview: [
-      'Meninjau ulang dan mengintegrasikan materi Pelajaran 1 sampai 13 dalam skenario nyata di Jepang.',
-      'Simulasi menyeluruh: Berkenalan di stasiun, berbelanja di konbini, dan memesan makan siang di kedai ramen.',
-      'Memantapkan kepercayaan diri berbicara bahasa Jepang tanpa ragu.'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Skenario 1: Berkenalan & Bertanya Arah di Stasiun',
-        desc: 'Saat pertama kali tiba di Tokyo, Rin mempraktikkan perkenalan diri dan menanyakan arah fasilitas umum:',
-        dialogues: [
-          { jp: 'はじめまして、わたし は リン です。よろしく おねがいします！', romaji: 'Hajimemashite, watashi wa Rin desu. Yoroshiku onegaishimasu!', meaning: 'Senang berkenalan, saya adalah Rin. Mohon bimbingannya!', audio: 'はじめましてわたしはリンですよろしくおねがいします' },
-          { jp: 'すみません、えき は どこ ですか？', romaji: 'Sumimasen, eki wa doko desu ka?', meaning: 'Permisi, stasiun kereta api ada di mana ya?', audio: 'すみませんえきはどこですか' },
-          { jp: 'あそこ ですよ。まっすぐ いって ください。', romaji: 'Asoko desu yo. Massugu itte kudasai.', meaning: 'Di sebelah sana lho. Silakan jalan lurus.', audio: 'あそこですよまっすぐいってください' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Skenario 2: Belanja di Minimarket & Memesan Ramen',
-        desc: 'Di toko dan restoran, Rin berhasil membeli barang dan memesan semangkuk ramen lezat:',
-        dialogues: [
-          { jp: 'すみません、この おみやげ は いくら ですか？', romaji: 'Sumimasen, kono omiyage wa ikura desu ka?', meaning: 'Permisi, oleh-oleh ini harganya berapa?', audio: 'すみませんこのおみやげはいくらですか' },
-          { jp: 'ごひゃく えん です。', romaji: 'Gohyaku en desu.', meaning: 'Harganya 500 Yen.', audio: 'ごひゃくえんです' },
-          { jp: 'ラーメン を ひとつ と おみず を ください！', romaji: 'Rāmen o hitotsu to omizu o kudasai!', meaning: 'Tolong ramen satu porsi dan air minum ya!', audio: 'ラーメンをひとつとおみずをください' },
-          { jp: 'いただきます！... ごちそうさま でした！', romaji: 'Itadakimasu! ... Gochisousama deshita!', meaning: 'Selamat makan! ... Terima kasih banyak atas hidangannya!', audio: 'いただきますごちそうさまでした' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'はじめまして', romaji: 'hajimemashite', meaning: 'Senang berkenalan dengan Anda', audio: 'はじめまして' },
-      { jp: 'よろしく', romaji: 'yoroshiku', meaning: 'Mohon bimbingan dan bantuannya', audio: 'よろしく' },
-      { jp: 'すみません', romaji: 'sumimasen', meaning: 'Permisi / Maaf', audio: 'すみません' },
-      { jp: 'いくら', romaji: 'ikura', meaning: 'Berapa harga', audio: 'いくら' },
-      { jp: 'ください', romaji: 'kudasai', meaning: 'Tolong berikan', audio: 'ください' },
-      { jp: 'おいしい', romaji: 'oishii', meaning: 'Enak / Lezat', audio: 'おいしい' },
-      { jp: 'またね', romaji: 'mata ne', meaning: 'Sampai jumpa lagi!', audio: 'またね' }
-    ],
-    cultureTip: 'Mengulang materi secara berkala adalah kunci utama kelancaran bahasa asing. Jangan takut salah dalam berbicara!',
-    quiz: [
-      {
-        q: 'Kalimat manakah yang paling lengkap dan santun saat memperkenalkan diri untuk pertama kali?',
-        options: [
-          'Sayounara, watashi wa Rin desu',
-          'Hajimemashite, watashi wa Rin desu. Douzo yoroshiku onegaishimasu',
-          'Kore o kudasai, watashi wa Rin desu',
-          'Okaikei o onegaishimasu'
-        ],
-        correctIndex: 1,
-        explanation: 'Hajimemashite diawali di awal, diikuti nama, dan ditutup dengan Douzo yoroshiku onegaishimasu.'
-      },
-      {
-        q: 'Bagaimana cara memesan "Ramen 1 porsi DAN air minum"?',
-        options: [
-          'Rāmen o hitotsu to omizu o kudasai',
-          'Rāmen wa omizu desu',
-          'Rāmen no omizu kudasai',
-          'Rāmen dake kudasai'
-        ],
-        correctIndex: 0,
-        explanation: 'Partikel と menghubungkan dua benda: Ramen o hitotsu TO omizu o kudasai.'
-      },
-      {
-        q: 'Jika ingin bertanya harga payung yang sedang kamu pegang, kalimat apa yang digunakan?',
-        options: [
-          'Kono kasa wa ikura desu ka?',
-          'Kono kasa wa doko desu ka?',
-          'Ano kasa wa nan desu ka?',
-          'Kasa o kudasai'
-        ],
-        correctIndex: 0,
-        explanation: 'Kono kasa (payung ini) + wa ikura desu ka (berapa harganya?).'
-      },
-      {
-        q: 'Apa ungkapan penutup setelah selesai menyantap makan siang dan hendak meninggalkan meja?',
-        options: [
-          'Itadakimasu',
-          'Gochisousama deshita (ごちそうさまでした)',
-          'Oyasuminasai',
-          'Hajimemashite'
-        ],
-        correctIndex: 1,
-        explanation: '"Gochisousama deshita" diucapkan setelah selesai makan.'
-      }
-    ]
-  },
-
-  15: {
-    id: 15,
-    num: 15,
-    level: 'N5',
-    title: 'Pelajaran 15: なんじですか',
-    subtitle: 'Jam Berapa? Hari Apa?',
-    estMinutes: 25,
-    rewardPoints: 50,
-    nextLessonId: 16,
-    overview: [
-      'Menyatakan waktu jam (ji) dan menit (fun/pun).',
-      'Menanyakan waktu saat ini: "Ima nan-ji desu ka?".',
-      'Menghafal 7 nama hari dalam seminggu (Getsuyoubi sampai Nichiyoubi).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Menyatakan Jam & Menit: Nan-ji desu ka?',
-        desc: 'Menyebutkan jam cukup dengan menambahkan akhiran 時 (じ / ji) di belakang angka. Untuk setengah jam (30 menit), gunakan 半 (はん / han):',
-        formula: '[Angka] じ (Jam) • [Angka] ふん/ぷん (Menit) • はん (Setengah)',
-        dialogues: [
-          { jp: 'いま なんじ ですか？', romaji: 'Ima nan-ji desu ka?', meaning: 'Sekarang jam berapa ya?', audio: 'いまなんじですか' },
-          { jp: 'いま ごじ です。', romaji: 'Ima go-ji desu.', meaning: 'Sekarang jam 5 tepat.', audio: 'いまごじです' },
-          { jp: 'でんしゃ は ろくじ はん です。', romaji: 'Densha wa roku-ji han desu.', meaning: 'Kereta berangkat jam 6.30 (setengah 7).', audio: 'でんしゃはろくじはんです' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Nama-Nama Hari dalam Seminggu (Youbi)',
-        desc: 'Hari-hari dalam bahasa Jepang dinamai berdasarkan unsur alam kosmik (Bulan, Api, Air, Kayu, Emas, Bumi, Matahari):',
-        dialogues: [
-          { jp: 'げつようび (Senin)', romaji: 'getsuyoubi', meaning: 'Hari Senin (Unsur Bulan 月).', audio: 'げつようび' },
-          { jp: 'かようび (Selasa)', romaji: 'kayoubi', meaning: 'Hari Selasa (Unsur Api 火).', audio: 'かようび' },
-          { jp: 'すいようび (Rabu)', romaji: 'suiyoubi', meaning: 'Hari Rabu (Unsur Air 水).', audio: 'すいようび' },
-          { jp: 'もくようび (Kamis)', romaji: 'mokuyoubi', meaning: 'Hari Kamis (Unsur Kayu 木).', audio: 'もくようび' },
-          { jp: 'きんようび (Jumat)', romaji: 'kinyoubi', meaning: 'Hari Jumat (Unsur Emas 金).', audio: 'きんようび' },
-          { jp: 'どようび (Sabtu)', romaji: 'doyoubi', meaning: 'Hari Sabtu (Unsur Tanah 土).', audio: 'どようび' },
-          { jp: 'にちようび (Minggu)', romaji: 'nichiyoubi', meaning: 'Hari Minggu (Unsur Matahari 日).', audio: 'にちようび' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'いま', romaji: 'ima', meaning: 'Sekarang', audio: 'いま' },
-      { jp: 'なんじ', romaji: 'nan-ji', meaning: 'Jam berapa', audio: 'なんじ' },
-      { jp: 'じ', romaji: 'ji', meaning: 'Pukul / Jam', audio: 'じ' },
-      { jp: 'ふん / ぷん', romaji: 'fun / pun', meaning: 'Menit', audio: 'ふん' },
-      { jp: 'はん', romaji: 'han', meaning: 'Setengah (30 menit)', audio: 'はん' },
-      { jp: 'きょう', romaji: 'kyou', meaning: 'Hari ini', audio: 'きょう' },
-      { jp: 'げつようび', romaji: 'getsuyoubi', meaning: 'Senin', audio: 'げつようび' },
-      { jp: 'にちようび', romaji: 'nichiyoubi', meaning: 'Minggu', audio: 'にちようび' }
-    ],
-    cultureTip: 'Jadwal kereta shinkansen dan commuter train di Jepang sangat presisi hingga hitungan detik. Selalu tiba di peron minimal 5 menit sebelum jam keberangkatan!',
-    quiz: [
-      {
-        q: 'Bagaimana cara menanyakan "Sekarang jam berapa?" dalam bahasa Jepang?',
-        options: [
-          'Ima nan-ji desu ka? (いま なんじですか？)',
-          'Ima ikura desu ka?',
-          'Ima doko desu ka?',
-          'Ima dare desu ka?'
-        ],
-        correctIndex: 0,
-        explanation: 'Ima (sekarang) + nan-ji (jam berapa) + desu ka = Sekarang jam berapa?'
-      },
-      {
-        q: 'Jika jam menunjukkan pukul 06.30, bagaimana cara mengucapkannya?',
-        options: [
-          'Roku-ji han (ろくじ はん)',
-          'Go-ji han',
-          'Shichi-ji han',
-          'Hachi-ji'
-        ],
-        correctIndex: 0,
-        explanation: 'Pukul 6 adalah Roku-ji, dan 30 menit (setengah) adalah Han: Roku-ji han.'
-      },
-      {
-        q: 'Nama hari apakah "Kinyoubi" (金曜日) dalam bahasa Indonesia?',
-        options: [
-          'Hari Senin',
-          'Hari Rabu',
-          'Hari Jumat',
-          'Hari Minggu'
-        ],
-        correctIndex: 2,
-        explanation: 'Kinyoubi (emas) melambangkan hari Jumat.'
-      },
-      {
-        q: 'Manakah nama hari yang melambangkan Hari Minggu (Matahari)?',
-        options: [
-          'Getsuyoubi',
-          'Nichiyoubi (にちようび)',
-          'Doyoubi',
-          'Kayoubi'
-        ],
-        correctIndex: 1,
-        explanation: 'Nichiyoubi (日 Matahari) adalah hari Minggu.'
-      }
-    ]
-  },
-
-  16: {
-    id: 16,
-    num: 16,
-    level: 'N5',
-    title: 'Pelajaran 16: 昨日、なにを しましたか',
-    subtitle: 'Kemarin ngapain aja?',
-    estMinutes: 24,
-    rewardPoints: 50,
-    nextLessonId: 1,
-    overview: [
-      'Mengubah kata kerja bentuk sekarang (-masu) menjadi bentuk lampau: -ました (-mashita).',
-      'Membentuk kalimat lampau negatif: -ませんでした (-masen deshita).',
-      'Menggunakan kata keterangan waktu: きのう (kemarin), きょう (hari ini), あした (besok).'
-    ],
-    sections: [
-      {
-        num: 1,
-        title: 'Bentuk Lampau Kata Kerja: -mashita & -masen deshita',
-        desc: 'Untuk menceritakan kegiatan yang sudah terjadi di masa lampau (kemarin, minggu lalu), ubah akhiran -masu menjadi -mashita:',
-        formula: '[Bentuk Sekarang] ます -> [Lampau Positif] ました | [Lampau Negatif] ませんでした',
-        dialogues: [
-          { jp: 'きのう ラーメン を たべました。', romaji: 'Kinou rāmen o tabemashita.', meaning: 'Kemarin saya sudah makan ramen.', audio: 'きのうラーメンをたべました' },
-          { jp: 'とうきょう へ いきました。', romaji: 'Toukyou e ikimashita.', meaning: 'Saya sudah pergi ke Tokyo.', audio: 'とうきょうへいきました' },
-          { jp: 'きのう テレビ を みませんでした。', romaji: 'Kinou terebi o mimasen deshita.', meaning: 'Kemarin saya tidak menonton televisi.', audio: 'きのうテレビをみませんでした' }
-        ]
-      },
-      {
-        num: 2,
-        title: 'Tanya Jawab Kegiatan Kemarin: "Kinou nani o shimashita ka?"',
-        desc: 'Gunakan pertanyaan ini untuk membuka obrolan santai mengenai kegiatan liburan atau jalan-jalan kemarin:',
-        formula: 'きのう なに を しましたか？ (Kinou nani o shimashita ka?)',
-        dialogues: [
-          { jp: 'きのう なに を しましたか？', romaji: 'Kinou nani o shimashita ka?', meaning: 'Kemarin kamu ngapain aja?', audio: 'きのうなにをしましたか' },
-          { jp: 'きょうと で しゃしん を とりました。', romaji: 'Kyouto de shashin o torimashita.', meaning: 'Saya mengambil banyak foto di Kyoto.', audio: 'きょうとでしゃしんをとりました' },
-          { jp: 'とても たのしかった です！', romaji: 'Totemo tanoshikatta desu!', meaning: 'Sangat menyenangkan sekali!', audio: 'とてもたのしかったです' }
-        ]
-      }
-    ],
-    vocabList: [
-      { jp: 'きのう', romaji: 'kinou', meaning: 'Kemarin', audio: 'きのう' },
-      { jp: 'きょう', romaji: 'kyou', meaning: 'Hari ini', audio: 'きょう' },
-      { jp: 'あした', romaji: 'ashita', meaning: 'Besok', audio: 'あした' },
-      { jp: 'たべました', romaji: 'tabemashita', meaning: 'Sudah makan (lampau)', audio: 'たべました' },
-      { jp: 'いきました', romaji: 'ikimashita', meaning: 'Sudah pergi (lampau)', audio: 'いきました' },
-      { jp: 'かいました', romaji: 'kaimashita', meaning: 'Sudah beli (lampau)', audio: 'かいました' },
-      { jp: 'しゃしん', romaji: 'shashin', meaning: 'Foto / Gambar', audio: 'しゃしん' },
-      { jp: 'とても', romaji: 'totemo', meaning: 'Sangat', audio: 'とても' }
-    ],
-    cultureTip: 'Saat mengakhiri hari atau berpisah dengan teman sekelas, ucapkan "Otsukaresama deshita" yang berarti "Terima kasih atas kerja kerasmu hari ini!".',
-    quiz: [
-      {
-        q: 'Bagaimana bentuk lampau dari kata kerja "Tabemasu" (makan)?',
-        options: [
-          'Tabemasen',
-          'Tabemashita (たべました)',
-          'Tabemasu deshita',
-          'Tabetai'
-        ],
-        correctIndex: 1,
-        explanation: 'Bentuk lampau positif dari kata kerja berakhiran -masu adalah -mashita (Tabemashita = sudah makan).'
-      },
-      {
-        q: 'Apa arti dari pertanyaan "Kinou nani o shimashita ka?"',
-        options: [
-          'Besok mau ngapain?',
-          'Kemarin kamu melakukan apa / ngapain aja?',
-          'Kapan kamu pergi ke Tokyo?',
-          'Di mana kamu makan ramen?'
-        ],
-        correctIndex: 1,
-        explanation: 'Kinou (kemarin) + nani o shimashita ka (sudah melakukan apa?) = Kemarin kamu ngapain aja?'
-      },
-      {
-        q: 'Manakah kata keterangan waktu yang berarti "Besok"?',
-        options: [
-          'Kinou (きのう)',
-          'Kyou (きょう)',
-          'Ashita (あした)',
-          'Ima (いま)'
-        ],
-        correctIndex: 2,
-        explanation: 'Ashita (あした) berarti besok. Kinou adalah kemarin, dan Kyou adalah hari ini.'
-      },
-      {
-        q: 'Bagaimana cara mengatakan bentuk lampau negatif "Kemarin saya tidak pergi"?',
-        options: [
-          'Kinou ikimasen',
-          'Kinou ikimashita',
-          'Kinou ikimasen deshita (きのう いきませんでした)',
-          'Kinou iku ja arimasen'
-        ],
-        correctIndex: 2,
-        explanation: 'Bentuk lampau negatif kata kerja adalah -masen deshita: Ikimasen deshita (tidak pergi).'
-      }
-    ]
-  }
+    }
 };
 
 // ====================================================
@@ -1784,24 +2231,120 @@ let materiLevelsData = [
   { code: 'n5', name: 'Pengetahuan Umum Jepang', sub: 'Fondasi, Aksara & Budaya', accent_color: '#BA5444' }
 ];
 
-// Daftar Modul Katalog Utama (Sesuai Kurikulum Resmi Nihongo to Japan N5)
+// Daftar Modul Katalog Utama Kurikulum Baru Starter N5 SIJapanese
 const LESSON_CATALOG_DATA = [
-  { id: 1, title: 'Bahasa Jepang Itu Seperti Apa?', subtitle: 'Kenalan dengan tiga jenis huruf Jepang', time: '12 menit', level: 'N5' },
-  { id: 2, title: 'Hiragana', subtitle: '46 huruf, "abjad" dasar bahasa Jepang', time: '25 menit', level: 'N5' },
-  { id: 3, title: 'Katakana', subtitle: 'Huruf untuk kata serapan asing: 46 huruf + tanda pemanjang「ー」', time: '20 menit', level: 'N5' },
-  { id: 4, title: 'Dakuon, Handakuon, Yōon, Chōon, Sokuon', subtitle: 'Setelah gojūon, inilah 5 perubahan kecil yang paling sering bikin bingung', time: '15 menit', level: 'N5' },
-  { id: 5, title: 'Salam dan Kalimat Wajib untuk Jalan-Jalan', subtitle: 'Hafalkan satu kalimat utuh, langsung terpakai di Jepang', time: '18 menit', level: 'N5' },
-  { id: 6, title: 'わたしは リンです', subtitle: 'Kalimat Jepang Pertamamu: AはBです', time: '25 menit', level: 'N5' },
-  { id: 7, title: 'これ・この・の', subtitle: 'Payungku yang Mana?', time: '18 menit', level: 'N5' },
-  { id: 8, title: 'なに・だれ・どこ・いつ+も', subtitle: 'Apa • Siapa • Di Mana • Kapan + Juga', time: '18 menit', level: 'N5' },
-  { id: 9, title: 'トイレは あそこですよ', subtitle: 'Di Stasiun: Sini • Situ • Sana', time: '18 menit', level: 'N5' },
-  { id: 10, title: 'いくらですか', subtitle: 'Angka dan Harga', time: '20 menit', level: 'N5' },
-  { id: 11, title: 'だんごは なんぽんですか', subtitle: 'Menghitung Benda: Kata Bantu Bilangan「と・だけ」', time: '25 menit', level: 'N5' },
-  { id: 12, title: 'みずを かいます', subtitle: 'Kata Kerja Pertama: Beli Tiket, Beli Air', time: '20 menit', level: 'N5' },
-  { id: 13, title: 'ラーメンを ください', subtitle: 'Minta Ramen, ya!', time: '18 menit', level: 'N5' },
-  { id: 14, title: 'ラーメンを ください', subtitle: '【Ulasan 1】Perkenalan Diri • Belanja • Pesan Makanan', time: '25 menit', level: 'N5' },
-  { id: 15, title: 'なんじですか', subtitle: 'Jam Berapa? Hari Apa?', time: '25 menit', level: 'N5' },
-  { id: 16, title: '昨日、なにを しましたか', subtitle: 'Kemarin ngapain aja?', time: '24 menit', level: 'N5' }
+    {
+        "id": 1,
+        "title": "Etika, Budaya & Kebiasaan Unik Masyarakat Jepang",
+        "subtitle": "Budaya Ojigi (15°/30°/45°), aturan Genkan & Tatami, etika sumpit, dan ketertiban publik",
+        "time": "15 menit",
+        "level": "N5"
+    },
+    {
+        "id": 2,
+        "title": "Mengenal 3 Aksara Jepang (Hiragana, Katakana, Kanji)",
+        "subtitle": "Fungsi 3 aksara dalam 1 kalimat, 46 huruf dasar, Tenten/Maru, dan 15 simbol Kanji visual",
+        "time": "20 menit",
+        "level": "N5"
+    },
+    {
+        "id": 3,
+        "title": "Aisatsu (Sapaan Harian, Kata Sakti & Respons Obrolan)",
+        "subtitle": "Sapaan waktu, 3 fungsi utama Sumimasen, ungkapan rumah, dan respons Aizuchi",
+        "time": "15 menit",
+        "level": "N5"
+    },
+    {
+        "id": 4,
+        "title": "Kalimat Pengenalan Diri (Jikoshoukai) & Keluarga (Kazoku)",
+        "subtitle": "Urutan Jikoshoukai, rumus [A] wa [B] desu (+/-/?), kepemilikan no, dan sebutan keluarga",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 5,
+        "title": "Kata Tunjuk & Kehidupan Sekolah (Benda di Kelas)",
+        "subtitle": "Kore/Sore/Are, Kono/Sono/Ano, Koko/Soko/Asoko, dan benda di ruang kelas",
+        "time": "15 menit",
+        "level": "N5"
+    },
+    {
+        "id": 6,
+        "title": "Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+        "subtitle": "Perbedaan mutlak Arimasu (benda mati) vs Imasu (makhluk hidup), dan tanya fasilitas",
+        "time": "15 menit",
+        "level": "N5"
+    },
+    {
+        "id": 7,
+        "title": "Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+        "subtitle": "Kata sifat -i & -na, perubahan negatif (~kunai desu), dan penguat Totemo/Chotto",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 8,
+        "title": "Kesukaan (Suki/Kirai), Hobi & Kemampuan (Dekimasu)",
+        "subtitle": "Ekspresi ~ga suki desu, menceritakan hobi (Shumi), dan kemampuan ~ga dekimasu",
+        "time": "15 menit",
+        "level": "N5"
+    },
+    {
+        "id": 9,
+        "title": "Angka, Harga Yen, Jam & Kalender (Hari & Tanggal)",
+        "subtitle": "Angka 0–10.000+, pengecualian ratusan/ribuan, baca harga Yen, jam, dan 7 hari",
+        "time": "20 menit",
+        "level": "N5"
+    },
+    {
+        "id": 10,
+        "title": "Aktivitas Harian, Kata Kerja Dasar & Fungsi Partikel",
+        "subtitle": "Logika 6 partikel (wa, o, e/ni, de, to) dan perubahan waktu (~masu vs ~mashita)",
+        "time": "20 menit",
+        "level": "N5"
+    },
+    {
+        "id": 11,
+        "title": "Keinginan (\"Ingin\"), Ajakan (\"Ayo\") & Izin/Larangan (\"Boleh / Tidak Boleh\")",
+        "subtitle": "Ingin benda (hoshii), aksi (~tai), ajakan, izin (~temo ii), dan rambu Kinshi",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 12,
+        "title": "Menanyakan Arah, Posisi & Navigasi Transportasi Jepang",
+        "subtitle": "Posisi letak, tanya arah/rute, petunjuk jalan, navigasi stasiun & IC Card",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 13,
+        "title": "Survival Kuliner, Restoran & Konbini (Minimarket Jepang)",
+        "subtitle": "Pesan makanan, panduan Halal/alergi (Kanji 豚/牛/鶏/酒), 3 pertanyaan kasir Konbini",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 14,
+        "title": "Belanja, Kendala Bahasa & Situasi Darurat",
+        "subtitle": "Tanya ukuran/coba baju, Tax-Free, kalimat penyelamat bahasa, lapor ke Kouban",
+        "time": "18 menit",
+        "level": "N5"
+    },
+    {
+        "id": 15,
+        "title": "Jelajah Kota Ikonik & Destinasi Populer Jepang",
+        "subtitle": "4 pulau utama Jepang, distrik ikonik Tokyo, budaya Kyoto, kuliner Osaka, rusa Nara",
+        "time": "20 menit",
+        "level": "N5"
+    },
+    {
+        "id": 16,
+        "title": "Empat Musim (Shiki), Budaya Tradisional & Teknologi Unik Jepang",
+        "subtitle": "4 musim & tradisi, Gunung Fuji, etika berendam Onsen, Vending Machine & Washlet",
+        "time": "20 menit",
+        "level": "N5"
+    }
 ];
 
 // Inisialisasi Halaman Materi
@@ -1903,6 +2446,8 @@ function syncLessonsFromDatabase() {
 
 function applyDbLessons(dbLessons) {
   const list = Array.isArray(dbLessons) ? dbLessons : Object.values(dbLessons);
+  if (!list.length) return;
+  LESSON_CATALOG_DATA.length = 0;
   list.forEach(dbLes => {
     if (!dbLes || !dbLes.id) return;
     const lesId = Number(dbLes.id);
@@ -1927,20 +2472,13 @@ function applyDbLessons(dbLessons) {
         sections: []
       };
     }
-    const catalogItem = LESSON_CATALOG_DATA.find(c => c.id === lesId);
-    if (catalogItem) {
-      if (dbLes.title) catalogItem.title = dbLes.title;
-      if (dbLes.subtitle) catalogItem.subtitle = dbLes.subtitle;
-      catalogItem.level = lvlCode.toUpperCase();
-    } else {
-      LESSON_CATALOG_DATA.push({
-        id: lesId,
-        title: dbLes.title,
-        subtitle: dbLes.subtitle || '',
-        time: (dbLes.est_minutes || 20) + ' menit',
-        level: lvlCode.toUpperCase()
-      });
-    }
+    LESSON_CATALOG_DATA.push({
+      id: lesId,
+      title: dbLes.title,
+      subtitle: dbLes.subtitle || '',
+      time: (dbLes.est_minutes || 10) + ' menit',
+      level: lvlCode.toUpperCase()
+    });
   });
 }
 
@@ -2023,86 +2561,119 @@ function renderLessonCatalogList() {
 // 9 TAHAPAN BELAJAR TERSTRUKTUR (MULTI-STEP STEPPER)
 // Gaya Nihongo to Japan: Mulai -> Komik -> Materi 1 -> Materi 2 -> Kaidah -> Latihan -> Kuis -> Budaya -> Selesai
 // ====================================================
+
+// ====================================================
+// HELPER FURIGANA & FORMAT DESKRIPSI MATERI
+// ====================================================
+function renderRubyHtml(text) {
+  if (text === null || text === undefined) return '';
+  const str = String(text);
+  if (!str.includes('<ruby>') && !str.includes('<ruby ') && !str.includes('</ruby>')) {
+    return escapeHtml(str);
+  }
+  // Sanitize: allow ruby, rt, rp, span, strong, b, br, class
+  return str.replace(/<(?!\/?(ruby|rt|rp|span|strong|b|br)(?=>|\s[^>]*>))[^>]+>/gi, '');
+}
+
+function stripRubyForAudio(text) {
+  if (!text) return '';
+  return String(text).replace(/<rt>.*?<\/rt>/gi, '').replace(/<[^>]+>/g, '').trim();
+}
+
+function formatSectionDesc(desc) {
+  if (!desc) return '';
+  
+  // Detect numbered items like "1. ", "2. ", etc.
+  const regex = /(\d+)\.\s+([^]+?)(?=(?:\s+\d+\.|$))/g;
+  const matches = [...desc.matchAll(regex)];
+
+  const firstMatchIndex = desc.search(/\d+\.\s+/);
+  let intro = '';
+  if (firstMatchIndex > 0) {
+    intro = desc.substring(0, firstMatchIndex).trim();
+  } else if (matches.length === 0) {
+    const paragraphs = desc.split(/\n+/).map(p => p.trim()).filter(Boolean);
+    if (paragraphs.length > 1) {
+      return paragraphs.map(p => `<p class="section-intro-text">${renderRubyHtml(p)}</p>`).join('');
+    }
+    return `<p class="section-intro-text">${renderRubyHtml(desc)}</p>`;
+  }
+
+  let html = '';
+  if (intro) {
+    html += `<p class="section-intro-text">${renderRubyHtml(intro)}</p>`;
+  }
+
+  html += `<div class="section-concept-grid">`;
+  matches.forEach(m => {
+    const num = m[1];
+    let body = m[2].trim();
+    
+    let title = '';
+    const colonIdx = body.indexOf(':');
+    if (colonIdx > 0 && colonIdx < 60) {
+      title = body.substring(0, colonIdx).trim();
+      body = body.substring(colonIdx + 1).trim();
+    }
+
+    html += `
+      <div class="concept-point-card">
+        <div class="concept-point-badge">${num}</div>
+        <div class="concept-point-content">
+          ${title ? `<div class="concept-point-title">${renderRubyHtml(title)}</div>` : ''}
+          <div>${renderRubyHtml(body)}</div>
+        </div>
+      </div>
+    `;
+  });
+  html += `</div>`;
+
+  return html;
+}
+
 function getLessonSteps(lesson) {
-  const lesId = Number(lesson.id);
-  if (lesId === 1) {
-    return [
-      { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
-      { id: 'komik', name: 'Komik', label: 'Langkah 2 • Komik' },
-      { id: 'huruf', name: 'Huruf', label: 'Langkah 3 • Tiga Jenis Huruf' },
-      { id: 'kalimat', name: 'Kalimat', label: 'Langkah 4 • Bedah Kalimat' },
-      { id: 'romaji', name: 'Romaji', label: 'Langkah 5 • Romaji & Vokal' },
-      { id: 'latihan', name: 'Latihan', label: 'Langkah 6 • Latihan Kosakata' },
-      { id: 'kuis', name: 'Kuis', label: 'Langkah 7 • Kuis Evaluasi' },
-      { id: 'tambahan', name: 'Latihan tambahan', label: 'Langkah 8 • Peta & Budaya' },
-      { id: 'selesai', name: 'Selesai', label: 'Langkah 9 • Selesai' }
-    ];
-  }
-
-  if (lesId === 2) {
-    return [
-      { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
-      { id: 'komik', name: 'Komik', label: 'Langkah 2 • Kasus Hiragana' },
-      { id: 'huruf', name: '46 Huruf Dasar', label: 'Langkah 3 • 46 Huruf Hiragana' },
-      { id: 'kalimat', name: 'Tenten & Maru', label: 'Langkah 4 • Perubahan Bunyi' },
-      { id: 'romaji', name: 'Huruf Gabungan', label: 'Langkah 5 • Yōon (ゃ ゅ ょ)' },
-      { id: 'latihan', name: 'Latihan', label: 'Langkah 6 • Latihan Kosakata' },
-      { id: 'kuis', name: 'Kuis', label: 'Langkah 7 • Kuis Evaluasi' },
-      { id: 'tambahan', name: 'Latihan tambahan', label: 'Langkah 8 • Budaya' },
-      { id: 'selesai', name: 'Selesai', label: 'Langkah 9 • Selesai' }
-    ];
-  }
-
-  if (lesId === 3) {
-    return [
-      { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
-      { id: 'komik', name: 'Komik', label: 'Langkah 2 • Kasus Katakana' },
-      { id: 'huruf', name: '46 Huruf Katakana', label: 'Langkah 3 • Huruf Katakana' },
-      { id: 'kalimat', name: 'Tanda Panjang', label: 'Langkah 4 • Vokal Panjang (ー)' },
-      { id: 'romaji', name: 'Kata Serapan', label: 'Langkah 5 • Kosakata Serapan' },
-      { id: 'latihan', name: 'Latihan', label: 'Langkah 6 • Latihan Kosakata' },
-      { id: 'kuis', name: 'Kuis', label: 'Langkah 7 • Kuis Evaluasi' },
-      { id: 'tambahan', name: 'Latihan tambahan', label: 'Langkah 8 • Budaya' },
-      { id: 'selesai', name: 'Selesai', label: 'Langkah 9 • Selesai' }
-    ];
-  }
-
-  if (lesId === 7) {
-    return [
-      { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
-      { id: 'komik', name: 'Komik', label: 'Langkah 2 • Kasus Payung' },
-      { id: 'huruf', name: 'Kore Sore Are', label: 'Langkah 3 • Kata Tunjuk Benda' },
-      { id: 'kalimat', name: 'Kono & Partikel No', label: 'Langkah 4 • Kepemilikan' },
-      { id: 'romaji', name: 'Tanya Jawab', label: 'Langkah 5 • Tanya Kepemilikan' },
-      { id: 'latihan', name: 'Latihan', label: 'Langkah 6 • Latihan Kosakata' },
-      { id: 'kuis', name: 'Kuis', label: 'Langkah 7 • Kuis Evaluasi' },
-      { id: 'tambahan', name: 'Latihan tambahan', label: 'Langkah 8 • Budaya' },
-      { id: 'selesai', name: 'Selesai', label: 'Langkah 9 • Selesai' }
-    ];
-  }
-
-  // Tahapan dinamis untuk Pelajaran lainnya
-  const sec1Title = (lesson.sections && lesson.sections[0]) ? lesson.sections[0].title : 'Materi 1';
-  const sec2Title = (lesson.sections && lesson.sections[1]) ? lesson.sections[1].title : 'Materi 2';
-  const sec3Title = (lesson.sections && lesson.sections[2]) ? lesson.sections[2].title : 'Kaidah';
+  const steps = [
+    { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
+    { id: 'komik', name: 'Komik', label: 'Langkah 2 • Dialog Kasus' }
+  ];
 
   const cleanShortName = (txt) => {
     if (!txt) return 'Materi';
-    const firstPart = txt.split(':')[0].trim();
-    return firstPart.length > 14 ? firstPart.substring(0, 12) + '...' : firstPart;
+    let clean = txt.replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim();
+    clean = clean.split(/[:(—–]/)[0].trim() || clean;
+    clean = clean.replace(/^(Mengenal|Memahami|Pelajari|Belajar|Aturan|Pola)\s+/i, '').trim();
+    const words = clean.split(/\s+/);
+    if (words.length > 3) {
+      clean = words.slice(0, 3).join(' ');
+    }
+    return clean || 'Materi';
   };
 
-  return [
-    { id: 'mulai', name: 'Mulai', label: 'Langkah 1 • Mulai' },
-    { id: 'komik', name: 'Komik', label: 'Langkah 2 • Kasus Dialog' },
-    { id: 'huruf', name: cleanShortName(sec1Title), label: `Langkah 3 • ${sec1Title}` },
-    { id: 'kalimat', name: cleanShortName(sec2Title), label: `Langkah 4 • ${sec2Title}` },
-    { id: 'romaji', name: cleanShortName(sec3Title), label: `Langkah 5 • ${sec3Title}` },
-    { id: 'latihan', name: 'Latihan', label: 'Langkah 6 • Latihan Kosakata' },
-    { id: 'kuis', name: 'Kuis', label: 'Langkah 7 • Kuis Evaluasi' },
-    { id: 'tambahan', name: 'Latihan tambahan', label: 'Langkah 8 • Wawasan Budaya' },
-    { id: 'selesai', name: 'Selesai', label: 'Langkah 9 • Selesai' }
-  ];
+  const cleanSectionLabel = (txt) => {
+    if (!txt) return 'Materi';
+    return txt.replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim();
+  };
+
+  (lesson.sections || []).forEach((sec, idx) => {
+    const stepNum = steps.length + 1;
+    steps.push({
+      id: `section_${idx}`,
+      sectionIndex: idx,
+      name: cleanShortName(sec.title),
+      label: `Langkah ${stepNum} • ${cleanSectionLabel(sec.title)}`
+    });
+  });
+
+  const nextStepNum1 = steps.length + 1;
+  steps.push({ id: 'latihan', name: 'Latihan', label: `Langkah ${nextStepNum1} • Latihan Kosakata` });
+
+  const nextStepNum2 = steps.length + 1;
+  steps.push({ id: 'kuis', name: 'Kuis', label: `Langkah ${nextStepNum2} • Kuis Evaluasi` });
+
+  const nextStepNum3 = steps.length + 1;
+  steps.push({ id: 'selesai', name: 'Selesai', label: `Langkah ${nextStepNum3} • Selesai` });
+
+  return steps;
 }
 
 let currentLessonStepIndex = 0;
@@ -2201,29 +2772,22 @@ function goToLessonStep(stepIndex) {
     case 'komik':
       stepContentHtml = renderStepKomik(lesson);
       break;
-    case 'huruf':
-      stepContentHtml = renderStepHuruf(lesson);
-      break;
-    case 'kalimat':
-      stepContentHtml = renderStepKalimat(lesson);
-      break;
-    case 'romaji':
-      stepContentHtml = renderStepRomaji(lesson);
-      break;
     case 'latihan':
       stepContentHtml = renderStepLatihan(lesson);
       break;
     case 'kuis':
       stepContentHtml = renderStepKuis(lesson);
       break;
-    case 'tambahan':
-      stepContentHtml = renderStepTambahan(lesson);
-      break;
     case 'selesai':
       stepContentHtml = renderStepSelesai(lesson);
       break;
     default:
-      stepContentHtml = renderStepMulai(lesson);
+      if (stepDef.id && stepDef.id.startsWith('section_')) {
+        const sec = (lesson.sections || [])[stepDef.sectionIndex];
+        stepContentHtml = renderLessonSectionStep(lesson, sec, currentLessonStepIndex + 1, sec ? sec.title : 'Materi');
+      } else {
+        stepContentHtml = renderStepMulai(lesson);
+      }
   }
 
   // Bottom Stepper Footer Navigasi
@@ -2242,15 +2806,17 @@ function goToLessonStep(stepIndex) {
 
   const bottomNavHtml = `
     <div class="nihongo-step-bottom-nav">
-      <button type="button" class="btn-step-nav-prev" onclick="goToLessonStep(${currentLessonStepIndex - 1})" ${isFirst ? 'disabled' : ''}>
-        <span>&larr; Langkah Sebelumnya</span>
-      </button>
       <div class="step-nav-indicator">
         <span>Langkah ${currentLessonStepIndex + 1} dari ${steps.length} (${escapeHtml(stepDef.name)})</span>
       </div>
-      <button type="button" class="btn-step-nav-next" onclick="${isLast ? `openLesson(${nextLessonId})` : `goToLessonStep(${currentLessonStepIndex + 1})`}">
-        <span>${nextBtnText}</span>
-      </button>
+      <div class="nihongo-step-nav-actions">
+        <button type="button" class="btn-step-nav-prev" onclick="goToLessonStep(${currentLessonStepIndex - 1})" ${isFirst ? 'disabled' : ''} title="Langkah Sebelumnya">
+          <span>&larr; Sebelumnya</span>
+        </button>
+        <button type="button" class="btn-step-nav-next" onclick="${isLast ? `openLesson(${nextLessonId})` : `goToLessonStep(${currentLessonStepIndex + 1})`}" title="${nextBtnText.replace(/&rarr;/g, '').trim()}">
+          <span>${nextBtnText}</span>
+        </button>
+      </div>
     </div>
   `;
 
@@ -2303,7 +2869,7 @@ function renderStepMulai(lesson) {
         <h4 style="margin:0 0 0.8rem 0; font-size:1.05rem; font-weight:800; color:#0F172A;">Tokoh Petualangan di Jepang:</h4>
         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:1rem;">
           <div style="display:flex; align-items:center; gap:0.8rem; padding:0.6rem; background:#F8FAFC; border-radius:12px;">
-            <div style="width:40px; height:40px; border-radius:50%; background:#FFF7ED; border:1.5px solid #EA580C; display:flex; align-items:center; justify-content:center; font-weight:800; color:#EA580C;">R</div>
+            <div style="width:40px; height:40px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444;">R</div>
             <div>
               <div style="font-weight:800; font-size:0.92rem; color:#0F172A;">Rin (Siswa)</div>
               <div style="font-size:0.78rem; color:#64748B;">Anjing shiba ceria yang belajar bahasa Jepang</div>
@@ -2456,6 +3022,41 @@ function renderStepKomik(lesson) {
 // Komik Kasus Percakapan Dinamis untuk Pelajaran selain 1
 function renderLessonDynamicComic(lesson) {
   let comicTitle = `Situasi Percakapan: ${lesson.title}`;
+
+  if (lesson.kaiwa && lesson.kaiwa.length > 0) {
+    const kaiwaHtml = lesson.kaiwa.map(k => {
+      const isRin = (k.speaker || '').toLowerCase().includes('rin');
+      return `
+        <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem; display:flex; gap:0.9rem; align-items:flex-start;">
+          <div style="width:40px; height:40px; border-radius:50%; background:${isRin ? '#FAF1EE' : '#FEF2F2'}; border:1.5px solid ${isRin ? '#BA5444' : '#DC2626'}; display:flex; align-items:center; justify-content:center; font-weight:800; color:${isRin ? '#BA5444' : '#DC2626'}; font-size:0.85rem; flex-shrink:0;">
+            ${isRin ? 'Rin' : 'Guru'}
+          </div>
+          <div style="flex:1;">
+            <div style="font-size:0.78rem; font-weight:800; color:${isRin ? '#BA5444' : '#DC2626'}; margin-bottom:0.25rem;">${escapeHtml(k.speaker)}</div>
+            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.25rem; font-weight:800; color:#0F172A; margin-bottom:0.3rem;">${renderRubyHtml(k.jp)}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:#475569; margin-bottom:0.2rem;">${escapeHtml(k.romaji)}</div>
+            <div style="font-size:0.88rem; color:#64748B;">${escapeHtml(k.meaning)}</div>
+          </div>
+          <button type="button" class="btn-latihan-speaker" onclick="speakJapanese('${escapeHtml(k.audio || stripRubyForAudio(k.jp))}')">Audio</button>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="step-header-banner">
+        <span class="step-label-pill">Langkah 2 • Dialog Kasus Nyata</span>
+        <h2 class="step-main-title">${escapeHtml(comicTitle)}</h2>
+        <p class="step-desc-text">Simak percakapan interaktif Rin dan Sensei di Jepang berikut ini:</p>
+      </div>
+
+      <div class="nihongo-study-card">
+        <div style="display:flex; flex-direction:column; gap:0.9rem;">
+          ${kaiwaHtml}
+        </div>
+      </div>
+    `;
+  }
+
   let panel1Tag = "Situasi Rin di Jepang";
   let panel1Rin = "Guru Kucing, bagaimana cara menggunakannya dalam situasi nyata?";
   let panel1Sensei = "Perhatikan pola kalimat dan situasinya berikut ini, Rin!";
@@ -2545,12 +3146,12 @@ function renderLessonDynamicComic(lesson) {
       <div style="display:flex; flex-direction:column; gap:1.2rem;">
         <!-- Panel 1 -->
         <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:18px; padding:1.3rem; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
-          <div style="display:inline-block; font-size:0.75rem; font-weight:800; background:#FFF7ED; color:#C2410C; border:1px solid #FFEDD5; padding:0.2rem 0.65rem; border-radius:9999px; margin-bottom:0.8rem; text-transform:uppercase;">${escapeHtml(panel1Tag)}</div>
+          <div style="display:inline-block; font-size:0.75rem; font-weight:800; background:#FAF1EE; color:#BA5444; border:1px solid #F1D6CF; padding:0.2rem 0.65rem; border-radius:9999px; margin-bottom:0.8rem; text-transform:uppercase;">${escapeHtml(panel1Tag)}</div>
           <div style="display:flex; flex-direction:column; gap:0.8rem;">
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FFF7ED; border:1.5px solid #EA580C; display:flex; align-items:center; justify-content:center; font-weight:800; color:#EA580C; font-size:0.85rem; flex-shrink:0;">Rin</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
               <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#EA580C; margin-bottom:0.2rem;">Rin (Siswa)</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel1Rin)}</div>
               </div>
             </div>
@@ -2569,9 +3170,9 @@ function renderLessonDynamicComic(lesson) {
           <div style="display:inline-block; font-size:0.75rem; font-weight:800; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:0.2rem 0.65rem; border-radius:9999px; margin-bottom:0.8rem; text-transform:uppercase;">Penyelesaian Kasus</div>
           <div style="display:flex; flex-direction:column; gap:0.8rem;">
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FFF7ED; border:1.5px solid #EA580C; display:flex; align-items:center; justify-content:center; font-weight:800; color:#EA580C; font-size:0.85rem; flex-shrink:0;">Rin</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
               <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#EA580C; margin-bottom:0.2rem;">Rin (Siswa)</div>
+                <div style="font-size:0.78rem; font-weight:800; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel2Rin)}</div>
               </div>
             </div>
@@ -2891,7 +3492,7 @@ function renderTentenMaruStep(lesson) {
         ${dakuonList.map(item => `
           <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.8rem; font-weight:900; color:#0F172A;">${item.changed}</div>
-            <div style="font-size:0.85rem; font-weight:800; color:#EA580C; margin:0.15rem 0;">${item.romaji}</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
             <div style="font-size:0.75rem; color:#64748B;">${item.base}</div>
           </div>
         `).join('')}
@@ -2902,7 +3503,7 @@ function renderTentenMaruStep(lesson) {
         ${handakuonList.map(item => `
           <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.8rem; font-weight:900; color:#0F172A;">${item.changed}</div>
-            <div style="font-size:0.85rem; font-weight:800; color:#EA580C; margin:0.15rem 0;">${item.romaji}</div>
+            <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
             <div style="font-size:0.75rem; color:#64748B;">${item.base}</div>
           </div>
         `).join('')}
@@ -2941,7 +3542,7 @@ function renderYoonStep(lesson) {
               ${grp.items.map(it => `
                 <div onclick="speakJapanese('${it.kana}')" style="cursor:pointer; flex:1; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:0.6rem 0.3rem; text-align:center;">
                   <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.45rem; font-weight:800; color:#0F172A;">${it.kana}</div>
-                  <div style="font-size:0.78rem; font-weight:700; color:#EA580C; margin-top:0.2rem;">${it.romaji}</div>
+                  <div style="font-size:0.78rem; font-weight:700; color:#475569; font-weight:600; margin-top:0.2rem;">${it.romaji}</div>
                 </div>
               `).join('')}
             </div>
@@ -3023,7 +3624,7 @@ function renderChoonLoanwordsStep(lesson) {
           <div class="study-dialogue-card" onclick="speakJapanese('${w.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem; display:flex; align-items:center; justify-content:space-between; gap:0.8rem; transition:all 0.2s;">
             <div>
               <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.6rem; font-weight:900; color:#0369A1;">${w.jp}</div>
-              <div style="font-size:0.85rem; font-weight:800; color:#EA580C; margin:0.15rem 0;">${w.romaji}</div>
+              <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${w.romaji}</div>
               <div style="font-size:0.85rem; color:#475569;">${w.meaning}</div>
             </div>
             <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${w.audio}')">Audio</button>
@@ -3153,7 +3754,7 @@ function renderKonoNoStep(lesson) {
         <div class="study-dialogue-card" onclick="speakJapanese('このかさはわたしのです')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">この かさ は わたし の です。</div>
-            <div style="font-size:0.86rem; font-weight:700; color:#EA580C; margin:0.2rem 0;">Kono kasa wa watashi no desu.</div>
+            <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Kono kasa wa watashi no desu.</div>
             <div style="font-size:0.92rem; color:#475569;">Payung ini adalah milik saya.</div>
           </div>
           <button type="button" class="btn-latihan-speaker">Audio</button>
@@ -3162,7 +3763,7 @@ function renderKonoNoStep(lesson) {
         <div class="study-dialogue-card" onclick="speakJapanese('それはだれのかさですか')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">それ は だれ の かさ ですか？</div>
-            <div style="font-size:0.86rem; font-weight:700; color:#EA580C; margin:0.2rem 0;">Sore wa dare no kasa desu ka?</div>
+            <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Sore wa dare no kasa desu ka?</div>
             <div style="font-size:0.92rem; color:#475569;">Itu payung milik siapa ya?</div>
           </div>
           <button type="button" class="btn-latihan-speaker">Audio</button>
@@ -3171,7 +3772,7 @@ function renderKonoNoStep(lesson) {
         <div class="study-dialogue-card" onclick="speakJapanese('これはたなかさんのほんです')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">これ は たなかさん の ほん です。</div>
-            <div style="font-size:0.86rem; font-weight:700; color:#EA580C; margin:0.2rem 0;">Kore wa Tanaka-san no hon desu.</div>
+            <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Kore wa Tanaka-san no hon desu.</div>
             <div style="font-size:0.92rem; color:#475569;">Ini adalah buku milik Tuan Tanaka.</div>
           </div>
           <button type="button" class="btn-latihan-speaker">Audio</button>
@@ -3234,7 +3835,7 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
     formulaHtml = `
       <div class="grammar-formula-box" style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:14px; padding:1.2rem 1.4rem; margin:1.2rem 0;">
         <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola Kalimat:</div>
-        <div style="font-size:1.25rem; font-weight:800; color:#78350F; font-family:'Noto Sans JP', sans-serif; margin-bottom:0.4rem;">${escapeHtml(sec.formula)}</div>
+        <div style="font-size:1.25rem; font-weight:800; color:#78350F; font-family:'Noto Sans JP', sans-serif; margin-bottom:0.4rem;">${renderRubyHtml(sec.formula)}</div>
         ${sec.formulaDesc ? `<div style="font-size:0.88rem; color:#92400E; line-height:1.5;">${escapeHtml(sec.formulaDesc)}</div>` : ''}
       </div>
     `;
@@ -3245,24 +3846,26 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
     dialoguesHtml = `
       <div class="section-dialogue-list" style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.9rem;">
         ${sec.dialogues.map(d => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || d.jp)}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
             <div style="flex:1;">
-              <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A; margin-bottom:0.25rem;">${escapeHtml(d.jp)}</div>
-              <div style="font-size:0.86rem; font-weight:700; color:#EA580C; margin-bottom:0.3rem;">${escapeHtml(d.romaji)}</div>
+              <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A; margin-bottom:0.25rem;">${renderRubyHtml(d.jp)}</div>
+              <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin-bottom:0.3rem;">${escapeHtml(d.romaji)}</div>
               <div style="font-size:0.92rem; color:#475569;">${escapeHtml(d.meaning)}</div>
             </div>
-            <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${escapeHtml(d.audio || d.jp)}')">Audio</button>
+            <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')">Audio</button>
           </div>
         `).join('')}
       </div>
     `;
   }
 
+  const cleanSecTitle = (sec.title || fallbackTitle).replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim();
+
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Langkah ${stepNum} • ${escapeHtml(sec.title || fallbackTitle)}</span>
-      <h2 class="step-main-title">${escapeHtml(sec.title || fallbackTitle)}</h2>
-      <p class="step-desc-text">${escapeHtml(sec.desc || '')}</p>
+      <span class="step-label-pill">Langkah ${stepNum} • ${escapeHtml(cleanSecTitle)}</span>
+      <h2 class="step-main-title">${escapeHtml(cleanSecTitle)}</h2>
+      ${formatSectionDesc(sec.desc || '')}
     </div>
 
     <div class="nihongo-study-card">
@@ -3279,9 +3882,9 @@ function renderStepLatihan(lesson) {
   const vocabList = lesson.vocabList || [];
   const cardsHtml = vocabList.map(v => {
     return `
-      <div class="latihan-vocab-card" onclick="speakJapanese('${escapeHtml(v.audio || v.jp)}')">
+      <div class="latihan-vocab-card" onclick="speakJapanese('${escapeHtml(v.audio || stripRubyForAudio(v.jp))}')">
         <div>
-          <div class="latihan-vocab-jp">${escapeHtml(v.jp)}</div>
+          <div class="latihan-vocab-jp">${renderRubyHtml(v.jp)}</div>
           <div class="latihan-vocab-romaji">${escapeHtml(v.romaji)}</div>
           <div class="latihan-vocab-meaning">${escapeHtml(v.meaning)}</div>
         </div>
@@ -3292,7 +3895,7 @@ function renderStepLatihan(lesson) {
 
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Langkah 6 • Latihan</span>
+      <span class="step-label-pill">Langkah • Latihan Kosakata</span>
       <h2 class="step-main-title">Latihan Interaktif Kosakata Modul Ini</h2>
       <p class="step-desc-text">Klik kartu kosakata di bawah untuk mendengar pelafalan asli dan mengingat maknanya sebelum mengerjakan kuis evaluasi pemahaman:</p>
     </div>
@@ -3305,54 +3908,103 @@ function renderStepLatihan(lesson) {
   `;
 }
 
+function getSavedLessonQuiz(lessonId) {
+  try {
+    const raw = localStorage.getItem('sijapanese_lesson_quiz_' + lessonId);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+}
+window.getSavedLessonQuiz = getSavedLessonQuiz;
+
 // ----------------------------------------------------
 // STEP 7: KUIS (KUIS PEMAHAMAN BERHADIAH POIN)
 // ----------------------------------------------------
 function renderStepKuis(lesson) {
   const quizList = lesson.quiz || [];
+  const savedQuiz = getSavedLessonQuiz(lesson.id);
+  const isAlreadyDone = !!savedQuiz;
+
+  if (isAlreadyDone && savedQuiz.answers) {
+    currentLessonQuizAnswers = { ...savedQuiz.answers };
+  } else if (!isAlreadyDone) {
+    currentLessonQuizAnswers = {};
+  }
+
+  const answeredCount = Object.keys(currentLessonQuizAnswers).length;
+
   const questionsHtml = quizList.map((item, qIdx) => {
+    const ans = currentLessonQuizAnswers[qIdx];
+    const hasAnswered = ans !== undefined;
+    const isCorrect = hasAnswered && ans.isCorrect;
+    const selectedIdx = hasAnswered ? ans.selectedOptIdx : null;
+
+    let cardExtraClass = '';
+    if (hasAnswered) {
+      cardExtraClass = isCorrect ? 'answered-correct' : 'answered-wrong';
+    }
+
     return `
-      <div class="lesson-quiz-item-card" id="lesson-quiz-card-${qIdx}">
+      <div class="lesson-quiz-item-card ${cardExtraClass}" id="lesson-quiz-card-${qIdx}">
         <div class="quiz-item-header">
           <span class="quiz-q-badge">Soal ${qIdx + 1} dari ${quizList.length}</span>
+          ${hasAnswered ? (isCorrect ? '<span style="font-size:0.82rem; font-weight:800; color:#059669;">✓ Benar</span>' : '<span style="font-size:0.82rem; font-weight:800; color:#DC2626;">✗ Salah</span>') : ''}
         </div>
-        <div class="quiz-q-prompt">${escapeHtml(item.q)}</div>
+        <div class="quiz-q-prompt">${renderRubyHtml(item.q)}</div>
 
         ${item.audio ? `
-          <button type="button" class="btn-quiz-chokai-audio" onclick="speakJapanese('${escapeHtml(item.audio)}')">
+          <button type="button" class="btn-quiz-chokai-audio" onclick="speakJapanese('${escapeHtml(stripRubyForAudio(item.audio))}')">
             <span>Dengar Audio Pelafalan</span>
           </button>
         ` : ''}
 
         <div class="quiz-options-list">
-          ${item.options.map((optText, optIdx) => `
-            <button type="button" class="btn-quiz-option" id="btn-quiz-opt-${qIdx}-${optIdx}" onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
-              <span>${escapeHtml(optText)}</span>
-            </button>
-          `).join('')}
+          ${item.options.map((optText, optIdx) => {
+            let optClass = '';
+            if (hasAnswered) {
+              if (optIdx === item.correctIndex) optClass = 'correct';
+              else if (optIdx === selectedIdx) optClass = 'wrong';
+            }
+            const disabledAttr = (hasAnswered || isAlreadyDone) ? 'disabled' : '';
+            return `
+              <button type="button" class="btn-quiz-option ${optClass}" id="btn-quiz-opt-${qIdx}-${optIdx}" ${disabledAttr} onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
+                <span>${renderRubyHtml(optText)}</span>
+              </button>
+            `;
+          }).join('')}
         </div>
 
-        <div class="quiz-item-feedback" id="quiz-feedback-${qIdx}"></div>
+        <div class="quiz-item-feedback ${hasAnswered ? 'show ' + (isCorrect ? 'correct' : 'wrong') : ''}" id="quiz-feedback-${qIdx}">
+          ${hasAnswered ? (
+            isCorrect
+              ? `<strong>Jawaban Benar!</strong> ${escapeHtml(item.explanation || '')}`
+              : `<strong>Jawaban Salah.</strong> Jawaban yang tepat: "<strong>${escapeHtml(item.options[item.correctIndex])}</strong>". ${escapeHtml(item.explanation || '')}`
+          ) : ''}
+        </div>
       </div>
     `;
   }).join('');
 
+  const displayScore = isAlreadyDone ? savedQuiz.score : 0;
+  const displayGrade = isAlreadyDone ? savedQuiz.grade : 'Grade -';
+  const displayCorrect = isAlreadyDone ? savedQuiz.correctCount : 0;
+  const displayWrong = isAlreadyDone ? savedQuiz.wrongCount : 0;
+
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Langkah 7 • Kuis</span>
-      <h2 class="step-main-title">Kuis Pemahaman Modul 1</h2>
-      <p class="step-desc-text">Pilihlah salah satu jawaban yang paling tepat. Hasil penilaian akan otomatis tercatat ke laporan evaluasi Guru.</p>
+      <span class="step-label-pill">Evaluasi Akademik</span>
+      <h2 class="step-main-title">Kuis Pemahaman Modul</h2>
+      <p class="step-desc-text">Kerjakan ${quizList.length} soal evaluasi berikut. Setiap jawaban bersifat final dan otomatis tersimpan ke buku nilai Guru.</p>
     </div>
 
     <div class="nihongo-quiz-wrapper">
-      <div class="nihongo-quiz-header" style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:16px; padding:1.2rem; margin-bottom:1.5rem; display:flex; align-items:center; justify-content:space-between;">
-        <div>
-          <h4 style="margin:0 0 0.2rem 0; font-size:1.1rem; font-weight:800; color:#0F172A;">Evaluasi Pemahaman</h4>
-          <p style="margin:0; font-size:0.85rem; color:#64748B;">Selesaikan ${quizList.length} soal kuis untuk mengklaim reward poin.</p>
+      <div class="nihongo-quiz-header" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:0.9rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
+        <div style="display:flex; align-items:center; gap:0.6rem;">
+          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#BA5444;"></span>
+          <span style="font-size:0.92rem; font-weight:800; color:#1E293B;">Soal Evaluasi Pilihan Ganda</span>
         </div>
-        <div class="quiz-score-live-badge">
-          <span>Nilai: </span>
-          <strong id="lesson-quiz-live-score">0</strong> / 100
+        <div id="quiz-progress-indicator" style="font-size:0.84rem; font-weight:700; background:${isAlreadyDone ? '#ECFDF5' : '#FAF1EE'}; color:${isAlreadyDone ? '#065F46' : '#BA5444'}; border:1px solid ${isAlreadyDone ? '#A7F3D0' : '#F1D6CF'}; padding:0.3rem 0.8rem; border-radius:9999px;">
+          ${isAlreadyDone ? `Nilai Resmi: ${displayScore} / 100 (${displayGrade})` : `Progress: ${answeredCount} / ${quizList.length} Soal`}
         </div>
       </div>
 
@@ -3360,31 +4012,32 @@ function renderStepKuis(lesson) {
         ${questionsHtml}
       </div>
 
-      <div class="quiz-final-actions-card" id="quiz-final-actions-card">
-        <div class="study-cta-title">Kuis Selesai!</div>
-        <div class="study-cta-desc" id="quiz-final-summary-desc">Kerja bagus! Seluruh soal kuis telah selesai dikerjakan.</div>
+      <div class="quiz-final-actions-card ${isAlreadyDone ? 'show' : ''}" id="quiz-final-actions-card" style="${isAlreadyDone ? 'display:block;' : ''}">
+        <div class="study-cta-title">${isAlreadyDone ? 'Evaluasi Telah Selesai' : 'Kuis Selesai!'}</div>
+        <div class="study-cta-desc" id="quiz-final-summary-desc">
+          ${isAlreadyDone
+            ? `Nilai resmi kamu: <strong>${displayScore} / 100 (${displayGrade})</strong> telah tercatat secara permanen di Rapor Guru.`
+            : `Seluruh soal kuis telah selesai dikerjakan. Nilai resmi kamu otomatis tersimpan di Rapor Guru.`}
+        </div>
         
         <div class="quiz-final-stats-row">
           <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-green" id="final-stat-correct">0</span>
+            <span class="quiz-final-stat-val text-green" id="final-stat-correct">${displayCorrect} Soal</span>
             <span class="quiz-final-stat-label">Jawaban Benar</span>
           </div>
           <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-red" id="final-stat-wrong">0</span>
+            <span class="quiz-final-stat-val text-red" id="final-stat-wrong">${displayWrong} Soal</span>
             <span class="quiz-final-stat-label">Jawaban Salah</span>
           </div>
           <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-amber" id="final-stat-points">Grade -</span>
+            <span class="quiz-final-stat-val text-amber" id="final-stat-points">${displayGrade}</span>
             <span class="quiz-final-stat-label">Predikat Nilai</span>
           </div>
         </div>
 
-        <div class="quiz-final-btns">
-          <button type="button" class="btn-quiz-action-retry" onclick="restartLessonQuiz()">
-            <span>Ulangi Kuis</span>
-          </button>
-          <button type="button" class="btn-step-nav-next" onclick="goToLessonStep(7)">
-            <span>Lanjut: Peta Kota &amp; Budaya &rarr;</span>
+        <div class="quiz-final-btns" style="justify-content:center;">
+          <button type="button" class="btn-step-nav-next" onclick="goToLessonStep(currentLessonStepIndex + 1)">
+            <span>Lanjut ke Penutup &rarr;</span>
           </button>
         </div>
       </div>
@@ -3974,9 +4627,7 @@ function renderLessonQuizContent(lesson) {
         </div>
 
         <div class="quiz-final-btns">
-          <button type="button" class="btn-quiz-action-retry" onclick="restartLessonQuiz()">
-            <span>Ulangi Latihan</span>
-          </button>
+          
           <button type="button" class="btn-quiz-action-back" onclick="switchLessonViewTab('study')">
             <span>Baca Ulang Materi</span>
           </button>
@@ -3995,8 +4646,10 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
   const qItem = (lesson.quiz || [])[qIdx];
   if (!qItem) return;
 
-  // Cek jika sudah pernah dijawab
+  // Cek jika sudah pernah dijawab atau kuis sudah tuntas dikerjakan
   if (currentLessonQuizAnswers[qIdx] !== undefined) return;
+  const saved = getSavedLessonQuiz(lesson.id);
+  if (saved) return;
 
   const isCorrect = selectedOptIdx === qItem.correctIndex;
   currentLessonQuizAnswers[qIdx] = { isCorrect, selectedOptIdx };
@@ -4018,7 +4671,7 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     if (clickedBtn) clickedBtn.classList.add('correct');
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show correct';
-      feedbackEl.innerHTML = `<strong>Jawaban Benar!</strong> ${escapeHtml(qItem.explanation)}`;
+      feedbackEl.innerHTML = `<strong>Jawaban Benar!</strong> ${escapeHtml(qItem.explanation || '')}`;
     }
   } else {
     if (typeof playNegativeTone === 'function') playNegativeTone();
@@ -4027,30 +4680,45 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     if (correctBtn) correctBtn.classList.add('correct');
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show wrong';
-      feedbackEl.innerHTML = `<strong>Jawaban Salah.</strong> Jawaban yang benar adalah: "${escapeHtml(qItem.options[qItem.correctIndex])}". ${escapeHtml(qItem.explanation)}`;
+      feedbackEl.innerHTML = `<strong>Jawaban Salah.</strong> Jawaban yang benar adalah: "${escapeHtml(qItem.options[qItem.correctIndex])}". ${escapeHtml(qItem.explanation || '')}`;
     }
   }
 
-  // Update live score
+  // Update progress indicator
   const totalQuestions = (lesson.quiz || []).length || 1;
   const answeredCount = Object.keys(currentLessonQuizAnswers).length;
   const correctCount = Object.values(currentLessonQuizAnswers).filter(a => a.isCorrect).length;
   const currentScore = Math.round((correctCount / totalQuestions) * 100);
 
-  const scoreEl = document.getElementById('lesson-quiz-live-score');
-  if (scoreEl) scoreEl.textContent = String(currentScore);
+  const progEl = document.getElementById('quiz-progress-indicator');
+  if (progEl) {
+    progEl.textContent = `Progress: ${answeredCount} / ${totalQuestions} Soal Terjawab`;
+  }
 
-  // Jika semua soal sudah dijawab -> Selesaikan kuis dan simpan penilaian
+  // Jika semua soal sudah dijawab -> Selesaikan kuis dan simpan penilaian secara permanen
   if (answeredCount >= totalQuestions) {
     finishLessonQuiz(lesson, correctCount, totalQuestions, currentScore);
   }
 }
 
-// Selesaikan Kuis & Simpan Hasil Evaluasi
+// Selesaikan Kuis & Simpan Hasil Evaluasi Permanen
 function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
   const wrongCount = Math.max(0, totalQuestions - correctCount);
   const isPassed = score >= 70;
   const grade = score >= 85 ? 'Grade A' : (score >= 70 ? 'Grade B' : (score >= 60 ? 'Grade C' : 'Grade D'));
+
+  // Simpan evaluasi kuis per lesson ke localStorage secara permanen (sekali jawab)
+  try {
+    localStorage.setItem('sijapanese_lesson_quiz_' + lesson.id, JSON.stringify({
+      lessonId: lesson.id,
+      answers: currentLessonQuizAnswers,
+      score: score,
+      grade: grade,
+      correctCount: correctCount,
+      wrongCount: wrongCount,
+      submittedAt: new Date().toISOString()
+    }));
+  } catch (e) {}
 
   if (isPassed && typeof playPositiveChime === 'function') {
     playPositiveChime();
@@ -4119,6 +4787,15 @@ function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
     }).catch(() => {});
   } catch (err) {}
 
+  // Update progress indicator di header kuis
+  const progEl = document.getElementById('quiz-progress-indicator');
+  if (progEl) {
+    progEl.textContent = `Nilai Resmi: ${score} / 100 (${grade})`;
+    progEl.style.background = isPassed ? '#ECFDF5' : '#FEF2F2';
+    progEl.style.color = isPassed ? '#065F46' : '#991B1B';
+    progEl.style.borderColor = isPassed ? '#A7F3D0' : '#FECACA';
+  }
+
   // Tampilkan card ringkasan hasil
   const finalCard = document.getElementById('quiz-final-actions-card');
   if (finalCard) {
@@ -4131,23 +4808,20 @@ function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
     if (wrongEl) wrongEl.textContent = `${wrongCount} Soal`;
     if (pointsEl) pointsEl.textContent = grade;
     if (descEl) {
-      descEl.textContent = isPassed
-        ? `Luar biasa! Kamu berhasil lulus evaluasi dengan nilai ${score} / 100 (${grade}, di atas KKM 70). Rekapan nilai resmi otomatis tercatat di Rapor Guru.`
-        : `Latihan selesai dengan nilai ${score} / 100 (${grade}, belum mencapai KKM 70). Silakan ulas materi kembali dan coba kuis lagi.`;
+      descEl.innerHTML = isPassed
+        ? `Luar biasa! Kamu berhasil menyelesaikan evaluasi dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru.`
+        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru. Silakan pelajari kembali materi pada langkah sebelumnya.`;
     }
 
     finalCard.classList.add('show');
+    finalCard.style.display = 'block';
     finalCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
 
-// Ulangi Kuis Pelajaran Saat Ini
+// Ulangi kuis dinonaktifkan: nilai kuis bersifat final agar rapor guru akurat
 function restartLessonQuiz() {
-  const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
-  currentLessonQuizAnswers = {};
-  currentLessonQuizScore = 0;
-  renderLessonQuizContent(lesson);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  return;
 }
 
 // Buka Pelajaran Berikutnya
@@ -4268,15 +4942,15 @@ function checkMiniChallenge(buttonEl, isCorrect, feedbackMsg) {
 // ====================================================
 // TTS PELAFALAN AUDIO BAHASA JEPANG
 // ====================================================
-function speakJapanese(text) {
+function speakJapanese(text, rate = 0.85) {
   if (!text || typeof window.speechSynthesis === 'undefined') return;
 
   try {
     window.speechSynthesis.cancel();
-    const cleanText = text.replace(/<[^>]*>/g, '').trim();
+    const cleanText = stripRubyForAudio(text);
     const utterance = new SpeechSynthesisUtterance(cleanText);
     utterance.lang = 'ja-JP';
-    utterance.rate = 0.88; // Sedikit santai agar pelafalan pemula jelas
+    utterance.rate = rate; // Sedikit santai agar pelafalan pemula jelas
     utterance.pitch = 1.0;
 
     const voices = window.speechSynthesis.getVoices();
@@ -4319,3 +4993,14 @@ window.checkMiniChallenge = checkMiniChallenge;
 window.speakJapanese = speakJapanese;
 window.LESSON_DETAIL_DATA = LESSON_DETAIL_DATA;
 window.LESSON_CATALOG_DATA = LESSON_CATALOG_DATA;
+
+// Auto-inisialisasi katalog modul materi jika DOM sudah siap
+if (typeof document !== 'undefined') {
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', () => {
+      initMateriPage();
+    });
+  } else {
+    initMateriPage();
+  }
+}
