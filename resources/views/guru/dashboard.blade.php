@@ -62,6 +62,9 @@
       align-items: center;
       gap: 0.55rem;
       flex-shrink: 0;
+      text-decoration: none !important;
+      cursor: default;
+      user-select: none;
     }
     .svg-crest-mini {
       width: 24px;
@@ -1881,6 +1884,98 @@
         font-size: 0.82rem !important;
       }
 
+      /* Assessment Row -> Card Transformation */
+      #assessments-table-body tr {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 0.65rem !important;
+        background: #FFFFFF !important;
+        border: 1.5px solid var(--guru-border) !important;
+        border-radius: 16px !important;
+        padding: 0.95rem 1rem !important;
+        box-shadow: 0 4px 12px rgba(45, 37, 32, 0.04) !important;
+        box-sizing: border-box !important;
+        width: 100% !important;
+        margin-bottom: 0.85rem !important;
+      }
+      #assessments-table-body tr td {
+        padding: 0 !important;
+        border: none !important;
+        text-align: left !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+      }
+      #assessments-table-body tr td:nth-child(1) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        font-size: 0.78rem !important;
+        color: var(--guru-text-soft) !important;
+        padding-bottom: 0.45rem !important;
+        border-bottom: 1px solid var(--guru-border-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(1) strong {
+        display: inline !important;
+        color: var(--guru-text) !important;
+      }
+      #assessments-table-body tr td:nth-child(2) {
+        padding: 0.15rem 0 !important;
+      }
+      #assessments-table-body tr td:nth-child(3) {
+        background: #FAF8F5 !important;
+        border: 1px solid var(--guru-border-soft) !important;
+        border-radius: 10px !important;
+        padding: 0.55rem 0.75rem !important;
+      }
+      #assessments-table-body tr td:nth-child(4) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        flex-wrap: wrap !important;
+        gap: 0.4rem !important;
+        padding: 0.45rem 0 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(5) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.4rem 0 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(5)::before {
+        content: "Nilai Akhir:" !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(6) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding: 0.4rem 0 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(6)::before {
+        content: "Predikat Grade:" !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(7) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        padding-top: 0.45rem !important;
+        border-top: 1px solid var(--guru-border-soft) !important;
+      }
+      #assessments-table-body tr td:nth-child(7)::before {
+        content: "Status Evaluasi:" !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text-soft) !important;
+      }
+
       /* Mini Games Question Bank Table -> Card Transformation */
       .admin-soal-table thead {
         display: none !important;
@@ -1972,13 +2067,15 @@
         gap: 6px !important;
       }
       .admin-game-chip {
-        padding: 0.5rem 0.85rem !important;
+        padding: 0.5rem 0.75rem !important;
         font-size: 0.8rem !important;
         border-radius: 10px !important;
-        flex: 1 !important;
-        min-width: 120px !important;
+        flex: 1 1 calc(50% - 6px) !important;
+        min-width: 0 !important;
+        white-space: normal !important;
         text-align: center !important;
         justify-content: center !important;
+        line-height: 1.25 !important;
       }
       .admin-settings-card {
         padding: 1rem 0.85rem !important;
@@ -2091,7 +2188,7 @@
   <!-- TOP NAVBAR GURU -->
   <header class="guru-navbar">
     <div class="guru-nav-left">
-      <a href="{{ route('home') }}" class="guru-brand-wrap" title="Ke Layar Siswa">
+      <div class="guru-brand-wrap">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest-mini">
             <circle cx="16" cy="16" r="14" fill="#BA5444"/>
@@ -2099,7 +2196,7 @@
           </svg>
         </span>
         <span class="guru-brand-text">SI<span style="color:var(--guru-primary);">Japanese</span></span>
-      </a>
+      </div>
       <span class="badge-master-guru">PANEL GURU</span>
     </div>
 
@@ -2864,7 +2961,7 @@
           <!-- Game Selection Chips -->
           <div class="admin-games-selector" id="admin-games-selector">
             <button type="button" class="admin-game-chip active" id="chip-game-kana-blast" onclick="switchAdminGameTab('kana-blast')">
-              <span>Kana Blast (Turret Blaster)</span>
+              <span>Kana Blast</span>
             </button>
             <button type="button" class="admin-game-chip" id="chip-game-sky-defense" onclick="switchAdminGameTab('sky-defense')">
               <span>Sky Atk Defense</span>
@@ -3725,7 +3822,7 @@
         <div class="form-group">
           <label>Game Tujuan:</label>
           <select id="game-q-target" class="form-control" onchange="updateSubmodeDropdownForModal()">
-            <option value="kana-blast">Kana Blast (Turret Blaster)</option>
+            <option value="kana-blast">Kana Blast</option>
             <option value="sky-defense">Sky Atk Defense (Gerbang Desa)</option>
             <option value="flash-card">Flash Card</option>
             <option value="memory-match">Sushi Conveyor Rush</option>

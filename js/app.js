@@ -2816,7 +2816,7 @@ function formatShortSubModeName(name) {
 
 const DEFAULT_GAME_CONFIG = {
   'kana-blast': {
-    title: 'Kana Blast (Turret Blaster)',
+    title: 'Kana Blast',
     durations: [30, 45, 60, 90, 999],
     defaultDuration: 60,
     subModes: [
@@ -5281,7 +5281,7 @@ function startKanaBlast() {
   loadBlastStats();
   const title = document.getElementById('game-page-title');
   const sub = document.getElementById('game-page-subtitle');
-  if (title) title.textContent = 'Kana Blast (Turret Blaster)';
+  if (title) title.textContent = 'Kana Blast';
   if (sub) sub.textContent = 'Perhatikan bacaan romaji pada turret meriam di bawah, lalu tembak bubble huruf Jepang yang melayang!';
 
   renderBlastLobby();
@@ -5299,7 +5299,7 @@ function renderBlastLobby() {
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
-      <span class="game-top-title">Kana Blast (Turret Blaster)</span>
+      <span class="game-top-title">Kana Blast</span>
     </div>
   `;
 

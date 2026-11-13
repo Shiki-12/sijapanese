@@ -2099,7 +2099,7 @@
               <circle cx="18" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
             </svg>
           </div>
-          <h3>Kana Blast (Turret Blaster)</h3>
+          <h3>Kana Blast</h3>
           <p>Bidik bubble aksara Jepang yang melayang sesuai romaji target pada turret di bawah! Gaya arcade Quizlet Blast.</p>
           <div class="game-difficulty"><span class="diff-dot cyan-dot"></span> Tingkat: Cepat &amp; Seru</div>
         </div>
