@@ -11,415 +11,240 @@
   <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
   <link rel="stylesheet" href="{{ asset('css/materi.css') }}" />
   <style>
-    /* Styling Khusus Guru Dashboard - Harmonized Warm Japanese Theme */
     :root {
-      --guru-bg: #FAF6F0;
+      --primary: #BA3D27;
+      --primary-hover: #991B1B;
+      --primary-subtle: #FDF2F0;
+      --guru-primary: #BA3D27;
+      --guru-bg: #F8FAFC;
       --guru-card: #FFFFFF;
-      --guru-border: #E8DFD5;
-      --guru-border-soft: #F2ECE3;
-      --guru-primary: #BA5444;
-      --guru-primary-hover: #A34536;
-      --guru-indigo: #3E6B89;
-      --guru-indigo-light: #EFF4F8;
-      --guru-matcha: #437856;
-      --guru-matcha-light: #F0F6F2;
-      --guru-amber: #BA7635;
-      --guru-amber-light: #FDF5ED;
-      --guru-purple: #74567A;
-      --guru-purple-light: #F7F1F8;
-      --guru-text: #2D2520;
-      --guru-text-soft: #786C62;
-      --guru-text-muted: #A3978B;
-      --card-white: #FFFFFF;
+      --guru-border: #E2E8F0;
+      --text: #0F172A;
+      --text-muted: #64748B;
+      --text-subtle: #94A3B8;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
     }
+
+    * {
+      box-sizing: border-box;
+    }
+
     body {
       background: var(--guru-bg);
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif; font-weight: 500;
-      color: var(--guru-text);
+      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+      font-weight: 500;
+      color: var(--text);
       margin: 0;
       padding: 0;
+      -webkit-font-smoothing: antialiased;
     }
+
+    /* TOP NAVBAR */
     .guru-navbar {
       background: #FFFFFF;
-      border-bottom: 2px solid var(--guru-border);
-      padding: 0.85rem 2rem;
+      border-bottom: 1px solid var(--guru-border);
+      padding: 0.75rem 2rem;
+      height: 64px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       position: sticky;
       top: 0;
       z-index: 100;
-      box-shadow: 0 4px 16px rgba(45, 37, 32, 0.04);
-      flex-wrap: wrap;
-      gap: 1rem;
     }
     .guru-nav-left {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      flex-wrap: wrap;
+      gap: 0.85rem;
     }
     .guru-brand-wrap {
-      display: inline-flex;
+      display: flex;
       align-items: center;
-      gap: 0.55rem;
-      flex-shrink: 0;
+      gap: 0.65rem;
+      text-decoration: none;
     }
     .svg-crest-mini {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       display: block;
     }
     .guru-brand-text {
-      font-weight: 900;
-      font-size: 1.25rem;
-      color: var(--guru-text);
-      letter-spacing: -0.5px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      letter-spacing: -0.01em;
     }
     .badge-master-guru {
-      background: #FAF1EE;
-      color: var(--guru-primary);
-      border: 1.5px solid #F1D6CF;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.35rem 0.85rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #475569;
+      background: #F1F5F9;
+      border: 1px solid var(--guru-border);
+      padding: 0.25rem 0.65rem;
       border-radius: var(--radius-pill);
-      letter-spacing: 0.5px;
-      white-space: nowrap;
-    }
-    .btn-return-app {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.45rem;
-      background: #EFF4F8;
-      color: var(--guru-indigo);
-      border: 1.5px solid #D1DFE9;
-      padding: 0.45rem 1rem;
-      border-radius: var(--radius-pill);
-      font-size: 0.85rem;
-      font-weight: 800;
-      text-decoration: none;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-return-app .svg-icon-mini {
-      width: 15px;
-      height: 15px;
-      stroke: var(--guru-indigo);
-      fill: none;
-      stroke-width: 2.2;
-    }
-    .btn-return-app:hover {
-      background: var(--guru-indigo);
-      color: #FFFFFF;
-      border-color: var(--guru-indigo);
-    }
-    .btn-return-app:hover .svg-icon-mini {
-      stroke: #FFFFFF;
     }
     .guru-profile-bar {
       display: flex;
       align-items: center;
-      gap: 0.85rem;
-      order: 3;
-      margin-left: auto;
+      gap: 0.75rem;
     }
-    .guru-avatar-circle {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      background: #FAF1EE;
-      border: 2px solid var(--guru-primary);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.4rem;
-    }
-    .guru-info-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.25;
-    }
-    .guru-name {
-      font-weight: 800;
-      font-size: 0.95rem;
-      color: var(--guru-text);
-    }
-    .guru-role-sub {
-      font-size: 0.72rem;
-      color: var(--guru-primary);
+    .btn-preview-web {
+      font-size: 0.82rem;
       font-weight: 700;
-    }
-
-    /* Layout Konten */
-    .guru-container {
-      max-width: 1200px;
-      margin: 1.8rem auto 4rem;
-      padding: 0 1.5rem;
-    }
-
-    /* Banner Panduan Utama Guru */
-    .guru-welcome-card {
-      background: linear-gradient(135deg, #FFFFFF 0%, #FAF1EE 100%);
-      border: 1.5px solid var(--guru-border);
-      border-radius: 20px;
-      padding: 1.6rem 2rem;
-      margin-bottom: 1.8rem;
-      box-shadow: 0 4px 16px rgba(45, 37, 32, 0.04);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 1.4rem;
-    }
-    .welcome-left {
-      max-width: 780px;
-    }
-    .welcome-badge {
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--guru-primary);
-      margin-bottom: 0.5rem;
-    }
-    .welcome-pill {
+      color: #334155;
       background: #FFFFFF;
-      border: 1px solid #F1D6CF;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      font-size: 0.72rem;
-      color: var(--guru-primary);
+      border: 1px solid var(--guru-border);
+      padding: 0.45rem 0.95rem;
+      border-radius: var(--radius-pill);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.15s ease;
     }
-    .welcome-title {
-      font-size: 1.5rem;
-      font-weight: 900;
-      color: var(--guru-text);
-      margin: 0 0 0.4rem;
-      letter-spacing: -0.02em;
+    .btn-preview-web:hover {
+      background: #F8FAFC;
+      border-color: #CBD5E1;
+      color: #0F172A;
     }
-    .welcome-desc {
-      font-size: 0.92rem;
-      color: var(--guru-text-soft);
-      line-height: 1.6;
-      margin: 0;
-    }
-    .btn-hero-preview {
+    .guru-user-chip {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: var(--guru-indigo);
-      color: #FFFFFF;
-      padding: 0.75rem 1.4rem;
+      background: #F8FAFC;
+      border: 1px solid var(--guru-border);
+      padding: 0.3rem 0.85rem 0.3rem 0.35rem;
       border-radius: var(--radius-pill);
-      font-weight: 800;
-      font-size: 0.9rem;
-      text-decoration: none;
-      box-shadow: 0 4px 14px rgba(62, 107, 137, 0.25);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-hero-preview:hover {
-      background: #2E5169;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 18px rgba(62, 107, 137, 0.35);
-    }
-
-    /* Peta Alur Kerja Kurikulum Master */
-    .guru-workflow-card {
-      background: #FFFFFF;
-      border: 1.5px solid var(--guru-border);
-      border-radius: 18px;
-      padding: 1.3rem 1.6rem;
-      margin-bottom: 1.8rem;
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.03);
-    }
-    .workflow-header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-      margin-bottom: 1rem;
-      padding-bottom: 0.6rem;
-      border-bottom: 1px solid var(--guru-border-soft);
-    }
-    .workflow-tag {
-      font-size: 0.72rem;
-      font-weight: 900;
-      color: var(--guru-primary);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      display: block;
-      margin-bottom: 2px;
-    }
-    .workflow-title-wrap h3 {
-      font-size: 1.05rem;
-      font-weight: 800;
-      color: var(--guru-text);
-      margin: 0;
-    }
-    .workflow-hint {
-      font-size: 0.8rem;
-      color: var(--guru-text-soft);
-      font-weight: 600;
-    }
-    .workflow-steps-grid {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.6rem;
-      overflow-x: auto;
-      padding-bottom: 4px;
-    }
-    .workflow-step-item {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-      padding: 0.65rem 0.9rem;
-      background: var(--guru-bg);
-      border: 1.5px solid var(--guru-border);
-      border-radius: 14px;
       cursor: pointer;
-      transition: all 0.2s ease;
-      flex: 1;
-      min-width: 170px;
+      transition: all 0.15s ease;
     }
-    .workflow-step-item:hover {
+    .guru-user-chip:hover {
       background: #FFFFFF;
-      border-color: var(--guru-primary);
-      transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(186, 84, 68, 0.12);
+      border-color: #CBD5E1;
     }
-    .step-num-badge {
-      width: 26px;
-      height: 26px;
+    .guru-avatar-circle {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      background: var(--guru-primary);
-      color: #FFFFFF;
-      font-size: 0.78rem;
-      font-weight: 900;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
       flex-shrink: 0;
+      border: 1.5px solid #CBD5E1;
+      background: #FFFFFF;
     }
-    .step-content {
-      line-height: 1.25;
+    .guru-avatar-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
-    .step-title {
-      font-weight: 800;
+    .guru-name {
       font-size: 0.85rem;
-      color: var(--guru-text);
-    }
-    .step-desc {
-      font-size: 0.72rem;
-      color: var(--guru-text-soft);
-      margin-top: 2px;
-    }
-    .workflow-separator {
-      color: var(--guru-text-muted);
-      font-size: 1.1rem;
-      font-weight: 900;
-      flex-shrink: 0;
+      font-weight: 700;
+      color: #0F172A;
     }
 
-    /* KPI Stat Cards (Warna-Warni Hangat Washi) */
+    /* MAIN CONTAINER */
+    .guru-container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 1.75rem 1.5rem 4rem;
+    }
+
+    /* PAGE HEADER */
+    .guru-page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    /* KPI STATS GRID */
     .guru-kpi-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 1.2rem;
-      margin-bottom: 2rem;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
     }
     .kpi-card {
       background: #FFFFFF;
-      border-radius: 18px;
-      padding: 1.3rem 1.4rem;
-      border: 1.5px solid var(--guru-border);
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
-      position: relative;
-      overflow: hidden;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .kpi-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 18px rgba(45, 37, 32, 0.08);
       border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
     }
-
     .kpi-label {
       font-size: 0.78rem;
-      font-weight: 800;
-      color: var(--guru-text-soft);
+      font-weight: 700;
+      color: var(--text-muted);
       text-transform: uppercase;
-      letter-spacing: 0.5px;
+      letter-spacing: 0.03em;
     }
     .kpi-value {
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: var(--guru-text);
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0F172A;
+      line-height: 1.2;
       margin: 0.35rem 0 0.2rem;
     }
     .kpi-sub {
-      font-size: 0.78rem;
-      color: var(--guru-text-muted);
-      font-weight: 600;
+      font-size: 0.76rem;
+      color: var(--text-subtle);
+      font-weight: 500;
     }
 
-    /* Tab Navigasi Master */
+    /* TABS NAVIGATION */
     .guru-tabs-nav {
       display: flex;
-      align-items: center;
-      gap: 0.6rem;
-      background: #FFFFFF;
-      padding: 0.6rem;
-      border-radius: 18px;
-      border: 1.5px solid var(--guru-border);
-      margin-bottom: 1.8rem;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--guru-border);
+      margin-bottom: 1.5rem;
       overflow-x: auto;
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
+      padding-bottom: 1px;
     }
     .guru-tab-btn {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid transparent;
+      padding: 0.75rem 1.15rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.7rem 1.15rem;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
-      background: transparent;
-      color: var(--guru-text-soft);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.2s ease;
+      gap: 0.5rem;
       white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
     .guru-tab-btn:hover {
-      background: var(--guru-bg);
-      color: var(--guru-text);
-      border-color: var(--guru-border);
+      color: #0F172A;
     }
     .guru-tab-btn.active {
-      background: var(--guru-primary);
-      color: #FFFFFF;
-      border-color: var(--guru-primary);
-      box-shadow: 0 4px 14px rgba(186, 84, 68, 0.25);
-    }
-    .tab-emoji {
-      font-size: 1rem;
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+      font-weight: 700;
     }
     .tab-badge {
+      background: #F1F5F9;
+      color: #475569;
       font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 9999px;
-      background: rgba(0, 0, 0, 0.06);
-      color: currentColor;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: var(--radius-pill);
     }
     .guru-tab-btn.active .tab-badge {
-      background: rgba(255, 255, 255, 0.25);
-      color: #FFFFFF;
+      background: var(--primary-subtle);
+      color: var(--primary);
     }
 
     .guru-tab-content {
@@ -429,1337 +254,582 @@
       display: block;
     }
 
-    
-    /* Visual Blueprint Letak Layar Siswa (Tanpa Icon/Emoji) */
-    .guru-live-blueprint {
-      background: #FFFFFF;
-      border: 1.5px solid var(--guru-border);
-      border-radius: 16px;
-      padding: 1.2rem 1.4rem;
-      margin-bottom: 1.6rem;
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.03);
-    }
-    .blueprint-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      margin-bottom: 0.9rem;
-    }
-    .blueprint-badge {
-      font-size: 0.72rem;
-      font-weight: 900;
-      letter-spacing: 0.06em;
-      color: var(--guru-primary);
-      text-transform: uppercase;
-      background: #FAF1EE;
-      border: 1px solid #F1D6CF;
-      padding: 3px 9px;
-      border-radius: 6px;
-    }
-    .blueprint-sub {
-      font-size: 0.82rem;
-      color: var(--guru-text-soft);
-      font-weight: 600;
-    }
-    .blueprint-screen {
-      background: var(--guru-bg);
-      border: 1.5px solid var(--guru-border);
-      border-radius: 12px;
-      padding: 1rem;
-      overflow: hidden;
-    }
-    .screen-navbar-mock {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.6rem;
-      background: #FFFFFF;
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
-      border: 1px solid var(--guru-border);
-      margin-bottom: 0.85rem;
-    }
-    .mock-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--guru-primary);
-      margin-right: 6px;
-      vertical-align: middle;
-    }
-    .mock-title {
-      font-size: 0.82rem;
-      font-weight: 800;
-      color: var(--guru-text);
-    }
-    .mock-btn-link {
-      font-size: 0.76rem;
-      font-weight: 800;
-      color: var(--guru-indigo);
-      text-decoration: none;
-      border: 1px solid #D1DFE9;
-      background: #EFF4F8;
-      padding: 3px 8px;
-      border-radius: 6px;
-      transition: all 0.2s ease;
-    }
-    .mock-btn-link:hover {
-      background: var(--guru-indigo);
-      color: #FFFFFF;
-    }
-    .pointer-tag {
-      display: block;
-      font-size: 0.72rem;
-      font-weight: 800;
-      color: var(--guru-primary);
-      margin-bottom: 0.5rem;
-      letter-spacing: 0.04em;
-    }
-    .mock-tabs-row {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-      margin-bottom: 0.8rem;
-    }
-    .mock-level-pill {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      background: #FFFFFF;
-      border: 1px solid var(--guru-border);
-      color: var(--guru-text);
-    }
-    .mock-level-pill.active-pill {
-      background: var(--guru-primary);
-      color: #FFFFFF;
-      border-color: var(--guru-primary);
-      font-weight: 800;
-      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.25);
-    }
-    .mock-level-pill-ghost {
-      font-size: 0.78rem;
-      font-weight: 700;
-      padding: 0.35rem 0.85rem;
-      border-radius: 20px;
-      background: transparent;
-      border: 1px dashed var(--guru-border);
-      color: var(--guru-text-soft);
-    }
-    .mock-cards-wireframe {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 0.6rem;
-    }
-    .wire-card {
-      background: #FFFFFF;
-      border: 1px solid var(--guru-border);
-      border-radius: 8px;
-      padding: 0.65rem 0.85rem;
-    }
-    .wire-title {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--guru-text);
-      margin-bottom: 2px;
-    }
-    .wire-sub {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--guru-text-soft);
-    }
-
-    /* Lesson Card Blueprint */
-    .mock-lesson-card-preview {
-      background: #FFFFFF;
-      border: 1.5px solid var(--guru-border);
-      border-radius: 10px;
-      padding: 0.9rem 1.1rem;
-    }
-    .mock-lcard-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.45rem;
-    }
-    .mock-lcard-badge {
-      font-size: 0.7rem;
-      font-weight: 800;
-      background: #FAF1EE;
-      color: var(--guru-primary);
-      padding: 2px 7px;
-      border-radius: 4px;
-    }
-    .mock-lcard-status {
-      font-size: 0.72rem;
-      color: var(--guru-text-soft);
-      font-weight: 600;
-    }
-    .mock-lcard-body strong {
-      display: block;
-      font-size: 0.92rem;
-      color: var(--guru-text);
-      margin-bottom: 3px;
-    }
-    .mock-lcard-body p {
-      font-size: 0.8rem;
-      color: var(--guru-text-soft);
-      margin: 0 0 0.7rem;
-      line-height: 1.4;
-    }
-    .mock-steps-mini-bar {
-      display: flex;
-      gap: 0.4rem;
-      flex-wrap: wrap;
-    }
-    .s-dot {
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 2px 7px;
-      background: #F2ECE3;
-      color: var(--guru-text-soft);
-      border-radius: 4px;
-    }
-    .s-dot.active {
-      background: var(--guru-indigo);
-      color: #FFFFFF;
-    }
-    .s-dot.quest-step {
-      background: #FDF5ED;
-      color: var(--guru-amber);
-      border: 1px solid #F3E0CC;
-    }
-
-    /* Quest Blueprint */
-    .mock-quest-box {
-      background: #FFFFFF;
-      border: 1.5px solid var(--guru-border);
-      border-radius: 10px;
-      padding: 0.9rem 1.1rem;
-    }
-    .mock-q-header {
-      font-size: 0.88rem;
-      font-weight: 800;
-      color: var(--guru-text);
-      margin-bottom: 0.65rem;
-    }
-    .mock-q-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
-    }
-    .mock-opt {
-      font-size: 0.8rem;
-      padding: 0.45rem 0.75rem;
-      border-radius: 6px;
-      background: var(--guru-bg);
-      border: 1px solid var(--guru-border);
-      color: var(--guru-text);
-    }
-    .mock-opt.correct-opt {
-      background: #F0F6F2;
-      border-color: #D0E4D7;
-      color: #274D35;
-      font-weight: 800;
-    }
-    .mock-q-footer {
-      font-size: 0.76rem;
-      color: var(--guru-text-soft);
-      font-style: italic;
-    }
-
-    /* Flow Evaluation Blueprint */
-    .mock-flow-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 0.8rem;
-    }
-    .flow-box {
-      flex: 1;
-      min-width: 160px;
-      background: #FFFFFF;
-      border: 1px solid var(--guru-border);
-      border-radius: 10px;
-      padding: 0.8rem 1rem;
-    }
-    .flow-box.highlight-flow {
-      border-color: #D1DFE9;
-      background: #EFF4F8;
-    }
-    .flow-num {
-      display: block;
-      font-size: 0.68rem;
-      font-weight: 900;
-      text-transform: uppercase;
-      color: var(--guru-primary);
-      margin-bottom: 2px;
-    }
-    .flow-box strong {
-      display: block;
-      font-size: 0.85rem;
-      color: var(--guru-text);
-      margin-bottom: 2px;
-    }
-    .flow-desc {
-      display: block;
-      font-size: 0.74rem;
-      color: var(--guru-text-soft);
-    }
-    .flow-connector {
-      font-size: 1.1rem;
-      font-weight: 800;
-      color: var(--guru-text-muted);
-    }
-
-    /* Games Blueprint */
-    .mock-games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-      gap: 0.5rem;
-    }
-    .mock-game-chip {
-      background: #FFFFFF;
-      border: 1px solid var(--guru-border);
-      border-radius: 8px;
-      padding: 0.55rem 0.75rem;
-      font-size: 0.8rem;
-      font-weight: 800;
-      color: var(--guru-text);
-      text-align: center;
-    }
-
-    
-
-    /* Box Card Standard */
+    /* MASTER CARDS & CONTAINERS */
     .master-card {
       background: #FFFFFF;
-      border: 1.5px solid var(--guru-border);
-      border-radius: 20px;
-      padding: 1.8rem;
-      box-shadow: 0 4px 16px rgba(45, 37, 32, 0.04);
-      margin-bottom: 1.8rem;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
     }
     .master-card-header {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
+      align-items: center;
       gap: 1rem;
-      margin-bottom: 1.4rem;
-      padding-bottom: 1rem;
-      border-bottom: 1.5px solid var(--guru-border-soft);
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
     }
     .master-card-title h3 {
-      font-size: 1.35rem;
-      font-weight: 900;
-      margin: 0 0 0.3rem;
-      color: var(--guru-text);
-      letter-spacing: -0.01em;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
     }
     .master-card-title p {
-      margin: 0;
-      color: var(--guru-text-soft);
-      font-size: 0.88rem;
-      line-height: 1.5;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin: 0.2rem 0 0;
     }
 
-    /* Action Buttons */
-    .btn-guru-primary {
-      display: inline-flex;
+    /* TOOLBARS */
+    .master-toolbar-row {
+      display: flex;
+      gap: 0.75rem;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--guru-primary);
+      flex-wrap: wrap;
+      margin-bottom: 1.25rem;
+      padding: 0.75rem 1rem;
+      background: #F8FAFC;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+    }
+    .toolbar-search-box {
+      flex: 1;
+      min-width: 220px;
+    }
+    .toolbar-filter-group {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #475569;
+    }
+    .toolbar-count-badge {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-left: auto;
+    }
+
+    /* BUTTONS */
+    .btn-guru-primary {
+      background: var(--primary);
       color: #FFFFFF;
       border: none;
-      padding: 0.6rem 1.3rem;
-      border-radius: var(--radius-pill);
-      font-weight: 800;
-      font-size: 0.88rem;
-      cursor: pointer;
-      box-shadow: 0 3px 10px rgba(186, 84, 68, 0.25);
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-guru-primary:hover {
-      background: var(--guru-primary-hover);
-      transform: translateY(-2px);
-      box-shadow: 0 5px 14px rgba(186, 84, 68, 0.35);
-    }
-
-    .btn-preset {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: #FFFFFF;
-      color: var(--guru-text);
-      border: 1.5px solid var(--guru-border);
-      padding: 0.55rem 1rem;
-      border-radius: var(--radius-pill);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      white-space: nowrap;
-    }
-    .btn-preset:hover {
-      background: var(--guru-bg);
-      border-color: var(--guru-text-soft);
-      transform: translateY(-1px);
-    }
-    .btn-preset:hover {
-      border-color: var(--blue);
-      background: var(--blue-pale);
-      color: var(--blue);
-    }
-
-    /* Grid Level Cards */
-    .levels-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-      gap: 1.3rem;
-    }
-    .level-admin-card {
-      border: 2px solid var(--lvl-accent, #CBD5E1);
-      border-radius: 16px;
-      background: #FFFFFF;
-      padding: 1.3rem;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease;
-    }
-    .level-admin-card:hover {
-      transform: translateY(-3px);
-    }
-    .level-top-row {
-      display: flex;
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 0.8rem;
+      gap: 0.4rem;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+      font-family: inherit;
     }
-    .level-code-badge {
-      background: var(--lvl-accent, #CBD5E1);
-      color: #FFFFFF;
-      font-size: 0.8rem;
-      font-weight: 900;
-      padding: 0.3rem 0.75rem;
-      border-radius: var(--radius-pill);
-      text-transform: uppercase;
+    .btn-guru-primary:hover {
+      background: var(--primary-hover);
     }
-    .level-status-pill {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
+    .btn-preset {
+      background: #FFFFFF;
+      color: #334155;
+      border: 1px solid var(--guru-border);
+      padding: 0.5rem 0.95rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      font-family: inherit;
     }
-    .status-active { background: #ECFDF5; color: #065F46; }
-    .status-inactive { background: #F1F5F9; color: #64748B; }
-
-    .level-name-h4 {
-      font-size: 1.25rem;
-      font-weight: 800;
-      margin: 0 0 0.2rem;
+    .btn-preset:hover {
+      border-color: #CBD5E1;
+      background: #F8FAFC;
       color: #0F172A;
     }
-    .level-sub-desc {
-      font-size: 0.84rem;
-      color: #64748B;
-      margin-bottom: 1.1rem;
+    .btn-preset.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
     }
-    .level-meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.82rem;
-      font-weight: 700;
+    .btn-cancel {
+      background: #F8FAFC;
       color: #475569;
-      border-top: 1.5px dashed #E2E8F0;
-      padding-top: 0.8rem;
-      margin-top: 0.8rem;
+      border: 1px solid var(--guru-border);
+      padding: 0.55rem 1.15rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+    .btn-cancel:hover {
+      background: #F1F5F9;
+      color: #0F172A;
     }
 
-    /* Tabel Manajemen */
+    /* FORM CONTROLS */
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 0.35rem;
+    }
+    .form-control {
+      width: 100%;
+      padding: 0.55rem 0.85rem;
+      border: 1px solid var(--guru-border);
+      border-radius: 8px;
+      font-size: 0.88rem;
+      font-family: inherit;
+      color: #0F172A;
+      background: #FFFFFF;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .form-control:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(186, 61, 39, 0.12);
+    }
+
+    /* DATA TABLES */
     .guru-table-wrap {
+      width: 100%;
       overflow-x: auto;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
     }
     .guru-table {
       width: 100%;
       border-collapse: collapse;
+      font-size: 0.86rem;
       text-align: left;
     }
     .guru-table th {
       background: #F8FAFC;
       color: #475569;
-      font-weight: 800;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--guru-border);
       font-size: 0.78rem;
       text-transform: uppercase;
-      padding: 0.85rem 1rem;
-      border-bottom: 2px solid #E2E8F0;
+      letter-spacing: 0.02em;
     }
     .guru-table td {
-      padding: 1rem;
+      padding: 0.85rem 1rem;
       border-bottom: 1px solid #F1F5F9;
-      font-size: 0.9rem;
-      color: #1E293B;
       vertical-align: middle;
+      color: #1E293B;
     }
     .guru-table tr:hover td {
-      background: #F8FAFC;
+      background: #FBFCFD;
+    }
+    .guru-table tr:last-child td {
+      border-bottom: none;
     }
 
-    /* Modal Form */
-    .guru-modal-backdrop,
-    #modal-edit-guru-profile,
-    #modal-profile-success {
-      position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
-      background: rgba(15, 23, 42, 0.65) !important;
-      backdrop-filter: blur(5px) !important;
-      -webkit-backdrop-filter: blur(5px) !important;
-      display: none !important;
-      align-items: center !important;
-      justify-content: center !important;
-      z-index: 99999 !important;
-      padding: 1rem !important;
-      box-sizing: border-box !important;
+    /* BADGES & PILLS */
+    .level-code-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      color: #FFFFFF;
+      background: #2563EB;
+      letter-spacing: 0.03em;
     }
-    .guru-modal-backdrop.show,
-    #modal-edit-guru-profile.show,
-    #modal-profile-success.show {
-      display: flex !important;
+    .level-status-pill {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 0.2rem 0.6rem;
+      border-radius: var(--radius-pill);
     }
-    .guru-modal-box,
-    #modal-edit-guru-profile .guru-modal-box,
-    #modal-profile-success .guru-modal-box {
-      background: #FFFFFF !important;
-      border-radius: 20px !important;
-      width: 100% !important;
-      max-width: 560px !important;
-      max-height: 90vh !important;
-      max-height: 90dvh !important;
-      overflow-y: auto !important;
-      padding: 2rem !important;
-      box-shadow: 0 20px 40px -10px rgba(15, 23, 42, 0.35) !important;
-      position: relative !important;
-      margin: auto !important;
-      top: auto !important;
-      bottom: auto !important;
-      left: auto !important;
-      right: auto !important;
-      transform: none !important;
+    .status-active {
+      background: #ECFDF5;
+      color: #065F46;
+      border: 1px solid #A7F3D0;
     }
-    .guru-modal-header {
+    .status-inactive {
+      background: #F1F5F9;
+      color: #64748B;
+      border: 1px solid var(--guru-border);
+    }
+    .materi-card-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #475569;
+    }
+    .badge-has-img {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #EFF6FF;
+      color: #1D4ED8;
+    }
+    .badge-no-img {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      background: #F1F5F9;
+      color: #64748B;
+    }
+
+    /* TAB 1: LEVELS GRID */
+    .levels-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1rem;
+    }
+    .level-admin-card {
+      background: #FFFFFF;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
       display: flex;
-      align-items: center;
+      flex-direction: column;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
-      padding-bottom: 0.8rem;
-      border-bottom: 1.5px solid #E2E8F0;
+      gap: 1rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    .guru-modal-header h3 {
-      margin: 0;
-      font-size: 1.25rem;
+    .level-admin-card:hover {
+      border-color: #CBD5E1;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+    }
+    .level-top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.65rem;
+    }
+    .level-name-h4 {
+      font-size: 1.05rem;
       font-weight: 800;
       color: #0F172A;
+      margin: 0 0 0.25rem;
     }
-    .btn-close-modal {
-      background: transparent;
-      border: none;
-      font-size: 1.4rem;
-      cursor: pointer;
-      color: #94A3B8;
-      transition: color 0.2s;
+    .level-sub-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.4;
     }
-    .btn-close-modal:hover { color: #0F172A; }
-
-    .form-group {
-      margin-bottom: 1.2rem;
-    }
-    .form-group label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #334155;
-      margin-bottom: 0.4rem;
-    }
-    .form-control {
-      width: 100%;
-      box-sizing: border-box;
-      padding: 0.65rem 0.95rem;
-      border: 1.5px solid #CBD5E1;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-family: inherit;
-      transition: border-color 0.2s;
-    }
-    select.form-control {
-      appearance: none;
-      -webkit-appearance: none;
-      -moz-appearance: none;
-      background-color: #FFFFFF;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2364748B' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat !important;
-      background-position: right 0.85rem center !important;
-      background-size: 15px 15px !important;
-      padding-right: 2.5rem !important;
-      cursor: pointer;
-    }
-    .form-control:focus {
-      outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
-    }
-    select.form-control:focus {
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232563EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
-      background-repeat: no-repeat !important;
-      background-position: right 0.85rem center !important;
-      background-size: 15px 15px !important;
-    }
-    .modal-btn-row {
+    .level-meta-row {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: flex-end;
-      gap: 0.8rem;
-      margin-top: 1.8rem;
-      padding-top: 1rem;
-      border-top: 1.5px solid #E2E8F0;
-    }
-    .btn-cancel {
-      background: #F1F5F9;
-      border: 1.5px solid #CBD5E1;
+      padding-top: 0.75rem;
+      border-top: 1px solid #F1F5F9;
+      font-size: 0.8rem;
+      font-weight: 600;
       color: #475569;
-      padding: 0.6rem 1.2rem;
-      border-radius: var(--radius-pill);
-      font-weight: 700;
-      cursor: pointer;
     }
 
-    /* Styling Pilihan Ganda & Bank Soal */
-    .opt-row-box {
-      transition: all 0.2s ease;
-    }
-    .opt-row-box:focus-within {
-      border-color: #3B82F6 !important;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.15);
-    }
-    .opt-row-box.is-correct {
-      border-color: #10B981 !important;
-      background: #ECFDF5 !important;
-    }
+    /* TAB 3: QUEST ITEM */
     .quest-admin-item {
       background: #FFFFFF;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 16px;
-      padding: 1.3rem;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1.25rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     .quest-admin-item:hover {
       border-color: #CBD5E1;
-      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
     }
     .quest-thumb-preview {
-      width: 140px;
-      height: 90px;
-      border-radius: 10px;
+      width: 80px;
+      height: 56px;
+      border-radius: 8px;
       overflow: hidden;
-      border: 1.5px solid #CBD5E1;
+      border: 1px solid var(--guru-border);
       background: #F8FAFC;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
     }
     .quest-thumb-preview img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.2s ease;
-    }
-    .quest-thumb-preview:hover img {
-      transform: scale(1.05);
-    }
-    .badge-has-img {
-      background: #EFF6FF;
-      color: #1D4ED8;
-      font-size: 0.74rem;
-      font-weight: 800;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid #BFDBFE;
-    }
-    .badge-no-img {
-      background: #F1F5F9;
-      color: #64748B;
-      font-size: 0.74rem;
-      font-weight: 700;
-      padding: 0.25rem 0.65rem;
-      border-radius: var(--radius-pill);
-      border: 1px solid #E2E8F0;
-    }
-    /* Responsive Toolbar Components for Tables & Cards */
-    .master-toolbar-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      background: #F8FAFC;
-      border: 1.5px solid #E2E8F0;
-      border-radius: 14px;
-      padding: 10px 14px;
-      margin-bottom: 1.2rem;
-    }
-    .toolbar-search-box {
-      position: relative;
-      flex: 1;
-      min-width: 220px;
-    }
-    .toolbar-search-box svg {
-      position: absolute;
-      left: 10px;
-      top: 50%;
-      transform: translateY(-50%);
-      pointer-events: none;
-      color: #64748B;
-    }
-    .toolbar-search-box input {
-      padding-left: 34px !important;
-    }
-    .toolbar-filter-group {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .toolbar-filter-group label {
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: #475569;
-      white-space: nowrap;
-      margin: 0;
-    }
-    .toolbar-filter-group select {
-      font-weight: 700;
-      font-size: 0.84rem;
-      padding: 0.45rem 0.85rem;
-      border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
-      background: #FFFFFF;
-      color: #0F172A;
-    }
-    .toolbar-count-badge {
-      font-size: 0.78rem;
-      font-weight: 800;
-      color: #2563EB;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      padding: 0.3rem 0.75rem;
-      border-radius: var(--radius-pill);
-      white-space: nowrap;
     }
 
-    /* ===== RESPONSIVE MEDIA QUERIES (FULL MOBILE & TABLET ADAPTATION) ===== */
-    @media (max-width: 900px) {
-      .guru-navbar {
-        padding: 0.85rem 1.2rem;
-      }
-      .guru-container {
-        padding: 0 1rem;
-        margin: 1.2rem auto 3rem;
-      }
-      .guru-kpi-grid {
-        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-        gap: 0.9rem;
-      }
+    /* TAB 4: MINIGAMES */
+    .admin-minigames-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+    .admin-games-selector {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      padding-bottom: 0.5rem;
+    }
+    .admin-game-chip {
+      background: #F8FAFC;
+      color: #475569;
+      border: 1px solid var(--guru-border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .admin-game-chip:hover {
+      background: #F1F5F9;
+      color: #0F172A;
+    }
+    .admin-game-chip.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .admin-settings-card {
+      background: #FFFFFF;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    .admin-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    .admin-card-head h4 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0 0 0.2rem;
+    }
+    .admin-card-head p {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin: 0;
+    }
+    .admin-submodes-list {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .admin-submode-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      border: 1px solid var(--guru-border);
+      background: #F8FAFC;
+    }
+    .admin-submode-badge.is-active {
+      border-color: #A7F3D0;
+      background: #ECFDF5;
+      color: #065F46;
+    }
+    .admin-submode-badge.is-inactive {
+      border-color: var(--guru-border);
+      background: #F1F5F9;
+      color: #64748B;
+    }
+    .admin-soal-toolbar {
+      display: flex;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+      padding: 0.75rem;
+      background: #F8FAFC;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+    }
+    .admin-soal-filter-pills {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+    }
+    .admin-soal-filter-pill {
+      border: 1px solid var(--guru-border);
+      background: #FFFFFF;
+      color: #475569;
+      padding: 0.35rem 0.75rem;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .admin-soal-filter-pill.active {
+      background: #0F172A;
+      color: #FFFFFF;
+      border-color: #0F172A;
+    }
+    .admin-table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--guru-border);
+      border-radius: var(--radius);
+    }
+    .admin-soal-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+    .admin-soal-table th {
+      background: #F8FAFC;
+      color: #475569;
+      font-weight: 700;
+      padding: 0.75rem 1rem;
+      border-bottom: 1px solid var(--guru-border);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+    .admin-soal-table td {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid #F1F5F9;
+      vertical-align: middle;
+    }
+    .admin-soal-table tr:hover td {
+      background: #FBFCFD;
+    }
+
+    /* MODALS */
+    .guru-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 1.5rem;
+    }
+    .guru-modal-backdrop.show {
+      display: flex;
+    }
+    .guru-modal-box {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 580px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 1.75rem;
+      box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    }
+    .guru-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--guru-border);
+    }
+    .guru-modal-header h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0F172A;
+      margin: 0;
+    }
+    .btn-close-modal {
+      background: #F1F5F9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      transition: all 0.15s ease;
+    }
+    .btn-close-modal:hover {
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+    .modal-btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--guru-border);
+    }
+
+    /* AVATAR SELECTOR */
+    .avatar-picker-grid {
+      display: flex;
+      gap: 0.65rem;
+      justify-content: center;
+      margin: 0.5rem 0;
+    }
+    .avatar-option-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 2px solid var(--guru-border);
+      padding: 0;
+      cursor: pointer;
+      overflow: hidden;
+      background: #FFFFFF;
+      transition: all 0.15s ease;
+    }
+    .avatar-option-btn:hover {
+      border-color: #94A3B8;
+    }
+    .avatar-option-btn.selected {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(186, 61, 39, 0.25);
+    }
+    .avatar-option-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
     }
 
     @media (max-width: 768px) {
       .guru-navbar {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 0.5rem !important;
-        padding: 0.5rem 0.85rem !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-      }
-      .guru-nav-left {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.45rem !important;
-        flex-shrink: 0 !important;
-      }
-      .guru-brand-wrap {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.35rem !important;
-      }
-      .guru-brand-text {
-        font-size: 1.05rem !important;
-      }
-      .svg-crest-mini {
-        width: 20px !important;
-        height: 20px !important;
-      }
-      .guru-profile-bar {
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 0.4rem !important;
-        margin-left: auto !important;
-        width: auto !important;
-      }
-      .guru-avatar-circle {
-        width: 34px !important;
-        height: 34px !important;
-        flex-shrink: 0 !important;
-      }
-      .guru-info-text {
-        max-width: none !important;
-        overflow: visible !important;
-      }
-      .guru-name {
-        font-size: 0.88rem !important;
-        font-weight: 800 !important;
-        white-space: nowrap !important;
-        overflow: visible !important;
-        text-overflow: clip !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        gap: 3px !important;
-      }
-      .guru-role-sub {
-        display: none !important;
-      }
-      .guru-profile-bar form {
-        margin: 0 !important;
-        flex-shrink: 0 !important;
-      }
-      .guru-profile-bar form button {
-        padding: 0.3rem 0.65rem !important;
-        font-size: 0.74rem !important;
-        border-radius: var(--radius-pill) !important;
-      }
-      .badge-master-guru {
-        display: none !important;
-      }
-      .btn-return-app {
-        font-size: 0.72rem !important;
-        padding: 0.28rem 0.6rem !important;
-        white-space: nowrap !important;
-        gap: 0.25rem !important;
-      }
-      .btn-return-app .svg-icon-mini {
-        width: 13px !important;
-        height: 13px !important;
+        padding: 0.75rem 1rem;
       }
       .guru-container {
-        padding: 0 0.75rem;
-        margin: 1rem auto 2.5rem;
-      }
-      .guru-kpi-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 0.65rem;
-        margin-bottom: 1.2rem;
-      }
-      .kpi-card {
-        padding: 0.9rem 0.8rem;
-        border-radius: 14px;
-      }
-      .kpi-card:last-child {
-        grid-column: span 2;
-      }
-      .kpi-label {
-        font-size: 0.72rem;
-      }
-      .kpi-value {
-        font-size: 1.55rem;
-      }
-      .kpi-sub {
-        font-size: 0.7rem;
-      }
-      .guru-tabs-nav {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 0.45rem !important;
-        padding: 0.5rem !important;
-        background: #FFFFFF !important;
-        border-radius: 16px !important;
-        border: 1.5px solid #E2E8F0 !important;
-        margin-bottom: 1.2rem !important;
-        overflow-x: visible !important;
-      }
-      .guru-tab-btn {
-        width: 100% !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 0.65rem 0.5rem !important;
-        font-size: 0.82rem !important;
-        font-weight: 700 !important;
-        border-radius: 12px !important;
-        white-space: normal !important;
-        line-height: 1.25 !important;
-        flex-shrink: 0 !important;
-        background: #F8FAFC !important;
-        border: 1px solid #E2E8F0 !important;
-        color: #475569 !important;
-        box-shadow: none !important;
-      }
-      .guru-tab-btn.active {
-        background: var(--red) !important;
-        color: #FFFFFF !important;
-        border-color: var(--red) !important;
-        box-shadow: 0 4px 12px rgba(217, 56, 58, 0.25) !important;
-      }
-      .guru-tab-btn:last-child {
-        grid-column: span 2 !important;
+        padding: 1rem 1rem 3rem;
       }
       .master-card {
-        padding: 1.15rem 0.9rem;
-        border-radius: 16px;
-        margin-bottom: 1.2rem;
-      }
-      .master-card-header {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.85rem;
-      }
-      .master-card-title h3 {
-        font-size: 1.15rem;
-      }
-      .master-card-title p {
-        font-size: 0.8rem;
-      }
-      .master-card-header > div:last-child {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: 0.5rem;
-      }
-      .btn-guru-primary,
-      .btn-preset {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-        box-sizing: border-box;
-      }
-      .master-toolbar-row {
-        flex-direction: column;
-        align-items: stretch;
-        gap: 0.65rem;
-        padding: 10px;
-      }
-      .toolbar-search-box {
-        width: 100%;
-        min-width: 100%;
-      }
-      .toolbar-filter-group {
-        width: 100%;
-        justify-content: space-between;
-      }
-      .toolbar-filter-group select {
-        flex: 1;
-      }
-      /* ===== RESPONSIVE MOBILE DATA CARDS (NO CUTOFFS) ===== */
-      .guru-table-wrap,
-      .admin-table-wrap {
-        overflow-x: visible !important;
-        border: none !important;
-        background: transparent !important;
-        width: 100% !important;
-      }
-      .guru-table {
-        min-width: 100% !important;
-        width: 100% !important;
-        display: block !important;
-        border: none !important;
-      }
-      .guru-table thead {
-        display: none !important;
-      }
-      .guru-table tbody {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 0.85rem !important;
-        width: 100% !important;
-      }
-
-      /* Lesson Row -> Card Transformation */
-      #lessons-table-body tr {
-        display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
-        gap: 0.45rem 0.6rem !important;
-        background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
-        border-radius: 16px !important;
-        padding: 1rem 0.95rem !important;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-      }
-      #lessons-table-body tr td:nth-child(1) {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-        padding: 0 !important;
-        border: none !important;
-        font-size: 0.82rem !important;
-        color: #64748B !important;
-      }
-      #lessons-table-body tr td:nth-child(2) {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-        padding: 0 !important;
-        border: none !important;
-      }
-      #lessons-table-body tr td:nth-child(6) {
-        grid-column: 3 !important;
-        grid-row: 1 !important;
-        justify-self: end !important;
-        align-self: center !important;
-        padding: 0 !important;
-        border: none !important;
-      }
-      #lessons-table-body tr td:nth-child(3) {
-        grid-column: 1 / span 3 !important;
-        grid-row: 2 !important;
-        padding: 0.25rem 0 !important;
-        border: none !important;
-      }
-      #lessons-table-body tr td:nth-child(4) {
-        grid-column: 1 / span 3 !important;
-        grid-row: 3 !important;
-        padding: 0.45rem 0 !important;
-        border: none !important;
-        border-top: 1px dashed #F1F5F9 !important;
-      }
-      #lessons-table-body tr td:nth-child(5) {
-        grid-column: 1 / span 2 !important;
-        grid-row: 4 !important;
-        align-self: center !important;
-        padding: 0.2rem 0 !important;
-        border: none !important;
-        font-size: 0.78rem !important;
-        color: #64748B !important;
-      }
-      #lessons-table-body tr td:nth-child(7) {
-        grid-column: 3 !important;
-        grid-row: 4 !important;
-        justify-self: end !important;
-        align-self: center !important;
-        padding: 0.2rem 0 !important;
-        border: none !important;
-        font-size: 0.78rem !important;
-      }
-      #lessons-table-body tr td:nth-child(8) {
-        grid-column: 1 / span 3 !important;
-        grid-row: 5 !important;
-        padding-top: 0.65rem !important;
-        border: none !important;
-        border-top: 1px solid #F1F5F9 !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 0.5rem !important;
-        width: 100% !important;
-      }
-      #lessons-table-body tr td:nth-child(8) button,
-      #lessons-table-body tr td:nth-child(8) a {
-        flex: 1 !important;
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 0.55rem 0.8rem !important;
-        font-size: 0.84rem !important;
-        border-radius: 10px !important;
-      }
-
-      /* Students Row -> Card Transformation */
-      #students-table-body tr {
-        display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
-        gap: 0.45rem 0.6rem !important;
-        background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
-        border-radius: 16px !important;
-        padding: 0.95rem !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-      }
-      #students-table-body tr td {
-        padding: 0 !important;
-        border: none !important;
-      }
-      #students-table-body tr td:nth-child(1) {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-        font-size: 0.95rem !important;
-        color: var(--red) !important;
-        font-weight: 900 !important;
-      }
-      #students-table-body tr td:nth-child(2) {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-      }
-      #students-table-body tr td:nth-child(6) {
-        grid-column: 3 !important;
-        grid-row: 1 !important;
-        justify-self: end !important;
-        align-self: center !important;
-      }
-      #students-table-body tr td:nth-child(3) {
-        grid-column: 2 / span 2 !important;
-        grid-row: 2 !important;
-        font-size: 0.78rem !important;
-        color: #64748B !important;
-      }
-      #students-table-body tr td:nth-child(4) {
-        grid-column: 1 / span 2 !important;
-        grid-row: 3 !important;
-        align-self: center !important;
-        padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
-      }
-      #students-table-body tr td:nth-child(5) {
-        grid-column: 3 !important;
-        grid-row: 3 !important;
-        justify-self: end !important;
-        align-self: center !important;
-        padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
-        font-size: 0.82rem !important;
-      }
-
-      /* Mini Games Question Bank Table -> Card Transformation */
-      .admin-soal-table thead {
-        display: none !important;
-      }
-      .admin-soal-table,
-      .admin-soal-table tbody {
-        display: block !important;
-        width: 100% !important;
-        border: none !important;
-      }
-      .admin-soal-table tbody tr {
-        display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
-        gap: 0.45rem 0.6rem !important;
-        background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
-        border-radius: 14px !important;
-        padding: 0.85rem !important;
-        margin-bottom: 0.75rem !important;
-        box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03) !important;
-        box-sizing: border-box !important;
-        width: 100% !important;
-      }
-      .admin-soal-table td {
-        padding: 0 !important;
-        border: none !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(1) {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-        font-size: 0.82rem !important;
-        color: #94A3B8 !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(2) {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
-        font-size: 1.35rem !important;
-        font-weight: 800 !important;
-        color: #0F172A !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(5) {
-        grid-column: 3 !important;
-        grid-row: 1 !important;
-        justify-self: end !important;
-        align-self: center !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(3) {
-        grid-column: 1 / span 2 !important;
-        grid-row: 2 !important;
-        font-size: 0.82rem !important;
-        color: #2563EB !important;
-        font-weight: 700 !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(4) {
-        grid-column: 3 !important;
-        grid-row: 2 !important;
-        justify-self: end !important;
-        font-size: 0.82rem !important;
-        color: #475569 !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(6) {
-        grid-column: 1 / span 3 !important;
-        grid-row: 3 !important;
-        padding-top: 0.55rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
-        display: flex !important;
-        align-items: center !important;
-        gap: 0.5rem !important;
-        width: 100% !important;
-      }
-      .admin-soal-table tbody tr td:nth-child(6) button {
-        flex: 1 !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 0.45rem 0.75rem !important;
-        font-size: 0.8rem !important;
-        border-radius: 8px !important;
-      }
-
-      .levels-grid {
-        grid-template-columns: 1fr !important;
-        gap: 0.85rem !important;
-      }
-      .admin-games-selector {
-        display: flex !important;
-        flex-wrap: wrap !important;
-        gap: 6px !important;
-      }
-      .admin-game-chip {
-        padding: 0.5rem 0.85rem !important;
-        font-size: 0.8rem !important;
-        border-radius: 10px !important;
-        flex: 1 !important;
-        min-width: 120px !important;
-        text-align: center !important;
-        justify-content: center !important;
-      }
-      .admin-settings-card {
-        padding: 1rem 0.85rem !important;
-        border-radius: 14px !important;
-      }
-      .admin-card-head {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 0.8rem !important;
-      }
-      .admin-soal-toolbar {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 10px !important;
-      }
-      .admin-soal-filter-pills {
-        overflow-x: auto !important;
-        flex-wrap: nowrap !important;
-        -webkit-overflow-scrolling: touch !important;
-        padding-bottom: 4px !important;
-        scrollbar-width: none !important;
-      }
-      .admin-soal-filter-pills::-webkit-scrollbar {
-        display: none !important;
-      }
-      .quest-admin-item {
-        padding: 1rem 0.85rem !important;
-      }
-      .quest-admin-item > div:first-child {
-        flex-direction: column !important;
-        align-items: stretch !important;
-        gap: 0.6rem !important;
-      }
-      .quest-admin-item > div:first-child > div:last-child {
-        width: 100% !important;
-        display: flex !important;
-        justify-content: stretch !important;
-        gap: 0.45rem !important;
-      }
-      .quest-admin-item > div:first-child > div:last-child button {
-        flex: 1 !important;
-        justify-content: center !important;
-        text-align: center !important;
-        padding: 0.45rem 0.65rem !important;
-      }
-      /* Modals on Mobile - Pop-up Tengah */
-      .guru-modal-backdrop {
-        padding: 1rem !important;
-        align-items: center !important;
-        justify-content: center !important;
+        padding: 1.15rem;
       }
       .guru-modal-box {
-        border-radius: 24px !important;
-        max-height: 85vh !important;
-        max-width: 95vw !important;
-        width: 100% !important;
-        margin: auto !important;
-        padding: 1.4rem 1.15rem !important;
-        box-sizing: border-box !important;
-        overflow-y: auto !important;
-        -webkit-overflow-scrolling: touch !important;
-        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4) !important;
+        padding: 1.25rem;
       }
-      .modal-btn-row {
-        flex-direction: column-reverse;
-        gap: 0.5rem;
-      }
-      .modal-btn-row button,
-      .modal-btn-row a {
-        width: 100%;
-        justify-content: center;
-        text-align: center;
-      }
-    }
-    /* OVERRIDE MUTLAK: POPUP EDIT PROFIL GURU & SUKSES WAJIB DI TENGAH LAYAR */
-    #modal-edit-guru-profile,
-    #modal-profile-success {
-      position: fixed !important;
-      inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      right: 0 !important;
-      bottom: 0 !important;
-      width: 100vw !important;
-      height: 100vh !important;
-      height: 100dvh !important;
-      display: none !important;
-      align-items: center !important;
-      justify-content: center !important;
-      z-index: 999999 !important;
-      padding: 1rem !important;
-      margin: 0 !important;
-    }
-    #modal-edit-guru-profile.show,
-    #modal-profile-success.show {
-      display: flex !important;
-    }
-    #modal-edit-guru-profile .guru-modal-box,
-    #modal-profile-success .guru-modal-box {
-      margin: auto !important;
-      position: relative !important;
-      top: auto !important;
-      bottom: auto !important;
-      left: auto !important;
-      right: auto !important;
-      transform: none !important;
-      align-self: center !important;
-      border-radius: 20px !important;
     }
   </style>
 </head>
@@ -1768,35 +838,35 @@
   <!-- TOP NAVBAR GURU -->
   <header class="guru-navbar">
     <div class="guru-nav-left">
-      <div class="guru-brand-wrap">
+      <a href="{{ route('guru.dashboard') }}" class="guru-brand-wrap">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest-mini">
-            <circle cx="16" cy="16" r="14" fill="#BA5444"/>
+            <circle cx="16" cy="16" r="14" fill="#BA3D27"/>
             <path d="M8 11h16M9 8v15M23 8v15M7 14h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
-        <span class="guru-brand-text">SI<span style="color:var(--guru-primary);">Japanese</span></span>
-      </div>
-      <span class="badge-master-guru">DASHBOARD GURU</span>
+        <span class="guru-brand-text">SI<span style="color:var(--primary);">Japanese</span></span>
+      </a>
+      <span class="badge-master-guru">Portal Pengajar</span>
     </div>
 
     <div class="guru-profile-bar">
-      <div onclick="openModal('modal-edit-guru-profile')" title="Klik untuk edit profil guru" style="display:inline-flex; align-items:center; gap:0.55rem; background:#F8FAFC; border:1.5px solid #E2E8F0; padding:0.35rem 0.75rem; border-radius:var(--radius-pill); cursor:pointer; transition:all 0.2s ease;" onmouseover="this.style.borderColor='#BA3D27'; this.style.background='#FFFBF6'" onmouseout="this.style.borderColor='#E2E8F0'; this.style.background='#F8FAFC'">
-        <div class="guru-avatar-circle" style="overflow:hidden;">
+      <a href="{{ route('home') }}" class="btn-preview-web" target="_blank" title="Buka antarmuka siswa di tab baru">
+        Lihat Web Siswa ↗
+      </a>
+      <div onclick="openModal('modal-edit-guru-profile')" class="guru-user-chip" title="Edit profil pengajar">
+        <div class="guru-avatar-circle">
           @php
             $gAvatar = auth()->user()->avatar ?? 'img/avatar_default.svg';
           @endphp
           @if(str_contains($gAvatar, '/') || str_contains($gAvatar, '.svg') || str_contains($gAvatar, '.png'))
-            <img src="{{ asset($gAvatar) }}" alt="Sensei Tanaka" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;" />
+            <img id="nav-guru-avatar-img" src="{{ asset($gAvatar) }}" alt="Avatar" />
           @else
             <span>{{ $gAvatar }}</span>
           @endif
         </div>
         <div class="guru-info-text">
-          <span class="guru-name">
-            <span>{{ auth()->user()->name }}</span>
-          </span>
-          <span class="guru-role-sub">Pengajar / Edit</span>
+          <span class="guru-name" id="nav-guru-name">{{ auth()->user()->name }}</span>
         </div>
       </div>
       <form action="{{ route('logout') }}" method="POST" style="margin:0;">
@@ -1841,18 +911,19 @@
     </div>
     @endif
 
-    <!-- BANNER PANDUAN UTAMA GURU -->
-    <div class="guru-welcome-card">
-      <div class="welcome-left">
-        <div class="welcome-badge">
-          <span>Pusat Kendali Kurikulum &amp; Pantauan Belajar Siswa</span>
-        </div>
-        <h2 class="welcome-title">Selamat datang di Panel Guru, {{ auth()->user()->name }} Sensei</h2>
+    <!-- PAGE HEADER -->
+    <div class="guru-page-header">
+      <div>
+        <h1 style="font-size:1.45rem; font-weight:800; color:#0F172A; margin:0 0 0.35rem;">Panel Pengajar</h1>
+        <p style="font-size:0.88rem; color:#64748B; margin:0;">Kelola kurikulum tingkatan N5–N1, modul pelajaran, bank soal quest kuis, minigame, dan evaluasi hasil belajar siswa.</p>
       </div>
-      <div class="welcome-right">
-        <a href="{{ route('home') }}" target="_blank" class="btn-guru-primary" style="text-decoration:none;">
-          <span>Buka Layar Siswa ↗</span>
-        </a>
+      <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
+        <button type="button" class="btn-preset" onclick="openAddLessonModal()">
+          + Tambah Modul
+        </button>
+        <button type="button" class="btn-guru-primary" onclick="openAddQuestModal()">
+          + Buat Soal Quest
+        </button>
       </div>
     </div>
 
@@ -1861,22 +932,22 @@
       <div class="kpi-card">
         <div class="kpi-label">Siswa Terdaftar</div>
         <div class="kpi-value">{{ $stats['total_students'] }}</div>
-        <div class="kpi-sub">Murid yang sedang belajar</div>
+        <div class="kpi-sub">Total akun murid aktif</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Kotak Level Aktif</div>
-        <div class="kpi-value">{{ $stats['active_levels'] }} <span style="font-size:1.1rem; color:#94A3B8;">/ {{ $stats['total_levels'] }}</span></div>
-        <div class="kpi-sub">N5, N4, dan tingkatan kustom</div>
+        <div class="kpi-value">{{ $stats['active_levels'] }} <span style="font-size:1rem; font-weight:600; color:#94A3B8;">/ {{ $stats['total_levels'] }}</span></div>
+        <div class="kpi-sub">Tingkatan kelas kurikulum</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Modul Materi</div>
         <div class="kpi-value">{{ $stats['total_lessons'] }}</div>
-        <div class="kpi-sub">Total materi kurikulum</div>
+        <div class="kpi-sub">Materi pelajaran terpasang</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Bank Soal Quest</div>
         <div class="kpi-value">{{ $stats['total_quests'] }}</div>
-        <div class="kpi-sub">Tantangan kuis terpasang</div>
+        <div class="kpi-sub">Tantangan kuis terdaftar</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Poin Siswa Tertinggi</div>
@@ -1884,7 +955,6 @@
         <div class="kpi-sub">Skor pencapaian murid</div>
       </div>
     </section>
-
     <!-- TAB NAVIGASI UTAMA -->
     <div class="guru-tabs-nav">
       <button class="guru-tab-btn active" data-tab="levels" onclick="switchGuruTab('levels', this)">
@@ -1916,8 +986,7 @@
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
-            <h3>Manajemen Kotak Level Materi (Tingkatan Belajar)</h3>
-            <p>Kotak level ini muncul langsung sebagai tab navigasi di halaman <strong>Materi</strong> murid. Tambah tingkatan baru sesuai kemajuan kelas!</p>
+            <h3>Tingkat Level Materi</h3>
           </div>
           <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
             <button class="btn-preset" onclick="addPresetLevel('n3')">+ Tambah N3 Menengah</button>
@@ -1969,8 +1038,7 @@
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
-            <h3>Daftar Modul Kurikulum Bahasa Jepang</h3>
-            <p>Kelola judul, estimasi waktu belajar, dan isi penjelasan modul untuk masing-masing level.</p>
+            <h3>Daftar Modul Kurikulum</h3>
           </div>
           <button class="btn-guru-primary" onclick="openAddLessonModal()">
             <span>+ Tambah Modul Baru</span>
@@ -2093,8 +1161,7 @@
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
-            <h3>Bank Soal Quest Interaktif Berhadiah Poin</h3>
-            <p>Kelola dan edit pertanyaan, gambar ilustrasi komik, opsi jawaban (A, B, C, D), kunci jawaban benar, dan penjelasan pembahasan soal.</p>
+            <h3>Bank Soal Quest</h3>
           </div>
           <button class="btn-guru-primary" onclick="openAddQuestModal()">
             <span>+ Buat Soal Quest Baru</span>
@@ -2231,15 +1298,14 @@
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
-            <h3>Pantauan Penilaian Latihan &amp; Kemajuan Siswa</h3>
-            <p>Periksa hasil latihan setiap murid secara presisi: rincian jawaban <strong>Benar</strong> dan <strong>Salah</strong>, nilai akhir (skala 0 - 100), grade kelulusan, dan akumulasi poin saat siswa ditugaskan latihan.</p>
+            <h3>Pantauan Penilaian &amp; Siswa</h3>
           </div>
         </div>
 
         <!-- SUB-NAVIGASI PENILAIAN & SISWA -->
         <div style="display:flex; gap:0.6rem; margin-bottom:1.4rem; border-bottom:1.5px solid #E2E8F0; padding-bottom:0.9rem; flex-wrap:wrap;">
-          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:800; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:#2563EB; color:#FFF; border-color:#2563EB; box-shadow:0 3px 10px rgba(37,99,235,0.25);">
-            <span>Rekap Hasil Penilaian Latihan (Benar/Salah)</span>
+          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.85rem; font-weight:700; padding:0.5rem 1.1rem; border-radius:var(--radius-pill);">
+            <span>Hasil Penilaian Latihan</span>
           </button>
           <button type="button" class="btn-preset" id="btn-subnav-students" onclick="switchStudentSubTab('students')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem;">
             <span>Daftar Akun Siswa &amp; Leaderboard</span>
@@ -2250,27 +1316,27 @@
              SUB-PANEL 1: REKAP PENILAIAN LATIHAN SISWA
              ============================================== -->
         <div id="subpanel-assessments">
-          <!-- KPI MINI RINGKASAN PENILAIAN KELAS -->
+          <!-- MINI RINGKASAN PENILAIAN KELAS -->
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.4rem;">
-            <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#1E40AF; text-transform:uppercase;">Rata-rata Nilai Kelas</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#1D4ED8; margin:0.2rem 0;">{{ $stats['class_avg_score'] ?? 0 }} <span style="font-size:0.95rem; color:#60A5FA;">/ 100</span></div>
-              <div style="font-size:0.75rem; color:#3B82F6; font-weight:600;">Skala evaluasi akademik</div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1rem 1.2rem;">
+              <div style="font-size:0.75rem; font-weight:700; color:#64748B; text-transform:uppercase;">Rata-rata Nilai Kelas</div>
+              <div style="font-size:1.6rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">{{ $stats['class_avg_score'] ?? 0 }} <span style="font-size:0.9rem; color:#94A3B8;">/ 100</span></div>
+              <div style="font-size:0.75rem; color:#64748B;">Skala nilai evaluasi</div>
             </div>
-            <div style="background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#065F46; text-transform:uppercase;">Tingkat Kelulusan</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#059669; margin:0.2rem 0;">{{ $stats['pass_rate'] ?? 100 }}%</div>
-              <div style="font-size:0.75rem; color:#10B981; font-weight:600;">Siswa mencapai KKM (≥60)</div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1rem 1.2rem;">
+              <div style="font-size:0.75rem; font-weight:700; color:#64748B; text-transform:uppercase;">Tingkat Kelulusan</div>
+              <div style="font-size:1.6rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">{{ $stats['pass_rate'] ?? 100 }}%</div>
+              <div style="font-size:0.75rem; color:#64748B;">Mencapai KKM (&ge;60)</div>
             </div>
-            <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#92400E; text-transform:uppercase;">Total Latihan Selesai</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#D97706; margin:0.2rem 0;">{{ $stats['total_assessments'] ?? 0 }}</div>
-              <div style="font-size:0.75rem; color:#B45309; font-weight:600;">Pengerjaan modul diserahkan</div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1rem 1.2rem;">
+              <div style="font-size:0.75rem; font-weight:700; color:#64748B; text-transform:uppercase;">Total Latihan Selesai</div>
+              <div style="font-size:1.6rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">{{ $stats['total_assessments'] ?? 0 }}</div>
+              <div style="font-size:0.75rem; color:#64748B;">Pengerjaan diserahkan</div>
             </div>
-            <div style="background:#FEF2F2; border:1.5px solid #FECACA; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#991B1B; text-transform:uppercase;">Perlu Bimbingan / Remedial</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#DC2626; margin:0.2rem 0;">{{ $stats['remedial_count'] ?? 0 }}</div>
-              <div style="font-size:0.75rem; color:#EF4444; font-weight:600;">Skor di bawah 60</div>
+            <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1rem 1.2rem;">
+              <div style="font-size:0.75rem; font-weight:700; color:#64748B; text-transform:uppercase;">Perlu Bimbingan</div>
+              <div style="font-size:1.6rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">{{ $stats['remedial_count'] ?? 0 }}</div>
+              <div style="font-size:0.75rem; color:#64748B;">Skor di bawah 60</div>
             </div>
           </div>
 
@@ -2525,8 +1591,7 @@
       <div class="master-card">
         <div class="master-card-header">
           <div class="master-card-title">
-            <h3>Pusat Pengaturan Mini Games &amp; Bank Soal Kosakata</h3>
-            <p>Kelola durasi waktu permainan, sub-mode, dan kelola bank soal kosakata lengkap (seperti <strong>かさ (kasa)</strong>, <strong>ねこ (neko)</strong>, <strong>パン (pan)</strong>, dan <strong>Kanji N5</strong>) yang tersimpan langsung di database SQLite untuk siswa.</p>
+            <h3>Pengaturan Mini Games</h3>
           </div>
           <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
             <button type="button" class="btn-preset" onclick="resetAdminGameDefault()" style="color:#DC2626; border-color:#FECACA;" title="Reset seluruh bank soal kosakata ke bawaan database">Reset Database Soal</button>
@@ -2569,73 +1634,72 @@
 
   </main>
 
-  <!-- ==============================================
-       MODAL: EDIT PROFIL GURU (POPUP MODAL)
+    <!-- ==============================================
+       MODAL: EDIT PROFIL GURU
        ============================================== -->
   <div class="guru-modal-backdrop" id="modal-edit-guru-profile">
-    <div class="guru-modal-box" style="max-width: 580px; max-height: 90vh; overflow-y: auto; border-radius: 24px; padding: 1.8rem; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
-      <div class="guru-modal-header" style="border-bottom: 1.5px solid #E2E8F0; padding-bottom: 1rem; margin-bottom: 1.2rem; display: flex; align-items: center; justify-content: space-between;">
+    <div class="guru-modal-box" style="max-width: 520px;">
+      <div class="guru-modal-header">
         <div>
-          <h3 style="font-size: 1.25rem; font-weight: 800; color: #0F172A; margin: 0;">Pengaturan Profil Guru Pengajar</h3>
-          <p style="color: #64748B; font-size: 0.82rem; margin: 0.2rem 0 0;">Kelola nama tampilan, avatar karakter, email login, dan kata sandi Guru.</p>
+          <h3>Edit Profil Pengajar</h3>
+          <span style="color: #64748B; font-size: 0.82rem;">Kelola nama tampilan, foto avatar, email login, dan kata sandi.</span>
         </div>
-        <button type="button" class="btn-close-modal" onclick="closeModal('modal-edit-guru-profile')" style="font-size: 1.5rem; line-height: 1; border: none; background: #F1F5F9; width: 34px; height: 34px; border-radius: 50%; cursor: pointer; color: #64748B;">&times;</button>
+        <button type="button" class="btn-close-modal" onclick="closeModal('modal-edit-guru-profile')">&times;</button>
       </div>
 
       <form action="{{ route('guru.profile.update') }}" method="POST" id="form-edit-guru-profile" onsubmit="handleGuruProfileSubmit(event)">
         @csrf
 
-        <!-- Pasfoto Formal Guru 3x4 -->
-        <div style="display:flex; flex-direction:column; align-items:center; gap:0.6rem; margin-bottom:1.4rem; padding:1.1rem; background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:18px;">
-          <div style="width:84px; height:84px; border-radius:50%; border:3px solid #BA3D27; overflow:hidden; box-shadow:0 4px 14px rgba(186,61,39,0.2); background:#FFFFFF; display:flex; align-items:center; justify-content:center;">
+        <!-- Avatar Selection -->
+        <div style="display:flex; flex-direction:column; align-items:center; gap:0.6rem; margin-bottom:1.25rem; padding:1.15rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px;">
+          <div style="width:72px; height:72px; border-radius:50%; border:2px solid #BA3D27; overflow:hidden; background:#FFFFFF;">
             @php
               $curAvatar = auth()->user()->avatar ?? 'img/avatar_default.svg';
-              if (!str_starts_with($curAvatar, 'img/') && !str_starts_with($curAvatar, '/')) {
+              if (!str_starts_with($curAvatar, 'img/') && !str_starts_with($curAvatar, '/') && !str_starts_with($curAvatar, 'uploads/')) {
                 $curAvatar = 'img/' . $curAvatar;
               }
             @endphp
-            <img id="guru-profile-avatar-preview" src="{{ asset($curAvatar) }}" alt="Avatar Preview" style="width:100%; height:100%; object-fit:cover;" />
+            <img id="guru-profile-avatar-preview" src="{{ asset($curAvatar) }}" alt="Avatar Preview" style="width:100%; height:100%; object-fit:cover; display:block;" />
           </div>
-          <div style="font-size:0.82rem; font-weight:800; color:#334155;">Pasfoto Formal Guru Pengajar (3x4)</div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_default.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Foto Anonim</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_tanaka.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Tanaka</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_anggata.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Angga</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_aoi.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Aoi</button>
+          <span style="font-size:0.8rem; font-weight:700; color:#334155;">Pilih Avatar Karakter</span>
+          <div class="avatar-picker-grid">
+            <button type="button" class="avatar-option-btn {{ $curAvatar === 'img/avatar_default.svg' ? 'selected' : '' }}" onclick="selectGuruAvatar('img/avatar_default.svg', this)" title="Foto Default">
+              <img src="{{ asset('img/avatar_default.svg') }}" alt="Default" />
+            </button>
+            <button type="button" class="avatar-option-btn {{ str_contains($curAvatar, 'tanaka') ? 'selected' : '' }}" onclick="selectGuruAvatar('img/avatar_tanaka.svg', this)" title="Sensei Tanaka">
+              <img src="{{ asset('img/avatar_tanaka.svg') }}" alt="Tanaka" />
+            </button>
+            <button type="button" class="avatar-option-btn {{ str_contains($curAvatar, 'anggata') ? 'selected' : '' }}" onclick="selectGuruAvatar('img/avatar_anggata.svg', this)" title="Sensei Angga">
+              <img src="{{ asset('img/avatar_anggata.svg') }}" alt="Angga" />
+            </button>
+            <button type="button" class="avatar-option-btn {{ str_contains($curAvatar, 'aoi') ? 'selected' : '' }}" onclick="selectGuruAvatar('img/avatar_aoi.svg', this)" title="Sensei Aoi">
+              <img src="{{ asset('img/avatar_aoi.svg') }}" alt="Aoi" />
+            </button>
           </div>
           <input type="hidden" name="avatar" id="guru-avatar-input" value="{{ $curAvatar }}" />
         </div>
 
-        <div class="form-group" style="margin-bottom:1.1rem;">
-          <label style="font-weight:800; font-size:0.88rem; color:#334155; display:block; margin-bottom:0.4rem;">Nama Lengkap Guru (Huruf Romawi)</label>
-          <input type="text" name="name" id="guru-name-input" class="form-control" value="{{ auth()->user()->name }}" required style="width:100%; padding:0.8rem 1rem; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.95rem; font-weight:600;" />
+        <div class="form-group">
+          <label>Nama Lengkap Pengajar:</label>
+          <input type="text" name="name" id="guru-name-input" class="form-control" value="{{ auth()->user()->name }}" required />
         </div>
 
-        <div class="form-group" style="margin-bottom:1.1rem;">
-          <label style="font-weight:800; font-size:0.88rem; color:#334155; display:block; margin-bottom:0.4rem;">Alamat Email Akun Guru</label>
-          <input type="email" name="email" id="guru-email-input" class="form-control" value="{{ auth()->user()->email }}" required style="width:100%; padding:0.8rem 1rem; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.95rem; font-weight:600; background:#FFFFFF; color:#0F172A;" />
-          <small style="color:#64748B; font-size:0.76rem; margin-top:0.3rem; display:block;">Email akun Guru dapat Anda ubah kapan saja sebagai kredensial login utama.</small>
+        <div class="form-group">
+          <label>Alamat Email Akun:</label>
+          <input type="email" name="email" id="guru-email-input" class="form-control" value="{{ auth()->user()->email }}" required />
         </div>
 
-        <div class="form-group" style="margin-bottom:1.1rem;">
-          <label style="font-weight:800; font-size:0.88rem; color:#334155; display:block; margin-bottom:0.4rem;">Status Hak Akses Akun</label>
-          <div style="display:inline-flex; align-items:center; gap:0.45rem; padding:0.4rem 0.9rem; background:#FEF2F2; border:1.5px solid #FECACA; color:#BA3D27; font-weight:800; font-size:0.82rem; border-radius:9999px;">
-            <span>Hak Akses Guru Pengajar (Kelola Penuh)</span>
-          </div>
+        <div class="form-group">
+          <label>Ganti Kata Sandi (Opsional):</label>
+          <input type="password" name="password" id="guru-password-input" class="form-control" placeholder="Kosongkan jika tidak ingin mengubah sandi..." minlength="6" />
         </div>
 
-        <div class="form-group" style="margin-bottom:1.5rem;">
-          <label style="font-weight:800; font-size:0.88rem; color:#334155; display:block; margin-bottom:0.4rem;">Ganti Kata Sandi (Opsional)</label>
-          <input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak ingin mengubah sandi..." minlength="6" style="width:100%; padding:0.8rem 1rem; border:1.5px solid #CBD5E1; border-radius:12px; font-size:0.95rem;" />
-          <small style="color:#94A3B8; font-size:0.76rem; margin-top:0.3rem; display:block;">Minimal 6 karakter jika ingin mengganti kata sandi baru.</small>
-        </div>
-
-        <div style="display:flex; justify-content:flex-end; gap:0.75rem; border-top: 1.5px solid #E2E8F0; padding-top: 1.2rem;">
-          <button type="button" class="btn-cancel" onclick="closeModal('modal-edit-guru-profile')" style="padding:0.8rem 1.4rem; border-radius:12px; font-weight:700; font-size:0.92rem; border:1.5px solid #CBD5E1; background:#F8FAFC; color:#475569; cursor:pointer;">
+        <div class="modal-btn-row">
+          <button type="button" class="btn-cancel" onclick="closeModal('modal-edit-guru-profile')">
             Batal
           </button>
-          <button type="submit" class="btn-primary" style="background:linear-gradient(135deg, #BA3D27 0%, #991B1B 100%); color:#FFFFFF; border:none; padding:0.8rem 1.6rem; border-radius:12px; font-weight:800; font-size:0.92rem; cursor:pointer; box-shadow:0 4px 14px rgba(186,61,39,0.3); display:inline-flex; align-items:center; gap:0.5rem;">
-            <span>Simpan Perubahan Profil Guru</span>
+          <button type="submit" class="btn-guru-primary" id="btn-save-guru-profile">
+            Simpan Perubahan
           </button>
         </div>
       </form>
@@ -3450,11 +2514,19 @@
       }
     }
 
-    function setGuruAvatar(avatarPath) {
+    function selectGuruAvatar(avatarPath, btnElem) {
       document.getElementById('guru-avatar-input').value = avatarPath;
-      document.getElementById('guru-profile-avatar-preview').src = avatarPath;
+      const preview = document.getElementById('guru-profile-avatar-preview');
+      if (preview) {
+        preview.src = '/' + avatarPath.replace(/^\//, '');
+      }
+      document.querySelectorAll('.avatar-option-btn').forEach(b => b.classList.remove('selected'));
+      if (btnElem) btnElem.classList.add('selected');
     }
 
+    function setGuruAvatar(avatarPath) {
+      selectGuruAvatar(avatarPath, null);
+    }
     // Modal Helpers
     function openModal(id) {
       document.getElementById(id).classList.add('show');
@@ -4700,26 +3772,71 @@
       renderAdminGameView();
     });
 
-    function handleGuruProfileSubmit(e) {
-      try {
-        const name = document.getElementById('guru-name-input')?.value.trim();
-        const email = document.getElementById('guru-email-input')?.value.trim();
-        const avatar = document.getElementById('guru-avatar-input')?.value;
-        const stored = localStorage.getItem('sijapanese_active_user');
-        let user = stored ? JSON.parse(stored) : {};
-        if (name) user.name = name;
-        if (email) user.email = email;
-        if (avatar) user.avatar = avatar;
-        localStorage.setItem('sijapanese_active_user', JSON.stringify(user));
+    async function handleGuruProfileSubmit(e) {
+      e.preventDefault();
+      const form = document.getElementById('form-edit-guru-profile');
+      const submitBtn = document.getElementById('btn-save-guru-profile');
+      const name = document.getElementById('guru-name-input')?.value.trim();
+      const email = document.getElementById('guru-email-input')?.value.trim();
+      const avatar = document.getElementById('guru-avatar-input')?.value;
 
-        const modalName = document.getElementById('modal-profile-success-name');
-        if (modalName && name) modalName.textContent = name;
-        const modalEmail = document.getElementById('modal-profile-success-email');
-        if (modalEmail && email) modalEmail.textContent = email;
-      } catch (err) {}
+      if (!name) {
+        alert('Nama tidak boleh kosong');
+        return;
+      }
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Menyimpan...';
+      }
+
+      try {
+        const formData = new FormData(form);
+        const token = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
+        const res = await fetch(form.action, {
+          method: 'POST',
+          headers: {
+            'X-CSRF-TOKEN': token,
+            'Accept': 'application/json'
+          },
+          body: formData
+        });
+
+        const data = await res.json();
+        if (data.success || res.ok) {
+          // Update header directly
+          const navName = document.getElementById('nav-guru-name');
+          if (navName && name) navName.textContent = name;
+          const navImg = document.getElementById('nav-guru-avatar-img');
+          if (navImg && avatar) navImg.src = '/' + avatar.replace(/^\//, '');
+
+          // Update localStorage
+          try {
+            const stored = localStorage.getItem('sijapanese_active_user');
+            let user = stored ? JSON.parse(stored) : {};
+            if (name) user.name = name;
+            if (email) user.email = email;
+            if (avatar) user.avatar = avatar;
+            localStorage.setItem('sijapanese_active_user', JSON.stringify(user));
+          } catch(err) {}
+
+          closeModal('modal-edit-guru-profile');
+          alert('Profil pengajar berhasil diperbarui!');
+          window.location.reload();
+        } else {
+          alert(data.message || 'Gagal memperbarui profil.');
+        }
+      } catch (err) {
+        form.submit();
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = 'Simpan Perubahan';
+        }
+      }
     }
 
-    @if(session('profile_updated') || session('success'))
+    @if(session('profile_updated'))
       document.addEventListener('DOMContentLoaded', function() {
         openModal('modal-profile-success');
       });
