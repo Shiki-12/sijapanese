@@ -1027,7 +1027,6 @@
     .guru-table tr:hover td {
       background: #FCFAF7;
     }
-    }
 
     /* Modal Dialogs - Clean, Unified, Desktop & Mobile Friendly */
     .guru-modal-backdrop {
