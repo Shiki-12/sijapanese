@@ -2246,7 +2246,6 @@
         <div class="master-card-header">
           <div class="master-card-title">
             <h3>Manajemen Kotak Level Materi (Tingkatan Belajar)</h3>
-            <p>Kotak level ini muncul langsung sebagai tab navigasi di halaman <strong>Materi</strong> murid. Tambah tingkatan baru sesuai kemajuan kelas!</p>
           </div>
           <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
             <button class="btn-preset" onclick="addPresetLevel('n3')">+ Tambah N3 Menengah</button>
@@ -2299,7 +2298,6 @@
         <div class="master-card-header">
           <div class="master-card-title">
             <h3>Daftar Modul Kurikulum Bahasa Jepang</h3>
-            <p>Kelola judul, estimasi waktu belajar, dan isi penjelasan modul untuk masing-masing level.</p>
           </div>
           <button class="btn-guru-primary" onclick="openAddLessonModal()">
             <span>+ Tambah Modul Baru</span>
@@ -2423,7 +2421,6 @@
         <div class="master-card-header">
           <div class="master-card-title">
             <h3>Bank Soal Quest Interaktif Berhadiah Poin</h3>
-            <p>Kelola dan edit pertanyaan, gambar ilustrasi komik, opsi jawaban (A, B, C, D), kunci jawaban benar, dan penjelasan pembahasan soal.</p>
           </div>
           <button class="btn-guru-primary" onclick="openAddQuestModal()">
             <span>+ Buat Soal Quest Baru</span>
@@ -2561,7 +2558,6 @@
         <div class="master-card-header">
           <div class="master-card-title">
             <h3>Pantauan Penilaian Latihan &amp; Kemajuan Siswa</h3>
-            <p>Periksa hasil latihan setiap murid secara presisi: rincian jawaban <strong>Benar</strong> dan <strong>Salah</strong>, nilai akhir (skala 0 - 100), grade kelulusan, dan akumulasi poin saat siswa ditugaskan latihan.</p>
           </div>
         </div>
 
@@ -2855,7 +2851,6 @@
         <div class="master-card-header">
           <div class="master-card-title">
             <h3>Pusat Pengaturan Mini Games &amp; Bank Soal Kosakata</h3>
-            <p>Kelola durasi waktu permainan, sub-mode, dan kelola bank soal kosakata lengkap (seperti <strong>かさ (kasa)</strong>, <strong>ねこ (neko)</strong>, <strong>パン (pan)</strong>, dan <strong>Kanji N5</strong>) yang tersimpan langsung di database SQLite untuk siswa.</p>
           </div>
           <div style="display:flex; align-items:center; gap:0.6rem; flex-wrap:wrap;">
             <button type="button" class="btn-preset" onclick="resetAdminGameDefault()" style="color:#DC2626; border-color:#FECACA;" title="Reset seluruh bank soal kosakata ke bawaan database">Reset Database Soal</button>
@@ -2904,10 +2899,7 @@
   <div class="guru-modal-backdrop" id="modal-edit-guru-profile">
     <div class="guru-modal-box">
       <div class="guru-modal-header">
-        <div>
-          <h3>Pengaturan Profil Guru Pengajar</h3>
-          <p>Kelola nama tampilan, avatar karakter, email login, dan kata sandi Guru</p>
-        </div>
+        <h3>Pengaturan Profil Guru Pengajar</h3>
         <button type="button" class="btn-close-modal" onclick="closeModal('modal-edit-guru-profile')">&times;</button>
       </div>
 
@@ -2956,7 +2948,6 @@
         <div class="form-group">
           <label>Alamat Email Akun Guru:</label>
           <input type="email" name="email" id="guru-email-input" class="form-control" value="{{ auth()->user()->email }}" required />
-          <small style="color:#786C62; font-size:0.75rem; margin-top:0.3rem; display:block;">Email akun Guru dapat Anda ubah kapan saja sebagai kredensial login utama.</small>
         </div>
 
         <div class="form-group">
@@ -2969,7 +2960,6 @@
         <div class="form-group">
           <label>Ganti Kata Sandi (Opsional):</label>
           <input type="password" name="password" class="form-control" placeholder="Biarkan kosong jika tidak ingin mengubah sandi..." minlength="6" />
-          <small style="color:#A3978B; font-size:0.75rem; margin-top:0.3rem; display:block;">Minimal 6 karakter jika ingin mengganti kata sandi baru.</small>
         </div>
 
         <div class="modal-btn-row">
@@ -3143,10 +3133,7 @@
   <div class="guru-modal-backdrop" id="modal-edit-lesson">
     <div class="guru-modal-box" style="max-width:680px;">
       <div class="guru-modal-header">
-        <div>
-          <h3 id="edit-lesson-modal-title">Edit Modul &amp; Pembahasan Komik</h3>
-          <span style="font-size:0.8rem; color:#64748B;">Atur judul, estimasi, ilustrasi komik visual, pelafalan audio, dan catatan Sensei Tanaka</span>
-        </div>
+        <h3 id="edit-lesson-modal-title">Edit Modul &amp; Pembahasan Komik</h3>
         <button class="btn-close-modal" onclick="closeModal('modal-edit-lesson')">&times;</button>
       </div>
       <form id="form-edit-lesson" method="POST" enctype="multipart/form-data">
@@ -3185,7 +3172,6 @@
               <button type="button" id="btn-comic-mode-full" class="btn-preset" style="padding:0.25rem 0.65rem; font-size:0.75rem; font-weight:700; border-radius:6px; background:transparent; color:#64748B; border:none;" onclick="setComicMode('full')">Komik 1 Halaman Penuh</button>
             </div>
           </div>
-          <p style="font-size:0.8rem; color:#64748B; margin:0 0 1rem;">Anda dapat mengedit setiap gambar panel komik satu per satu atau mengembalikan ke gambar bawaan default.</p>
           <input type="hidden" name="comic_mode" id="edit-lesson-comic-mode" value="multi" />
 
           <!-- MODE 4 PANEL -->
@@ -3315,12 +3301,11 @@
 
         </div>
 
-        <!-- Audio  Audio Pelafalan Percakapan Komik -->
+        <!-- Audio Pelafalan Percakapan Komik -->
         <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#0F172A; display:block; margin-bottom:0.3rem;">
-            Audio  Audio Pelafalan Percakapan Komik:
+          <label style="font-weight:800; color:#0F172A; display:block; margin-bottom:0.6rem;">
+            Audio Pelafalan Percakapan Komik:
           </label>
-          <p style="font-size:0.8rem; color:#64748B; margin:0 0 0.8rem;">Dengarkan suara asli Jepang dialog komik ini langsung di layar belajar siswa</p>
           <div class="form-group">
             <label style="font-size:0.8rem; color:#475569;">Label / Judul Audio:</label>
             <input type="text" name="audio_label" id="edit-lesson-audio-label" class="form-control" placeholder="Contoh: Percakapan Kenji & Sensei Tanaka di Tokyo" />
@@ -3333,10 +3318,9 @@
 
         <!-- Catatan Pembahasan Sensei Tanaka & Kiko -->
         <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.2rem; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#1E3A8A; display:block; margin-bottom:0.3rem;">
+          <label style="font-weight:800; color:#1E3A8A; display:block; margin-bottom:0.6rem;">
             Catatan Pembahasan Sensei Tanaka &amp; Kiko (Langkah 1 &amp; Langkah 2):
           </label>
-          <p style="font-size:0.8rem; color:#3B82F6; margin:0 0 0.6rem;">Pesan dan tips penting dari Sensei Tanaka yang ditampilkan di bawah komik dan pengantar modul</p>
           <textarea name="mascot_tip" id="edit-lesson-mascot-tip" class="form-control" rows="3" placeholder="Tuliskan tips belajar, penjelasan tata bahasa, atau trik mengingat dari Sensei Tanaka..."></textarea>
         </div>
 
@@ -3354,10 +3338,7 @@
   <div class="guru-modal-backdrop" id="modal-add-quest">
     <div class="guru-modal-box" style="max-width:680px;">
       <div class="guru-modal-header">
-        <div>
-          <h3>Buat Soal Quest Baru</h3>
-          <span style="font-size:0.8rem; color:#64748B;">Lengkapi pertanyaan, pilihan jawaban, kunci benar, gambar, dan penjelasan</span>
-        </div>
+        <h3>Buat Soal Quest Baru</h3>
         <button class="btn-close-modal" onclick="closeModal('modal-add-quest')">&times;</button>
       </div>
       <form action="{{ route('guru.quests.store') }}" method="POST" enctype="multipart/form-data">
@@ -3530,10 +3511,7 @@
   <div class="guru-modal-backdrop" id="modal-edit-quest">
     <div class="guru-modal-box" style="max-width:680px;">
       <div class="guru-modal-header">
-        <div>
-          <h3 id="edit-quest-modal-title">Edit Soal Quest</h3>
-          <span style="font-size:0.8rem; color:#64748B;">Perbarui pertanyaan, gambar, semua pilihan opsi, kunci jawaban, dan penjelasannya</span>
-        </div>
+        <h3 id="edit-quest-modal-title">Edit Soal Quest</h3>
         <button class="btn-close-modal" onclick="closeModal('modal-edit-quest')">&times;</button>
       </div>
       <form id="form-edit-quest" method="POST" enctype="multipart/form-data">
@@ -3720,7 +3698,6 @@
         <div class="form-group">
           <label>ID Sub-Mode (Unik, huruf kecil tanpa spasi):</label>
           <input type="text" id="submode-id" class="form-control" placeholder="contoh: kanji-n5, kanji-n4, tema-hewan" required />
-          <small style="color:#64748B;">Digunakan sebagai pengenal teknis sub-mode.</small>
         </div>
         <div class="form-group">
           <label>Nama Tampilan Sub-Mode (Muncul di layar siswa):</label>
@@ -4805,7 +4782,6 @@
               <h4>
                 <span>Pengaturan Waktu &amp; Kecepatan (${g.title})</span>
               </h4>
-              <p>Atur limit waktu bermain siswa agar latihan membaca kosakata lebih menantang atau santai.</p>
             </div>
             <button type="button" class="btn-guru-primary" onclick="saveAdminGameDuration()">
               <span>Simpan Pengaturan Waktu</span>
@@ -4835,7 +4811,6 @@
               <h4>
                 <span>Sub-Mode Permainan (${subModes.length} Mode Tersedia di Database)</span>
               </h4>
-              <p>Aktifkan, nonaktifkan, atau tambah sub-mode baru (contoh: <strong>Kosakata Hiragana, Kosakata Katakana, Kanji N5 Dasar</strong>) untuk game ini.</p>
             </div>
             <button type="button" class="btn-preset" style="color:var(--guru-indigo); border-color:#D5E2EC;" onclick="openAddSubModeModal()">
               <span>+ Tambah Sub-Mode Baru</span>
@@ -4864,7 +4839,6 @@
               <h4>
                 <span>Bank Soal Kosakata &amp; Aksara Database (${allQuestions.length} Butir Soal Terdaftar)</span>
               </h4>
-              <p>Kelola seluruh butir kosakata utuh (seperti <strong>かさ / kasa</strong>, <strong>ねこ / neko</strong>, <strong>パン / pan</strong>, dll.) dan <strong>Kanji</strong> yang tersimpan langsung di database SQLite untuk game ini.</p>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="btn-preset" onclick="loadAdminPreset('vocab-hiragana')" title="Muat 25 Kosakata Hiragana Standar (kasa, neko, dll)">+ Kosakata Hiragana</button>
