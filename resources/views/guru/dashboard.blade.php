@@ -1201,6 +1201,49 @@
       color: #2D2520;
     }
 
+    /* Foto Profil Guru Upload & Anonim */
+    .btn-guru-upload-photo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--guru-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--guru-primary);
+      padding: 0.48rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.22);
+      transition: all 0.15s ease;
+    }
+    .btn-guru-upload-photo:hover {
+      background: var(--guru-primary-hover);
+      border-color: var(--guru-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(186, 84, 68, 0.3);
+    }
+    .btn-guru-anonim-photo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #FFFFFF;
+      color: var(--guru-text);
+      border: 1.5px solid var(--guru-border);
+      padding: 0.48rem 1.05rem;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .btn-guru-anonim-photo:hover {
+      background: var(--guru-bg);
+      border-color: var(--guru-primary);
+      color: var(--guru-primary);
+      transform: translateY(-1px);
+    }
+
     /* Styling Pilihan Ganda & Bank Soal */
     .opt-row-box {
       display: flex;
@@ -2065,9 +2108,13 @@
         <div class="guru-avatar-circle">
           @php
             $gAvatar = auth()->user()->avatar ?? 'img/avatar_default.svg';
+            $gAvatarSrc = $gAvatar;
+            if (!str_starts_with($gAvatarSrc, 'http') && !str_starts_with($gAvatarSrc, 'data:') && !str_starts_with($gAvatarSrc, '/')) {
+              $gAvatarSrc = asset($gAvatarSrc);
+            }
           @endphp
-          @if(str_contains($gAvatar, '/') || str_contains($gAvatar, '.svg') || str_contains($gAvatar, '.png'))
-            <img src="{{ asset($gAvatar) }}" alt="Avatar Guru" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;" />
+          @if(str_contains($gAvatar, '/') || str_contains($gAvatar, '.') || str_starts_with($gAvatar, 'data:'))
+            <img src="{{ $gAvatarSrc }}" alt="Avatar Guru" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;" />
           @else
             <span>{{ $gAvatar }}</span>
           @endif
@@ -2864,26 +2911,39 @@
         <button type="button" class="btn-close-modal" onclick="closeModal('modal-edit-guru-profile')">&times;</button>
       </div>
 
-      <form action="{{ route('guru.profile.update') }}" method="POST" id="form-edit-guru-profile" onsubmit="handleGuruProfileSubmit(event)">
+      <form action="{{ route('guru.profile.update') }}" method="POST" id="form-edit-guru-profile" enctype="multipart/form-data" onsubmit="handleGuruProfileSubmit(event)">
         @csrf
 
-        <!-- Pasfoto Formal Guru 3x4 -->
-        <div style="display:flex; flex-direction:column; align-items:center; gap:0.6rem; margin-bottom:1.4rem; padding:1.1rem; background:#FAF8F5; border:1.5px solid #E8DFD5; border-radius:16px;">
-          <div style="width:80px; height:80px; border-radius:50%; border:2.5px solid var(--guru-primary); overflow:hidden; background:#FFFFFF; display:flex; align-items:center; justify-content:center;">
+        <!-- Pasfoto Profil Guru Pengajar -->
+        <div class="guru-pasfoto-wrapper" style="display:flex; flex-direction:column; align-items:center; gap:0.65rem; margin-bottom:1.4rem; padding:1.25rem 1rem; background:#FAF8F5; border:1.5px solid var(--guru-border); border-radius:18px;">
+          <div class="guru-pasfoto-box" style="width:84px; height:84px; border-radius:50%; border:2.5px solid var(--guru-primary); overflow:hidden; background:#FFFFFF; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 12px rgba(45,37,32,0.08);">
             @php
               $curAvatar = auth()->user()->avatar ?? 'img/avatar_default.svg';
-              if (!str_starts_with($curAvatar, 'img/') && !str_starts_with($curAvatar, '/')) {
-                $curAvatar = 'img/' . $curAvatar;
+              $isCustom = !empty($curAvatar) && !str_contains($curAvatar, 'avatar_default.svg');
+              $previewSrc = $curAvatar;
+              if (!str_starts_with($previewSrc, 'http') && !str_starts_with($previewSrc, 'data:') && !str_starts_with($previewSrc, '/')) {
+                $previewSrc = asset($previewSrc);
               }
             @endphp
-            <img id="guru-profile-avatar-preview" src="{{ asset($curAvatar) }}" alt="Avatar Preview" style="width:100%; height:100%; object-fit:cover;" />
+            <img id="guru-profile-avatar-preview" src="{{ $previewSrc }}" alt="Avatar Preview" style="width:100%; height:100%; object-fit:cover; display:block;" />
           </div>
-          <div style="font-size:0.82rem; font-weight:800; color:#4A3E36;">Pasfoto Formal Guru Pengajar (3x4)</div>
-          <div style="display:flex; gap:0.5rem; flex-wrap:wrap; justify-content:center;">
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_default.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Foto Anonim</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_tanaka.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Tanaka</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_anggata.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Angga</button>
-            <button type="button" class="btn-preset" onclick="setGuruAvatar('img/avatar_aoi.svg')" style="font-size:0.8rem; padding:0.4rem 0.85rem; font-weight:700;">Sensei Aoi</button>
+
+          <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; font-weight:700; color:var(--guru-text-soft);">
+            <span>Foto Profil Akun:</span>
+            <span id="guru-photo-type-badge" style="background:{{ $isCustom ? '#F0F6F2' : '#FAF8F5' }}; color:{{ $isCustom ? '#437856' : 'var(--guru-text-soft)' }}; border:1px solid {{ $isCustom ? '#D4E5D9' : 'var(--guru-border)' }}; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:9999px;">
+              {{ $isCustom ? 'Foto Identitas' : 'Foto Anonim' }}
+            </span>
+          </div>
+
+          <div style="display:flex; gap:0.6rem; align-items:center; justify-content:center; flex-wrap:wrap; margin-top:0.2rem;">
+            <input type="file" id="guru-photo-input" name="avatar_file" accept="image/jpeg,image/png,image/webp,image/jpg" style="display:none;" onchange="handleGuruPhotoSelected(event)" />
+            <button type="button" class="btn-guru-upload-photo" onclick="triggerGuruPhotoUpload()">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+              <span>Upload Foto</span>
+            </button>
+            <button type="button" class="btn-guru-anonim-photo" onclick="setGuruAnonymousPhoto()">
+              <span>Foto Anonim</span>
+            </button>
           </div>
           <input type="hidden" name="avatar" id="guru-avatar-input" value="{{ $curAvatar }}" />
         </div>
@@ -3749,8 +3809,64 @@
     }
 
     function setGuruAvatar(avatarPath) {
-      document.getElementById('guru-avatar-input').value = avatarPath;
-      document.getElementById('guru-profile-avatar-preview').src = avatarPath;
+      const inputHidden = document.getElementById('guru-avatar-input');
+      if (inputHidden) inputHidden.value = avatarPath;
+      const preview = document.getElementById('guru-profile-avatar-preview');
+      if (preview) preview.src = avatarPath;
+    }
+
+    function triggerGuruPhotoUpload() {
+      const input = document.getElementById('guru-photo-input');
+      if (input) input.click();
+    }
+
+    function handleGuruPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      if (!file.type.startsWith('image/')) {
+        alert('Silakan pilih file foto gambar (JPG, PNG, atau WebP).');
+        return;
+      }
+
+      if (file.size > 3 * 1024 * 1024) {
+        alert('Ukuran file foto maksimal 3MB.');
+        return;
+      }
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const dataUrl = e.target.result;
+        const preview = document.getElementById('guru-profile-avatar-preview');
+        if (preview) preview.src = dataUrl;
+        const inputHidden = document.getElementById('guru-avatar-input');
+        if (inputHidden) inputHidden.value = dataUrl;
+        const badge = document.getElementById('guru-photo-type-badge');
+        if (badge) {
+          badge.textContent = 'Foto Identitas';
+          badge.style.background = '#F0F6F2';
+          badge.style.color = '#437856';
+          badge.style.borderColor = '#D4E5D9';
+        }
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function setGuruAnonymousPhoto() {
+      const defaultAvatar = 'img/avatar_default.svg';
+      const preview = document.getElementById('guru-profile-avatar-preview');
+      if (preview) preview.src = '{{ asset("img/avatar_default.svg") }}';
+      const inputHidden = document.getElementById('guru-avatar-input');
+      if (inputHidden) inputHidden.value = defaultAvatar;
+      const fileInput = document.getElementById('guru-photo-input');
+      if (fileInput) fileInput.value = '';
+      const badge = document.getElementById('guru-photo-type-badge');
+      if (badge) {
+        badge.textContent = 'Foto Anonim';
+        badge.style.background = '#FAF8F5';
+        badge.style.color = 'var(--guru-text-soft)';
+        badge.style.borderColor = 'var(--guru-border)';
+      }
     }
 
     // Modal Helpers
