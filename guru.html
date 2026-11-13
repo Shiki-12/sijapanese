@@ -832,13 +832,94 @@
     }
     .btn-preset:hover {
       background: var(--guru-bg);
-      border-color: var(--guru-text-soft);
+      border-color: var(--guru-primary);
+      color: var(--guru-primary);
       transform: translateY(-1px);
     }
-    .btn-preset:hover {
-      border-color: var(--blue);
-      background: var(--blue-pale);
-      color: var(--blue);
+
+    /* Tabel & Card Action Buttons (Harmonized) */
+    .btn-table-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: var(--guru-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--guru-primary);
+      padding: 0.38rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.18);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-table-edit:hover {
+      background: var(--guru-primary-hover);
+      border-color: var(--guru-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(186, 84, 68, 0.28);
+    }
+    .btn-table-delete {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: #FAF8F5;
+      color: #991B1B;
+      border: 1.5px solid #F1D6CF;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-table-delete:hover {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #B91C1C;
+      transform: translateY(-1px);
+    }
+
+    /* Kategori Badges (Harmonized Japanese Palette) */
+    .materi-card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .badge-red, .wajib-dasar {
+      background: #FAF1EE !important;
+      color: #BA5444 !important;
+      border: 1px solid #F1D6CF !important;
+    }
+    .badge-blue, .ungkapan {
+      background: #EFF4F8 !important;
+      color: #3E6B89 !important;
+      border: 1px solid #D5E2EC !important;
+    }
+    .badge-green, .tata-bahasa {
+      background: #F0F6F2 !important;
+      color: #437856 !important;
+      border: 1px solid #D4E5D9 !important;
+    }
+    .badge-yellow, .budaya {
+      background: #FDF7EF !important;
+      color: #BA7635 !important;
+      border: 1px solid #F5E0C9 !important;
+    }
+    .badge-purple, .kanji {
+      background: #F7F1F8 !important;
+      color: #74567A !important;
+      border: 1px solid #E6D8E8 !important;
     }
 
     /* Grid Level Cards */
@@ -848,7 +929,7 @@
       gap: 1.3rem;
     }
     .level-admin-card {
-      border: 2px solid var(--lvl-accent, #CBD5E1);
+      border: 1.5px solid var(--guru-border);
       border-radius: 16px;
       background: #FFFFFF;
       padding: 1.3rem;
@@ -856,11 +937,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .level-admin-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(45, 37, 32, 0.08);
+      border-color: var(--guru-primary);
     }
     .level-top-row {
       display: flex;
@@ -869,32 +952,41 @@
       margin-bottom: 0.8rem;
     }
     .level-code-badge {
-      background: var(--lvl-accent, #CBD5E1);
+      background: var(--lvl-accent, var(--guru-primary));
       color: #FFFFFF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      padding: 0.3rem 0.75rem;
+      padding: 0.25rem 0.7rem;
       border-radius: var(--radius-pill);
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     .level-status-pill {
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: var(--radius-pill);
     }
-    .status-active { background: #ECFDF5; color: #065F46; }
-    .status-inactive { background: #F1F5F9; color: #64748B; }
+    .status-active {
+      background: #F0F6F2;
+      color: #437856;
+      border: 1px solid #D4E5D9;
+    }
+    .status-inactive {
+      background: #FAF8F5;
+      color: var(--guru-text-muted);
+      border: 1px solid var(--guru-border);
+    }
 
     .level-name-h4 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin: 0 0 0.2rem;
-      color: #0F172A;
+      color: var(--guru-text);
     }
     .level-sub-desc {
       font-size: 0.84rem;
-      color: #64748B;
+      color: var(--guru-text-soft);
       margin-bottom: 1.1rem;
     }
     .level-meta-row {
@@ -903,8 +995,8 @@
       justify-content: space-between;
       font-size: 0.82rem;
       font-weight: 700;
-      color: #475569;
-      border-top: 1.5px dashed #E2E8F0;
+      color: var(--guru-text-soft);
+      border-top: 1px solid var(--guru-border-soft);
       padding-top: 0.8rem;
       margin-top: 0.8rem;
     }
@@ -919,23 +1011,25 @@
       text-align: left;
     }
     .guru-table th {
-      background: #F8FAFC;
-      color: #475569;
+      background: #FAF8F5;
+      color: var(--guru-text-soft);
       font-weight: 800;
       font-size: 0.78rem;
       text-transform: uppercase;
       padding: 0.85rem 1rem;
-      border-bottom: 2px solid #E2E8F0;
+      border-bottom: 2px solid var(--guru-border);
+      letter-spacing: 0.5px;
     }
     .guru-table td {
-      padding: 1rem;
-      border-bottom: 1px solid #F1F5F9;
-      font-size: 0.9rem;
-      color: #1E293B;
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--guru-border-soft);
+      font-size: 0.88rem;
+      color: var(--guru-text);
       vertical-align: middle;
     }
     .guru-table tr:hover td {
-      background: #F8FAFC;
+      background: #FCFAF7;
+    }
     }
 
     /* Modal Dialogs - Clean, Unified, Desktop & Mobile Friendly */
@@ -1199,22 +1293,42 @@
       transform: scale(1.05);
     }
     .badge-has-img {
-      background: #EFF6FF;
-      color: #1D4ED8;
+      background: #EFF4F8;
+      color: var(--guru-indigo);
       font-size: 0.74rem;
       font-weight: 800;
       padding: 0.25rem 0.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid #BFDBFE;
+      border: 1px solid #D5E2EC;
     }
     .badge-no-img {
-      background: #F1F5F9;
-      color: #64748B;
+      background: #FAF8F5;
+      color: var(--guru-text-muted);
       font-size: 0.74rem;
       font-weight: 700;
       padding: 0.25rem 0.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid #E2E8F0;
+      border: 1px solid var(--guru-border);
+    }
+    .quest-category-badge {
+      background: #EFF4F8;
+      color: var(--guru-indigo);
+      border: 1px solid #D5E2EC;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+    }
+    .quest-points-badge {
+      background: #FDF7EF;
+      color: var(--guru-amber);
+      border: 1px solid #F5E0C9;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
     }
     /* Responsive Toolbar Components for Tables & Cards */
     .master-toolbar-row {
@@ -1223,8 +1337,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      background: #F8FAFC;
-      border: 1.5px solid #E2E8F0;
+      background: #FAF8F5;
+      border: 1.5px solid var(--guru-border);
       border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 1.2rem;
@@ -1240,10 +1354,13 @@
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
-      color: #64748B;
+      color: var(--guru-text-muted);
     }
     .toolbar-search-box input {
       padding-left: 34px !important;
+      border: 1.5px solid var(--guru-border) !important;
+      background: #FFFFFF !important;
+      color: var(--guru-text) !important;
     }
     .toolbar-filter-group {
       display: flex;
@@ -1254,7 +1371,7 @@
     .toolbar-filter-group label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: #475569;
+      color: var(--guru-text-soft);
       white-space: nowrap;
       margin: 0;
     }
@@ -1263,19 +1380,22 @@
       font-size: 0.84rem;
       padding: 0.45rem 0.85rem;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid var(--guru-border);
       background: #FFFFFF;
-      color: #0F172A;
+      color: var(--guru-text);
     }
     .toolbar-count-badge {
       font-size: 0.78rem;
       font-weight: 800;
-      color: #2563EB;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      padding: 0.3rem 0.75rem;
+      color: var(--guru-primary);
+      background: #FAF5F2;
+      border: 1px solid #F1D6CF;
+      padding: 0.32rem 0.85rem;
       border-radius: var(--radius-pill);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     /* ===== RESPONSIVE MEDIA QUERIES (FULL MOBILE & TABLET ADAPTATION) ===== */
@@ -1553,13 +1673,14 @@
       /* Lesson Row -> Card Transformation */
       #lessons-table-body tr {
         display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
-        gap: 0.45rem 0.6rem !important;
+        grid-template-columns: auto auto 1fr !important;
+        align-items: center !important;
+        gap: 0.5rem 0.6rem !important;
         background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
+        border: 1.5px solid var(--guru-border) !important;
         border-radius: 16px !important;
         padding: 1rem 0.95rem !important;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04) !important;
         box-sizing: border-box !important;
         width: 100% !important;
       }
@@ -1569,8 +1690,17 @@
         align-self: center !important;
         padding: 0 !important;
         border: none !important;
-        font-size: 0.82rem !important;
-        color: #64748B !important;
+      }
+      #lessons-table-body tr td:nth-child(1) strong {
+        font-size: 0.74rem !important;
+        font-weight: 800 !important;
+        color: var(--guru-text-soft) !important;
+        background: #FAF8F5 !important;
+        border: 1px solid var(--guru-border) !important;
+        padding: 0.2rem 0.5rem !important;
+        border-radius: 6px !important;
+        display: inline-block !important;
+        line-height: 1 !important;
       }
       #lessons-table-body tr td:nth-child(2) {
         grid-column: 2 !important;
@@ -1590,43 +1720,46 @@
       #lessons-table-body tr td:nth-child(3) {
         grid-column: 1 / span 3 !important;
         grid-row: 2 !important;
-        padding: 0.25rem 0 !important;
+        padding: 0.3rem 0 0.15rem !important;
         border: none !important;
       }
       #lessons-table-body tr td:nth-child(4) {
         grid-column: 1 / span 3 !important;
         grid-row: 3 !important;
-        padding: 0.45rem 0 !important;
+        padding: 0.55rem 0 !important;
         border: none !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
       }
       #lessons-table-body tr td:nth-child(5) {
         grid-column: 1 / span 2 !important;
         grid-row: 4 !important;
         align-self: center !important;
-        padding: 0.2rem 0 !important;
+        padding: 0.25rem 0 !important;
         border: none !important;
-        font-size: 0.78rem !important;
-        color: #64748B !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text-soft) !important;
       }
       #lessons-table-body tr td:nth-child(7) {
         grid-column: 3 !important;
         grid-row: 4 !important;
         justify-self: end !important;
         align-self: center !important;
-        padding: 0.2rem 0 !important;
+        padding: 0.25rem 0 !important;
         border: none !important;
-        font-size: 0.78rem !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text) !important;
       }
       #lessons-table-body tr td:nth-child(8) {
         grid-column: 1 / span 3 !important;
         grid-row: 5 !important;
-        padding-top: 0.65rem !important;
+        padding-top: 0.75rem !important;
         border: none !important;
-        border-top: 1px solid #F1F5F9 !important;
+        border-top: 1px solid var(--guru-border-soft) !important;
         display: flex !important;
         align-items: center !important;
-        gap: 0.5rem !important;
+        gap: 0.6rem !important;
         width: 100% !important;
       }
       #lessons-table-body tr td:nth-child(8) button,
@@ -1636,8 +1769,8 @@
         align-items: center !important;
         justify-content: center !important;
         text-align: center !important;
-        padding: 0.55rem 0.8rem !important;
-        font-size: 0.84rem !important;
+        padding: 0.6rem 0.85rem !important;
+        font-size: 0.85rem !important;
         border-radius: 10px !important;
       }
 
@@ -1647,10 +1780,10 @@
         grid-template-columns: auto 1fr auto !important;
         gap: 0.45rem 0.6rem !important;
         background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
+        border: 1.5px solid var(--guru-border) !important;
         border-radius: 16px !important;
         padding: 0.95rem !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 4px 12px rgba(45, 37, 32, 0.04) !important;
         box-sizing: border-box !important;
         width: 100% !important;
       }
@@ -1663,7 +1796,7 @@
         grid-row: 1 !important;
         align-self: center !important;
         font-size: 0.95rem !important;
-        color: var(--red) !important;
+        color: var(--guru-primary) !important;
         font-weight: 900 !important;
       }
       #students-table-body tr td:nth-child(2) {
@@ -1681,14 +1814,14 @@
         grid-column: 2 / span 2 !important;
         grid-row: 2 !important;
         font-size: 0.78rem !important;
-        color: #64748B !important;
+        color: var(--guru-text-soft) !important;
       }
       #students-table-body tr td:nth-child(4) {
         grid-column: 1 / span 2 !important;
         grid-row: 3 !important;
         align-self: center !important;
         padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
       }
       #students-table-body tr td:nth-child(5) {
         grid-column: 3 !important;
@@ -1696,7 +1829,7 @@
         justify-self: end !important;
         align-self: center !important;
         padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
         font-size: 0.82rem !important;
       }
 
@@ -3788,7 +3921,7 @@
       container.innerHTML = stateLevels.map(lvl => {
         const lesCount = stateLessons.filter(l => l.level_id == lvl.id).length;
         return `
-          <div class="level-admin-card" style="--lvl-accent: ${lvl.accent_color || '#2563EB'};">
+          <div class="level-admin-card" style="--lvl-accent: ${lvl.accent_color || 'var(--guru-primary)'};">
             <div>
               <div class="level-top-row">
                 <span class="level-code-badge">${(lvl.code || 'N5').toUpperCase()}</span>
@@ -3801,8 +3934,8 @@
               <div class="level-meta-row">
                 <span>${lesCount} Modul Materi</span>
                 <div style="display:flex; gap:0.4rem;">
-                  <button class="btn-preset" style="padding:0.25rem 0.65rem;" onclick="openEditLevelModal(${lvl.id})">Edit</button>
-                  <button class="btn-preset" style="padding:0.25rem 0.65rem; color:#DC2626; border-color:#FECACA;" onclick="deleteLevel(${lvl.id})">Hapus</button>
+                  <button class="btn-table-edit" style="padding:0.25rem 0.65rem;" onclick="openEditLevelModal(${lvl.id})">Edit</button>
+                  <button class="btn-table-delete" style="padding:0.25rem 0.65rem;" onclick="deleteLevel(${lvl.id})">Hapus</button>
                 </div>
               </div>
             </div>
@@ -3816,7 +3949,7 @@
       if (!tbody) return;
 
       tbody.innerHTML = stateLessons.map(les => {
-        const lvl = stateLevels.find(l => l.id == les.level_id) || { code: 'N5', accent_color: '#BA3D27' };
+        const lvl = stateLevels.find(l => l.id == les.level_id) || { code: 'N5', accent_color: 'var(--guru-primary)' };
         const qCount = stateQuests.filter(q => q.lesson_id == les.id).length;
         const comicImg = les.comic_image || '';
         const audText = les.audio_text || '';
@@ -3827,49 +3960,49 @@
           <tr id="lesson-row-${les.id}">
             <td><strong>${les.lesson_number}</strong></td>
             <td>
-              <span class="level-code-badge" style="background:${lvl.accent_color || '#2563EB'}; font-size:0.7rem;">
+              <span class="level-code-badge" style="background:${lvl.accent_color || 'var(--guru-primary)'}; font-size:0.7rem;">
                 ${(lvl.code || 'N5').toUpperCase()}
               </span>
             </td>
             <td>
-              <strong style="font-size:0.95rem; color:#0F172A;">${escapeHtml(les.title)}</strong>
-              <div style="font-size:0.78rem; color:#64748B; margin-top:0.15rem;">${escapeHtml(les.subtitle || '')}</div>
+              <strong style="font-size:0.95rem; color:var(--guru-text);">${escapeHtml(les.title)}</strong>
+              <div style="font-size:0.78rem; color:var(--guru-text-soft); margin-top:0.15rem;">${escapeHtml(les.subtitle || '')}</div>
               ${tip ? `
-                <div style="font-size:0.74rem; color:#334155; margin-top:0.35rem; background:#F8FAFC; border:1px solid #E2E8F0; padding:0.3rem 0.55rem; border-radius:6px; max-width:320px;">
-                  <strong>Sensei Tanaka:</strong> ${escapeHtml(tip.length > 65 ? tip.substring(0, 65) + '...' : tip)}
+                <div style="font-size:0.74rem; color:var(--guru-text); margin-top:0.35rem; background:#FAF8F5; border:1px solid var(--guru-border-soft); padding:0.35rem 0.65rem; border-radius:8px; max-width:320px;">
+                  <strong style="color:var(--guru-primary);">Sensei Tanaka:</strong> ${escapeHtml(tip.length > 65 ? tip.substring(0, 65) + '...' : tip)}
                 </div>
               ` : ''}
             </td>
             <td>
               <div style="display:flex; align-items:center; gap:0.6rem;">
                 ${comicImg ? `
-                  <div style="width:70px; height:46px; border-radius:8px; overflow:hidden; border:1.5px solid #CBD5E1; background:#FAF6F0; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
+                  <div style="width:70px; height:46px; border-radius:8px; overflow:hidden; border:1px solid var(--guru-border); background:#FAF8F5; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
                     <img src="${comicImg.startsWith('http') || comicImg.startsWith('/') || comicImg.startsWith('data:') ? comicImg : ('/' + comicImg)}" alt="Komik Modul" style="width:100%; height:100%; object-fit:contain;" />
                   </div>
                 ` : `
-                  <span style="font-size:0.72rem; color:#94A3B8; background:#F1F5F9; padding:0.2rem 0.5rem; border-radius:6px;">Komik Bawaan</span>
+                  <span style="font-size:0.72rem; color:var(--guru-text-muted); background:#FAF8F5; border:1px solid var(--guru-border-soft); padding:0.2rem 0.5rem; border-radius:6px;">Komik Bawaan</span>
                 `}
                 <div>
                   ${audText ? `
-                    <span style="font-size:0.72rem; font-weight:800; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:0.2rem 0.55rem; border-radius:12px; display:inline-block;">
+                    <span style="font-size:0.72rem; font-weight:800; background:#FAF5F2; color:var(--guru-primary); border:1px solid #F1D6CF; padding:0.2rem 0.55rem; border-radius:12px; display:inline-block;">
                       Audio: ${escapeHtml(audLabel.length > 18 ? audLabel.substring(0, 18) + '...' : audLabel)}
                     </span>
                   ` : `
-                    <span style="font-size:0.72rem; color:#94A3B8;">Tanpa Audio</span>
+                    <span style="font-size:0.72rem; color:var(--guru-text-muted);">Tanpa Audio</span>
                   `}
                 </div>
               </div>
             </td>
-            <td style="font-size:0.85rem; font-weight:700;">${les.est_minutes || 15} Menit</td>
+            <td style="font-size:0.85rem; font-weight:700; color:var(--guru-text-soft);">${les.est_minutes || 15} Menit</td>
             <td>
               <span class="materi-card-badge ${les.badge_class || 'badge-blue'}">${escapeHtml(les.badge || 'Modul')}</span>
             </td>
-            <td><strong style="color:#2563EB;">${qCount}</strong> Soal</td>
+            <td><strong style="color:var(--guru-text);">${qCount}</strong> <span style="color:var(--guru-text-soft); font-size:0.82rem;">Soal</span></td>
             <td style="text-align:right;">
-              <button type="button" class="btn-guru-primary" style="padding:0.3rem 0.8rem; font-size:0.8rem;" onclick="openEditLessonModal(${les.id})">
+              <button type="button" class="btn-table-edit" onclick="openEditLessonModal(${les.id})">
                 <span>Edit</span>
               </button>
-              <button type="button" class="btn-preset" style="padding:0.3rem 0.65rem; color:#DC2626; border-color:#FECACA; font-size:0.8rem;" onclick="deleteLesson(${les.id})">
+              <button type="button" class="btn-table-delete" onclick="deleteLesson(${les.id})">
                 Hapus
               </button>
             </td>
@@ -3888,9 +4021,9 @@
 
       if (filtered.length === 0) {
         container.innerHTML = `
-          <div style="text-align:center; padding:3rem 2rem; color:#94A3B8; background:#FFFFFF; border-radius:16px; border:1.5px dashed #CBD5E1;">
-            <p style="font-size:1.1rem; font-weight:700; margin-bottom:0.5rem;">Belum ada soal kuis untuk modul ini.</p>
-            <p style="font-size:0.88rem; margin-bottom:1.2rem;">Klik tombol di bawah untuk menambah tantangan kuis baru.</p>
+          <div style="text-align:center; padding:3rem 2rem; color:var(--guru-text-muted); background:#FFFFFF; border-radius:16px; border:1.5px dashed var(--guru-border);">
+            <p style="font-size:1.1rem; font-weight:700; margin-bottom:0.5rem; color:var(--guru-text);">Belum ada soal kuis untuk modul ini.</p>
+            <p style="font-size:0.88rem; margin-bottom:1.2rem; color:var(--guru-text-soft);">Klik tombol di bawah untuk menambah tantangan kuis baru.</p>
             <button class="btn-guru-primary" onclick="openAddQuestModal()">+ Buat Soal Quest Baru</button>
           </div>
         `;
@@ -3907,26 +4040,26 @@
           <div class="quest-admin-item" id="quest-item-${q.id}">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <span style="background:var(--blue); color:#FFF; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
+                <span class="quest-category-badge">
                   ${escapeHtml(q.badge_text || 'Soal')}
                 </span>
-                <span style="font-size:0.82rem; font-weight:700; color:#475569;">
+                <span style="font-size:0.82rem; font-weight:700; color:var(--guru-text-soft);">
                   ${escapeHtml(les.title)} (${lvl})
                 </span>
                 ${img ? `
-                  <span class="badge-has-img">Ada Gambar Ilustrasi</span>
+                  <span class="badge-has-img">Ada Gambar</span>
                 ` : `
                   <span class="badge-no-img">Teks Saja</span>
                 `}
               </div>
               <div style="display:flex; align-items:center; gap:0.5rem;">
-                <span style="background:#FEF3C7; color:#92400E; font-size:0.75rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:var(--radius-pill);">
+                <span class="quest-points-badge">
                   ${q.points || 25} Poin
                 </span>
-                <button type="button" class="btn-guru-primary" style="padding:0.35rem 0.95rem; font-size:0.82rem;" onclick="openEditQuestModal(${q.id})">
+                <button type="button" class="btn-table-edit" onclick="openEditQuestModal(${q.id})">
                   <span>Edit Soal</span>
                 </button>
-                <button type="button" class="btn-preset" style="padding:0.35rem 0.75rem; color:#DC2626; border-color:#FECACA; font-size:0.82rem;" onclick="deleteQuest(${q.id})">
+                <button type="button" class="btn-table-delete" onclick="deleteQuest(${q.id})">
                   Hapus
                 </button>
               </div>
@@ -3940,12 +4073,12 @@
                 </div>
               ` : ''}
               <div style="flex:1; min-width:240px;">
-                <div style="font-size:1.05rem; font-weight:800; color:#0F172A; line-height:1.45;">
+                <div style="font-size:1.02rem; font-weight:800; color:var(--guru-text); line-height:1.45;">
                   ${escapeHtml(q.question)}
                 </div>
                 ${q.audio_text ? `
-                  <div style="margin-top:0.5rem; font-size:0.82rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.4rem 0.75rem; display:inline-flex; align-items:center; gap:0.5rem; color:#334155;">
-                    <span><strong>Audio ${escapeHtml(q.audio_label || 'Chokai')}:</strong> ${escapeHtml(q.audio_text.length > 70 ? q.audio_text.substring(0, 70) + '...' : q.audio_text)}</span>
+                  <div style="margin-top:0.5rem; font-size:0.82rem; background:#FAF8F5; border:1px solid var(--guru-border-soft); border-radius:8px; padding:0.4rem 0.75rem; display:inline-flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
+                    <span><strong style="color:var(--guru-indigo);">Audio ${escapeHtml(q.audio_label || 'Chokai')}:</strong> ${escapeHtml(q.audio_text.length > 70 ? q.audio_text.substring(0, 70) + '...' : q.audio_text)}</span>
                   </div>
                 ` : ''}
               </div>
@@ -3957,11 +4090,11 @@
                 const lbl = opt.label || String.fromCharCode(65 + idx);
                 const isCorr = !!opt.isCorrect;
                 return `
-                  <div style="background:${isCorr ? '#ECFDF5' : '#FFFFFF'}; border:1.5px solid ${isCorr ? '#10B981' : '#E2E8F0'}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
-                    <span style="font-weight:800; color:${isCorr ? '#065F46' : '#64748B'}; width:20px;">${lbl}.</span>
+                  <div style="background:${isCorr ? '#F0F6F2' : '#FAF8F5'}; border:1.5px solid ${isCorr ? '#437856' : 'var(--guru-border)'}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
+                    <span style="font-weight:800; color:${isCorr ? '#2E6B44' : 'var(--guru-text-soft)'}; width:20px;">${lbl}.</span>
                     <span style="flex:1;">${escapeHtml(opt.text)}</span>
                     ${isCorr ? `
-                      <span style="color:#059669; font-weight:900; font-size:0.75rem; background:#D1FAE5; padding:0.15rem 0.5rem; border-radius:var(--radius-pill); white-space:nowrap;">Kunci Benar</span>
+                      <span style="color:#2E6B44; font-weight:900; font-size:0.75rem; background:#E1EFE5; padding:0.15rem 0.5rem; border-radius:var(--radius-pill); white-space:nowrap;">Kunci Benar</span>
                     ` : ''}
                   </div>
                 `;
@@ -3969,9 +4102,9 @@
             </div>
 
             <!-- Penjelasan Kunci Jawaban -->
-            <div style="font-size:0.85rem; color:#1E3A8A; background:#EFF6FF; border:1px solid #BFDBFE; padding:0.6rem 0.95rem; border-radius:6px; margin-top:0.7rem;">
-              <strong>Penjelasan:</strong>
-              ${q.explanation ? escapeHtml(q.explanation) : '<span style="color:#64748B; font-style:italic;">(Belum ada penjelasan)</span>'}
+            <div style="font-size:0.84rem; color:var(--guru-text-soft); background:#FAF8F5; border:1px solid var(--guru-border); padding:0.65rem 0.95rem; border-radius:8px; margin-top:0.7rem;">
+              <strong style="color:var(--guru-indigo);">Penjelasan:</strong>
+              ${q.explanation ? escapeHtml(q.explanation) : '<span style="color:var(--guru-text-muted); font-style:italic;">(Belum ada penjelasan)</span>'}
             </div>
           </div>
         `;
@@ -4028,16 +4161,16 @@
       if (tab === 'assessments') {
         if (btnAss) {
           btnAss.classList.add('active');
-          btnAss.style.background = '#2563EB';
-          btnAss.style.color = '#FFF';
-          btnAss.style.borderColor = '#2563EB';
-          btnAss.style.boxShadow = '0 3px 10px rgba(37,99,235,0.25)';
+          btnAss.style.background = 'var(--guru-primary)';
+          btnAss.style.color = '#FFFFFF';
+          btnAss.style.borderColor = 'var(--guru-primary)';
+          btnAss.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
         }
         if (btnStd) {
           btnStd.classList.remove('active');
-          btnStd.style.background = '#F8FAFC';
-          btnStd.style.color = '#475569';
-          btnStd.style.borderColor = '#CBD5E1';
+          btnStd.style.background = '#FAF8F5';
+          btnStd.style.color = 'var(--guru-text-soft)';
+          btnStd.style.borderColor = 'var(--guru-border)';
           btnStd.style.boxShadow = 'none';
         }
         if (panelAss) panelAss.style.display = 'block';
@@ -4046,16 +4179,16 @@
       } else {
         if (btnStd) {
           btnStd.classList.add('active');
-          btnStd.style.background = '#2563EB';
-          btnStd.style.color = '#FFF';
-          btnStd.style.borderColor = '#2563EB';
-          btnStd.style.boxShadow = '0 3px 10px rgba(37,99,235,0.25)';
+          btnStd.style.background = 'var(--guru-primary)';
+          btnStd.style.color = '#FFFFFF';
+          btnStd.style.borderColor = 'var(--guru-primary)';
+          btnStd.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
         }
         if (btnAss) {
           btnAss.classList.remove('active');
-          btnAss.style.background = '#F8FAFC';
-          btnAss.style.color = '#475569';
-          btnAss.style.borderColor = '#CBD5E1';
+          btnAss.style.background = '#FAF8F5';
+          btnAss.style.color = 'var(--guru-text-soft)';
+          btnAss.style.borderColor = 'var(--guru-border)';
           btnAss.style.boxShadow = 'none';
         }
         if (panelAss) panelAss.style.display = 'none';
@@ -4098,7 +4231,7 @@
       const remedialCount = items.filter(c => c.status === 'remedial').length;
 
       const kpiAvg = document.getElementById('kpi-avg-score-display');
-      if (kpiAvg) kpiAvg.innerHTML = `${avgScore} <span style="font-size:0.95rem; color:#60A5FA;">/ 100</span>`;
+      if (kpiAvg) kpiAvg.innerHTML = `${avgScore} <span style="font-size:0.95rem; color:var(--guru-text-muted);">/ 100</span>`;
       const kpiPass = document.getElementById('kpi-pass-rate-display');
       if (kpiPass) kpiPass.textContent = passRate + '%';
       const kpiTotal = document.getElementById('kpi-total-assessments-display');
@@ -4109,8 +4242,8 @@
       if (filtered.length === 0) {
         tbody.innerHTML = `
           <tr>
-            <td colspan="7" style="text-align:center; padding:3rem 2rem; color:#94A3B8;">
-              <p style="font-size:1rem; font-weight:700; margin-bottom:0.4rem;">Tidak ada data penilaian yang sesuai filter.</p>
+            <td colspan="7" style="text-align:center; padding:3rem 2rem; color:var(--guru-text-muted);">
+              <p style="font-size:1rem; font-weight:700; margin-bottom:0.4rem; color:var(--guru-text);">Tidak ada data penilaian yang sesuai filter.</p>
             </td>
           </tr>
         `;
@@ -4120,47 +4253,47 @@
       tbody.innerHTML = filtered.map(asm => {
         const av = asm.user_avatar || 'img/avatar_anggata.svg';
         const dateStr = asm.date_str || (asm.created_at ? new Date(asm.created_at).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }) : 'Hari ini');
-        const gradeColor = asm.grade === 'A' ? '#059669' : (asm.grade === 'B' ? '#1D4ED8' : (asm.grade === 'C' ? '#D97706' : '#DC2626'));
-        const gradeBg = asm.grade === 'A' ? '#ECFDF5' : (asm.grade === 'B' ? '#EFF6FF' : (asm.grade === 'C' ? '#FFFBEB' : '#FEF2F2'));
-        const gradeBorder = asm.grade === 'A' ? '#A7F3D0' : (asm.grade === 'B' ? '#BFDBFE' : (asm.grade === 'C' ? '#FDE68A' : '#FECACA'));
+        const gradeColor = asm.grade === 'A' ? 'var(--guru-matcha)' : (asm.grade === 'B' ? 'var(--guru-indigo)' : (asm.grade === 'C' ? 'var(--guru-amber)' : 'var(--guru-primary)'));
+        const gradeBg = asm.grade === 'A' ? '#F0F6F2' : (asm.grade === 'B' ? '#EFF4F8' : (asm.grade === 'C' ? '#FDF7EF' : '#FAF1EE'));
+        const gradeBorder = asm.grade === 'A' ? '#D4E5D9' : (asm.grade === 'B' ? '#D5E2EC' : (asm.grade === 'C' ? '#F5E0C9' : '#F1D6CF'));
 
         return `
           <tr>
-            <td style="color:#64748B; font-size:0.82rem; white-space:nowrap;">
-              <strong style="color:#1E293B; display:block;">${escapeHtml(dateStr)}</strong>
+            <td style="color:var(--guru-text-soft); font-size:0.82rem; white-space:nowrap;">
+              <strong style="color:var(--guru-text); display:block;">${escapeHtml(dateStr)}</strong>
             </td>
             <td>
               <div style="display:flex; align-items:center; gap:0.65rem;">
-                <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1.5px solid #CBD5E1; background:#F8FAFC; display:flex; align-items:center; justify-content:center;">
+                <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1px solid var(--guru-border); background:#FAF8F5; display:flex; align-items:center; justify-content:center;">
                   <img src="${escapeHtml(av)}" alt="${escapeHtml(asm.user_name || 'Siswa')}" style="width:100%; height:100%; object-fit:cover;" />
                 </div>
                 <div>
-                  <strong style="color:#0F172A; display:block;">${escapeHtml(asm.user_name || 'Siswa')}</strong>
-                  <span style="font-size:0.75rem; color:#64748B;">${escapeHtml(asm.user_email || 'siswa@sijapanese.id')}</span>
+                  <strong style="color:var(--guru-text); display:block;">${escapeHtml(asm.user_name || 'Siswa')}</strong>
+                  <span style="font-size:0.75rem; color:var(--guru-text-soft);">${escapeHtml(asm.user_email || 'siswa@sijapanese.id')}</span>
                 </div>
               </div>
             </td>
             <td>
-              <div style="font-weight:700; color:#1E293B;">${escapeHtml(asm.exercise_title || 'Latihan Modul')}</div>
+              <div style="font-weight:700; color:var(--guru-text);">${escapeHtml(asm.exercise_title || 'Latihan Modul')}</div>
             </td>
             <td style="text-align:center;">
               <div style="display:inline-flex; align-items:center; gap:6px;">
-                <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;">
+                <span style="background:#F0F6F2; color:#437856; border:1px solid #D4E5D9; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;">
                   ${asm.correct_count} Benar
                 </span>
-                <span style="background:${asm.wrong_count > 0 ? '#FEF2F2' : '#F1F5F9'}; color:${asm.wrong_count > 0 ? '#991B1B' : '#64748B'}; border:1px solid ${asm.wrong_count > 0 ? '#FECACA' : '#E2E8F0'}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;">
+                <span style="background:${asm.wrong_count > 0 ? '#FAF1EE' : '#FAF8F5'}; color:${asm.wrong_count > 0 ? '#BA5444' : 'var(--guru-text-muted)'}; border:1px solid ${asm.wrong_count > 0 ? '#F1D6CF' : 'var(--guru-border)'}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;">
                   ${asm.wrong_count} Salah
                 </span>
               </div>
-              <div style="font-size:0.72rem; color:#94A3B8; margin-top:3px;">Total: ${asm.total_questions} Soal</div>
+              <div style="font-size:0.72rem; color:var(--guru-text-muted); margin-top:3px;">Total: ${asm.total_questions} Soal</div>
             </td>
             <td style="text-align:center;">
-              <div style="font-size:1.15rem; font-weight:900; color:${asm.score >= 70 ? '#059669' : (asm.score >= 60 ? '#D97706' : '#DC2626')};">
-                ${asm.score} <span style="font-size:0.78rem; font-weight:700; color:#94A3B8;">/ 100</span>
+              <div style="font-size:1.15rem; font-weight:900; color:${asm.score >= 70 ? 'var(--guru-matcha)' : (asm.score >= 60 ? 'var(--guru-amber)' : 'var(--guru-primary)')};">
+                ${asm.score} <span style="font-size:0.78rem; font-weight:700; color:var(--guru-text-muted);">/ 100</span>
               </div>
             </td>
             <td style="text-align:center;">
-              <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:900; font-size:1.05rem; background:${gradeBg}; color:${gradeColor}; border:2px solid ${gradeBorder};">
+              <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:900; font-size:1.05rem; background:${gradeBg}; color:${gradeColor}; border:1.5px solid ${gradeBorder};">
                 ${asm.grade}
               </span>
             </td>
@@ -4168,7 +4301,7 @@
               ${asm.status === 'lulus' ? `
                 <span class="level-status-pill status-active" style="padding:0.3rem 0.8rem; font-size:0.78rem;">Lulus KKM</span>
               ` : `
-                <span style="display:inline-block; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:800; border-radius:9999px; background:#FEF2F2; color:#DC2626; border:1px solid #FECACA;">Remedial</span>
+                <span style="display:inline-block; padding:0.3rem 0.8rem; font-size:0.78rem; font-weight:800; border-radius:9999px; background:#FAF1EE; color:#BA5444; border:1px solid #F1D6CF;">Remedial</span>
               `}
             </td>
           </tr>
@@ -4187,30 +4320,30 @@
       tbody.innerHTML = stateStudents.map((std, idx) => {
         return `
           <tr>
-            <td><strong>#${idx + 1}</strong></td>
+            <td><strong style="color:var(--guru-text);">#${idx + 1}</strong></td>
             <td>
               <div style="display:flex; align-items:center; gap:0.65rem;">
-                <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1.5px solid #CBD5E1; background:#F8FAFC; display:flex; align-items:center; justify-content:center;">
+                <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1px solid var(--guru-border); background:#FAF8F5; display:flex; align-items:center; justify-content:center;">
                   <img src="img/avatar_anggata.svg" alt="${escapeHtml(std.name)}" style="width:100%; height:100%; object-fit:cover;" />
                 </div>
                 <div>
-                  <strong style="color:#0F172A;">${escapeHtml(std.name)}</strong>
+                  <strong style="color:var(--guru-text);">${escapeHtml(std.name)}</strong>
                 </div>
               </div>
             </td>
-            <td style="color:#64748B;">${escapeHtml(std.email)}</td>
+            <td style="color:var(--guru-text-soft);">${escapeHtml(std.email)}</td>
             <td>
-              <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-weight:800; font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:9999px;">
+              <span style="background:#F0F6F2; color:var(--guru-matcha); border:1px solid #D4E5D9; font-weight:800; font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:9999px;">
                 ${idx === 0 ? '80' : '100'} / 100
               </span>
             </td>
-            <td><strong>${idx === 0 ? '1' : '1'}</strong> Selesai</td>
+            <td><strong style="color:var(--guru-text);">${idx === 0 ? '1' : '1'}</strong> <span style="color:var(--guru-text-soft);">Selesai</span></td>
             <td>
-              <span style="background:#FEF3C7; color:#92400E; font-weight:800; font-size:0.85rem; padding:0.3rem 0.8rem; border-radius:var(--radius-pill);">
-                ${std.score && std.score <= 100 ? std.score : (std.score ? Math.min(100, Math.round(std.score / 10)) : 88)} / 100
+              <span style="background:#FDF7EF; color:var(--guru-amber); border:1px solid #F5E0C9; font-weight:800; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
+                ${std.score && std.score <= 100 ? std.score : (std.score ? Math.min(100, Math.round(std.score / 10)) : 88)} Poin
               </span>
             </td>
-            <td><strong>${Array.isArray(std.completed_lessons) ? std.completed_lessons.length : 0}</strong> Modul</td>
+            <td><strong style="color:var(--guru-text);">${Array.isArray(std.completed_lessons) ? std.completed_lessons.length : 0}</strong> <span style="color:var(--guru-text-soft);">Modul</span></td>
             <td><span class="level-status-pill status-active">Aktif Belajar</span></td>
           </tr>
         `;
@@ -5185,7 +5318,7 @@
               </h4>
               <p>Aktifkan, nonaktifkan, atau tambah sub-mode baru (contoh: <strong>Kosakata Hiragana, Kosakata Katakana, Kanji N5 Dasar</strong>) untuk game ini.</p>
             </div>
-            <button type="button" class="btn-preset" style="color:#2563EB; border-color:#BFDBFE;" onclick="openAddSubModeModal()">
+            <button type="button" class="btn-preset" style="color:var(--guru-indigo); border-color:#D5E2EC;" onclick="openAddSubModeModal()">
               <span>+ Tambah Sub-Mode Baru</span>
             </button>
           </div>
@@ -5194,11 +5327,11 @@
             ${subModes.map(sm => `
               <div class="admin-submode-badge ${sm.active !== false ? 'is-active' : 'is-inactive'}">
                 <span>${sm.name}</span>
-                <button type="button" onclick="toggleAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; font-weight:800; font-size:0.8rem; color:${sm.active !== false ? '#10B981' : '#64748B'};" title="Ubah Status">
+                <button type="button" onclick="toggleAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; font-weight:800; font-size:0.8rem; color:${sm.active !== false ? 'var(--guru-matcha)' : 'var(--guru-text-muted)'};" title="Ubah Status">
                   ${sm.active !== false ? 'Aktif' : 'Nonaktif'}
                 </button>
                 ${(sm.id.startsWith('custom') || sm.id === 'kanji-n5' || sm.id === 'kanji-n4') ? `
-                  <button type="button" onclick="deleteAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; color:#DC2626; font-size:1rem; line-height:1;" title="Hapus Sub-Mode">&times;</button>
+                  <button type="button" onclick="deleteAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; color:#991B1B; font-size:1rem; line-height:1;" title="Hapus Sub-Mode">&times;</button>
                 ` : ''}
               </div>
             `).join('')}
@@ -5221,7 +5354,7 @@
               <button type="button" class="btn-guru-primary" onclick="openAddGameQuestionModal()">
                 <span>+ Tambah Soal Kosakata</span>
               </button>
-              <button type="button" class="btn-preset" style="color:#DC2626; border-color:#FECACA;" onclick="resetAdminGameDefault()">
+              <button type="button" class="btn-table-delete" onclick="resetAdminGameDefault()">
                 <span>Reset Database</span>
               </button>
             </div>
@@ -5284,12 +5417,12 @@
                     <tr>
                       <td><strong>${startIdx + idx + 1}</strong></td>
                       <td><span class="char-preview-pill" style="font-size:1.15rem; font-weight:800; letter-spacing:1px;">${displayChar}</span></td>
-                      <td><strong style="color:#0F172A;">${q.romaji || '-'}</strong></td>
+                      <td><strong style="color:var(--guru-text);">${q.romaji || '-'}</strong></td>
                       <td>${displayMean}</td>
-                      <td><span style="font-size:0.75rem; padding:3px 10px; border-radius:12px; background:#EFF6FF; color:#1D4ED8; font-weight:700;">${q.mode || 'Semua'}</span></td>
+                      <td><span style="font-size:0.75rem; padding:3px 10px; border-radius:12px; background:#EFF4F8; color:var(--guru-indigo); border:1px solid #D5E2EC; font-weight:700;">${q.mode || 'Semua'}</span></td>
                       <td style="text-align:center;">
-                        <button type="button" class="btn-preset" style="padding:4px 8px; font-size:0.78rem;" onclick="editAdminGameQuestion('${q.id}')">Edit</button>
-                        <button type="button" class="btn-preset" style="padding:4px 8px; font-size:0.78rem; color:#DC2626; border-color:#FECACA;" onclick="deleteAdminGameQuestion('${q.id}')">Hapus</button>
+                        <button type="button" class="btn-table-edit" style="padding:3px 8px; font-size:0.76rem;" onclick="editAdminGameQuestion('${q.id}')">Edit</button>
+                        <button type="button" class="btn-table-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="deleteAdminGameQuestion('${q.id}')">Hapus</button>
                       </td>
                     </tr>
                   `;

@@ -829,13 +829,94 @@
     }
     .btn-preset:hover {
       background: var(--guru-bg);
-      border-color: var(--guru-text-soft);
+      border-color: var(--guru-primary);
+      color: var(--guru-primary);
       transform: translateY(-1px);
     }
-    .btn-preset:hover {
-      border-color: var(--blue);
-      background: var(--blue-pale);
-      color: var(--blue);
+
+    /* Tabel & Card Action Buttons (Harmonized) */
+    .btn-table-edit {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: var(--guru-primary);
+      color: #FFFFFF;
+      border: 1px solid var(--guru-primary);
+      padding: 0.38rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.18);
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-table-edit:hover {
+      background: var(--guru-primary-hover);
+      border-color: var(--guru-primary-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 10px rgba(186, 84, 68, 0.28);
+    }
+    .btn-table-delete {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      background: #FAF8F5;
+      color: #991B1B;
+      border: 1.5px solid #F1D6CF;
+      padding: 0.38rem 0.85rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn-table-delete:hover {
+      background: #FEF2F2;
+      border-color: #EF4444;
+      color: #B91C1C;
+      transform: translateY(-1px);
+    }
+
+    /* Kategori Badges (Harmonized Japanese Palette) */
+    .materi-card-badge {
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 0.2rem 0.65rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+      white-space: nowrap;
+      display: inline-block;
+    }
+    .badge-red, .wajib-dasar {
+      background: #FAF1EE !important;
+      color: #BA5444 !important;
+      border: 1px solid #F1D6CF !important;
+    }
+    .badge-blue, .ungkapan {
+      background: #EFF4F8 !important;
+      color: #3E6B89 !important;
+      border: 1px solid #D5E2EC !important;
+    }
+    .badge-green, .tata-bahasa {
+      background: #F0F6F2 !important;
+      color: #437856 !important;
+      border: 1px solid #D4E5D9 !important;
+    }
+    .badge-yellow, .budaya {
+      background: #FDF7EF !important;
+      color: #BA7635 !important;
+      border: 1px solid #F5E0C9 !important;
+    }
+    .badge-purple, .kanji {
+      background: #F7F1F8 !important;
+      color: #74567A !important;
+      border: 1px solid #E6D8E8 !important;
     }
 
     /* Grid Level Cards */
@@ -845,7 +926,7 @@
       gap: 1.3rem;
     }
     .level-admin-card {
-      border: 2px solid var(--lvl-accent, #CBD5E1);
+      border: 1.5px solid var(--guru-border);
       border-radius: 16px;
       background: #FFFFFF;
       padding: 1.3rem;
@@ -853,11 +934,13 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
-      transition: transform 0.2s ease;
+      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
     .level-admin-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(45, 37, 32, 0.08);
+      border-color: var(--guru-primary);
     }
     .level-top-row {
       display: flex;
@@ -866,32 +949,41 @@
       margin-bottom: 0.8rem;
     }
     .level-code-badge {
-      background: var(--lvl-accent, #CBD5E1);
+      background: var(--lvl-accent, var(--guru-primary));
       color: #FFFFFF;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 900;
-      padding: 0.3rem 0.75rem;
+      padding: 0.25rem 0.7rem;
       border-radius: var(--radius-pill);
       text-transform: uppercase;
+      letter-spacing: 0.5px;
     }
     .level-status-pill {
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.65rem;
       border-radius: var(--radius-pill);
     }
-    .status-active { background: #ECFDF5; color: #065F46; }
-    .status-inactive { background: #F1F5F9; color: #64748B; }
+    .status-active {
+      background: #F0F6F2;
+      color: #437856;
+      border: 1px solid #D4E5D9;
+    }
+    .status-inactive {
+      background: #FAF8F5;
+      color: var(--guru-text-muted);
+      border: 1px solid var(--guru-border);
+    }
 
     .level-name-h4 {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 800;
       margin: 0 0 0.2rem;
-      color: #0F172A;
+      color: var(--guru-text);
     }
     .level-sub-desc {
       font-size: 0.84rem;
-      color: #64748B;
+      color: var(--guru-text-soft);
       margin-bottom: 1.1rem;
     }
     .level-meta-row {
@@ -900,8 +992,8 @@
       justify-content: space-between;
       font-size: 0.82rem;
       font-weight: 700;
-      color: #475569;
-      border-top: 1.5px dashed #E2E8F0;
+      color: var(--guru-text-soft);
+      border-top: 1px solid var(--guru-border-soft);
       padding-top: 0.8rem;
       margin-top: 0.8rem;
     }
@@ -916,23 +1008,25 @@
       text-align: left;
     }
     .guru-table th {
-      background: #F8FAFC;
-      color: #475569;
+      background: #FAF8F5;
+      color: var(--guru-text-soft);
       font-weight: 800;
       font-size: 0.78rem;
       text-transform: uppercase;
       padding: 0.85rem 1rem;
-      border-bottom: 2px solid #E2E8F0;
+      border-bottom: 2px solid var(--guru-border);
+      letter-spacing: 0.5px;
     }
     .guru-table td {
-      padding: 1rem;
-      border-bottom: 1px solid #F1F5F9;
-      font-size: 0.9rem;
-      color: #1E293B;
+      padding: 0.95rem 1rem;
+      border-bottom: 1px solid var(--guru-border-soft);
+      font-size: 0.88rem;
+      color: var(--guru-text);
       vertical-align: middle;
     }
     .guru-table tr:hover td {
-      background: #F8FAFC;
+      background: #FCFAF7;
+    }
     }
 
     /* Modal Dialogs - Clean, Unified, Desktop & Mobile Friendly */
@@ -1196,22 +1290,42 @@
       transform: scale(1.05);
     }
     .badge-has-img {
-      background: #EFF6FF;
-      color: #1D4ED8;
+      background: #EFF4F8;
+      color: var(--guru-indigo);
       font-size: 0.74rem;
       font-weight: 800;
       padding: 0.25rem 0.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid #BFDBFE;
+      border: 1px solid #D5E2EC;
     }
     .badge-no-img {
-      background: #F1F5F9;
-      color: #64748B;
+      background: #FAF8F5;
+      color: var(--guru-text-muted);
       font-size: 0.74rem;
       font-weight: 700;
       padding: 0.25rem 0.65rem;
       border-radius: var(--radius-pill);
-      border: 1px solid #E2E8F0;
+      border: 1px solid var(--guru-border);
+    }
+    .quest-category-badge {
+      background: #EFF4F8;
+      color: var(--guru-indigo);
+      border: 1px solid #D5E2EC;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
+    }
+    .quest-points-badge {
+      background: #FDF7EF;
+      color: var(--guru-amber);
+      border: 1px solid #F5E0C9;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 0.25rem 0.7rem;
+      border-radius: var(--radius-pill);
+      letter-spacing: 0.3px;
     }
     /* Responsive Toolbar Components for Tables & Cards */
     .master-toolbar-row {
@@ -1220,8 +1334,8 @@
       justify-content: space-between;
       gap: 12px;
       flex-wrap: wrap;
-      background: #F8FAFC;
-      border: 1.5px solid #E2E8F0;
+      background: #FAF8F5;
+      border: 1.5px solid var(--guru-border);
       border-radius: 14px;
       padding: 10px 14px;
       margin-bottom: 1.2rem;
@@ -1237,10 +1351,13 @@
       top: 50%;
       transform: translateY(-50%);
       pointer-events: none;
-      color: #64748B;
+      color: var(--guru-text-muted);
     }
     .toolbar-search-box input {
       padding-left: 34px !important;
+      border: 1.5px solid var(--guru-border) !important;
+      background: #FFFFFF !important;
+      color: var(--guru-text) !important;
     }
     .toolbar-filter-group {
       display: flex;
@@ -1251,7 +1368,7 @@
     .toolbar-filter-group label {
       font-size: 0.82rem;
       font-weight: 700;
-      color: #475569;
+      color: var(--guru-text-soft);
       white-space: nowrap;
       margin: 0;
     }
@@ -1260,19 +1377,22 @@
       font-size: 0.84rem;
       padding: 0.45rem 0.85rem;
       border-radius: 10px;
-      border: 1.5px solid #CBD5E1;
+      border: 1.5px solid var(--guru-border);
       background: #FFFFFF;
-      color: #0F172A;
+      color: var(--guru-text);
     }
     .toolbar-count-badge {
       font-size: 0.78rem;
       font-weight: 800;
-      color: #2563EB;
-      background: #EFF6FF;
-      border: 1px solid #BFDBFE;
-      padding: 0.3rem 0.75rem;
+      color: var(--guru-primary);
+      background: #FAF5F2;
+      border: 1px solid #F1D6CF;
+      padding: 0.32rem 0.85rem;
       border-radius: var(--radius-pill);
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     /* ===== RESPONSIVE MEDIA QUERIES (FULL MOBILE & TABLET ADAPTATION) ===== */
@@ -1559,13 +1679,14 @@
       /* Lesson Row -> Card Transformation */
       #lessons-table-body tr {
         display: grid !important;
-        grid-template-columns: auto 1fr auto !important;
-        gap: 0.45rem 0.6rem !important;
+        grid-template-columns: auto auto 1fr !important;
+        align-items: center !important;
+        gap: 0.5rem 0.6rem !important;
         background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
+        border: 1.5px solid var(--guru-border) !important;
         border-radius: 16px !important;
         padding: 1rem 0.95rem !important;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04) !important;
         box-sizing: border-box !important;
         width: 100% !important;
       }
@@ -1575,8 +1696,17 @@
         align-self: center !important;
         padding: 0 !important;
         border: none !important;
-        font-size: 0.82rem !important;
-        color: #64748B !important;
+      }
+      #lessons-table-body tr td:nth-child(1) strong {
+        font-size: 0.74rem !important;
+        font-weight: 800 !important;
+        color: var(--guru-text-soft) !important;
+        background: #FAF8F5 !important;
+        border: 1px solid var(--guru-border) !important;
+        padding: 0.2rem 0.5rem !important;
+        border-radius: 6px !important;
+        display: inline-block !important;
+        line-height: 1 !important;
       }
       #lessons-table-body tr td:nth-child(2) {
         grid-column: 2 !important;
@@ -1596,43 +1726,46 @@
       #lessons-table-body tr td:nth-child(3) {
         grid-column: 1 / span 3 !important;
         grid-row: 2 !important;
-        padding: 0.25rem 0 !important;
+        padding: 0.3rem 0 0.15rem !important;
         border: none !important;
       }
       #lessons-table-body tr td:nth-child(4) {
         grid-column: 1 / span 3 !important;
         grid-row: 3 !important;
-        padding: 0.45rem 0 !important;
+        padding: 0.55rem 0 !important;
         border: none !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
       }
       #lessons-table-body tr td:nth-child(5) {
         grid-column: 1 / span 2 !important;
         grid-row: 4 !important;
         align-self: center !important;
-        padding: 0.2rem 0 !important;
+        padding: 0.25rem 0 !important;
         border: none !important;
-        font-size: 0.78rem !important;
-        color: #64748B !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text-soft) !important;
       }
       #lessons-table-body tr td:nth-child(7) {
         grid-column: 3 !important;
         grid-row: 4 !important;
         justify-self: end !important;
         align-self: center !important;
-        padding: 0.2rem 0 !important;
+        padding: 0.25rem 0 !important;
         border: none !important;
-        font-size: 0.78rem !important;
+        font-size: 0.8rem !important;
+        font-weight: 700 !important;
+        color: var(--guru-text) !important;
       }
       #lessons-table-body tr td:nth-child(8) {
         grid-column: 1 / span 3 !important;
         grid-row: 5 !important;
-        padding-top: 0.65rem !important;
+        padding-top: 0.75rem !important;
         border: none !important;
-        border-top: 1px solid #F1F5F9 !important;
+        border-top: 1px solid var(--guru-border-soft) !important;
         display: flex !important;
         align-items: center !important;
-        gap: 0.5rem !important;
+        gap: 0.6rem !important;
         width: 100% !important;
       }
       #lessons-table-body tr td:nth-child(8) button,
@@ -1642,8 +1775,8 @@
         align-items: center !important;
         justify-content: center !important;
         text-align: center !important;
-        padding: 0.55rem 0.8rem !important;
-        font-size: 0.84rem !important;
+        padding: 0.6rem 0.85rem !important;
+        font-size: 0.85rem !important;
         border-radius: 10px !important;
       }
 
@@ -1653,10 +1786,10 @@
         grid-template-columns: auto 1fr auto !important;
         gap: 0.45rem 0.6rem !important;
         background: #FFFFFF !important;
-        border: 1.5px solid #E2E8F0 !important;
+        border: 1.5px solid var(--guru-border) !important;
         border-radius: 16px !important;
         padding: 0.95rem !important;
-        box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04) !important;
+        box-shadow: 0 4px 12px rgba(45, 37, 32, 0.04) !important;
         box-sizing: border-box !important;
         width: 100% !important;
       }
@@ -1669,7 +1802,7 @@
         grid-row: 1 !important;
         align-self: center !important;
         font-size: 0.95rem !important;
-        color: var(--red) !important;
+        color: var(--guru-primary) !important;
         font-weight: 900 !important;
       }
       #students-table-body tr td:nth-child(2) {
@@ -1687,14 +1820,14 @@
         grid-column: 2 / span 2 !important;
         grid-row: 2 !important;
         font-size: 0.78rem !important;
-        color: #64748B !important;
+        color: var(--guru-text-soft) !important;
       }
       #students-table-body tr td:nth-child(4) {
         grid-column: 1 / span 2 !important;
         grid-row: 3 !important;
         align-self: center !important;
         padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
       }
       #students-table-body tr td:nth-child(5) {
         grid-column: 3 !important;
@@ -1702,7 +1835,7 @@
         justify-self: end !important;
         align-self: center !important;
         padding-top: 0.45rem !important;
-        border-top: 1px dashed #F1F5F9 !important;
+        border-top: 1px dashed var(--guru-border-soft) !important;
         font-size: 0.82rem !important;
       }
 
@@ -2097,10 +2230,10 @@
               <div class="level-meta-row">
                 <span>{{ $lvl->lessons->count() }} Modul Materi</span>
                 <div style="display:flex; gap:0.4rem;">
-                  <button class="btn-preset" style="padding:0.25rem 0.65rem;" onclick="openEditLevelModal({{ $lvl->id }}, '{{ addslashes($lvl->name) }}', '{{ addslashes($lvl->sub) }}', '{{ $lvl->accent_color }}', {{ $lvl->is_active ? 'true' : 'false' }}, {{ $lvl->order }})">
+                  <button class="btn-table-edit" style="padding:0.25rem 0.65rem;" onclick="openEditLevelModal({{ $lvl->id }}, '{{ addslashes($lvl->name) }}', '{{ addslashes($lvl->sub) }}', '{{ $lvl->accent_color }}', {{ $lvl->is_active ? 'true' : 'false' }}, {{ $lvl->order }})">
                     Edit
                   </button>
-                  <button class="btn-preset" style="padding:0.25rem 0.65rem; color:#DC2626; border-color:#FECACA;" onclick="deleteLevel({{ $lvl->id }}, '{{ addslashes($lvl->name) }}')">
+                  <button class="btn-table-delete" style="padding:0.25rem 0.65rem;" onclick="deleteLevel({{ $lvl->id }}, '{{ addslashes($lvl->name) }}')">
                     Hapus
                   </button>
                 </div>
@@ -2176,49 +2309,49 @@
               <tr id="lesson-row-{{ $les->id }}" class="lesson-table-row" data-id="{{ $les->id }}" data-num="{{ $les->lesson_number }}" data-level="{{ strtolower($les->level->code ?? 'n5') }}" data-title="{{ strtolower($les->title) }}" data-sub="{{ strtolower($les->subtitle ?? '') }}" data-est="{{ $les->est_minutes ?? 0 }}" data-quests="{{ $les->quests->count() }}">
                 <td><strong>{{ $les->lesson_number }}</strong></td>
                 <td>
-                  <span class="level-code-badge" style="background:{{ $les->level->accent_color ?? '#2563EB' }}; font-size:0.7rem;">
+                  <span class="level-code-badge" style="background:{{ $les->level->accent_color ?? 'var(--guru-primary)' }}; font-size:0.7rem;">
                     {{ strtoupper($les->level->code ?? 'N5') }}
                   </span>
                 </td>
                 <td>
-                  <strong style="font-size:0.95rem; color:#0F172A;">{{ $les->title }}</strong>
-                  <div style="font-size:0.78rem; color:#64748B; margin-top:0.15rem;">{{ $les->subtitle }}</div>
+                  <strong style="font-size:0.95rem; color:var(--guru-text);">{{ $les->title }}</strong>
+                  <div style="font-size:0.78rem; color:var(--guru-text-soft); margin-top:0.15rem;">{{ $les->subtitle }}</div>
                   @if(!empty($les->mascot_tip))
-                  <div style="font-size:0.74rem; color:#334155; margin-top:0.35rem; background:#F8FAFC; border:1px solid #E2E8F0; padding:0.3rem 0.55rem; border-radius:6px; max-width:320px;">
-                    <strong>Sensei Tanaka:</strong> {{ \Illuminate\Support\Str::limit($les->mascot_tip, 65) }}
+                  <div style="font-size:0.74rem; color:var(--guru-text); margin-top:0.35rem; background:#FAF8F5; border:1px solid var(--guru-border-soft); padding:0.35rem 0.65rem; border-radius:8px; max-width:320px;">
+                    <strong style="color:var(--guru-primary);">Sensei Tanaka:</strong> {{ \Illuminate\Support\Str::limit($les->mascot_tip, 65) }}
                   </div>
                   @endif
                 </td>
                 <td>
                   <div style="display:flex; align-items:center; gap:0.6rem;">
                     @if(!empty($les->comic_image))
-                    <div style="width:70px; height:46px; border-radius:8px; overflow:hidden; border:1.5px solid #CBD5E1; background:#F1F5F9; flex-shrink:0;">
+                    <div style="width:70px; height:46px; border-radius:8px; overflow:hidden; border:1px solid var(--guru-border); background:#FAF8F5; flex-shrink:0;">
                       <img src="{{ asset($les->comic_image) }}" alt="Komik Modul" style="width:100%; height:100%; object-fit:cover;" />
                     </div>
                     @else
-                    <span style="font-size:0.72rem; color:#94A3B8; background:#F1F5F9; padding:0.2rem 0.5rem; border-radius:6px;">Komik Bawaan</span>
+                    <span style="font-size:0.72rem; color:var(--guru-text-muted); background:#FAF8F5; border:1px solid var(--guru-border-soft); padding:0.2rem 0.5rem; border-radius:6px;">Komik Bawaan</span>
                     @endif
                     <div>
                       @if(!empty($les->audio_text))
-                      <span style="font-size:0.72rem; font-weight:800; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:0.2rem 0.55rem; border-radius:12px; display:inline-block;">
-                        Audio  {{ \Illuminate\Support\Str::limit($les->audio_label ?: 'Audio Komik', 18) }}
+                      <span style="font-size:0.72rem; font-weight:800; background:#FAF5F2; color:var(--guru-primary); border:1px solid #F1D6CF; padding:0.2rem 0.55rem; border-radius:12px; display:inline-block;">
+                        Audio {{ \Illuminate\Support\Str::limit($les->audio_label ?: 'Audio Komik', 18) }}
                       </span>
                       @else
-                      <span style="font-size:0.72rem; color:#94A3B8;">Tanpa Audio</span>
+                      <span style="font-size:0.72rem; color:var(--guru-text-muted);">Tanpa Audio</span>
                       @endif
                     </div>
                   </div>
                 </td>
-                <td style="font-size:0.85rem; font-weight:700;">{{ $les->est_minutes }} Menit</td>
+                <td style="font-size:0.85rem; font-weight:700; color:var(--guru-text-soft);">{{ $les->est_minutes }} Menit</td>
                 <td>
                   <span class="materi-card-badge {{ $les->badge_class }}">{{ $les->badge }}</span>
                 </td>
-                <td><strong style="color:#2563EB;">{{ $les->quests->count() }}</strong> Soal</td>
+                <td><strong style="color:var(--guru-text);">{{ $les->quests->count() }}</strong> <span style="color:var(--guru-text-soft); font-size:0.82rem;">Soal</span></td>
                 <td style="text-align:right;">
-                  <button type="button" class="btn-guru-primary" style="padding:0.3rem 0.8rem; font-size:0.8rem;" onclick="openEditLessonModal({{ $les->id }})">
+                  <button type="button" class="btn-table-edit" onclick="openEditLessonModal({{ $les->id }})">
                     <span>Edit</span>
                   </button>
-                  <button type="button" class="btn-preset" style="padding:0.3rem 0.65rem; color:#DC2626; border-color:#FECACA; font-size:0.8rem;" onclick="deleteLesson({{ $les->id }}, '{{ addslashes($les->title) }}')">
+                  <button type="button" class="btn-table-delete" onclick="deleteLesson({{ $les->id }}, '{{ addslashes($les->title) }}')">
                     Hapus
                   </button>
                 </td>
@@ -2292,26 +2425,26 @@
           <div class="quest-admin-item" id="quest-item-{{ $q->id }}" data-id="{{ $q->id }}" data-lesson-id="{{ $q->lesson_id }}" data-points="{{ $q->points }}" data-has-img="{{ !empty($q->image_url) ? 'image' : 'text' }}" data-question="{{ strtolower($q->question) }}" data-order="{{ $q->order_num }}">
             <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.75rem; flex-wrap:wrap; gap:0.5rem;">
               <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-                <span style="background:var(--blue); color:#FFF; font-size:0.75rem; font-weight:800; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
+                <span class="quest-category-badge">
                   {{ $q->badge_text }}
                 </span>
-                <span style="font-size:0.82rem; font-weight:700; color:#475569;">
+                <span style="font-size:0.82rem; font-weight:700; color:var(--guru-text-soft);">
                   {{ $q->lesson->title ?? 'Pelajaran' }} ({{ strtoupper($q->lesson->level->code ?? 'N5') }})
                 </span>
                 @if(!empty($q->image_url))
-                <span class="badge-has-img">Ada Gambar Ilustrasi</span>
+                <span class="badge-has-img">Ada Gambar</span>
                 @else
                 <span class="badge-no-img">Teks Saja</span>
                 @endif
               </div>
               <div style="display:flex; align-items:center; gap:0.5rem;">
-                <span style="background:#FEF3C7; color:#92400E; font-size:0.75rem; font-weight:800; padding:0.25rem 0.7rem; border-radius:var(--radius-pill);">
+                <span class="quest-points-badge">
                   {{ $q->points }} Poin
                 </span>
-                <button type="button" class="btn-guru-primary" style="padding:0.35rem 0.95rem; font-size:0.82rem;" onclick="openEditQuestModal({{ $q->id }})">
+                <button type="button" class="btn-table-edit" onclick="openEditQuestModal({{ $q->id }})">
                   <span>Edit Soal</span>
                 </button>
-                <button type="button" class="btn-preset" style="padding:0.35rem 0.75rem; color:#DC2626; border-color:#FECACA; font-size:0.82rem;" onclick="deleteQuest({{ $q->id }})">
+                <button type="button" class="btn-table-delete" onclick="deleteQuest({{ $q->id }})">
                   Hapus
                 </button>
               </div>
@@ -2325,12 +2458,12 @@
               </div>
               @endif
               <div style="flex:1; min-width:240px;">
-                <div style="font-size:1.05rem; font-weight:800; color:#0F172A; line-height:1.45;">
+                <div style="font-size:1.02rem; font-weight:800; color:var(--guru-text); line-height:1.45;">
                   {{ $q->question }}
                 </div>
                 @if(!empty($q->audio_text))
-                <div style="margin-top:0.5rem; font-size:0.82rem; background:#F8FAFC; border:1px solid #E2E8F0; border-radius:8px; padding:0.4rem 0.75rem; display:inline-flex; align-items:center; gap:0.5rem; color:#334155;">
-                  <span><strong>Audio {{ $q->audio_label ?: 'Chokai Audio' }}:</strong> {{ \Illuminate\Support\Str::limit($q->audio_text, 70) }}</span>
+                <div style="margin-top:0.5rem; font-size:0.82rem; background:#FAF8F5; border:1px solid var(--guru-border-soft); border-radius:8px; padding:0.4rem 0.75rem; display:inline-flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
+                  <span><strong style="color:var(--guru-indigo);">Audio {{ $q->audio_label ?: 'Chokai Audio' }}:</strong> {{ \Illuminate\Support\Str::limit($q->audio_text, 70) }}</span>
                 </div>
                 @endif
               </div>
@@ -2343,23 +2476,23 @@
                 $lbl = !empty($opt['label']) ? $opt['label'] : chr(65 + $idx);
                 $isCorr = !empty($opt['isCorrect']);
               @endphp
-              <div style="background:{{ $isCorr ? '#ECFDF5' : '#FFFFFF' }}; border:1.5px solid {{ $isCorr ? '#10B981' : '#E2E8F0' }}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem;">
-                <span style="font-weight:800; color:{{ $isCorr ? '#065F46' : '#64748B' }}; width:20px;">{{ $lbl }}.</span>
+              <div style="background:{{ $isCorr ? '#F0F6F2' : '#FAF8F5' }}; border:1.5px solid {{ $isCorr ? '#437856' : 'var(--guru-border)' }}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
+                <span style="font-weight:800; color:{{ $isCorr ? '#2E6B44' : 'var(--guru-text-soft)' }}; width:20px;">{{ $lbl }}.</span>
                 <span style="flex:1;">{{ $opt['text'] }}</span>
                 @if($isCorr)
-                <span style="color:#059669; font-weight:900; font-size:0.75rem; background:#D1FAE5; padding:0.15rem 0.5rem; border-radius:var(--radius-pill); white-space:nowrap;">Kunci Benar</span>
+                <span style="color:#2E6B44; font-weight:900; font-size:0.75rem; background:#E1EFE5; padding:0.15rem 0.5rem; border-radius:var(--radius-pill); white-space:nowrap;">Kunci Benar</span>
                 @endif
               </div>
               @endforeach
             </div>
 
             <!-- Penjelasan Kunci Jawaban -->
-            <div style="font-size:0.85rem; color:#1E3A8A; background:#EFF6FF; border:1px solid #BFDBFE; padding:0.6rem 0.95rem; border-radius:6px; margin-top:0.7rem;">
-              <strong>Penjelasan:</strong>
+            <div style="font-size:0.84rem; color:var(--guru-text-soft); background:#FAF8F5; border:1px solid var(--guru-border); padding:0.65rem 0.95rem; border-radius:8px; margin-top:0.7rem;">
+              <strong style="color:var(--guru-indigo);">Penjelasan:</strong>
               @if(!empty($q->explanation))
                 {{ $q->explanation }}
               @else
-                <span style="color:#64748B; font-style:italic;">(Belum ada penjelasan — klik Edit Soal untuk menambahkan pembahasan bagi siswa)</span>
+                <span style="color:var(--guru-text-muted); font-style:italic;">(Belum ada penjelasan — klik Edit Soal untuk menambahkan pembahasan bagi siswa)</span>
               @endif
             </div>
           </div>
@@ -2387,11 +2520,11 @@
         </div>
 
         <!-- SUB-NAVIGASI PENILAIAN & SISWA -->
-        <div style="display:flex; gap:0.6rem; margin-bottom:1.4rem; border-bottom:1.5px solid #E2E8F0; padding-bottom:0.9rem; flex-wrap:wrap;">
-          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:800; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:#2563EB; color:#FFF; border-color:#2563EB; box-shadow:0 3px 10px rgba(37,99,235,0.25);">
+        <div style="display:flex; gap:0.6rem; margin-bottom:1.4rem; border-bottom:1.5px solid var(--guru-border); padding-bottom:0.9rem; flex-wrap:wrap;">
+          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:800; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:var(--guru-primary); color:#FFF; border-color:var(--guru-primary); box-shadow:0 3px 10px rgba(186,84,68,0.25);">
             <span>Rekap Hasil Penilaian Latihan (Benar/Salah)</span>
           </button>
-          <button type="button" class="btn-preset" id="btn-subnav-students" onclick="switchStudentSubTab('students')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem;">
+          <button type="button" class="btn-preset" id="btn-subnav-students" onclick="switchStudentSubTab('students')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:#FAF8F5; color:var(--guru-text-soft); border-color:var(--guru-border);">
             <span>Daftar Akun Siswa &amp; Leaderboard</span>
           </button>
         </div>
@@ -2402,25 +2535,25 @@
         <div id="subpanel-assessments">
           <!-- KPI MINI RINGKASAN PENILAIAN KELAS -->
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:1rem; margin-bottom:1.4rem;">
-            <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#1E40AF; text-transform:uppercase;">Rata-rata Nilai Kelas</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#1D4ED8; margin:0.2rem 0;">{{ $stats['class_avg_score'] ?? 0 }} <span style="font-size:0.95rem; color:#60A5FA;">/ 100</span></div>
-              <div style="font-size:0.75rem; color:#3B82F6; font-weight:600;">Skala evaluasi akademik</div>
+            <div style="background:#EFF4F8; border:1.5px solid #D5E2EC; border-radius:14px; padding:1rem 1.2rem;">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--guru-indigo); text-transform:uppercase;">Rata-rata Nilai Kelas</div>
+              <div style="font-size:1.8rem; font-weight:900; color:var(--guru-indigo); margin:0.2rem 0;">{{ $stats['class_avg_score'] ?? 0 }} <span style="font-size:0.95rem; color:var(--guru-text-muted);">/ 100</span></div>
+              <div style="font-size:0.75rem; color:var(--guru-text-soft); font-weight:600;">Skala evaluasi akademik</div>
             </div>
-            <div style="background:#ECFDF5; border:1.5px solid #A7F3D0; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#065F46; text-transform:uppercase;">Tingkat Kelulusan</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#059669; margin:0.2rem 0;">{{ $stats['pass_rate'] ?? 100 }}%</div>
-              <div style="font-size:0.75rem; color:#10B981; font-weight:600;">Siswa mencapai KKM (≥60)</div>
+            <div style="background:#F0F6F2; border:1.5px solid #D4E5D9; border-radius:14px; padding:1rem 1.2rem;">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--guru-matcha); text-transform:uppercase;">Tingkat Kelulusan</div>
+              <div style="font-size:1.8rem; font-weight:900; color:var(--guru-matcha); margin:0.2rem 0;">{{ $stats['pass_rate'] ?? 100 }}%</div>
+              <div style="font-size:0.75rem; color:var(--guru-text-soft); font-weight:600;">Siswa mencapai KKM (&ge;60)</div>
             </div>
-            <div style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#92400E; text-transform:uppercase;">Total Latihan Selesai</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#D97706; margin:0.2rem 0;">{{ $stats['total_assessments'] ?? 0 }}</div>
-              <div style="font-size:0.75rem; color:#B45309; font-weight:600;">Pengerjaan modul diserahkan</div>
+            <div style="background:#FDF7EF; border:1.5px solid #F5E0C9; border-radius:14px; padding:1rem 1.2rem;">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--guru-amber); text-transform:uppercase;">Total Latihan Selesai</div>
+              <div style="font-size:1.8rem; font-weight:900; color:var(--guru-amber); margin:0.2rem 0;">{{ $stats['total_assessments'] ?? 0 }}</div>
+              <div style="font-size:0.75rem; color:var(--guru-text-soft); font-weight:600;">Pengerjaan modul diserahkan</div>
             </div>
-            <div style="background:#FEF2F2; border:1.5px solid #FECACA; border-radius:14px; padding:1rem 1.2rem;">
-              <div style="font-size:0.78rem; font-weight:800; color:#991B1B; text-transform:uppercase;">Perlu Bimbingan / Remedial</div>
-              <div style="font-size:1.8rem; font-weight:900; color:#DC2626; margin:0.2rem 0;">{{ $stats['remedial_count'] ?? 0 }}</div>
-              <div style="font-size:0.75rem; color:#EF4444; font-weight:600;">Skor di bawah 60</div>
+            <div style="background:#FAF1EE; border:1.5px solid #F1D6CF; border-radius:14px; padding:1rem 1.2rem;">
+              <div style="font-size:0.78rem; font-weight:800; color:var(--guru-primary); text-transform:uppercase;">Perlu Bimbingan / Remedial</div>
+              <div style="font-size:1.8rem; font-weight:900; color:var(--guru-primary); margin:0.2rem 0;">{{ $stats['remedial_count'] ?? 0 }}</div>
+              <div style="font-size:0.75rem; color:var(--guru-text-soft); font-weight:600;">Skor di bawah 60</div>
             </div>
           </div>
 
@@ -2479,13 +2612,13 @@
               <tbody id="assessments-table-body">
                 @forelse($assessments ?? [] as $asm)
                 <tr class="assessment-table-row" data-id="{{ $asm->id }}" data-student-id="{{ $asm->user_id }}" data-name="{{ strtolower($asm->user->name ?? '') }}" data-title="{{ strtolower($asm->exercise_title) }}" data-score="{{ $asm->score }}" data-correct="{{ $asm->correct_count }}" data-grade="{{ $asm->grade }}" data-status="{{ $asm->status }}">
-                  <td style="color:#64748B; font-size:0.82rem; white-space:nowrap;">
-                    <strong style="color:#1E293B; display:block;">{{ $asm->created_at ? $asm->created_at->format('d M Y') : 'Hari ini' }}</strong>
+                  <td style="color:var(--guru-text-soft); font-size:0.82rem; white-space:nowrap;">
+                    <strong style="color:var(--guru-text); display:block;">{{ $asm->created_at ? $asm->created_at->format('d M Y') : 'Hari ini' }}</strong>
                     <span>{{ $asm->created_at ? $asm->created_at->format('H:i') . ' WIB' : '-' }}</span>
                   </td>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.65rem;">
-                      <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1.5px solid #CBD5E1; background:#F8FAFC; display:flex; align-items:center; justify-content:center;">
+                      <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1px solid var(--guru-border); background:#FAF8F5; display:flex; align-items:center; justify-content:center;">
                         @php
                           $sAv = $asm->user->avatar ?? 'img/avatar_default.svg';
                         @endphp
@@ -2496,15 +2629,15 @@
                         @endif
                       </div>
                       <div>
-                        <strong style="color:#0F172A; display:block;">{{ $asm->user->name ?? 'Murid' }}</strong>
-                        <span style="font-size:0.75rem; color:#64748B;">{{ $asm->user->email ?? '' }}</span>
+                        <strong style="color:var(--guru-text); display:block;">{{ $asm->user->name ?? 'Murid' }}</strong>
+                        <span style="font-size:0.75rem; color:var(--guru-text-soft);">{{ $asm->user->email ?? '' }}</span>
                       </div>
                     </div>
                   </td>
                   <td>
-                    <div style="font-weight:700; color:#1E293B;">{{ $asm->exercise_title }}</div>
+                    <div style="font-weight:700; color:var(--guru-text);">{{ $asm->exercise_title }}</div>
                     @if($asm->lesson)
-                      <span style="display:inline-block; margin-top:3px; font-size:0.72rem; padding:2px 8px; border-radius:9999px; background:#EFF6FF; color:#1D4ED8; font-weight:700;">
+                      <span style="display:inline-block; margin-top:3px; font-size:0.72rem; padding:2px 8px; border-radius:9999px; background:#EFF4F8; color:var(--guru-indigo); border:1px solid #D5E2EC; font-weight:700;">
                         {{ strtoupper($asm->lesson->level->code ?? 'N5') }} &bull; Modul {{ $asm->lesson->lesson_number }}
                       </span>
                     @endif
@@ -2512,25 +2645,25 @@
                   <td style="text-align:center;">
                     <div style="display:inline-flex; align-items:center; gap:6px;">
                       <!-- Badge Benar -->
-                      <span style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->correct_count }} Jawaban Benar">
+                      <span style="background:#F0F6F2; color:#437856; border:1px solid #D4E5D9; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->correct_count }} Jawaban Benar">
                         <span>{{ $asm->correct_count }} Benar</span>
                       </span>
                       <!-- Badge Salah -->
-                      <span style="background:{{ $asm->wrong_count > 0 ? '#FEF2F2' : '#F1F5F9' }}; color:{{ $asm->wrong_count > 0 ? '#991B1B' : '#64748B' }}; border:1px solid {{ $asm->wrong_count > 0 ? '#FECACA' : '#E2E8F0' }}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->wrong_count }} Jawaban Salah">
+                      <span style="background:{{ $asm->wrong_count > 0 ? '#FAF1EE' : '#FAF8F5' }}; color:{{ $asm->wrong_count > 0 ? '#BA5444' : 'var(--guru-text-muted)' }}; border:1px solid {{ $asm->wrong_count > 0 ? '#F1D6CF' : 'var(--guru-border)' }}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->wrong_count }} Jawaban Salah">
                         <span>{{ $asm->wrong_count }} Salah</span>
                       </span>
                     </div>
-                    <div style="font-size:0.72rem; color:#94A3B8; margin-top:3px;">
+                    <div style="font-size:0.72rem; color:var(--guru-text-muted); margin-top:3px;">
                       Total: {{ $asm->total_questions }} Soal
                     </div>
                   </td>
                   <td style="text-align:center;">
-                    <div style="font-size:1.15rem; font-weight:900; color:{{ $asm->score >= 70 ? '#059669' : ($asm->score >= 60 ? '#D97706' : '#DC2626') }};">
-                      {{ $asm->score }} <span style="font-size:0.78rem; font-weight:700; color:#94A3B8;">/ 100</span>
+                    <div style="font-size:1.15rem; font-weight:900; color:{{ $asm->score >= 70 ? 'var(--guru-matcha)' : ($asm->score >= 60 ? 'var(--guru-amber)' : 'var(--guru-primary)') }};">
+                      {{ $asm->score }} <span style="font-size:0.78rem; font-weight:700; color:var(--guru-text-muted);">/ 100</span>
                     </div>
                   </td>
                   <td style="text-align:center;">
-                    <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:900; font-size:1.05rem; background:{{ $asm->grade === 'A' ? '#ECFDF5' : ($asm->grade === 'B' ? '#EFF6FF' : ($asm->grade === 'C' ? '#FFFBEB' : '#FEF2F2')) }}; color:{{ $asm->grade === 'A' ? '#059669' : ($asm->grade === 'B' ? '#1D4ED8' : ($asm->grade === 'C' ? '#D97706' : '#DC2626')) }}; border:2px solid {{ $asm->grade === 'A' ? '#A7F3D0' : ($asm->grade === 'B' ? '#BFDBFE' : ($asm->grade === 'C' ? '#FDE68A' : '#FECACA')) }};">
+                    <span style="display:inline-flex; align-items:center; justify-content:center; width:34px; height:34px; border-radius:50%; font-weight:900; font-size:1.05rem; background:{{ $asm->grade === 'A' ? '#F0F6F2' : ($asm->grade === 'B' ? '#EFF4F8' : ($asm->grade === 'C' ? '#FDF7EF' : '#FAF1EE')) }}; color:{{ $asm->grade === 'A' ? 'var(--guru-matcha)' : ($asm->grade === 'B' ? 'var(--guru-indigo)' : ($asm->grade === 'C' ? 'var(--guru-amber)' : 'var(--guru-primary)')) }}; border:1.5px solid {{ $asm->grade === 'A' ? '#D4E5D9' : ($asm->grade === 'B' ? '#D5E2EC' : ($asm->grade === 'C' ? '#F5E0C9' : '#F1D6CF')) }};">
                       {{ $asm->grade }}
                     </span>
                   </td>
@@ -2614,7 +2747,7 @@
                   </td>
                   <td>
                     <div style="display:flex; align-items:center; gap:0.65rem;">
-                      <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1.5px solid #CBD5E1; background:#F8FAFC; display:flex; align-items:center; justify-content:center;">
+                      <div style="width:36px; height:36px; border-radius:50%; overflow:hidden; flex-shrink:0; border:1px solid var(--guru-border); background:#FAF8F5; display:flex; align-items:center; justify-content:center;">
                         @php
                           $stdAv = $std->avatar ?? 'img/avatar_default.svg';
                         @endphp
@@ -2625,25 +2758,25 @@
                         @endif
                       </div>
                       <div>
-                        <strong style="color:#0F172A;">{{ $std->name }}</strong>
+                        <strong style="color:var(--guru-text);">{{ $std->name }}</strong>
                       </div>
                     </div>
                   </td>
-                  <td style="color:#64748B;">{{ $std->email }}</td>
+                  <td style="color:var(--guru-text-soft);">{{ $std->email }}</td>
                   <td>
                     @if($stdAvg !== null)
-                      <span style="background:{{ $stdAvg >= 70 ? '#ECFDF5' : '#FFFBEB' }}; color:{{ $stdAvg >= 70 ? '#065F46' : '#92400E' }}; border:1px solid {{ $stdAvg >= 70 ? '#A7F3D0' : '#FDE68A' }}; font-weight:800; font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:9999px;">
+                      <span style="background:{{ $stdAvg >= 70 ? '#F0F6F2' : '#FDF7EF' }}; color:{{ $stdAvg >= 70 ? 'var(--guru-matcha)' : 'var(--guru-amber)' }}; border:1px solid {{ $stdAvg >= 70 ? '#D4E5D9' : '#F5E0C9' }}; font-weight:800; font-size:0.85rem; padding:0.25rem 0.65rem; border-radius:9999px;">
                         {{ $stdAvg }} / 100
                       </span>
                     @else
-                      <span style="color:#94A3B8; font-size:0.8rem;">Belum ada nilai</span>
+                      <span style="color:var(--guru-text-muted); font-size:0.8rem;">Belum ada nilai</span>
                     @endif
                   </td>
                   <td>
-                    <strong>{{ $stdAssCount }}</strong> Selesai
+                    <strong style="color:var(--guru-text);">{{ $stdAssCount }}</strong> <span style="color:var(--guru-text-soft);">Selesai</span>
                   </td>
                   <td>
-                    <span style="background:#FEF3C7; color:#92400E; font-weight:800; font-size:0.85rem; padding:0.3rem 0.8rem; border-radius:var(--radius-pill);">
+                    <span style="background:#FDF7EF; color:var(--guru-amber); border:1px solid #F5E0C9; font-weight:800; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
                       {{ $std->score }} Poin
                     </span>
                   </td>
@@ -4158,16 +4291,16 @@
       if (tab === 'assessments') {
         if (btnAss) {
           btnAss.classList.add('active');
-          btnAss.style.background = '#2563EB';
-          btnAss.style.color = '#FFF';
-          btnAss.style.borderColor = '#2563EB';
-          btnAss.style.boxShadow = '0 3px 10px rgba(37,99,235,0.25)';
+          btnAss.style.background = 'var(--guru-primary)';
+          btnAss.style.color = '#FFFFFF';
+          btnAss.style.borderColor = 'var(--guru-primary)';
+          btnAss.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
         }
         if (btnStd) {
           btnStd.classList.remove('active');
-          btnStd.style.background = '#F8FAFC';
-          btnStd.style.color = '#475569';
-          btnStd.style.borderColor = '#CBD5E1';
+          btnStd.style.background = '#FAF8F5';
+          btnStd.style.color = 'var(--guru-text-soft)';
+          btnStd.style.borderColor = 'var(--guru-border)';
           btnStd.style.boxShadow = 'none';
         }
         if (panelAss) panelAss.style.display = 'block';
@@ -4175,16 +4308,16 @@
       } else {
         if (btnStd) {
           btnStd.classList.add('active');
-          btnStd.style.background = '#2563EB';
-          btnStd.style.color = '#FFF';
-          btnStd.style.borderColor = '#2563EB';
-          btnStd.style.boxShadow = '0 3px 10px rgba(37,99,235,0.25)';
+          btnStd.style.background = 'var(--guru-primary)';
+          btnStd.style.color = '#FFFFFF';
+          btnStd.style.borderColor = 'var(--guru-primary)';
+          btnStd.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
         }
         if (btnAss) {
           btnAss.classList.remove('active');
-          btnAss.style.background = '#F8FAFC';
-          btnAss.style.color = '#475569';
-          btnAss.style.borderColor = '#CBD5E1';
+          btnAss.style.background = '#FAF8F5';
+          btnAss.style.color = 'var(--guru-text-soft)';
+          btnAss.style.borderColor = 'var(--guru-border)';
           btnAss.style.boxShadow = 'none';
         }
         if (panelAss) panelAss.style.display = 'none';
@@ -4589,7 +4722,7 @@
               </h4>
               <p>Aktifkan, nonaktifkan, atau tambah sub-mode baru (contoh: <strong>Kosakata Hiragana, Kosakata Katakana, Kanji N5 Dasar</strong>) untuk game ini.</p>
             </div>
-            <button type="button" class="btn-preset" style="color:#2563EB; border-color:#BFDBFE;" onclick="openAddSubModeModal()">
+            <button type="button" class="btn-preset" style="color:var(--guru-indigo); border-color:#D5E2EC;" onclick="openAddSubModeModal()">
               <span>+ Tambah Sub-Mode Baru</span>
             </button>
           </div>
@@ -4598,11 +4731,11 @@
             ${subModes.map(sm => `
               <div class="admin-submode-badge ${sm.active !== false ? 'is-active' : 'is-inactive'}">
                 <span>${sm.name}</span>
-                <button type="button" onclick="toggleAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; font-weight:800; font-size:0.8rem; color:${sm.active !== false ? '#10B981' : '#64748B'};" title="Ubah Status">
+                <button type="button" onclick="toggleAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; font-weight:800; font-size:0.8rem; color:${sm.active !== false ? 'var(--guru-matcha)' : 'var(--guru-text-muted)'};" title="Ubah Status">
                   ${sm.active !== false ? 'Aktif' : 'Nonaktif'}
                 </button>
                 ${(sm.id.startsWith('custom') || sm.id === 'kanji-n5' || sm.id === 'kanji-n4') ? `
-                  <button type="button" onclick="deleteAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; color:#DC2626; font-size:1rem; line-height:1;" title="Hapus Sub-Mode">&times;</button>
+                  <button type="button" onclick="deleteAdminSubMode('${sm.id}')" style="background:transparent; border:none; cursor:pointer; color:#991B1B; font-size:1rem; line-height:1;" title="Hapus Sub-Mode">&times;</button>
                 ` : ''}
               </div>
             `).join('')}
@@ -4625,7 +4758,7 @@
               <button type="button" class="btn-guru-primary" onclick="openAddGameQuestionModal()">
                 <span>+ Tambah Soal Kosakata</span>
               </button>
-              <button type="button" class="btn-preset" style="color:#DC2626; border-color:#FECACA;" onclick="resetAdminGameDefault()">
+              <button type="button" class="btn-table-delete" onclick="resetAdminGameDefault()">
                 <span>Reset Database</span>
               </button>
             </div>
@@ -4698,12 +4831,12 @@
                     <tr>
                       <td><strong>${startIdx + idx + 1}</strong></td>
                       <td><span class="char-preview-pill" style="font-size:1.15rem; font-weight:800; letter-spacing:1px;">${displayChar}</span></td>
-                      <td><strong style="color:#0F172A;">${q.romaji || '-'}</strong></td>
+                      <td><strong style="color:var(--guru-text);">${q.romaji || '-'}</strong></td>
                       <td>${displayMean}</td>
-                      <td><span style="font-size:0.75rem; padding:3px 10px; border-radius:12px; background:#EFF6FF; color:#1D4ED8; font-weight:700;">${q.mode || 'Semua'}</span></td>
+                      <td><span style="font-size:0.75rem; padding:3px 10px; border-radius:12px; background:#EFF4F8; color:var(--guru-indigo); border:1px solid #D5E2EC; font-weight:700;">${q.mode || 'Semua'}</span></td>
                       <td style="text-align:center;">
-                        <button type="button" class="btn-preset" style="padding:4px 8px; font-size:0.78rem;" onclick="editAdminGameQuestion('${q.id}')">Edit</button>
-                        <button type="button" class="btn-preset" style="padding:4px 8px; font-size:0.78rem; color:#DC2626; border-color:#FECACA;" onclick="deleteAdminGameQuestion('${q.id}')">Hapus</button>
+                        <button type="button" class="btn-table-edit" style="padding:3px 8px; font-size:0.76rem;" onclick="editAdminGameQuestion('${q.id}')">Edit</button>
+                        <button type="button" class="btn-table-delete" style="padding:3px 8px; font-size:0.76rem;" onclick="deleteAdminGameQuestion('${q.id}')">Hapus</button>
                       </td>
                     </tr>
                   `;
