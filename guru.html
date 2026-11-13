@@ -1910,7 +1910,7 @@
   <!-- NAVBAR GURU -->
   <header class="guru-navbar">
     <div class="guru-nav-left">
-      <div class="guru-brand-wrap">
+      <a href="index.html" class="guru-brand-wrap" onclick="goToWebSiswa(event)" title="Ke Layar Siswa">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest-mini">
             <circle cx="16" cy="16" r="14" fill="#BA3D27"/>
@@ -1918,7 +1918,7 @@
           </svg>
         </span>
         <span class="guru-brand-text">SI<span style="color:#BA3D27;">Japanese</span></span>
-      </div>
+      </a>
       <span class="badge-master-guru">PANEL GURU</span>
     </div>
 
@@ -1939,6 +1939,21 @@
   </header>
 
   <main class="guru-main-container">
+
+    <!-- BANNER PANDUAN UTAMA GURU -->
+    <div class="guru-welcome-card">
+      <div class="welcome-left">
+        <div class="welcome-badge">
+          <span>Pusat Kendali Kurikulum &amp; Pantauan Belajar Siswa</span>
+        </div>
+        <h2 class="welcome-title">Selamat datang di Panel Guru, <span id="hero-guru-name">Sensei Tanaka</span></h2>
+      </div>
+      <div class="welcome-right">
+        <a href="index.html" class="btn-guru-primary" onclick="goToWebSiswa(event)" style="text-decoration:none;">
+          <span>Buka Layar Siswa</span>
+        </a>
+      </div>
+    </div>
 
     <!-- KPI SUMMARY CARDS -->
     <section class="kpi-summary-grid">
@@ -3715,6 +3730,8 @@
       // Update header elements immediately
       const navName = document.getElementById('nav-guru-name');
       if (navName) navName.textContent = name;
+      const heroName = document.getElementById('hero-guru-name');
+      if (heroName) heroName.textContent = /sensei/i.test(name) ? name : (name + ' Sensei');
       const navImg = document.getElementById('nav-guru-avatar-img');
       if (navImg) navImg.src = avatar;
 
@@ -3737,6 +3754,8 @@
           if (user.name) {
             const navName = document.getElementById('nav-guru-name');
             if (navName) navName.textContent = user.name;
+            const heroName = document.getElementById('hero-guru-name');
+            if (heroName) heroName.textContent = /sensei/i.test(user.name) ? user.name : (user.name + ' Sensei');
             const inputName = document.getElementById('guru-name-input');
             if (inputName) inputName.value = user.name;
           }

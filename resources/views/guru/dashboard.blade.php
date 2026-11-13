@@ -1916,7 +1916,7 @@
   <!-- TOP NAVBAR GURU -->
   <header class="guru-navbar">
     <div class="guru-nav-left">
-      <div class="guru-brand-wrap">
+      <a href="{{ route('home') }}" class="guru-brand-wrap" title="Ke Layar Siswa">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest-mini">
             <circle cx="16" cy="16" r="14" fill="#BA5444"/>
@@ -1924,7 +1924,7 @@
           </svg>
         </span>
         <span class="guru-brand-text">SI<span style="color:var(--guru-primary);">Japanese</span></span>
-      </div>
+      </a>
       <span class="badge-master-guru">PANEL GURU</span>
     </div>
 
@@ -2000,8 +2000,8 @@
         <h2 class="welcome-title">Selamat datang di Panel Guru, {{ $teacherGreeting }}</h2>
       </div>
       <div class="welcome-right">
-        <a href="{{ route('home') }}" target="_blank" class="btn-guru-primary" style="text-decoration:none;">
-          <span>Buka Layar Siswa ↗</span>
+        <a href="{{ route('home') }}" class="btn-guru-primary" style="text-decoration:none;">
+          <span>Buka Layar Siswa</span>
         </a>
       </div>
     </div>
