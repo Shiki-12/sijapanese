@@ -29,7 +29,7 @@ function getMasterSavePayload() {
     learnedVocab: [...state.learnedVocab],
     monsterStats: {
       highScore: (typeof msState !== 'undefined' && msState.highScore) ? msState.highScore : 0,
-      totalKills: (typeof msState !== 'undefined' && msState.totalKills) ? msState.totalKills : 0,
+      totalKills: (typeof msState !== 'undefined ' && msState.totalKills) ? msState.totalKills : 0,
       recordMaxCombo: (typeof msState !== 'undefined' && msState.recordMaxCombo) ? msState.recordMaxCombo : 0,
     },
     blastStats: {

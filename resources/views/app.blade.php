@@ -262,7 +262,6 @@
           <div class="progress-card">
             <div class="progress-label">
               <div class="progress-title-wrap">
-                <span class="progress-dot red-dot"></span>
                 <span class="progress-name">Hiragana Dikuasai</span>
               </div>
               <span id="hiragana-progress-text" class="progress-count">0 / 104</span>
@@ -275,7 +274,6 @@
           <div class="progress-card">
             <div class="progress-label">
               <div class="progress-title-wrap">
-                <span class="progress-dot blue-dot"></span>
                 <span class="progress-name">Katakana Dikuasai</span>
               </div>
               <span id="katakana-progress-text" class="progress-count">0 / 104</span>
@@ -288,7 +286,6 @@
           <div class="progress-card">
             <div class="progress-label">
               <div class="progress-title-wrap">
-                <span class="progress-dot yellow-dot"></span>
                 <span class="progress-name">Kosakata Dikuasai</span>
               </div>
               <span id="vocab-progress-text" class="progress-count">0 / 200</span>

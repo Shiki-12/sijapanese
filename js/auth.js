@@ -50,13 +50,13 @@ const DEMO_ACCOUNTS = {
 };
 
 function resolveAuthUrl(target) {
-  const isLaravel = (typeof window !== 'undefined' && typeof window.LARAVEL_USER !== 'undefined') || 
-                    window.location.port === '8000' || 
-                    window.location.port === '8080' ||
-                    window.location.pathname.startsWith('/guru') ||
-                    window.location.pathname.startsWith('/login') ||
-                    window.location.pathname.startsWith('/register');
-  
+  const isLaravel = (typeof window !== 'undefined' && typeof window.LARAVEL_USER !== 'undefined') ||
+    window.location.port === '8000' ||
+    window.location.port === '8080' ||
+    window.location.pathname.startsWith('/guru') ||
+    window.location.pathname.startsWith('/login') ||
+    window.location.pathname.startsWith('/register');
+
   if (isLaravel) {
     if (target === 'login') return '/login';
     if (target === 'register') return '/register';
@@ -81,7 +81,7 @@ function getSavedUser() {
     try {
       localStorage.setItem('sijapanese_active_user', JSON.stringify(window.LARAVEL_USER));
       localStorage.setItem('sijapanese_auth_user', JSON.stringify(window.LARAVEL_USER));
-    } catch (e) {}
+    } catch (e) { }
     return window.LARAVEL_USER;
   }
 
@@ -97,7 +97,7 @@ function getSavedUser() {
         return parsed;
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 
   return null;
 }
@@ -125,13 +125,13 @@ function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
   if (!avatar) {
     return `<img src="img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" />`;
   }
-  const isImage = avatar.startsWith('img/') || 
-                  avatar.startsWith('uploads/') || 
-                  avatar.startsWith('/') || 
-                  avatar.startsWith('http://') || 
-                  avatar.startsWith('https://') || 
-                  avatar.startsWith('data:image/') || 
-                  /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(avatar);
+  const isImage = avatar.startsWith('img/') ||
+    avatar.startsWith('uploads/') ||
+    avatar.startsWith('/') ||
+    avatar.startsWith('http://') ||
+    avatar.startsWith('https://') ||
+    avatar.startsWith('data:image/') ||
+    /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(avatar);
 
   if (isImage) {
     return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" onerror="this.onerror=null;this.src='img/avatar_default.svg';" />`;
@@ -152,7 +152,7 @@ function getStudentAverageScore() {
         return Math.round(validScores.reduce((sum, s) => sum + s, 0) / validScores.length);
       }
     }
-  } catch (e) {}
+  } catch (e) { }
 
   if (currentUser && typeof currentUser.score === 'number' && currentUser.score > 0) {
     if (currentUser.score <= 100) return Math.round(currentUser.score);
@@ -265,14 +265,14 @@ function closeProfileDropdown() {
   }
 }
 
-document.addEventListener('click', function(event) {
+document.addEventListener('click', function (event) {
   const wrap = document.getElementById('nav-profile-dropdown-wrap');
   if (wrap && !wrap.contains(event.target)) {
     closeProfileDropdown();
   }
 });
 
-document.addEventListener('keydown', function(event) {
+document.addEventListener('keydown', function (event) {
   if (event.key === 'Escape') {
     closeProfileDropdown();
   }
@@ -287,7 +287,7 @@ function showLoadingOverlay(title, sub, avatar, duration = 650) {
 
   document.getElementById('sij-loading-title').textContent = title;
   document.getElementById('sij-loading-sub').textContent = sub;
-  
+
   const avatarContainer = document.getElementById('sij-loading-avatar');
   if (avatarContainer) {
     if (avatar && (avatar.startsWith('img/') || avatar.startsWith('/') || avatar.endsWith('.svg') || avatar.endsWith('.png'))) {
@@ -499,7 +499,7 @@ function handleModalPhotoSelected(event) {
   }
 
   const reader = new FileReader();
-  reader.onload = function(e) {
+  reader.onload = function (e) {
     const dataUrl = e.target.result;
     if (currentUser) {
       currentUser.avatar = dataUrl;
@@ -525,7 +525,7 @@ function openProfileModal() {
   document.getElementById('prof-nama').value = currentUser.name || '';
   document.getElementById('prof-reg').value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : 'JFT-2026-51720');
   document.getElementById('prof-gender').value = currentUser.gender || 'Laki-laki (MALE)';
-  
+
   const classField = document.getElementById('prof-class');
   if (classField) {
     const targetClass = currentUser.class_room || (isGuru ? 'Guru' : 'Kelas X-A');
@@ -634,7 +634,7 @@ async function saveProfileModal(e) {
   currentUser.name = document.getElementById('prof-nama').value.trim();
   currentUser.reg_no = document.getElementById('prof-reg').value.trim();
   currentUser.gender = document.getElementById('prof-gender').value;
-  
+
   const classField = document.getElementById('prof-class');
   if (classField) {
     currentUser.class_room = classField.value.trim();
@@ -660,7 +660,7 @@ async function saveProfileModal(e) {
         class_room: currentUser.class_room
       })
     });
-  } catch (err) {}
+  } catch (err) { }
 
   closeProfileModal();
   await showLoadingOverlay('Menyimpan Profil...', 'Memperbarui data identitas peserta...', currentUser.avatar, 600);
@@ -692,7 +692,7 @@ async function logoutUser() {
     localStorage.removeItem('sijapanese_active_user');
     localStorage.removeItem('sijapanese_auth_user');
     sessionStorage.clear();
-  } catch (e) {}
+  } catch (e) { }
 
   // Panggil API logout Laravel jika online
   try {
@@ -704,7 +704,7 @@ async function logoutUser() {
         ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
       }
     });
-  } catch (e) {}
+  } catch (e) { }
 
   const laravelLogoutForm = document.getElementById('logout-form');
   if (laravelLogoutForm) {
@@ -780,7 +780,7 @@ async function loginDemo(role) {
       window.location.href = data.redirect || resolveAuthUrl(isGuru ? 'guru' : 'home');
       return;
     }
-  } catch (e) {}
+  } catch (e) { }
 
   // 2. Client-side fallback
   const demoAccount = DEMO_ACCOUNTS[isGuru ? 'guru' : 'kenji'];
@@ -836,7 +836,7 @@ async function handleLoginSubmit(e) {
   let registeredUsers = {};
   try {
     registeredUsers = JSON.parse(localStorage.getItem('sij_registered_users')) || {};
-  } catch (e) {}
+  } catch (e) { }
 
   const all = { ...DEMO_ACCOUNTS, ...registeredUsers };
   let found = Object.values(all).find(u => (u.email && u.email.toLowerCase() === email.toLowerCase()) || (u.reg_no && u.reg_no.toLowerCase() === email.toLowerCase()));
@@ -919,13 +919,13 @@ async function handleRegisterSubmit(e) {
       }
       return;
     }
-  } catch (err) {}
+  } catch (err) { }
 
   // Local fallback
   let registeredUsers = {};
   try {
     registeredUsers = JSON.parse(localStorage.getItem('sij_registered_users')) || {};
-  } catch (err) {}
+  } catch (err) { }
 
   if (Object.values(DEMO_ACCOUNTS).some(u => u.email.toLowerCase() === email) || registeredUsers[email]) {
     if (errBox) {
@@ -942,7 +942,7 @@ async function handleRegisterSubmit(e) {
     role: 'siswa',
     avatar,
     score: 0,
-    reg_no: 'JFT-2026-' + Math.floor(Math.random()*90000+10000),
+    reg_no: 'JFT-2026-' + Math.floor(Math.random() * 90000 + 10000),
     class_room: 'Kelas X'
   };
 
@@ -961,7 +961,7 @@ function saveUser(user) {
   try {
     localStorage.setItem('sijapanese_active_user', JSON.stringify(user));
     localStorage.setItem('sijapanese_auth_user', JSON.stringify(user));
-  } catch (e) {}
+  } catch (e) { }
 }
 
 function handleBackdropClick(e, modalId) {
@@ -970,7 +970,7 @@ function handleBackdropClick(e, modalId) {
   }
 }
 
-window.recordStudentEvaluation = function(score, lessonId, lessonTitle) {
+window.recordStudentEvaluation = function (score, lessonId, lessonTitle) {
   if (!currentUser) return;
   const numScore = Math.max(0, Math.min(100, Math.round(Number(score) || 0)));
   currentUser.score = numScore;
@@ -978,7 +978,7 @@ window.recordStudentEvaluation = function(score, lessonId, lessonTitle) {
   renderUserWidget();
 };
 
-window.addPointsToUser = function(points, lessonId) {
+window.addPointsToUser = function (points, lessonId) {
   // Sistem skor akademik resmi (0 - 100). Memperbarui widget navbar secara otomatis.
   if (currentUser) {
     renderUserWidget();
@@ -988,7 +988,7 @@ window.addPointsToUser = function(points, lessonId) {
 function escapeHtml(text) {
   if (text === null || text === undefined) return '';
   const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
-  return String(text).replace(/[&<>"']/g, function(m) {
+  return String(text).replace(/[&<>"']/g, function (m) {
     return map[m] || m;
   });
 }

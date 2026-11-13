@@ -2050,7 +2050,7 @@ body {
   padding: 10px 12px;
   background: var(--card-inner);
   border-radius: 10px;
-  border-left: 3px solid #F59E0B;
+  border: 1px solid var(--border-light);
 }
 .vocab-example-text-jp {
   font-family: 'Noto Sans JP', sans-serif;

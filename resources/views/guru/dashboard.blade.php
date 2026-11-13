@@ -1206,39 +1206,36 @@
 
     @media (max-width: 768px) {
       .guru-navbar {
-        display: grid !important;
-        grid-template-columns: auto 1fr !important;
-        grid-template-rows: auto auto !important;
-        row-gap: 0.65rem !important;
-        column-gap: 0.6rem !important;
-        padding: 0.65rem 0.85rem !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.5rem !important;
+        padding: 0.5rem 0.85rem !important;
         box-sizing: border-box !important;
         width: 100% !important;
       }
       .guru-nav-left {
-        display: contents !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.45rem !important;
+        flex-shrink: 0 !important;
       }
       .guru-brand-wrap {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        align-self: center !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+      }
+      .guru-brand-text {
+        font-size: 1.05rem !important;
+      }
+      .svg-crest-mini {
+        width: 20px !important;
+        height: 20px !important;
+      }
+      .guru-profile-bar {
         display: inline-flex !important;
         align-items: center !important;
         gap: 0.4rem !important;
-      }
-      .guru-brand-text {
-        font-size: 1.15rem !important;
-      }
-      .svg-crest-mini {
-        width: 22px !important;
-        height: 22px !important;
-      }
-      .guru-profile-bar {
-        grid-column: 2 !important;
-        grid-row: 1 !important;
-        justify-self: end !important;
-        align-self: center !important;
-        gap: 0.45rem !important;
         margin-left: auto !important;
         width: auto !important;
       }
@@ -1274,24 +1271,13 @@
         border-radius: var(--radius-pill) !important;
       }
       .badge-master-guru {
-        grid-column: 1 !important;
-        grid-row: 2 !important;
-        justify-self: start !important;
-        align-self: center !important;
-        font-size: 0.68rem !important;
-        padding: 0.28rem 0.6rem !important;
-        white-space: nowrap !important;
-        letter-spacing: 0.2px !important;
+        display: none !important;
       }
       .btn-return-app {
-        grid-column: 2 !important;
-        grid-row: 2 !important;
-        justify-self: end !important;
-        align-self: center !important;
-        font-size: 0.76rem !important;
-        padding: 0.32rem 0.75rem !important;
+        font-size: 0.72rem !important;
+        padding: 0.28rem 0.6rem !important;
         white-space: nowrap !important;
-        gap: 0.35rem !important;
+        gap: 0.25rem !important;
       }
       .btn-return-app .svg-icon-mini {
         width: 13px !important;
@@ -1875,7 +1861,6 @@
     <div class="guru-welcome-card">
       <div class="welcome-left">
         <div class="welcome-badge">
-          <span class="badge-dot"></span>
           <span>Pusat Kendali Kurikulum &amp; Pantauan Belajar Siswa</span>
         </div>
         <h2 class="welcome-title">Selamat datang di Panel Guru, {{ auth()->user()->name }} Sensei</h2>
@@ -2065,7 +2050,7 @@
                   <strong style="font-size:0.95rem; color:#0F172A;">{{ $les->title }}</strong>
                   <div style="font-size:0.78rem; color:#64748B; margin-top:0.15rem;">{{ $les->subtitle }}</div>
                   @if(!empty($les->mascot_tip))
-                  <div style="font-size:0.74rem; color:#334155; margin-top:0.35rem; background:#F8FAFC; border:1px solid #E2E8F0; border-left:3px solid #2563EB; padding:0.25rem 0.5rem; border-radius:6px; max-width:320px;">
+                  <div style="font-size:0.74rem; color:#334155; margin-top:0.35rem; background:#F8FAFC; border:1px solid #E2E8F0; padding:0.3rem 0.55rem; border-radius:6px; max-width:320px;">
                     <strong>Sensei Tanaka:</strong> {{ \Illuminate\Support\Str::limit($les->mascot_tip, 65) }}
                   </div>
                   @endif
@@ -2235,7 +2220,7 @@
             </div>
 
             <!-- Penjelasan Kunci Jawaban -->
-            <div style="font-size:0.85rem; color:#1E3A8A; background:#EFF6FF; border-left:3.5px solid var(--blue); padding:0.6rem 0.95rem; border-radius:6px; margin-top:0.7rem;">
+            <div style="font-size:0.85rem; color:#1E3A8A; background:#EFF6FF; border:1px solid #BFDBFE; padding:0.6rem 0.95rem; border-radius:6px; margin-top:0.7rem;">
               <strong>Penjelasan:</strong>
               @if(!empty($q->explanation))
                 {{ $q->explanation }}

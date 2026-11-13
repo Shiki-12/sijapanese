@@ -741,8 +741,7 @@ body {
     border-radius: 18px !important;
     box-shadow: 0 3px 12px rgba(60, 45, 30, 0.06) !important;
     background: #FFFFFF !important;
-    border-top: none !important;
-    border-left: 5px solid var(--red, #BA3D27) !important;
+    border: 1.5px solid var(--border-light, #EBE4D8) !important;
     display: flex !important;
     flex-direction: column !important;
   }
