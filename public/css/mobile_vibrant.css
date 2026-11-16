@@ -990,28 +990,43 @@ body {
     padding: 12px 14px !important;
     gap: 12px !important;
     border-radius: 14px !important;
+    align-items: flex-start !important;
+    border: 1px solid #EBE4DC !important;
+    background: #FFFFFF !important;
+    box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04) !important;
   }
   .nihongo-row-num {
-    width: 38px !important;
-    height: 38px !important;
-    font-size: 0.95rem !important;
-    border-radius: 10px !important;
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 0.92rem !important;
+    border-radius: 9px !important;
+    margin-top: 2px !important;
   }
   .nihongo-row-title {
-    font-size: 0.96rem !important;
+    font-size: 0.95rem !important;
     line-height: 1.35 !important;
     margin-bottom: 3px !important;
+    color: #1E293B !important;
   }
   .nihongo-row-subtitle {
-    font-size: 0.8rem !important;
-    line-height: 1.35 !important;
+    font-size: 0.78rem !important;
+    line-height: 1.4 !important;
+    color: #64748B !important;
+  }
+  .nihongo-row-meta {
+    gap: 6px !important;
+    margin-bottom: 5px !important;
   }
   .nihongo-row-time {
-    font-size: 0.72rem !important;
-    padding: 2px 7px !important;
+    font-size: 0.7rem !important;
+    padding: 1.5px 6px !important;
+  }
+  .nihongo-row-right {
+    align-self: center !important;
   }
   .nihongo-row-arrow {
     font-size: 1.25rem !important;
+    color: #94A3B8 !important;
   }
 
   .materi-lesson-card {

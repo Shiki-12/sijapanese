@@ -2236,112 +2236,112 @@ const LESSON_CATALOG_DATA = [
     {
         "id": 1,
         "title": "Etika, Budaya & Kebiasaan Unik Masyarakat Jepang",
-        "subtitle": "Budaya Ojigi (15°/30°/45°), aturan Genkan & Tatami, etika sumpit, dan ketertiban publik",
+        "subtitle": "Tata krama dasar, etika membungkuk, aturan ruangan, dan norma publik Jepang.",
         "time": "15 menit",
         "level": "N5"
     },
     {
         "id": 2,
         "title": "Mengenal 3 Aksara Jepang (Hiragana, Katakana, Kanji)",
-        "subtitle": "Fungsi 3 aksara dalam 1 kalimat, 46 huruf dasar, Tenten/Maru, dan 15 simbol Kanji visual",
+        "subtitle": "Pengenalan Hiragana, Katakana, Kanji, dan aturan penulisan dasar.",
         "time": "20 menit",
         "level": "N5"
     },
     {
         "id": 3,
         "title": "Aisatsu (Sapaan Harian, Kata Sakti & Respons Obrolan)",
-        "subtitle": "Sapaan waktu, 3 fungsi utama Sumimasen, ungkapan rumah, dan respons Aizuchi",
+        "subtitle": "Sapaan harian, etika percakapan santun, dan respons obrolan natural.",
         "time": "15 menit",
         "level": "N5"
     },
     {
         "id": 4,
         "title": "Kalimat Pengenalan Diri (Jikoshoukai) & Keluarga (Kazoku)",
-        "subtitle": "Urutan Jikoshoukai, rumus [A] wa [B] desu (+/-/?), kepemilikan no, dan sebutan keluarga",
+        "subtitle": "Pola perkenalan diri, struktur kalimat dasar desu, dan sebutan keluarga.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 5,
         "title": "Kata Tunjuk & Kehidupan Sekolah (Benda di Kelas)",
-        "subtitle": "Kore/Sore/Are, Kono/Sono/Ano, Koko/Soko/Asoko, dan benda di ruang kelas",
+        "subtitle": "Kata tunjuk benda, lokasi, dan kosakata peralatan ruang kelas.",
         "time": "15 menit",
         "level": "N5"
     },
     {
         "id": 6,
         "title": "Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
-        "subtitle": "Perbedaan mutlak Arimasu (benda mati) vs Imasu (makhluk hidup), dan tanya fasilitas",
+        "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
         "time": "15 menit",
         "level": "N5"
     },
     {
         "id": 7,
         "title": "Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
-        "subtitle": "Kata sifat -i & -na, perubahan negatif (~kunai desu), dan penguat Totemo/Chotto",
+        "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 8,
         "title": "Kesukaan (Suki/Kirai), Hobi & Kemampuan (Dekimasu)",
-        "subtitle": "Ekspresi ~ga suki desu, menceritakan hobi (Shumi), dan kemampuan ~ga dekimasu",
+        "subtitle": "Ungkapan menyatakan kesukaan, kegemaran, dan kemampuan diri.",
         "time": "15 menit",
         "level": "N5"
     },
     {
         "id": 9,
         "title": "Angka, Harga Yen, Jam & Kalender (Hari & Tanggal)",
-        "subtitle": "Angka 0–10.000+, pengecualian ratusan/ribuan, baca harga Yen, jam, dan 7 hari",
+        "subtitle": "Pola bilangan, penyebutan harga, satuan waktu, dan nama hari.",
         "time": "20 menit",
         "level": "N5"
     },
     {
         "id": 10,
         "title": "Aktivitas Harian, Kata Kerja Dasar & Fungsi Partikel",
-        "subtitle": "Logika 6 partikel (wa, o, e/ni, de, to) dan perubahan waktu (~masu vs ~mashita)",
+        "subtitle": "Kata kerja dasar, partikel kalimat utama, dan bentuk waktu lampau.",
         "time": "20 menit",
         "level": "N5"
     },
     {
         "id": 11,
         "title": "Keinginan (\"Ingin\"), Ajakan (\"Ayo\") & Izin/Larangan (\"Boleh / Tidak Boleh\")",
-        "subtitle": "Ingin benda (hoshii), aksi (~tai), ajakan, izin (~temo ii), dan rambu Kinshi",
+        "subtitle": "Ungkapan keinginan, kalimat ajakan, izin, serta rambu larangan umum.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 12,
         "title": "Menanyakan Arah, Posisi & Navigasi Transportasi Jepang",
-        "subtitle": "Posisi letak, tanya arah/rute, petunjuk jalan, navigasi stasiun & IC Card",
+        "subtitle": "Navigasi arah, transportasi umum, stasiun kereta, dan kartu perjalanan.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 13,
         "title": "Survival Kuliner, Restoran & Konbini (Minimarket Jepang)",
-        "subtitle": "Pesan makanan, panduan Halal/alergi (Kanji 豚/牛/鶏/酒), 3 pertanyaan kasir Konbini",
+        "subtitle": "Panduan memesan kuliner, belanja di konbini, dan membaca label bahan.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 14,
         "title": "Belanja, Kendala Bahasa & Situasi Darurat",
-        "subtitle": "Tanya ukuran/coba baju, Tax-Free, kalimat penyelamat bahasa, lapor ke Kouban",
+        "subtitle": "Frasa berbelanja, penanganan kendala bahasa, dan kontak darurat.",
         "time": "18 menit",
         "level": "N5"
     },
     {
         "id": 15,
         "title": "Jelajah Kota Ikonik & Destinasi Populer Jepang",
-        "subtitle": "4 pulau utama Jepang, distrik ikonik Tokyo, budaya Kyoto, kuliner Osaka, rusa Nara",
+        "subtitle": "Gambaran kota-kota utama dan ragam kebudayaan daerah di Jepang.",
         "time": "20 menit",
         "level": "N5"
     },
     {
         "id": 16,
         "title": "Empat Musim (Shiki), Budaya Tradisional & Teknologi Unik Jepang",
-        "subtitle": "4 musim & tradisi, Gunung Fuji, etika berendam Onsen, Vending Machine & Washlet",
+        "subtitle": "Karakteristik empat musim, tradisi khas, dan budaya kehidupan harian.",
         "time": "20 menit",
         "level": "N5"
     }
