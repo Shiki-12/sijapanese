@@ -2846,8 +2846,8 @@ const DEFAULT_GAME_CONFIG = {
     title: 'Flash Card Kosakata & Kanji',
     subModes: [
       { id: 'all', name: 'Semua', active: true },
-      { id: 'vocab-hiragana', name: 'Hiragana (かさ...)', active: true },
-      { id: 'vocab-katakana', name: 'Katakana (パン...)', active: true },
+      { id: 'vocab-hiragana', name: 'Hiragana', active: true },
+      { id: 'vocab-katakana', name: 'Katakana', active: true },
       { id: 'kanji-n5', name: 'Kanji N5', active: true }
     ],
     customQuestions: buildDefaultQuestions('flash-card')
@@ -4091,9 +4091,9 @@ function escapeSushiHtml(str) {
 }
 
 const SUSHI_CUSTOMERS = [
-  { name: 'Rin', role: 'Siswa', avatarImg: 'img/avatar_anggata.svg', initial: 'R', phrase: 'Tolong ambilkan aksara:' },
-  { name: 'Kiko', role: 'Pemandu', avatarImg: 'img/avatar_anggata.svg', initial: 'K', phrase: 'Saya mau pesan aksara:' },
-  { name: 'Sensei Tanaka', role: 'Sensei', avatarImg: 'img/avatar_kucing.svg', initial: 'G', phrase: 'Sensei butuh aksara:' }
+  { name: 'Rin', role: 'Siswa', avatarImg: 'img/avatar_default.svg', initial: 'R', phrase: 'Tolong ambilkan aksara:' },
+  { name: 'Kiko', role: 'Pemandu', avatarImg: 'img/avatar_aoi.svg', initial: 'K', phrase: 'Saya mau pesan aksara:' },
+  { name: 'Sensei Tanaka', role: 'Sensei', avatarImg: 'img/avatar_tanaka.svg', initial: 'T', phrase: 'Sensei butuh aksara:' }
 ];
 
 const SUSHI_TYPES = [

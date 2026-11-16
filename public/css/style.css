@@ -3551,7 +3551,7 @@ body {
 }
 
 /* ========================================================
-   SUSHI CONVEYOR RUSH (KAITENZUSHI MODE)
+   SUSHI CONVEYOR RUSH (HARMONIOUS SIJAPANESE PALETTE)
    ======================================================== */
 .sushi-game-wrap {
   position: relative;
@@ -3566,9 +3566,9 @@ body {
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
   background: var(--card);
-  padding: 12px 18px;
+  padding: 14px 18px;
   border-radius: var(--radius-sm);
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
   margin-bottom: 16px;
 }
@@ -3587,7 +3587,7 @@ body {
   text-transform: uppercase;
   letter-spacing: 0.05em;
   color: var(--text-soft);
-  margin-bottom: 2px;
+  margin-bottom: 3px;
 }
 
 .sushi-hud-val {
@@ -3598,68 +3598,80 @@ body {
 }
 
 .sushi-hud-timer {
-  color: #DC2626;
+  color: var(--red);
   font-variant-numeric: tabular-nums;
 }
 
 .sushi-hud-streak {
-  color: #D97706;
+  color: var(--yellow);
 }
 
 .sushi-hud-streak.fever {
-  color: #E11D48;
+  color: var(--red);
   animation: sushiFeverGlow 0.8s infinite alternate;
 }
 
 @keyframes sushiFeverGlow {
-  0% { transform: scale(1); text-shadow: 0 0 4px rgba(225, 29, 72, 0.4); }
-  100% { transform: scale(1.08); text-shadow: 0 0 12px rgba(225, 29, 72, 0.8); }
+  0% { transform: scale(1); text-shadow: 0 0 4px rgba(186, 84, 68, 0.4); }
+  100% { transform: scale(1.06); text-shadow: 0 0 10px rgba(186, 84, 68, 0.7); }
 }
 
-/* Customer & Kitchen Counter */
+/* Customer & Kitchen Stage - Harmonious Card Design */
 .sushi-restaurant-stage {
   position: relative;
-  background: linear-gradient(180deg, #FFFDF9 0%, #FBF6EE 100%);
-  border: 2px solid #E2D9CC;
-  border-radius: 16px;
-  padding: 18px 20px 24px;
-  box-shadow: 0 8px 24px rgba(78, 52, 46, 0.08);
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px 20px 22px;
+  box-shadow: var(--shadow-sm);
   overflow: hidden;
   margin-bottom: 18px;
 }
 
+/* Subtle Crimson Accent Bar (replaces gaudy carnival circus stripes) */
 .sushi-noren-banner {
   position: absolute;
   top: 0;
   left: 0;
   right: 0;
-  height: 14px;
-  background: repeating-linear-gradient(90deg, #B91C1C 0, #B91C1C 24px, #991B1B 24px, #991B1B 48px);
-  border-bottom: 2px solid #7F1D1D;
+  height: 3px;
+  background: var(--red);
   z-index: 2;
 }
 
 .sushi-customer-row {
   display: flex;
   align-items: center;
-  gap: 16px;
-  margin-top: 6px;
+  gap: 14px;
+  margin-top: 4px;
   margin-bottom: 16px;
 }
 
 .sushi-chef-customer {
   flex-shrink: 0;
-  width: 64px;
-  height: 64px;
+  width: 52px;
+  height: 52px;
   border-radius: 50%;
-  background: #FFF;
-  border: 3px solid #F59E0B;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+  background: var(--card);
+  border: 2px solid var(--border);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
+  overflow: hidden;
   transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.sushi-customer-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sushi-customer-initial {
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: var(--red);
 }
 
 .sushi-chef-customer.happy {
@@ -3668,18 +3680,18 @@ body {
 
 @keyframes sushiChefHappy {
   0% { transform: scale(1) translateY(0); }
-  50% { transform: scale(1.15) translateY(-8px); }
+  50% { transform: scale(1.12) translateY(-6px); }
   100% { transform: scale(1) translateY(0); }
 }
 
 .sushi-order-bubble {
   position: relative;
   flex: 1;
-  background: #FFFFFF;
-  border: 2px solid #E2D9CC;
+  background: var(--card);
+  border: 1.5px solid var(--border);
   border-radius: 14px;
-  padding: 12px 18px;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  padding: 10px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -3689,29 +3701,29 @@ body {
 .sushi-order-bubble::before {
   content: '';
   position: absolute;
-  left: -10px;
+  left: -8px;
   top: 50%;
   transform: translateY(-50%);
   width: 0;
   height: 0;
-  border-top: 8px solid transparent;
-  border-bottom: 8px solid transparent;
-  border-right: 10px solid #FFFFFF;
-  z-index: 2;
+  border-top: 7px solid transparent;
+  border-bottom: 7px solid transparent;
+  border-right: 8px solid var(--border);
+  z-index: 1;
 }
 
 .sushi-order-bubble::after {
   content: '';
   position: absolute;
-  left: -13px;
+  left: -6px;
   top: 50%;
   transform: translateY(-50%);
   width: 0;
   height: 0;
-  border-top: 10px solid transparent;
-  border-bottom: 10px solid transparent;
-  border-right: 12px solid #E2D9CC;
-  z-index: 1;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-right: 7px solid var(--card);
+  z-index: 2;
 }
 
 .sushi-order-info {
@@ -3720,9 +3732,9 @@ body {
 }
 
 .sushi-order-lead {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 700;
-  color: #B45309;
+  color: var(--text-soft);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   margin-bottom: 2px;
@@ -3736,18 +3748,18 @@ body {
 }
 
 .sushi-order-target .target-highlight {
-  color: #B91C1C;
+  color: var(--red);
   font-size: 1.25rem;
-  font-weight: 900;
+  font-weight: 800;
 }
 
 .sushi-order-audio-btn {
-  background: #FEF3C7;
-  color: #B45309;
-  border: 1.5px solid #FDE68A;
+  background: var(--red-pale);
+  color: var(--red);
+  border: 1px solid var(--red-border);
   border-radius: 50%;
-  width: 38px;
-  height: 38px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3757,44 +3769,46 @@ body {
 }
 
 .sushi-order-audio-btn:hover {
-  background: #FDE68A;
-  transform: scale(1.08);
+  background: var(--red);
+  color: #FFFFFF;
+  transform: scale(1.06);
 }
 
-/* Kaitenzushi Conveyor Belt Track */
+/* Kaitenzushi Conveyor Belt Track - Refined Japanese Charcoal Slate */
 .sushi-conveyor-outer {
   position: relative;
-  background: #3E2723;
-  border: 4px solid #271612;
-  border-radius: 18px;
-  padding: 10px 0;
-  box-shadow: inset 0 6px 16px rgba(0,0,0,0.4), 0 8px 20px rgba(0,0,0,0.12);
+  background: #2D2520;
+  border: 2px solid #3F332C;
+  border-radius: 16px;
+  padding: 8px 0;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.25);
   overflow: hidden;
 }
 
 .sushi-conveyor-belt {
   position: relative;
   width: 100%;
-  height: 145px;
-  background: repeating-linear-gradient(90deg, #1F2937 0px, #1F2937 28px, #374151 28px, #374151 32px);
-  background-size: 64px 100%;
+  height: 140px;
+  background: repeating-linear-gradient(90deg, #241D18 0px, #241D18 24px, #2C231E 24px, #2C231E 26px);
+  background-size: 52px 100%;
   animation: sushiBeltScroll 3s linear infinite;
   overflow: hidden;
 }
 
 @keyframes sushiBeltScroll {
   0% { background-position: 0 0; }
-  100% { background-position: -64px 0; }
+  100% { background-position: -52px 0; }
 }
 
+/* Elegant Stainless/Bronze Track Guides (replaces tacky gold foil) */
 .sushi-belt-rail-top,
 .sushi-belt-rail-bottom {
   position: absolute;
   left: 0;
   right: 0;
-  height: 8px;
-  background: linear-gradient(180deg, #D4AF37 0%, #AA820A 100%);
-  box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  height: 4px;
+  background: #4A3E36;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
   z-index: 3;
 }
 .sushi-belt-rail-top { top: 0; }
@@ -3804,8 +3818,8 @@ body {
 .sushi-plate-node {
   position: absolute;
   top: 10px;
-  width: 120px;
-  height: 125px;
+  width: 105px;
+  height: 120px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -3818,18 +3832,19 @@ body {
 }
 
 .sushi-plate-node:hover {
-  transform: translateY(-4px) scale(1.04);
+  transform: translateY(-3px) scale(1.03);
 }
 
+/* Refined Ceramic Kaitenzushi Plate */
 .sushi-dish-base {
   position: absolute;
-  bottom: 12px;
-  width: 96px;
-  height: 38px;
+  bottom: 8px;
+  width: 88px;
+  height: 28px;
   border-radius: 50%;
-  background: radial-gradient(ellipse at center, #FFFFFF 0%, #F1F5F9 70%, #CBD5E1 100%);
-  border: 3px solid #E2E8F0;
-  box-shadow: 0 8px 12px rgba(0, 0, 0, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+  background: radial-gradient(ellipse at center, #FFFFFF 0%, #F8FAFC 70%, #E2E8F0 100%);
+  border: 2px solid #CBD5E1;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -3838,38 +3853,39 @@ body {
 
 .sushi-food-visual { display: none !important; }
 
-/* Wood Stand Tag for Japanese Word */
+/* Minimalist Clean Japanese Word Placard */
 .sushi-tag-placard {
   position: relative;
   z-index: 3;
-  margin-bottom: 2px;
-  background: #FFFBEB;
-  border: 1.5px solid #D97706;
+  margin-bottom: 8px;
+  background: #FFFFFF;
+  border: 1.5px solid #CBD5E1;
   border-radius: 8px;
-  padding: 4px 10px;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  padding: 5px 10px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  min-width: 82px;
-  max-width: 110px;
+  min-width: 76px;
+  max-width: 96px;
+  transition: all 0.15s ease;
 }
 
 .sushi-tag-char {
   font-family: 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
   font-size: 1.25rem;
-  font-weight: 900;
-  color: #1E293B;
-  line-height: 1.1;
+  font-weight: 800;
+  color: #0F172A;
+  line-height: 1.15;
   text-align: center;
 }
 
 .sushi-tag-romaji {
   font-size: 0.65rem;
   font-weight: 700;
-  color: #B45309;
+  color: #64748B;
   letter-spacing: 0.02em;
   margin-top: 1px;
 }
@@ -3882,8 +3898,8 @@ body {
 
 @keyframes sushiPlateServed {
   0% { transform: scale(1) translateY(0); opacity: 1; }
-  50% { transform: scale(1.3) translateY(-40px); opacity: 0.9; }
-  100% { transform: scale(1.6) translateY(-80px); opacity: 0; }
+  50% { transform: scale(1.25) translateY(-35px); opacity: 0.9; }
+  100% { transform: scale(1.5) translateY(-70px); opacity: 0; }
 }
 
 .sushi-plate-node.wobble {
@@ -3892,8 +3908,8 @@ body {
 
 @keyframes sushiPlateWobble {
   0%, 100% { transform: translateX(0); }
-  20%, 60% { transform: translateX(-8px) rotate(-6deg); }
-  40%, 80% { transform: translateX(8px) rotate(6deg); }
+  20%, 60% { transform: translateX(-6px) rotate(-4deg); }
+  40%, 80% { transform: translateX(6px) rotate(4deg); }
 }
 
 .sushi-conveyor-instruction {
@@ -3904,20 +3920,20 @@ body {
   margin-top: 10px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: #475569;
+  color: var(--text-soft);
   text-align: center;
   padding: 6px 14px;
-  background: #FAF7F2;
-  border-radius: 9999px;
-  border: 1px solid #E2E8F0;
-  box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+  background: var(--card);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
 }
 
 .sushi-conveyor-instruction .instruction-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #BA5444;
+  background: var(--red);
   flex-shrink: 0;
 }
 
@@ -3928,12 +3944,24 @@ body {
 /* Final Receipt Card */
 .sushi-receipt-card {
   background: var(--card);
-  border: 2px dashed var(--border);
-  border-radius: 16px;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
   padding: 24px;
   text-align: center;
   margin-top: 20px;
-  box-shadow: var(--shadow-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.sushi-receipt-emblem {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--red-pale);
+  border: 1.5px solid var(--red-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
 }
 
 .sushi-plates-stack {
@@ -3945,12 +3973,11 @@ body {
 }
 
 .sushi-mini-plate {
-  width: 36px;
-  height: 10px;
-  border-radius: 6px;
-  background: linear-gradient(180deg, #F87171, #DC2626);
-  border: 1px solid #B91C1C;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+  width: 32px;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--red-pale);
+  border: 1px solid var(--red-border);
 }
 
 @media (max-width: 640px) {
@@ -3960,40 +3987,36 @@ body {
     gap: 8px;
   }
   .sushi-restaurant-stage {
-    padding: 10px 8px 14px;
+    padding: 14px 12px 16px;
   }
   .sushi-conveyor-outer {
     padding: 6px 0;
     border-radius: 14px;
   }
   .sushi-conveyor-belt {
-    height: 128px;
+    height: 124px;
   }
   .sushi-plate-node {
-    width: 86px;
-    height: 108px;
+    width: 82px;
+    height: 102px;
     top: 6px;
   }
   .sushi-dish-base {
-    width: 74px;
-    height: 28px;
-    bottom: 8px;
+    width: 72px;
+    height: 24px;
+    bottom: 6px;
   }
   .sushi-food-visual { display: none !important; }
-  .sushi-food-visual svg {
-    width: 44px;
-    height: 44px;
-  }
   .sushi-tag-placard {
-    min-width: 68px;
-    max-width: 82px;
-    padding: 2px 4px;
+    min-width: 64px;
+    max-width: 78px;
+    padding: 4px 6px;
     border-radius: 6px;
-    margin-bottom: 2px;
+    margin-bottom: 6px;
   }
   .sushi-tag-char {
     font-size: 1.05rem;
-    line-height: 1.1;
+    line-height: 1.15;
   }
   .sushi-tag-romaji {
     font-size: 0.58rem;
