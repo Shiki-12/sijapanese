@@ -2776,14 +2776,14 @@ function formatShortSubModeName(name) {
 
   // Hiragana variants
   if (/hiragana/i.test(str)) {
-    if (str.includes('かさ') || str.includes('ねこ')) return 'Hiragana (かさ...)';
+    if (str.includes('かさ') || str.includes('ねこ')) return 'Hiragana';
     if (str.includes('104')) return 'Hiragana 104';
     return 'Hiragana';
   }
 
   // Katakana variants
   if (/katakana/i.test(str)) {
-    if (str.includes('パン') || str.includes('テレビ')) return 'Katakana (パン...)';
+    if (str.includes('パン') || str.includes('テレビ')) return 'Katakana';
     if (str.includes('104')) return 'Katakana 104';
     return 'Katakana';
   }
@@ -2820,8 +2820,8 @@ const DEFAULT_GAME_CONFIG = {
     durations: [30, 45, 60, 90, 999],
     defaultDuration: 60,
     subModes: [
-      { id: 'vocab-hiragana', name: 'Hiragana (かさ...)', active: true },
-      { id: 'vocab-katakana', name: 'Katakana (パン...)', active: true },
+      { id: 'vocab-hiragana', name: 'Hiragana', active: true },
+      { id: 'vocab-katakana', name: 'Katakana', active: true },
       { id: 'kanji-n5', name: 'Kanji N5', active: true },
       { id: 'kana-hiragana', name: 'Hiragana 104', active: true },
       { id: 'kana-katakana', name: 'Katakana 104', active: true },
@@ -4515,7 +4515,7 @@ function renderSushiScreen() {
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
-      <span class="game-top-title">Sushi Conveyor Rush (回転寿司)</span>
+      <span class="game-top-title">Sushi Conveyor Rush</span>
     </div>
   `;
 
@@ -4681,7 +4681,7 @@ function endSushiConveyor() {
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
-      <span class="game-top-title">Sesi Selesai (閉店)</span>
+      <span class="game-top-title">Sesi Selesai</span>
     </div>
 
     <div class="sushi-receipt-card">

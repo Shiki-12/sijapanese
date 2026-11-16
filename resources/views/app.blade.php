@@ -839,10 +839,10 @@
                 <span>Modul Pembelajaran</span>
               </button>
               <button class="mode-btn" onclick="showPage('hiragana')">
-                <span>あ Hiragana</span>
+                <span>Hiragana</span>
               </button>
               <button class="mode-btn" onclick="showPage('katakana')">
-                <span>ア Katakana</span>
+                <span>Katakana</span>
               </button>
             </div>
           </div>
@@ -2172,7 +2172,7 @@
             <span>Kembali</span>
           </button>
           <div class="page-title-wrap">
-            <h1>モンスター討伐 <span class="sub-title">Sky Atk Defense</span></h1>
+            <h1>Sky Atk Defense <span class="sub-title">Pertahanan Gerbang Desa</span></h1>
             <p>Hafalkan aksara! Siluman menyerbu turun dari atas tanpa romaji. Tebas sebelum mencapai gerbang!</p>
           </div>
           <div class="monster-header-controls">
@@ -2220,9 +2220,9 @@
               <div class="ms-pill-selector">
                 <button class="ms-pill active" data-mode="hiragana" onclick="setMonsterMode('hiragana')" title="Hiragana (ひらがな)">Hiragana</button>
                 <button class="ms-pill" data-mode="katakana" onclick="setMonsterMode('katakana')" title="Katakana (カタカナ)">Katakana</button>
-                <button class="ms-pill" data-mode="kanji-n5" onclick="setMonsterMode('kanji-n5')" title="Kanji N5 Dasar (漢字)">Kanji N5</button>
+                <button class="ms-pill" data-mode="kanji-n5" onclick="setMonsterMode('kanji-n5')" title="Kanji N5 Dasar">Kanji N5</button>
                 <button class="ms-pill" data-mode="mix" onclick="setMonsterMode('mix')" title="Campuran (Kana)">Campuran</button>
-                <button class="ms-pill" data-mode="words" onclick="setMonsterMode('words')" title="Kosakata Pendek (単語)">Kosakata</button>
+                <button class="ms-pill" data-mode="words" onclick="setMonsterMode('words')" title="Kosakata Pendek">Kosakata</button>
               </div>
             </div>
 
