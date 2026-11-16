@@ -104,7 +104,7 @@ const LESSON_DETAIL_DATA = {
         "num": 1,
         "level": "N5",
         "title": "Modul 1: Etika, Budaya & Kebiasaan Unik Masyarakat Jepang",
-        "subtitle": "Membangun pemahaman sopan santun dan tata krama dasar masyarakat Jepang sebelum mempelajari bahasa.",
+        "subtitle": "Tata krama dasar, etika membungkuk, aturan ruangan, dan norma publik Jepang.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 2,
@@ -302,7 +302,7 @@ const LESSON_DETAIL_DATA = {
         "num": 2,
         "level": "N5",
         "title": "Modul 2: Mengenal 3 Aksara Jepang (Hiragana, Katakana, Kanji)",
-        "subtitle": "Memahami pembagian peran Hiragana, Katakana, dan Kanji, serta mengenali 15 simbol Kanji dasar di tempat umum.",
+        "subtitle": "Pengenalan Hiragana, Katakana, Kanji, dan aturan penulisan dasar.",
         "estMinutes": 20,
         "rewardPoints": 50,
         "nextLessonId": 3,
@@ -446,7 +446,7 @@ const LESSON_DETAIL_DATA = {
         "num": 3,
         "level": "N5",
         "title": "Modul 3: Aisatsu (Sapaan Harian, Kata Sakti & Respons Obrolan)",
-        "subtitle": "Menguasai salam waktu, kata sakti multifungsi Sumimasen, etika pamitan, dan respons obrolan alami (Aizuchi).",
+        "subtitle": "Sapaan harian, etika percakapan santun, dan respons obrolan natural.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 4,
@@ -589,7 +589,7 @@ const LESSON_DETAIL_DATA = {
         "num": 4,
         "level": "N5",
         "title": "Modul 4: Kalimat Pengenalan Diri (Jikoshoukai) & Keluarga (Kazoku)",
-        "subtitle": "Menyusun urutan perkenalan diri baku, pola A wa B desu / dewa arimasen, dan sebutan keluarga Uchi vs Soto.",
+        "subtitle": "Pola perkenalan diri, struktur kalimat dasar desu, dan sebutan keluarga.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 5,
@@ -720,7 +720,7 @@ const LESSON_DETAIL_DATA = {
         "num": 5,
         "level": "N5",
         "title": "Modul 5: Kata Tunjuk & Kehidupan Sekolah (Benda di Kelas)",
-        "subtitle": "Menguasai kata tunjuk Kore/Sore/Are vs Kono/Sono/Ano, perlengkapan sekolah, dan partikel kepemilikan No.",
+        "subtitle": "Kata tunjuk benda, lokasi, dan kosakata peralatan ruang kelas.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 6,
@@ -844,7 +844,7 @@ const LESSON_DETAIL_DATA = {
         "num": 6,
         "level": "N5",
         "title": "Modul 6: Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
-        "subtitle": "Memahami batas tegas benda mati vs makhluk hidup, pola letak posisi benda, dan menanyakan ketersediaan fasilitas.",
+        "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 7,
@@ -968,7 +968,7 @@ const LESSON_DETAIL_DATA = {
         "num": 7,
         "level": "N5",
         "title": "Modul 7: Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
-        "subtitle": "Membedakan I-Keiyoushi vs Na-Keiyoushi, aturan konjugasi negatif/lampau, dan kata penegas Totemo & Amari.",
+        "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 8,
@@ -1098,7 +1098,7 @@ const LESSON_DETAIL_DATA = {
         "num": 8,
         "level": "N5",
         "title": "Modul 8: Kesukaan (Suki/Kirai), Hobi & Kemampuan (Dekimasu)",
-        "subtitle": "Menyatakan rasa suka/tidak suka, ragam hobi dalam bahasa Jepang, dan kemampuan awal dengan kata kerja Dekimasu.",
+        "subtitle": "Ungkapan menyatakan kesukaan, kegemaran, dan kemampuan diri.",
         "estMinutes": 15,
         "rewardPoints": 50,
         "nextLessonId": 9,
@@ -1222,7 +1222,7 @@ const LESSON_DETAIL_DATA = {
         "num": 9,
         "level": "N5",
         "title": "Modul 9: Angka, Harga Yen, Jam & Kalender (Hari & Tanggal)",
-        "subtitle": "Sistem bilangan besar (Sen/Man), bertransaksi harga Yen, membaca waktu jam/menit, dan nama hari/tanggal.",
+        "subtitle": "Pola bilangan, penyebutan harga, satuan waktu, dan nama hari.",
         "estMinutes": 20,
         "rewardPoints": 50,
         "nextLessonId": 10,
@@ -1340,7 +1340,7 @@ const LESSON_DETAIL_DATA = {
         "num": 10,
         "level": "N5",
         "title": "Modul 10: Aktivitas Harian, Kata Kerja Dasar & Fungsi Partikel",
-        "subtitle": "Logika 6 partikel esensial (wa, o, e, de, ni, to), perubahan waktu kata kerja (-masu/-mashita), dan rutinitas harian.",
+        "subtitle": "Kata kerja dasar, partikel kalimat utama, dan bentuk waktu lampau.",
         "estMinutes": 20,
         "rewardPoints": 50,
         "nextLessonId": 11,
@@ -1458,7 +1458,7 @@ const LESSON_DETAIL_DATA = {
         "num": 11,
         "level": "N5",
         "title": "Modul 11: Keinginan (\"Ingin\"), Ajakan (\"Ayo\") & Izin/Larangan (\"Boleh / Tidak Boleh\")",
-        "subtitle": "Menyatakan keinginan benda (Hoshii) vs aksi (~tai), kalimat ajakan bersama (~masenka/~mashou), dan rambu larangan.",
+        "subtitle": "Ungkapan keinginan, kalimat ajakan, izin, serta rambu larangan umum.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 12,
@@ -1589,7 +1589,7 @@ const LESSON_DETAIL_DATA = {
         "num": 12,
         "level": "N5",
         "title": "Modul 12: Menanyakan Arah, Posisi & Navigasi Transportasi Jepang",
-        "subtitle": "Menanyakan arah jalan (Doko desu ka), memahami petunjuk navigasi (Massugu/Migi/Hidari), dan kartu kereta Suica/Pasmo.",
+        "subtitle": "Navigasi arah, transportasi umum, stasiun kereta, dan kartu perjalanan.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 13,
@@ -1707,7 +1707,7 @@ const LESSON_DETAIL_DATA = {
         "num": 13,
         "level": "N5",
         "title": "Modul 13: Survival Kuliner, Restoran & Konbini (Minimarket Jepang)",
-        "subtitle": "Pesan makanan, panduan Halal/alergi (Kanji 豚/牛/鶏/酒), dan 3 pertanyaan kasir minimarket Konbini.",
+        "subtitle": "Panduan memesan kuliner, belanja di konbini, dan membaca label bahan.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 14,
@@ -1844,7 +1844,7 @@ const LESSON_DETAIL_DATA = {
         "num": 14,
         "level": "N5",
         "title": "Modul 14: Belanja, Kendala Bahasa & Situasi Darurat",
-        "subtitle": "Mencoba pakaian (Shichaku), fasilitas bebas pajak (Tax-Free), kalimat penyelamat kendala bahasa, dan pos polisi Kouban.",
+        "subtitle": "Frasa berbelanja, penanganan kendala bahasa, dan kontak darurat.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 15,
@@ -1974,7 +1974,7 @@ const LESSON_DETAIL_DATA = {
         "num": 15,
         "level": "N5",
         "title": "Modul 15: Jelajah Kota Ikonik & Destinasi Populer Jepang",
-        "subtitle": "Mengenal 4 pulau utama, distrik ikonik Tokyo (Shibuya/Akiba/Asakusa), budaya Kansai (Kyoto/Osaka), dan rusa Nara.",
+        "subtitle": "Gambaran kota-kota utama dan ragam kebudayaan daerah di Jepang.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 16,
@@ -2092,7 +2092,7 @@ const LESSON_DETAIL_DATA = {
         "num": 16,
         "level": "N5",
         "title": "Modul 16: Empat Musim (Shiki), Budaya Tradisional & Teknologi Unik Jepang",
-        "subtitle": "Karakteristik 4 musim (Haru/Natsu/Aki/Fuyu), etika Onsen, Kimono vs Yukata, dan tombol Vending Machine.",
+        "subtitle": "Karakteristik empat musim, tradisi khas, dan budaya kehidupan harian.",
         "estMinutes": 18,
         "rewardPoints": 50,
         "nextLessonId": 1,
@@ -2872,14 +2872,14 @@ function renderStepMulai(lesson) {
             <div style="width:40px; height:40px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444;">R</div>
             <div>
               <div style="font-weight:800; font-size:0.92rem; color:#0F172A;">Rin (Siswa)</div>
-              <div style="font-size:0.78rem; color:#64748B;">Anjing shiba ceria yang belajar bahasa Jepang</div>
+              <div style="font-size:0.78rem; color:#64748B;">Pelajar pemula bahasa Jepang</div>
             </div>
           </div>
           <div style="display:flex; align-items:center; gap:0.8rem; padding:0.6rem; background:#F8FAFC; border-radius:12px;">
             <div style="width:40px; height:40px; border-radius:50%; background:#FEE2E2; border:1.5px solid #EF4444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#DC2626;">G</div>
             <div>
               <div style="font-weight:800; font-size:0.92rem; color:#0F172A;">Guru Kucing (Sensei Tanaka)</div>
-              <div style="font-size:0.78rem; color:#64748B;">Guru pemandu bijak berbahasa Jepang</div>
+              <div style="font-size:0.78rem; color:#64748B;">Guru pemandu bahasa Jepang</div>
             </div>
           </div>
         </div>
@@ -2887,7 +2887,7 @@ function renderStepMulai(lesson) {
 
       <div class="study-cta-box" style="margin-top:1.5rem;">
         <div class="study-cta-title">Siap Memulai Pelajaran Ini?</div>
-        <div class="study-cta-desc">Pelajari langkah demi langkah dari cerita petualangan komik, pengenalan huruf, tata bahasa, hingga latihan interaktif. Tekan tombol <strong>Mulai Belajar</strong> di bawah untuk membuka komik kasus!</div>
+        <div class="study-cta-desc">Pelajari modul ini melalui komik situasi, rangkuman materi, dan evaluasi pemahaman. Tekan Mulai Belajar untuk membuka komik pengantar.</div>
       </div>
     </div>
   `;
@@ -3046,7 +3046,7 @@ function renderLessonDynamicComic(lesson) {
       <div class="step-header-banner">
         <span class="step-label-pill">Langkah 2 • Dialog Kasus Nyata</span>
         <h2 class="step-main-title">${escapeHtml(comicTitle)}</h2>
-        <p class="step-desc-text">Simak percakapan interaktif Rin dan Sensei di Jepang berikut ini:</p>
+        <p class="step-desc-text">Simak percakapan situasi pengantar materi berikut:</p>
       </div>
 
       <div class="nihongo-study-card">
@@ -3139,7 +3139,7 @@ function renderLessonDynamicComic(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 2 • Kasus Nyata</span>
       <h2 class="step-main-title">${escapeHtml(comicTitle)}</h2>
-      <p class="step-desc-text">Ikuti situasi dialog nyata Rin si shiba dan Guru Kucing saat mempraktikkan materi ini di Jepang:</p>
+      <p class="step-desc-text">Dialog pengantar situasi penggunaan materi di kehidupan nyata:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3204,7 +3204,7 @@ function renderStepHuruf(lesson) {
         <div class="step-header-banner">
           <span class="step-label-pill">Langkah 3 • Huruf</span>
           <h2 class="step-main-title">Tiga Jenis Huruf dalam Bahasa Jepang</h2>
-          <p class="step-desc-text">Mengenal peran Hiragana, Katakana, dan simbol piktogram alam Kanji dasar.</p>
+          <p class="step-desc-text">Pengenalan peran tiga aksara dan simbol Kanji dasar.</p>
         </div>
         <div class="nihongo-study-card">
           ${sourceEl.innerHTML}
@@ -3247,7 +3247,7 @@ function renderStepKalimat(lesson) {
         <div class="step-header-banner">
           <span class="step-label-pill">Langkah 4 • Kalimat</span>
           <h2 class="step-main-title">Tiga jenis huruf dalam satu kalimat</h2>
-          <p class="step-desc-text">Tekan tombol di bawah untuk menyorot satu jenis huruf saja, lalu pelajari peran masing-masing unsur.</p>
+          <p class="step-desc-text">Sorot jenis aksara untuk memahami perannya dalam kalimat.</p>
         </div>
         <div class="nihongo-study-card">
           ${sourceEl.innerHTML}
@@ -3287,7 +3287,7 @@ function renderStepRomaji(lesson) {
       <div class="step-header-banner">
         <span class="step-label-pill">Langkah 5 • Romaji &amp; Vokal</span>
         <h2 class="step-main-title">Kedudukan Romaji dalam Bahasa Jepang</h2>
-        <p class="step-desc-text">Romaji (ローマ字) adalah transkripsi bunyi aksara Jepang ke huruf latin (a, b, c). Romaji bukan huruf Jepang sejati!</p>
+        <p class="step-desc-text">Transkripsi bunyi aksara Jepang ke huruf latin sebagai panduan pelafalan.</p>
       </div>
 
       <div class="nihongo-study-card">
@@ -3365,7 +3365,7 @@ function renderStepRomaji(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 5 • Tata Bahasa &amp; Tips</span>
       <h2 class="step-main-title">Kunci Pemahaman: ${escapeHtml(lesson.title)}</h2>
-      <p class="step-desc-text">Rangkuman penting yang perlu dipahami sebelum mengerjakan latihan soal kuis:</p>
+      <p class="step-desc-text">Rangkuman inti materi sebelum latihan dan evaluasi:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3418,7 +3418,7 @@ function renderHiraganaInteractiveStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 3 • 46 Huruf Hiragana</span>
       <h2 class="step-main-title">46 Huruf Dasar Hiragana (Seion)</h2>
-      <p class="step-desc-text">Inilah fondasi abjad bahasa Jepang. Klik setiap kotak huruf untuk mendengarkan lafal aslinya:</p>
+      <p class="step-desc-text">Fondasi aksara Hiragana dasar. Klik untuk mendengar pelafalan audio:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3478,7 +3478,7 @@ function renderTentenMaruStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 4 • Perubahan Bunyi</span>
       <h2 class="step-main-title">Tanda Tenten (゛) dan Maru (゜)</h2>
-      <p class="step-desc-text">Dua tanda kecil yang dapat mengubah bunyi huruf Hiragana menjadi konsonan tebal atau bunyi P:</p>
+      <p class="step-desc-text">Tanda pengubah bunyi Hiragana menjadi konsonan bersuara dan semi-bersuara:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3530,7 +3530,7 @@ function renderYoonStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 5 • Huruf Gabungan</span>
       <h2 class="step-main-title">Yōon: Huruf Vokal "i" + ya, yu, yo Kecil</h2>
-      <p class="step-desc-text">Gabungan huruf baris "i" dengan huruf ゃ, ゅ, ょ kecil menghasilkan satu ketukan bunyi baru:</p>
+      <p class="step-desc-text">Kombinasi bunyi vokal ganda satu ketukan:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3585,7 +3585,7 @@ function renderKatakanaInteractiveStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 3 • 46 Huruf Katakana</span>
       <h2 class="step-main-title">46 Huruf Katakana (カタカナ)</h2>
-      <p class="step-desc-text">Huruf bersudut kaku dan lurus untuk kata serapan asing. Klik tiap kotak untuk mendengar pelafalan audionya:</p>
+      <p class="step-desc-text">Aksara khusus kata serapan asing. Klik untuk mendengar audio:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3615,7 +3615,7 @@ function renderChoonLoanwordsStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 4 • Tanda Panjang (ー)</span>
       <h2 class="step-main-title">Tanda Vokal Panjang (ー) &amp; Kosakata Populer</h2>
-      <p class="step-desc-text">Garis strip horizontal (ー) memperpanjang bunyi vokal dua ketukan. Klik kartu untuk mendengar bedanya:</p>
+      <p class="step-desc-text">Tanda vokal panjang dua ketukan pada Katakana:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3641,7 +3641,7 @@ function renderKatakanaDakuonStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 5 • Kaidah Katakana</span>
       <h2 class="step-main-title">Kaidah Penulisan Nama Orang Asing</h2>
-      <p class="step-desc-text">Aturan praktis penulisan nama dan kata internasional ke dalam ejaan Katakana:</p>
+      <p class="step-desc-text">Panduan penulisan kata serapan dan nama asing ke Katakana:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3710,7 +3710,7 @@ function renderKoreSoreAreStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 3 • Kata Tunjuk Benda</span>
       <h2 class="step-main-title">Pola Ko-So-A-Do: Kore, Sore, Are, Dore</h2>
-      <p class="step-desc-text">Kata tunjuk benda mandiri yang dipilih berdasarkan jarak posisi fisik benda terhadap pembicara:</p>
+      <p class="step-desc-text">Kata tunjuk benda berdasarkan jarak posisi pembicara dan lawan bicara:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3740,7 +3740,7 @@ function renderKonoNoStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 4 • Kepemilikan</span>
       <h2 class="step-main-title">Penjelas Kono + Benda &amp; Partikel Kepemilikan の (No)</h2>
-      <p class="step-desc-text">Gunakan pola Kono/Sono/Ano untuk menunjuk benda spesifik dan partikel の untuk menyatakan pemilik:</p>
+      <p class="step-desc-text">Pola penunjuk spesifik dan partikel kepemilikan No:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3788,7 +3788,7 @@ function renderKoreQuizPreviewStep(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 5 • Tanya Jawab</span>
       <h2 class="step-main-title">Praktek Singkat Tanya Jawab Kepemilikan</h2>
-      <p class="step-desc-text">Simulasi percakapan nyata saat mencari barang yang tertinggal di kelas atau restoran:</p>
+      <p class="step-desc-text">Simulasi percakapan menanyakan barang yang tertinggal:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3897,7 +3897,7 @@ function renderStepLatihan(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah • Latihan Kosakata</span>
       <h2 class="step-main-title">Latihan Interaktif Kosakata Modul Ini</h2>
-      <p class="step-desc-text">Klik kartu kosakata di bawah untuk mendengar pelafalan asli dan mengingat maknanya sebelum mengerjakan kuis evaluasi pemahaman:</p>
+      <p class="step-desc-text">Daftar kosakata modul. Klik kartu untuk mendengar audio:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -3994,7 +3994,7 @@ function renderStepKuis(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Evaluasi Akademik</span>
       <h2 class="step-main-title">Kuis Pemahaman Modul</h2>
-      <p class="step-desc-text">Kerjakan ${quizList.length} soal evaluasi berikut. Setiap jawaban bersifat final dan otomatis tersimpan ke buku nilai Guru.</p>
+      <p class="step-desc-text">Evaluasi pemahaman modul sebanyak ${quizList.length} soal. Nilai tercatat otomatis ke buku nilai Guru.</p>
     </div>
 
     <div class="nihongo-quiz-wrapper">
@@ -4071,7 +4071,7 @@ function renderStepTambahan(lesson) {
       <div class="step-header-banner">
         <span class="step-label-pill">Langkah 8 • Peta Kota &amp; Budaya</span>
         <h2 class="step-main-title">Eksplorasi Peta Kota Jepang &amp; Wawasan Budaya</h2>
-        <p class="step-desc-text">Klik titik nama kota pada peta untuk melihat profil kuliner dan mendengar pelafalan aslinya:</p>
+        <p class="step-desc-text">Peta interaktif kota dan destinasi populer Jepang:</p>
       </div>
 
       <div class="nihongo-study-card">
@@ -4149,7 +4149,7 @@ function renderStepTambahan(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 8 • Wawasan Budaya</span>
       <h2 class="step-main-title">Wawasan Budaya &amp; Tips Praktis</h2>
-      <p class="step-desc-text">Konteks budaya dan kebiasaan masyarakat Jepang yang berkaitan dengan topik modul ini:</p>
+      <p class="step-desc-text">Wawasan etika dan budaya terkait topik modul:</p>
     </div>
 
     <div class="nihongo-study-card">
@@ -4180,7 +4180,7 @@ function renderStepSelesai(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 9 • Selesai</span>
       <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
-      <p class="step-desc-text">Selamat! Kamu telah menyelesaikan seluruh 9 tahapan belajar pada modul ini dengan tuntas.</p>
+      <p class="step-desc-text">Selamat! Kamu telah menuntaskan seluruh tahapan modul ini.</p>
     </div>
 
     <div class="celebrate-card">
@@ -4188,7 +4188,7 @@ function renderStepSelesai(lesson) {
       <h2 class="celebrate-title">Modul Selesai Dikuasai</h2>
       <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
       <p class="celebrate-desc">
-        Kamu telah menuntaskan seluruh 9 langkah: memahami komik Rin di Jepang, mengenal 3 sistem huruf, membedah struktur kalimat, vokal romaji, latihan kosakata, kuis pemahaman, dan peta kepulauan Jepang.
+        Kamu telah menuntaskan seluruh tahapan pembelajaran, latihan interaktif, dan evaluasi kuis pada modul ini.
       </p>
 
       <div class="celebrate-reward-pill">

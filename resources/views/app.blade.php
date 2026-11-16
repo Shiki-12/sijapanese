@@ -107,7 +107,7 @@
           </h1>
 
           <p class="hero-subtitle">
-            Pelajari aksara Hiragana, Katakana, materi percakapan, dan kosakata sehari-hari lengkap dengan latihan interaktif.
+            Platform belajar aksara, percakapan, dan kosakata bahasa Jepang terstruktur dengan latihan interaktif.
           </p>
 
           <div class="hero-cta">
@@ -170,7 +170,7 @@
         <div class="section-header">
           <span class="section-tag">MENU PEMBELAJARAN</span>
           <h2>Modul Pembelajaran</h2>
-          <p>Pilih modul materi atau latihan bertahap sesuai kebutuhan belajarmu</p>
+          <p>Pilihan materi dan latihan terstruktur sesuai jenjang belajar</p>
         </div>
 
         <div class="feature-cards">
@@ -182,7 +182,7 @@
               <div class="feature-badge" style="background:#FEE2E2; color:#991B1B;">16 Modul</div>
             </div>
             <h3>Materi Pembelajaran</h3>
-            <p>Materi bahasa Jepang terstruktur dilengkapi dialog ilustrasi, audio pelafalan, penjelasan tata bahasa, dan latihan kuis.</p>
+            <p>Modul tematik lengkap dengan audio, tata bahasa, dan evaluasi berkala.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -196,7 +196,7 @@
               <div class="feature-badge red-badge">104 Huruf</div>
             </div>
             <h3>Hiragana</h3>
-            <p>Pelajari 104 huruf Hiragana lengkap mulai dari huruf dasar, perubahan bunyi, hingga huruf gabungan.</p>
+            <p>Penguasaan 104 huruf Hiragana dasar, variasi bunyi, dan gabungan.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -211,7 +211,7 @@
               <div class="feature-badge blue-badge">104 Huruf</div>
             </div>
             <h3>Katakana</h3>
-            <p>Pelajari 104 huruf Katakana untuk kata serapan asing dengan panduan bunyi dan tabel interaktif.</p>
+            <p>Penguasaan 104 huruf Katakana untuk kata serapan asing dan nama luar negeri.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -226,7 +226,7 @@
               <div class="feature-badge yellow-badge">200+ Kosakata</div>
             </div>
             <h3>Kosakata</h3>
-            <p>Kumpulan kosakata praktis sehari-hari seperti salam, kata tanya, makanan, kata kerja, dan waktu.</p>
+            <p>Kamus kosakata esensial sehari-hari dilengkapi audio dan flashcard.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -241,7 +241,7 @@
               <div class="feature-badge green-badge">6 Permainan</div>
             </div>
             <h3>Mini Games Edukasi</h3>
-            <p>Asah daya ingat aksara dan refleks membaca lewat berbagai permainan interaktif yang seru.</p>
+            <p>Latihan refleks membaca dan daya ingat aksara secara interaktif.</p>
             <div class="feature-footer">
               <span>Buka Mini Games</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -344,7 +344,7 @@
         <div class="kana-cta-text-wrap">
           <span class="kana-cta-badge">Latihan Interaktif</span>
           <h3 class="kana-cta-title">Lanjut Menghafal dengan Mini Games</h3>
-          <p class="kana-cta-desc">Sudah mengenali bentuk huruf Hiragana di atas? Uji daya ingatmu dan pertajam ingatan lewat Flash Card atau kuis interaktif.</p>
+          <p class="kana-cta-desc">Uji pengenalan bentuk huruf Hiragana melalui Flash Card dan latihan interaktif.</p>
         </div>
         <div class="kana-cta-btn-wrap">
           <button class="kana-cta-btn-primary" onclick="showPage('games'); startGame('flash-card'); setFlashMode('hiragana');">
@@ -395,7 +395,7 @@
         <div class="kana-cta-text-wrap">
           <span class="kana-cta-badge">Latihan Interaktif</span>
           <h3 class="kana-cta-title">Lanjut Menghafal dengan Mini Games</h3>
-          <p class="kana-cta-desc">Sudah mengenali bentuk huruf Katakana di atas? Uji daya ingatmu dan pertajam ingatan lewat Flash Card atau kuis interaktif.</p>
+          <p class="kana-cta-desc">Uji pengenalan bentuk huruf Katakana melalui Flash Card dan latihan interaktif.</p>
         </div>
         <div class="kana-cta-btn-wrap">
           <button class="kana-cta-btn-primary" onclick="showPage('games'); startGame('flash-card'); setFlashMode('katakana');">
@@ -418,7 +418,7 @@
           </button>
           <div class="page-title-wrap">
             <h1>Kosakata <span class="sub-title">Bahasa Jepang</span></h1>
-            <p>Daftar kosakata praktis sehari-hari dengan pelafalan suara, flashcard, dan latihan kuis</p>
+            <p>Kosakata esensial harian dengan audio, flashcard, dan kuis pemahaman.</p>
           </div>
           <div class="page-mode-toggle">
             <button class="mode-btn active" id="btn-vocab-mode-explore" onclick="switchVocabMode('explore')">
@@ -628,7 +628,7 @@
           <div class="vocab-quiz-intro-card">
             <span class="badge-pill-brand">EVALUASI AKADEMIK</span>
             <h2>Latihan &amp; Kuis Kosakata Interaktif</h2>
-            <p>Uji penguasaan kosakata bahasa Jepang Anda melalui paket soal pilihan ganda. Pilihlah target jumlah soal yang ingin Anda latih, dan pantau penguasaan Anda. Nilai Anda akan otomatis direkapitulasi ke dalam laporan Guru.</p>
+            <p>Uji penguasaan kosakata melalui kuis pilihan ganda. Nilai latihan otomatis tercatat di laporan Guru.</p>
           </div>
 
           <div class="vocab-quiz-settings-bar" style="background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
@@ -831,7 +831,7 @@
             </button>
             <div class="page-title-wrap">
               <h1>Modul Pembelajaran</h1>
-              <p>Gerbang awal mengenal bahasa, tata kalimat, dan kehidupan Jepang langkah demi langkah</p>
+              <p>Panduan bertahap tata bahasa, percakapan, dan budaya Jepang.</p>
             </div>
             <div class="page-mode-toggle">
               <button class="mode-btn active" id="materi-mode-catalog" onclick="closeLessonToCatalog()">
@@ -2069,7 +2069,7 @@
           </button>
           <div class="page-title-wrap">
             <h1>ミニゲーム <span class="sub-title" id="game-page-title">Mini Games</span></h1>
-            <p id="game-page-subtitle">Uji pemahaman dan kecepatan refleks membaca aksara Jepang</p>
+            <p id="game-page-subtitle">Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.</p>
           </div>
           <div class="page-mode-toggle">
             <button class="mode-btn active" id="btn-game-filter-all" onclick="filterGameCards('all')">
@@ -2100,7 +2100,7 @@
             </svg>
           </div>
           <h3>Kana Blast</h3>
-          <p>Bidik bubble aksara Jepang yang melayang sesuai romaji target pada turret di bawah! Gaya arcade Quizlet Blast.</p>
+          <p>Tembak gelembung aksara sesuai target romaji sebelum menyentuh batas bawah.</p>
           <div class="game-difficulty"><span class="diff-dot cyan-dot"></span> Tingkat: Cepat &amp; Seru</div>
         </div>
 
@@ -2114,7 +2114,7 @@
             </svg>
           </div>
           <h3>Sky Atk Defense</h3>
-          <p>Pertahankan gerbang desa dari serbuan siluman langit! Uji kecepatan mengetik aksara Jepang tanpa romaji.</p>
+          <p>Pertahankan batas desa dengan mengetik pelafalan aksara siluman.</p>
           <div class="game-difficulty"><span class="diff-dot purple-dot"></span> Tingkat: Pertahanan Refleks</div>
         </div>
 
@@ -2123,7 +2123,7 @@
             <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           </div>
           <h3>Flash Card</h3>
-          <p>Hafalkan karakter Hiragana &amp; Katakana, tandai huruf yang sulit untuk dilatih intensif.</p>
+          <p>Latih hafalan huruf Hiragana dan Katakana lewat kartu bolak-balik.</p>
           <div class="game-difficulty"><span class="diff-dot green-dot"></span> Tingkat: Fleksibel &amp; Hafalan</div>
         </div>
 
@@ -2135,7 +2135,7 @@
             </svg>
           </div>
           <h3>Karakuri Kotodama</h3>
-          <p>Uji refleks membaca aksara Jepang! Tangkap tablet kata yang tepat pada lintasan kinetik sebelum meluncur lewat.</p>
+          <p>Pilih balok aksara yang sesuai pada lintasan putar sebelum waktu habis.</p>
           <div class="game-difficulty"><span class="diff-dot orange-dot"></span> Tingkat: Refleks &amp; Kosakata</div>
         </div>
 
@@ -2144,7 +2144,7 @@
             <svg viewBox="0 0 24 24" class="svg-icon-large"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="m13 2 4 4"/></svg>
           </div>
           <h3>Speed Quiz</h3>
-          <p>Jawab kuis romaji secepat mungkin sebelum penghitung waktu habis!</p>
+          <p>Kuis cepat pilihan ganda aksara dan kosakata dalam batas waktu.</p>
           <div class="game-difficulty"><span class="diff-dot orange-dot"></span> Tingkat: Cepat</div>
         </div>
 
@@ -2153,7 +2153,7 @@
             <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
           </div>
           <h3>Word Builder</h3>
-          <p>Susun kepingan huruf Hiragana menjadi kosakata bermakna utuh.</p>
+          <p>Rangkai potongan aksara menjadi kosakata yang tepat.</p>
           <div class="game-difficulty"><span class="diff-dot red-dot"></span> Tingkat: Tantangan</div>
         </div>
       </div>
@@ -2209,7 +2209,7 @@
               </svg>
             </div>
             <h2>Sky Atk Defense</h2>
-            <p>Siluman yokai menyerbu turun dari atas langit! Tanpa teks romaji, uji daya ingat murnimu: ketik romaji aksara yang ada pada monster secepat mungkin sebelum menyentuh barikade desa!</p>
+            <p>Ketik pelafalan romaji aksara pada siluman sebelum melewati garis batas pertahanan.</p>
           </div>
 
           <div class="ms-settings-grid">
@@ -2683,7 +2683,7 @@
 
   <script src="js/data.js"></script>
   <script src="js/app.js?v=20261116_karakuri_v12"></script>
-  <script src="js/materi.js?v=20261116_karakuri_v12"></script>
+  <script src="js/materi.js?v=20261116_synopsis_v1"></script>
   <script src="js/auth.js?v=20261112_game_mobile_fix_v3"></script>
 </body>
 </html>
