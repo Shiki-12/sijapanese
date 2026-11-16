@@ -2,9 +2,9 @@
 
 namespace Database\Seeders;
 
-use Illuminate\Database\Seeder;
 use App\Models\MinigameConfig;
 use App\Models\MinigameQuestion;
+use Illuminate\Database\Seeder;
 
 class MinigameSeeder extends Seeder
 {
@@ -167,13 +167,13 @@ class MinigameSeeder extends Seeder
 
         // 4. SUSUN KATA (WORD BUILDER)
         $wordBuilderList = [
-            ['char' => 'とうきょう', 'romaji' => 't-o-u-k-y-o-u', 'meaning' => 'Tokyo (Ibu kota Jepang)', 'extra' => json_encode(['answer' => ['と','う','き','ょ','う'], 'chars' => ['と','う','き','ょ','う','か','さ','ね']])],
-            ['char' => 'ふじさん', 'romaji' => 'f-u-j-i-s-a-n', 'meaning' => 'Gunung Fuji', 'extra' => json_encode(['answer' => ['ふ','じ','さ','ん'], 'chars' => ['ふ','じ','さ','ん','や','ま','て','ら']])],
-            ['char' => 'ありがとう', 'romaji' => 'a-r-i-g-a-t-o-u', 'meaning' => 'Terima Kasih', 'extra' => json_encode(['answer' => ['あ','り','が','と','う'], 'chars' => ['あ','り','が','と','う','こ','そ','ね']])],
-            ['char' => 'おはよう', 'romaji' => 'o-h-a-y-o-u', 'meaning' => 'Selamat Pagi', 'extra' => json_encode(['answer' => ['お','は','よ','う'], 'chars' => ['お','は','よ','う','み','ず','ね','こ']])],
-            ['char' => 'ねこ', 'romaji' => 'n-e-k-o', 'meaning' => 'Kucing Lucu', 'extra' => json_encode(['answer' => ['ね','こ'], 'chars' => ['ね','こ','い','ぬ','と','り','さ','る']])],
-            ['char' => 'さくら', 'romaji' => 's-a-k-u-r-a', 'meaning' => 'Bunga Sakura Musim Semi', 'extra' => json_encode(['answer' => ['さ','く','ら'], 'chars' => ['さ','く','ら','は','な','き','く','さ']])],
-            ['char' => 'せんせい', 'romaji' => 's-e-n-s-e-i', 'meaning' => 'Guru Pengajar', 'extra' => json_encode(['answer' => ['せ','ん','せ','い'], 'chars' => ['せ','ん','せ','い','が','く','こ','う']])],
+            ['char' => 'とうきょう', 'romaji' => 't-o-u-k-y-o-u', 'meaning' => 'Tokyo (Ibu kota Jepang)', 'extra' => json_encode(['answer' => ['と', 'う', 'き', 'ょ', 'う'], 'chars' => ['と', 'う', 'き', 'ょ', 'う', 'か', 'さ', 'ね']])],
+            ['char' => 'ふじさん', 'romaji' => 'f-u-j-i-s-a-n', 'meaning' => 'Gunung Fuji', 'extra' => json_encode(['answer' => ['ふ', 'じ', 'さ', 'ん'], 'chars' => ['ふ', 'じ', 'さ', 'ん', 'や', 'ま', 'て', 'ら']])],
+            ['char' => 'ありがとう', 'romaji' => 'a-r-i-g-a-t-o-u', 'meaning' => 'Terima Kasih', 'extra' => json_encode(['answer' => ['あ', 'り', 'が', 'と', 'う'], 'chars' => ['あ', 'り', 'が', 'と', 'う', 'こ', 'そ', 'ね']])],
+            ['char' => 'おはよう', 'romaji' => 'o-h-a-y-o-u', 'meaning' => 'Selamat Pagi', 'extra' => json_encode(['answer' => ['お', 'は', 'よ', 'う'], 'chars' => ['お', 'は', 'よ', 'う', 'み', 'ず', 'ね', 'こ']])],
+            ['char' => 'ねこ', 'romaji' => 'n-e-k-o', 'meaning' => 'Kucing Lucu', 'extra' => json_encode(['answer' => ['ね', 'こ'], 'chars' => ['ね', 'こ', 'い', 'ぬ', 'と', 'り', 'さ', 'る']])],
+            ['char' => 'さくら', 'romaji' => 's-a-k-u-r-a', 'meaning' => 'Bunga Sakura Musim Semi', 'extra' => json_encode(['answer' => ['さ', 'く', 'ら'], 'chars' => ['さ', 'く', 'ら', 'は', 'な', 'き', 'く', 'さ']])],
+            ['char' => 'せんせい', 'romaji' => 's-e-n-s-e-i', 'meaning' => 'Guru Pengajar', 'extra' => json_encode(['answer' => ['せ', 'ん', 'せ', 'い'], 'chars' => ['せ', 'ん', 'せ', 'い', 'が', 'く', 'こ', 'う']])],
         ];
 
         // GAME CONFIG DEFINITIONS
@@ -212,7 +212,7 @@ class MinigameSeeder extends Seeder
                 ],
             ],
             'memory-match' => [
-                'title' => 'Sushi Conveyor Rush (Kaitenzushi)',
+                'title' => 'Karakuri Kotodama (Aliran Aksara)',
                 'duration' => 60,
                 'sub_modes' => [
                     ['id' => 'all', 'name' => 'Semua Kosakata & Kanji', 'active' => true],

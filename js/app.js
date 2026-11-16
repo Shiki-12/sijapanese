@@ -2853,7 +2853,7 @@ const DEFAULT_GAME_CONFIG = {
     customQuestions: buildDefaultQuestions('flash-card')
   },
   'memory-match': {
-    title: 'Sushi Conveyor Rush',
+    title: 'Karakuri Kotodama',
     duration: 60,
     subModes: [
       { id: 'all', name: 'Semua', active: true },
@@ -2864,7 +2864,7 @@ const DEFAULT_GAME_CONFIG = {
     customQuestions: buildDefaultQuestions('memory-match')
   },
   'sushi-conveyor': {
-    title: 'Sushi Conveyor Rush',
+    title: 'Karakuri Kotodama',
     duration: 60,
     subModes: [
       { id: 'all', name: 'Semua', active: true },
@@ -3355,11 +3355,17 @@ async function exitBlastGame(toLobby = false) {
 }
 window.exitBlastGame = exitBlastGame;
 
+async function exitKarakuriGame() {
+  return exitSushiGameImpl();
+}
 async function exitSushiGame() {
+  return exitKarakuriGame();
+}
+async function exitSushiGameImpl() {
   if (typeof sushiState !== 'undefined' && sushiState && sushiState.running) {
     const confirmed = await showCustomConfirm({
       title: 'Keluar Permainan',
-      message: 'Kedai Sushi sedang berlangsung. Yakin ingin keluar ke menu mini games?',
+      message: 'Sesi latihan Karakuri Kotodama sedang berlangsung. Yakin ingin keluar ke menu mini games?',
       confirmText: 'Keluar',
       cancelText: 'Lanjut Main',
       isDanger: false
@@ -3517,7 +3523,7 @@ function startGame(type) {
   document.body.scrollTop = 0;
 
   if (type === 'flash-card') startFlashCard();
-  else if (type === 'memory-match' || type === 'sushi-conveyor') startSushiConveyor();
+  else if (type === 'memory-match' || type === 'sushi-conveyor' || type === 'karakuri-kotodama' || type === 'kotodama-stream') startKarakuriKotodama();
   else if (type === 'speed-quiz') startSpeedQuiz();
   else if (type === 'word-builder') startWordBuilder();
   else if (type === 'kana-blast') startKanaBlast();
@@ -4091,9 +4097,9 @@ function escapeSushiHtml(str) {
 }
 
 const SUSHI_CUSTOMERS = [
-  { name: 'Rin', role: 'Siswa', avatarImg: 'img/avatar_default.svg', initial: 'R', phrase: 'Tolong ambilkan aksara:' },
-  { name: 'Kiko', role: 'Pemandu', avatarImg: 'img/avatar_aoi.svg', initial: 'K', phrase: 'Saya mau pesan aksara:' },
-  { name: 'Sensei Tanaka', role: 'Sensei', avatarImg: 'img/avatar_tanaka.svg', initial: 'T', phrase: 'Sensei butuh aksara:' }
+  { name: 'Rin', role: 'Siswa Peneliti', avatarImg: 'img/avatar_default.svg', initial: 'R', phrase: 'Temukan tablet aksara:' },
+  { name: 'Kiko', role: 'Pemandu Arsip', avatarImg: 'img/avatar_aoi.svg', initial: 'K', phrase: 'Aktifkan sandi aksara:' },
+  { name: 'Sensei Tanaka', role: 'Sensei Pengajar', avatarImg: 'img/avatar_tanaka.svg', initial: 'T', phrase: 'Cocokkan aksara:' }
 ];
 
 const SUSHI_TYPES = [
@@ -4160,7 +4166,13 @@ function startMemoryMatch(mode = null) {
   startSushiConveyor(mode);
 }
 
+function startKarakuriKotodama(mode = null) {
+  startSushiConveyorImpl(mode);
+}
 function startSushiConveyor(mode = null) {
+  startKarakuriKotodama(mode);
+}
+function startSushiConveyorImpl(mode = null) {
   stopSushiConveyor();
 
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -4168,7 +4180,7 @@ function startSushiConveyor(mode = null) {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.textContent = 'Sushi Conveyor Rush';
+  if (title) title.textContent = 'Karakuri Kotodama';
 
   if (mode) sushiState.mode = mode;
   else if (!sushiState.mode) sushiState.mode = 'all';
@@ -4452,7 +4464,7 @@ function onSushiPlateClick(plateIndex) {
     sushiState.streak = 0;
     updateSushiHud();
 
-    showToast(`Bukan ini! Pesanan: ${sushiState.targetItem.mean}`, 'error');
+    showToast(`Sandi belum cocok! Target: ${sushiState.targetItem.mean}`, 'error');
     setTimeout(() => {
       plate.wobbling = false;
     }, 450);
@@ -4515,7 +4527,7 @@ function renderSushiScreen() {
         <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
         <span>Kembali ke Menu Game</span>
       </button>
-      <span class="game-top-title">Sushi Conveyor Rush</span>
+      <span class="game-top-title">Karakuri Kotodama</span>
     </div>
   `;
 
@@ -4546,7 +4558,7 @@ function renderSushiScreen() {
           <span class="sushi-hud-val sushi-hud-timer" id="sushi-timer-val">${sushiState.timer}s</span>
         </div>
         <div class="sushi-hud-stat">
-          <span class="sushi-hud-label">Piring Disajikan</span>
+          <span class="sushi-hud-label">Tablet Terjawab</span>
           <span class="sushi-hud-val" id="sushi-served-val">${sushiState.served}</span>
         </div>
         <div class="sushi-hud-stat">
@@ -4554,7 +4566,7 @@ function renderSushiScreen() {
           <span class="sushi-hud-val sushi-hud-streak" id="sushi-streak-val">${sushiState.streak}x</span>
         </div>
         <div class="sushi-hud-stat">
-          <span class="sushi-hud-label">Skor Resto</span>
+          <span class="sushi-hud-label">Skor Refleks</span>
           <span class="sushi-hud-val" id="sushi-score-val">${sushiState.score}</span>
         </div>
       </div>
@@ -4593,7 +4605,7 @@ function renderSushiScreen() {
         </div>
         <div class="sushi-conveyor-instruction">
           <span class="instruction-dot"></span>
-          <span>Ketuk piring sushi dengan aksara yang tepat sebelum piring meluncur lewat</span>
+          <span>Ketuk tablet aksara yang tepat pada lintasan kinetik sebelum meluncur lewat</span>
         </div>
       </div>
     </div>
@@ -4624,7 +4636,7 @@ function endSushiConveyor() {
       },
       body: JSON.stringify({
         lesson_id: 996,
-        exercise_title: 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')',
+        exercise_title: 'Mini Game: Karakuri Kotodama (' + modeLabel + ')',
         exercise_type: 'minigame',
         total_questions: Math.max(totalAttempts, served, 1),
         correct_count: served,
@@ -4659,16 +4671,16 @@ function endSushiConveyor() {
 
   // 3. Update evaluasi siswa global jika ada
   if (typeof window.recordStudentEvaluation === 'function') {
-    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')');
+    window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Karakuri Kotodama (' + modeLabel + ')');
   }
   let stars = 1;
-  let titleMsg = 'Latihan Bagus!';
+  let titleMsg = 'Penyelidikan Selesai!';
   if (served >= 10) {
     stars = 3;
-    titleMsg = 'Luar Biasa! Master Koki Sushi!';
+    titleMsg = 'Luar Biasa! Master Karakuri Kotodama!';
   } else if (served >= 6) {
     stars = 2;
-    titleMsg = 'Hebat! Pelayanan Cepat & Akurat!';
+    titleMsg = 'Hebat! Refleks Pembacaan Sangat Cepat & Akurat!';
   }
 
   const stackHtml = Array.from({ length: Math.min(served, 12) }).map(() => `
@@ -4696,7 +4708,7 @@ function endSushiConveyor() {
         </svg>
       </div>
       <h2 style="font-size:1.4rem; font-weight:900; margin-bottom:4px; color:var(--text);">${titleMsg}</h2>
-      <p style="color:var(--text-soft); font-size:0.9rem; margin-bottom:14px;">Kedai Kaitenzushi SI tutup untuk sesi ini. Arigatou Gozaimashita!</p>
+      <p style="color:var(--text-soft); font-size:0.9rem; margin-bottom:14px;">Sesi pemecahan sandi aksara pada lintasan Karakuri Kotodama tuntas. Kerja bagus!</p>
 
       <div class="sushi-stars-row" style="display:flex; justify-content:center; gap:6px; margin-bottom:14px;">
         ${Array.from({ length: 3 }).map((_, i) => `
@@ -4712,11 +4724,11 @@ function endSushiConveyor() {
 
       <div class="sushi-hud" style="max-width:500px; margin:0 auto 16px;">
         <div class="sushi-hud-stat">
-          <span class="sushi-hud-label">Piring Disajikan</span>
+          <span class="sushi-hud-label">Tablet Terjawab</span>
           <span class="sushi-hud-val">${served}</span>
         </div>
         <div class="sushi-hud-stat">
-          <span class="sushi-hud-label">Akurasi Pesanan</span>
+          <span class="sushi-hud-label">Akurasi Refleks</span>
           <span class="sushi-hud-val sushi-hud-streak">${accuracyPct}%</span>
         </div>
         <div class="sushi-hud-stat">
@@ -4733,7 +4745,7 @@ function endSushiConveyor() {
       <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
         <button class="quiz-result-restart" onclick="startSushiConveyor('${sushiState.mode}')">
           <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-          <span>Buka Kedai Lagi (Main Ulang)</span>
+          <span>Mulai Sesi Baru</span>
         </button>
         <button class="quiz-result-restart" style="background:#F1F5F9; color:#334155;" onclick="showGameMenu()">
           <span>Kembali ke Menu Game</span>

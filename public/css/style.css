@@ -3835,34 +3835,47 @@ body {
   transform: translateY(-3px) scale(1.03);
 }
 
-/* Refined Ceramic Kaitenzushi Plate */
+/* Wooden Mokkan Runner Base (Karakuri Kinetik) */
 .sushi-dish-base {
   position: absolute;
   bottom: 8px;
-  width: 88px;
-  height: 28px;
-  border-radius: 50%;
-  background: radial-gradient(ellipse at center, #FFFFFF 0%, #F8FAFC 70%, #E2E8F0 100%);
-  border: 2px solid #CBD5E1;
-  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.22);
+  width: 90px;
+  height: 24px;
+  border-radius: 6px;
+  background: linear-gradient(180deg, #5C4A3E 0%, #433328 100%);
+  border: 1.5px solid #6E5A4D;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.35), inset 0 1px 2px rgba(255, 255, 255, 0.15);
   display: flex;
   align-items: center;
   justify-content: center;
   z-index: 1;
 }
 
+.sushi-dish-base::before,
+.sushi-dish-base::after {
+  content: '';
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #C4A482;
+  box-shadow: inset 0 1px 1px rgba(0, 0, 0, 0.5);
+}
+.sushi-dish-base::before { left: 8px; }
+.sushi-dish-base::after { right: 8px; }
+
 .sushi-food-visual { display: none !important; }
 
-/* Minimalist Clean Japanese Word Placard */
+/* Wooden Karakuri Character Tablet */
 .sushi-tag-placard {
   position: relative;
   z-index: 3;
-  margin-bottom: 8px;
-  background: #FFFFFF;
-  border: 1.5px solid #CBD5E1;
+  margin-bottom: 6px;
+  background: #FAF8F5;
+  border: 1.5px solid #D8CFC4;
   border-radius: 8px;
-  padding: 5px 10px;
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+  padding: 6px 12px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -4002,9 +4015,10 @@ body {
     top: 6px;
   }
   .sushi-dish-base {
-    width: 72px;
-    height: 24px;
+    width: 74px;
+    height: 20px;
     bottom: 6px;
+    border-radius: 5px;
   }
   .sushi-food-visual { display: none !important; }
   .sushi-tag-placard {

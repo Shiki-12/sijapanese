@@ -7,8 +7,8 @@
   <title>SIJapanese - Belajar Bahasa Jepang Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261116_harmony_v11" />
-  <link rel="stylesheet" href="css/materi.css?v=20261116_harmony_v11" />
+  <link rel="stylesheet" href="css/style.css?v=20261116_karakuri_v12" />
+  <link rel="stylesheet" href="css/materi.css?v=20261116_karakuri_v12" />
   <link rel="stylesheet" href="css/auth.css?v=20261113_fix_v4" />
   <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261113_fix_v4" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
@@ -2127,17 +2127,15 @@
           <div class="game-difficulty"><span class="diff-dot green-dot"></span> Tingkat: Fleksibel &amp; Hafalan</div>
         </div>
 
-        <div class="game-card" onclick="startGame('sushi-conveyor')" data-game-category="action">
-          <div class="game-icon-wrap" style="background:#FFF1F2; color:#E11D48;">
+        <div class="game-card" onclick="startGame('karakuri-kotodama')" data-game-category="action">
+          <div class="game-icon-wrap" style="background:#FDF2F0; color:#BA5444;">
             <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <ellipse cx="12" cy="17" rx="10" ry="4"/>
-              <ellipse cx="12" cy="11" rx="7" ry="3"/>
-              <path d="M5 11v6c0 2.21 3.13 4 7 4s7-1.79 7-4v-6"/>
-              <path d="M10 8c1-1 3-1 4 0"/>
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
           </div>
-          <h3>Sushi Conveyor Rush</h3>
-          <p>Sajikan pesanan piring sushi bertuliskan aksara &amp; kata Jepang sebelum meluncur lewat di sabuk conveyor!</p>
+          <h3>Karakuri Kotodama</h3>
+          <p>Uji refleks membaca aksara Jepang! Tangkap tablet kata yang tepat pada lintasan kinetik sebelum meluncur lewat.</p>
           <div class="game-difficulty"><span class="diff-dot orange-dot"></span> Tingkat: Refleks &amp; Kosakata</div>
         </div>
 
@@ -2684,8 +2682,8 @@
   </script>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=20261116_harmony_v11"></script>
-  <script src="js/materi.js?v=20261116_harmony_v11"></script>
+  <script src="js/app.js?v=20261116_karakuri_v12"></script>
+  <script src="js/materi.js?v=20261116_karakuri_v12"></script>
   <script src="js/auth.js?v=20261112_game_mobile_fix_v3"></script>
 </body>
 </html>
