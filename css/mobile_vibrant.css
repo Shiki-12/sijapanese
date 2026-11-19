@@ -1,3 +1,4 @@
+.feature-badge, .feature-hanko-seal { display: none !important; }
 /* ====================================================
    SIJapanese - Mobile-First & Vibrant Festive Theme
    Designed for Smartphones (HP / Mobile Web App)
@@ -6,7 +7,7 @@
 
 /* ===== 1. ROOT VIBRANT PALETTE & TACTILE TOKENS ===== */
 :root {
-  --pop-pink: #BA5444;
+  --pop-pink: #C6533E;
   --pop-pink-soft: #FAF1EE;
   --pop-pink-border: #F1D6CF;
 
@@ -26,7 +27,7 @@
   --pop-purple-soft: #F7F1F8;
   --pop-purple-border: #E5D6E8;
 
-  --pop-red: #BA5444;
+  --pop-red: #C6533E;
   --pop-dark: #2F2620;
   --pop-shadow-3d: 0 3px 0 rgba(60, 45, 30, 0.08), 0 6px 14px rgba(60, 45, 30, 0.04);
 }
@@ -85,7 +86,7 @@ body {
   .navbar {
     height: 56px !important;
     padding: 0 14px !important;
-    background: rgba(250, 246, 240, 0.96) !important;
+    background: rgba(250, 244, 238, 0.96) !important;
     backdrop-filter: blur(16px) !important;
     border-bottom: 1.5px solid var(--border-light, #EBE4D8) !important;
   }
@@ -134,13 +135,96 @@ body {
     gap: 4px !important;
   }
 
+  
+  .nav-profile-circle-btn {
+    overflow: visible !important;
+    width: auto !important;
+    height: 32px !important;
+    border-radius: 9999px !important;
+    padding: 2px 6px 2px 2px !important;
+    gap: 4px !important;
+    border: 1.5px solid #E2DAD0 !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .nav-profile-avatar-circle {
+    width: 26px !important;
+    height: 26px !important;
+    border-radius: 50% !important;
+    overflow: hidden !important;
+    flex-shrink: 0 !important;
+  }
+
+  .nav-profile-avatar-circle img,
+  .nav-profile-circle-btn img,
+  .nav-profile-circle-img {
+    width: 100% !important;
+    height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+  }
+
+  .nav-profile-circle-btn .svg-caret-mini {
+    width: 10px !important;
+    height: 10px !important;
+    stroke: #786C62 !important;
+    stroke-width: 2.2 !important;
+    fill: none !important;
+    margin-right: 1px !important;
+  }
+
+  .nav-profile-circle-btn.dropdown-open .svg-caret-mini {
+    transform: rotate(180deg) !important;
+    stroke: #C6533E !important;
+  }
+
+  .nav-profile-circle-btn .svg-profile-icon {
+    width: 17px !important;
+    height: 17px !important;
+  }
+
   .nav-profile-bubble-btn {
-    padding: 2px 7px 2px 2px !important;
+    padding: 2px 6px 2px 2px !important;
+    gap: 3px !important;
+    border: 1px solid #E2DAD0 !important;
+    border-radius: 7px !important;
+    background: #FFFFFF !important;
+    box-shadow: none !important;
+  }
+
+  .nav-profile-bubble-btn.is-guru {
+    background: #FFFFFF !important;
+    border-color: #E2DAD0 !important;
+  }
+
+  .bubble-avatar-circle {
+    width: 24px !important;
+    height: 24px !important;
+    border-radius: 5px !important;
+    border: 1px solid #D8CEC3 !important;
+  }
+
+  .nav-profile-bubble-btn.is-guru .bubble-avatar-circle {
+    background: #F4EFEA !important;
+    border-color: #C6533E !important;
   }
 
   .bubble-name-text {
-    max-width: 68px !important;
-    font-size: 0.8rem !important;
+    max-width: 60px !important;
+    font-size: 0.76rem !important;
+    font-weight: 700 !important;
+    color: #4A3E37 !important;
+  }
+
+  .svg-caret-mini {
+    width: 10px !important;
+    height: 10px !important;
+    stroke: #8C7B70 !important;
   }
 
   /* ===== FLOATING BOTTOM DOCK NAVIGATION (HP APP FEEL) ===== */
@@ -152,9 +236,9 @@ body {
     right: 0 !important;
     height: calc(62px + env(safe-area-inset-bottom, 0px)) !important;
     padding: 5px 6px max(6px, env(safe-area-inset-bottom, 0px)) !important;
-    background: rgba(250, 246, 240, 0.96) !important;
+    background: rgba(250, 244, 238, 0.96) !important;
     backdrop-filter: blur(20px) !important;
-    border-top: 1.5px solid var(--border-light, #EBE4D8) !important;
+    border-top: 1.5px solid #E8DDD3 !important;
     border-radius: 20px 20px 0 0 !important;
     box-shadow: 0 -4px 20px rgba(60, 45, 30, 0.05) !important;
     z-index: 2000 !important;
@@ -234,23 +318,13 @@ body {
     transform: scale(1);
   }
 
-  .mob-nav-btn[data-page="home"].active::before {
-    background: rgba(235, 78, 98, 0.09) !important;
-  }
-  .mob-nav-btn[data-page="materi"].active::before {
-    background: rgba(14, 165, 233, 0.09) !important;
-  }
-  .mob-nav-btn[data-page="hiragana"].active::before {
-    background: rgba(235, 78, 98, 0.09) !important;
-  }
-  .mob-nav-btn[data-page="katakana"].active::before {
-    background: rgba(14, 165, 233, 0.09) !important;
-  }
-  .mob-nav-btn[data-page="vocabulary"].active::before {
-    background: rgba(16, 185, 129, 0.09) !important;
-  }
+  .mob-nav-btn[data-page="home"].active::before,
+  .mob-nav-btn[data-page="materi"].active::before,
+  .mob-nav-btn[data-page="hiragana"].active::before,
+  .mob-nav-btn[data-page="katakana"].active::before,
+  .mob-nav-btn[data-page="vocabulary"].active::before,
   .mob-nav-btn[data-page="games"].active::before {
-    background: rgba(245, 158, 11, 0.09) !important;
+    background: rgba(198, 83, 62, 0.10) !important;
   }
 
   /* SVG Icons in Bottom Nav */
@@ -385,49 +459,16 @@ body {
     }
   }
 
-  /* Tab-specific vibrant colors diselaraskan dengan header halaman */
-  .mob-nav-btn[data-page="home"].active {
-    color: var(--pop-pink) !important;
+  /* Tab-specific vibrant colors diselaraskan dengan tema hangat Akane-iro / Terracotta */
+  .mob-nav-btn.active {
+    color: var(--red, #C6533E) !important;
   }
-  .mob-nav-btn[data-page="home"].active .svg-icon {
-    stroke: var(--pop-pink) !important;
+  .mob-nav-btn.active .svg-icon {
+    stroke: var(--red, #C6533E) !important;
   }
-
-  .mob-nav-btn[data-page="materi"].active {
-    color: var(--pop-pink) !important;
-  }
-  .mob-nav-btn[data-page="materi"].active .svg-icon {
-    stroke: var(--pop-pink) !important;
-  }
-
-  .mob-nav-btn[data-page="hiragana"].active {
-    color: var(--pop-pink) !important;
-  }
-  .mob-nav-btn[data-page="hiragana"].active .mob-kana-badge {
-    background: var(--pop-pink) !important;
+  .mob-nav-btn.active .mob-kana-badge {
+    background: var(--red, #C6533E) !important;
     color: #FFFFFF !important;
-  }
-
-  .mob-nav-btn[data-page="katakana"].active {
-    color: var(--pop-cyan) !important;
-  }
-  .mob-nav-btn[data-page="katakana"].active .mob-kana-badge {
-    background: var(--pop-cyan) !important;
-    color: #FFFFFF !important;
-  }
-
-  .mob-nav-btn[data-page="vocabulary"].active {
-    color: var(--pop-cyan) !important;
-  }
-  .mob-nav-btn[data-page="vocabulary"].active .svg-icon {
-    stroke: var(--pop-cyan) !important;
-  }
-
-  .mob-nav-btn[data-page="games"].active {
-    color: var(--pop-pink) !important;
-  }
-  .mob-nav-btn[data-page="games"].active .svg-icon {
-    stroke: var(--pop-pink) !important;
   }
 
   /* ===== HERO & BERANDA ON MOBILE ===== */
@@ -815,27 +856,16 @@ body {
 
   /* Cards 2-5: 2-column grid items (Hiragana, Katakana, Kosakata, Mini Games) */
   .feature-card:not(:first-child) {
-    padding: 14px 14px !important;
+    grid-column: auto !important;
+    padding: 16px 14px !important;
     border-radius: 16px !important;
-    box-shadow: 0 2px 8px rgba(60, 45, 30, 0.05) !important;
+    box-shadow: 0 2px 8px rgba(60, 45, 30, 0.04) !important;
     background: #FFFFFF !important;
-    border-top: 3.5px solid var(--border-light, #EBE4D8) !important;
+    border: 1.5px solid var(--border-light, #EBE4D8) !important;
+    border-top: 1.5px solid #E8DDD3 !important;
     display: flex !important;
     flex-direction: column !important;
     justify-content: space-between !important;
-  }
-
-  .feature-card.card-red {
-    border-top-color: var(--red, #BA3D27) !important;
-  }
-  .feature-card.card-blue {
-    border-top-color: var(--blue, #2563EB) !important;
-  }
-  .feature-card.card-yellow {
-    border-top-color: #D97706 !important;
-  }
-  .feature-card.card-green {
-    border-top-color: var(--green, #059669) !important;
   }
 
   .feature-card:not(:first-child) .feature-header-row {
@@ -996,17 +1026,18 @@ body {
     box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04) !important;
   }
   .nihongo-row-num {
-    width: 36px !important;
-    height: 36px !important;
-    font-size: 0.92rem !important;
-    border-radius: 9px !important;
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.84rem !important;
+    border-radius: 50% !important;
     margin-top: 2px !important;
   }
   .nihongo-row-title {
-    font-size: 0.95rem !important;
+    font-size: 0.94rem !important;
     line-height: 1.35 !important;
-    margin-bottom: 3px !important;
+    margin-bottom: 2px !important;
     color: #1E293B !important;
+    font-weight: 700 !important;
   }
   .nihongo-row-subtitle {
     font-size: 0.78rem !important;
@@ -1014,12 +1045,26 @@ body {
     color: #64748B !important;
   }
   .nihongo-row-meta {
-    gap: 6px !important;
-    margin-bottom: 5px !important;
+    gap: 5px !important;
+    margin-top: 4px !important;
+    margin-bottom: 0 !important;
   }
+  .nihongo-meta-time,
   .nihongo-row-time {
-    font-size: 0.7rem !important;
-    padding: 1.5px 6px !important;
+    font-size: 0.74rem !important;
+    color: #64748B !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .nihongo-meta-done,
+  .nihongo-done-chip {
+    font-size: 0.74rem !important;
+    color: #15803D !important;
+    background: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-weight: 600 !important;
   }
   .nihongo-row-right {
     align-self: center !important;
@@ -1348,7 +1393,7 @@ body {
   }
 
   .page-title-wrap p {
-    font-size: 0.82rem !important;
+    display: none !important;
   }
 
   .page-mode-toggle {
@@ -1464,30 +1509,8 @@ body {
 }
 
 /* ====================================================
-   4. EXTRA MERIAH & WARNA-WARNI AKSEN (IRODORI CHEERFUL)
+   4. AKSEN DAN ELEMEN UI MOBILE
    ==================================================== */
-/* Irodori Color Top Rim on Cards */
-.materi-lesson-card:nth-child(5n+1),
-.quest-box:nth-child(5n+1) {
-  border-top: 4px solid var(--pop-pink) !important;
-}
-.materi-lesson-card:nth-child(5n+2),
-.quest-box:nth-child(5n+2) {
-  border-top: 4px solid var(--pop-cyan) !important;
-}
-.materi-lesson-card:nth-child(5n+3),
-.quest-box:nth-child(5n+3) {
-  border-top: 4px solid var(--pop-orange) !important;
-}
-.materi-lesson-card:nth-child(5n+4),
-.quest-box:nth-child(5n+4) {
-  border-top: 4px solid var(--pop-green) !important;
-}
-.materi-lesson-card:nth-child(5n+5),
-.quest-box:nth-child(5n+5) {
-  border-top: 4px solid var(--pop-purple) !important;
-}
-
 /* Option Letter Badges Color Variety */
 .quest-options-grid button:nth-child(1) .opt-badge {
   background: var(--pop-pink-soft) !important;
@@ -1583,14 +1606,14 @@ body {
   display: flex !important;
   flex-wrap: wrap !important;
   justify-content: center !important;
-  gap: 6px 5px !important;
+  gap: 8px !important;
 }
 
 .ms-pill {
-  min-width: 78px !important;
-  padding: 7px 10px !important;
-  font-size: 0.8rem !important;
-  flex: 1 1 auto !important;
+  min-width: auto !important;
+  padding: 8px 13px !important;
+  font-size: 0.82rem !important;
+  flex: 0 1 auto !important;
   text-align: center !important;
 }
 
@@ -1993,6 +2016,10 @@ body.game-locked .page-header {
     border-radius: 16px !important;
     box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
   }
+  .vocab-card.learned {
+    background: #FAF8F5 !important;
+    border-color: #D5DEC8 !important;
+  }
   .vocab-card-top {
     margin-bottom: 8px !important;
   }
@@ -2048,3 +2075,140 @@ body.game-locked .page-header {
 }
 
 
+
+
+/* ====================================================
+   KANA NAVIGATION & FILTER COMPACT REFINEMENT (MOBILE)
+   ==================================================== */
+@media (max-width: 640px) {
+  .mode-lbl-full { display: none !important; }
+  .mode-lbl-short { display: inline !important; }
+
+  .page-mode-toggle {
+    width: 100% !important;
+    display: flex !important;
+    justify-content: stretch !important;
+    gap: 4px !important;
+    padding: 3px !important;
+    border-radius: var(--radius-pill) !important;
+  }
+  .page-mode-toggle .mode-btn {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    justify-content: center !important;
+    padding: 6px 6px !important;
+    font-size: 0.78rem !important;
+    gap: 4px !important;
+  }
+  .page-mode-toggle .mode-btn .svg-icon-mini {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Compact Action Toolbar (Single Clean Row) */
+  .kana-toolbar-container {
+    padding: 0 10px !important;
+    margin: 8px auto 6px !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 8px !important;
+  }
+  .kana-mode-pills {
+    flex: 1 1 auto !important;
+    display: flex !important;
+    gap: 2px !important;
+    padding: 3px !important;
+    background: #EFE9E1 !important;
+    border-radius: var(--radius-pill) !important;
+  }
+  .mode-sub-btn {
+    flex: 1 !important;
+    justify-content: center !important;
+    padding: 6px 10px !important;
+    font-size: 0.78rem !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  .mode-sub-btn .svg-icon-mini {
+    width: 13px !important;
+    height: 13px !important;
+  }
+  .mode-sub-btn.romaji-btn {
+    flex: 0 0 auto !important;
+    padding: 6px 12px !important;
+    font-size: 0.78rem !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 700 !important;
+    white-space: nowrap !important;
+    gap: 4px !important;
+  }
+  .mode-sub-btn.romaji-btn .svg-icon-mini {
+    width: 13px !important;
+    height: 13px !important;
+  }
+
+  /* Clean Floating Filter Section (No bulky box) */
+  .char-filter-wrapper {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding: 2px 4px 6px !important;
+    margin-bottom: 6px !important;
+  }
+  .char-filter-section {
+    margin-bottom: 5px !important;
+  }
+  .sub-filter-section {
+    border-top: none !important;
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+  }
+  .char-filter-label {
+    font-size: 0.7rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.03em !important;
+    color: var(--text-light) !important;
+    margin-bottom: 3px !important;
+    text-transform: uppercase !important;
+  }
+  .char-filter-bar {
+    display: flex !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+    gap: 5px !important;
+    padding-bottom: 2px !important;
+  }
+  .char-filter-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+  .filter-pill {
+    flex-shrink: 0 !important;
+    padding: 4px 10px !important;
+    font-size: 0.76rem !important;
+    border-radius: var(--radius-pill) !important;
+    font-weight: 700 !important;
+    gap: 4px !important;
+  }
+  .pill-count { display: none !important; }
+  .pill-count-legacy {
+    font-size: 0.68rem !important;
+    padding: 0 4px !important;
+    border-radius: 4px !important;
+  }
+
+  /* Compact Section Group Header */
+  .char-group-title {
+    margin: 12px 0 6px !important;
+    font-size: 0.88rem !important;
+    gap: 6px !important;
+    padding-bottom: 4px !important;
+  }
+  .group-category-badge {
+    display: none !important;
+  }
+}

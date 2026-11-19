@@ -7,22 +7,22 @@
   <title>SIJapanese - Belajar Bahasa Jepang Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261116_karakuri_v12" />
-  <link rel="stylesheet" href="css/materi.css?v=20261116_catalog_v2" />
-  <link rel="stylesheet" href="css/auth.css?v=20261113_fix_v4" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261116_catalog_v2" />
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261119_v23_solid_progressbar" />
+  <link rel="stylesheet" href="css/materi.css?v=20261119_v23_solid_progressbar" />
+  <link rel="stylesheet" href="css/auth.css?v=20261119_v23_solid_progressbar" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261119_v23_solid_progressbar" />
   <style>
     html, body {
-      background-color: #FAF6F0 !important;
-      color: #2D2520;
+      background-color: #FAF4EE !important;
+      color: #2B211E;
     }
     #app {
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      background-color: #FAF6F0;
+      background-color: #FAF4EE;
     }
   </style>
 </head>
@@ -32,6 +32,10 @@
     <script>
       (function() {
         try {
+          if ('scrollRestoration' in history) {
+            history.scrollRestoration = 'manual';
+          }
+          window.scrollTo(0, 0);
           var savedPage = sessionStorage.getItem('sijapanese_active_page');
           var validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
           if (savedPage && savedPage !== 'home' && validPages.indexOf(savedPage) !== -1) {
@@ -50,7 +54,7 @@
       <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer" title="Beranda SIJapanese">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest">
-            <circle cx="16" cy="16" r="14" fill="#BE5544"/>
+            <circle cx="16" cy="16" r="14" fill="#C6533E"/>
             <path d="M8 11h16M9 8v15M23 8v15M7 14h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
@@ -141,16 +145,16 @@
         </div>
 
         <div class="hero-visual">
-          <div class="floating-cards" id="hero-floating-cards">
-            <div class="float-card card-a" data-kana="あ" style="--delay:0s"><span class="card-jp">あ</span><span class="card-ro">a</span></div>
-            <div class="float-card card-b" data-kana="か" style="--delay:0.5s"><span class="card-jp">か</span><span class="card-ro">ka</span></div>
-            <div class="float-card card-c" data-kana="さ" style="--delay:1s"><span class="card-jp">さ</span><span class="card-ro">sa</span></div>
-            <div class="float-card card-d" data-kana="ア" style="--delay:1.5s"><span class="card-jp">ア</span><span class="card-ro">a</span></div>
-            <div class="float-card card-e" data-kana="な" style="--delay:0.3s"><span class="card-jp">な</span><span class="card-ro">na</span></div>
+          <div class="floating-cards" id="hero-floating-cards" draggable="false">
+            <div class="float-card card-a" data-kana="あ" draggable="false"><span class="card-jp">あ</span><span class="card-ro">a</span></div>
+            <div class="float-card card-b" data-kana="か" draggable="false"><span class="card-jp">か</span><span class="card-ro">ka</span></div>
+            <div class="float-card card-c" data-kana="さ" draggable="false"><span class="card-jp">さ</span><span class="card-ro">sa</span></div>
+            <div class="float-card card-d" data-kana="ア" draggable="false"><span class="card-jp">ア</span><span class="card-ro">a</span></div>
+            <div class="float-card card-e" data-kana="な" draggable="false"><span class="card-jp">な</span><span class="card-ro">na</span></div>
           </div>
-          <div class="hero-mascot-art" onclick="speakJapanese('にほんご')" title="SIJapanese - にほんご" style="cursor:pointer">
+          <div class="hero-mascot-art" draggable="false" onclick="speakJapanese('にほんご')" title="SIJapanese - にほんご" style="cursor:pointer">
             <svg class="mascot-emblem-svg" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="#BE5544" opacity="0.95"/>
+              <circle cx="60" cy="60" r="54" fill="#C6533E" opacity="0.95"/>
               <circle cx="60" cy="60" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
               <!-- Torii Gate Silhouette -->
               <path d="M30 46Q60 41 90 46" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
@@ -174,74 +178,75 @@
         </div>
 
         <div class="feature-cards">
-          <div class="feature-card card-orange" onclick="showPage('materi')">
+          <div class="feature-card card-orange feature-card-materi" onclick="showPage('materi')">
+            <span class="feature-watermark" aria-hidden="true">文</span>
             <div class="feature-header-row">
-              <div class="feature-icon-wrap" style="background:var(--red-pale); color:var(--red);">
+              <div class="feature-icon-wrap icon-materi">
                 <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
               </div>
-              <div class="feature-badge" style="background:#FEE2E2; color:#991B1B;">16 Modul</div>
             </div>
             <h3>Materi Pembelajaran</h3>
-            <p>Modul tematik lengkap dengan audio, tata bahasa, dan evaluasi berkala.</p>
+            <p>16 modul tematik tata bahasa, percakapan, dan budaya.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </div>
           </div>
-          <div class="feature-card card-red" onclick="showPage('hiragana')">
+
+          <div class="feature-card card-red feature-card-hiragana" onclick="showPage('hiragana')">
+            <span class="feature-watermark" aria-hidden="true">あ</span>
             <div class="feature-header-row">
-              <div class="feature-icon-wrap red-icon">
+              <div class="feature-icon-wrap icon-hiragana">
                 <span class="feature-kana">ひ</span>
               </div>
-              <div class="feature-badge red-badge">104 Huruf</div>
             </div>
             <h3>Hiragana</h3>
-            <p>Penguasaan 104 huruf Hiragana dasar, variasi bunyi, dan gabungan.</p>
+            <p>104 aksara dasar, variasi bunyi tenten/maru, dan gabungan.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </div>
           </div>
 
-          <div class="feature-card card-blue" onclick="showPage('katakana')">
+          <div class="feature-card card-blue feature-card-katakana" onclick="showPage('katakana')">
+            <span class="feature-watermark" aria-hidden="true">ア</span>
             <div class="feature-header-row">
-              <div class="feature-icon-wrap blue-icon">
+              <div class="feature-icon-wrap icon-katakana">
                 <span class="feature-kana">カ</span>
               </div>
-              <div class="feature-badge blue-badge">104 Huruf</div>
             </div>
             <h3>Katakana</h3>
-            <p>Penguasaan 104 huruf Katakana untuk kata serapan asing dan nama luar negeri.</p>
+            <p>104 aksara serapan asing dan penulisan nama luar negeri.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </div>
           </div>
 
-          <div class="feature-card card-yellow" onclick="showPage('vocabulary')">
+          <div class="feature-card card-yellow feature-card-vocab" onclick="showPage('vocabulary')">
+            <span class="feature-watermark" aria-hidden="true">語</span>
             <div class="feature-header-row">
-              <div class="feature-icon-wrap yellow-icon">
+              <div class="feature-icon-wrap icon-vocab">
                 <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
               </div>
-              <div class="feature-badge yellow-badge">200+ Kosakata</div>
             </div>
             <h3>Kosakata</h3>
-            <p>Kamus kosakata esensial sehari-hari dilengkapi audio dan flashcard.</p>
+            <p>200+ kosakata esensial harian dengan audio dan kartu.</p>
             <div class="feature-footer">
               <span>Buka Modul</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
             </div>
           </div>
 
-          <div class="feature-card card-green" onclick="showPage('games')">
+          <div class="feature-card card-green feature-card-games" onclick="showPage('games')">
+            <span class="feature-watermark" aria-hidden="true">技</span>
             <div class="feature-header-row">
-              <div class="feature-icon-wrap green-icon">
+              <div class="feature-icon-wrap icon-games">
                 <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
               </div>
-              <div class="feature-badge green-badge">6 Permainan</div>
             </div>
             <h3>Mini Games Edukasi</h3>
-            <p>Latihan refleks membaca dan daya ingat aksara secara interaktif.</p>
+            <p>Latihan refleks membaca dan daya ingat interaktif.</p>
             <div class="feature-footer">
               <span>Buka Mini Games</span>
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
@@ -255,7 +260,7 @@
         <div class="section-header">
           <span class="section-tag">PENCAPAIAN PRIBADI</span>
           <h2>Pantauan Kemajuan Belajar</h2>
-          <p>Lacak hafalan aksara dan perolehan poin yang telah kamu selesaikan</p>
+          <p>Lacak hafalan aksara dan pencapaian nilai belajar yang telah kamu selesaikan</p>
         </div>
 
         <div class="progress-cards">
@@ -307,7 +312,7 @@
 
     <!-- HIRAGANA PAGE -->
     <div id="page-hiragana" class="page">
-      <div class="page-header red-header">
+      <div class="page-header green-header">
         <div class="page-header-content">
           <button class="back-btn" onclick="handleKanaBack('hiragana')">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -318,41 +323,42 @@
             <p>104 Huruf Lengkap: Huruf Dasar, Tenten, Maru, dan Gabungan</p>
           </div>
           <div class="page-mode-toggle">
-            <button class="mode-btn active" id="hiragana-mode-learn" onclick="setMode('hiragana','learn')">
+            <button class="mode-btn" onclick="showPage('materi')">
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span>Belajar</span>
+              <span class="mode-lbl-full">Modul Pembelajaran</span>
+              <span class="mode-lbl-short">Modul</span>
             </button>
-            <button class="mode-btn" id="hiragana-mode-quiz" onclick="setMode('hiragana','quiz')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              <span>Kuis</span>
+            <button class="mode-btn active" id="hiragana-mode-catalog" onclick="showPage('hiragana')">
+              <span>Hiragana</span>
             </button>
-            <button class="mode-btn" id="hiragana-romaji-toggle" onclick="toggleRomajiVisibility('hiragana')" title="Sembunyikan/Tampilkan Romaji untuk Hafalan">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="hiragana-romaji-label">Romaji: ON</span>
+            <button class="mode-btn" onclick="showPage('katakana')">
+              <span>Katakana</span>
             </button>
           </div>
         </div>
       </div>
+
+      <!-- KANA ACTION TOOLBAR (BELAJAR / KUIS / ROMAJI TOGGLE) -->
+      <div class="kana-toolbar-container">
+        <div class="kana-mode-pills">
+          <button type="button" class="mode-sub-btn active" id="hiragana-mode-learn" onclick="setMode('hiragana','learn')">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Belajar</span>
+          </button>
+          <button type="button" class="mode-sub-btn" id="hiragana-mode-quiz" onclick="setMode('hiragana','quiz')">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Kuis</span>
+          </button>
+        </div>
+        <button type="button" class="mode-sub-btn romaji-btn" id="hiragana-romaji-toggle" onclick="toggleRomajiVisibility('hiragana')" title="Sembunyikan/Tampilkan Romaji untuk Hafalan">
+          <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="hiragana-romaji-label">Romaji: ON</span>
+        </button>
+      </div>
+
       <div id="hiragana-learn-mode" class="char-grid-container"></div>
       <div id="hiragana-quiz-mode" class="quiz-container hidden">
         <div class="quiz-card-wrap" id="hiragana-quiz-wrap"></div>
-      </div>
-
-      <!-- AJAKAN LATIHAN MINI GAMES -->
-      <div class="kana-minigames-cta">
-        <div class="kana-cta-text-wrap">
-          <span class="kana-cta-badge">Latihan Interaktif</span>
-          <h3 class="kana-cta-title">Lanjut Menghafal dengan Mini Games</h3>
-          <p class="kana-cta-desc">Uji pengenalan bentuk huruf Hiragana melalui Flash Card dan latihan interaktif.</p>
-        </div>
-        <div class="kana-cta-btn-wrap">
-          <button class="kana-cta-btn-primary" onclick="showPage('games'); startGame('flash-card'); setFlashMode('hiragana');">
-            <span>Mulai Flash Card Hiragana</span>
-          </button>
-          <button class="kana-cta-btn-secondary" onclick="showPage('games');">
-            <span>Buka Menu Mini Games</span>
-          </button>
-        </div>
       </div>
     </div>
 
@@ -369,47 +375,48 @@
             <p>104 Huruf Lengkap: Huruf Dasar, Tenten, Maru, dan Gabungan</p>
           </div>
           <div class="page-mode-toggle">
-            <button class="mode-btn active" id="katakana-mode-learn" onclick="setMode('katakana','learn')">
+            <button class="mode-btn" onclick="showPage('materi')">
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span>Belajar</span>
+              <span class="mode-lbl-full">Modul Pembelajaran</span>
+              <span class="mode-lbl-short">Modul</span>
             </button>
-            <button class="mode-btn" id="katakana-mode-quiz" onclick="setMode('katakana','quiz')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-              <span>Kuis</span>
+            <button class="mode-btn" onclick="showPage('hiragana')">
+              <span>Hiragana</span>
             </button>
-            <button class="mode-btn" id="katakana-romaji-toggle" onclick="toggleRomajiVisibility('katakana')" title="Sembunyikan/Tampilkan Romaji untuk Hafalan">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-              <span id="katakana-romaji-label">Romaji: ON</span>
+            <button class="mode-btn active" id="katakana-mode-catalog" onclick="showPage('katakana')">
+              <span>Katakana</span>
             </button>
           </div>
         </div>
       </div>
+
+      <!-- KANA ACTION TOOLBAR (BELAJAR / KUIS / ROMAJI TOGGLE) -->
+      <div class="kana-toolbar-container">
+        <div class="kana-mode-pills">
+          <button type="button" class="mode-sub-btn active" id="katakana-mode-learn" onclick="setMode('katakana','learn')">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+            <span>Belajar</span>
+          </button>
+          <button type="button" class="mode-sub-btn" id="katakana-mode-quiz" onclick="setMode('katakana','quiz')">
+            <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <span>Kuis</span>
+          </button>
+        </div>
+        <button type="button" class="mode-sub-btn romaji-btn" id="katakana-romaji-toggle" onclick="toggleRomajiVisibility('katakana')" title="Sembunyikan/Tampilkan Romaji untuk Hafalan">
+          <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+          <span id="katakana-romaji-label">Romaji: ON</span>
+        </button>
+      </div>
+
       <div id="katakana-learn-mode" class="char-grid-container"></div>
       <div id="katakana-quiz-mode" class="quiz-container hidden">
         <div class="quiz-card-wrap" id="katakana-quiz-wrap"></div>
-      </div>
-
-      <!-- AJAKAN LATIHAN MINI GAMES -->
-      <div class="kana-minigames-cta">
-        <div class="kana-cta-text-wrap">
-          <span class="kana-cta-badge">Latihan Interaktif</span>
-          <h3 class="kana-cta-title">Lanjut Menghafal dengan Mini Games</h3>
-          <p class="kana-cta-desc">Uji pengenalan bentuk huruf Katakana melalui Flash Card dan latihan interaktif.</p>
-        </div>
-        <div class="kana-cta-btn-wrap">
-          <button class="kana-cta-btn-primary" onclick="showPage('games'); startGame('flash-card'); setFlashMode('katakana');">
-            <span>Mulai Flash Card Katakana</span>
-          </button>
-          <button class="kana-cta-btn-secondary" onclick="showPage('games');">
-            <span>Buka Menu Mini Games</span>
-          </button>
-        </div>
       </div>
     </div>
 
     <!-- VOCABULARY PAGE -->
     <div id="page-vocabulary" class="page">
-      <div class="page-header blue-header">
+      <div class="page-header yellow-header">
         <div class="page-header-content">
           <button class="back-btn" onclick="handleVocabBack()">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -644,7 +651,7 @@
             </div>
             <div id="vocab-quiz-resume-badge" class="hidden" style="display: flex; align-items: center; gap: 8px;">
               <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: #FEF3C7; color: #B45309;">Ada sesi kuis tersimpan</span>
-              <button type="button" onclick="resumeSavedQuizSession()" style="padding: 5px 14px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; background: #BA5444; color: #FFF; border: none; cursor: pointer;">Lanjutkan</button>
+              <button type="button" onclick="resumeSavedQuizSession()" style="padding: 5px 14px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; background: #C6533E; color: #FFF; border: none; cursor: pointer;">Lanjutkan</button>
             </div>
           </div>
 
@@ -798,7 +805,7 @@
               <span>Hasil penilaian ini telah disinkronkan ke rekapitulasi evaluasi Guru.</span>
             </div>
             <div class="vocab-result-actions">
-              <button type="button" class="btn-result-review-missed hidden" id="btn-quiz-retry-missed" onclick="retryMissedVocabQuiz()" style="background: #BA5444; color: #FFFFFF; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer;">
+              <button type="button" class="btn-result-review-missed hidden" id="btn-quiz-retry-missed" onclick="retryMissedVocabQuiz()" style="background: #C6533E; color: #FFFFFF; font-weight: 700; padding: 12px 20px; border-radius: 12px; border: none; cursor: pointer;">
                 <span>Latih Soal yang Salah Saja (<span id="quiz-missed-count-badge">0</span> Soal)</span>
               </button>
               <button type="button" class="btn-result-restart" onclick="retryCurrentVocabQuiz()">
@@ -827,13 +834,14 @@
               <span>Kembali</span>
             </button>
             <div class="page-title-wrap">
-              <h1>Modul Pembelajaran</h1>
+              <h1>Modul Pembelajaran <span class="sub-title">Bahasa Jepang</span></h1>
               <p>Panduan bertahap tata bahasa, percakapan, dan budaya Jepang.</p>
             </div>
             <div class="page-mode-toggle">
               <button class="mode-btn active" id="materi-mode-catalog" onclick="closeLessonToCatalog()">
                 <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span>Modul Pembelajaran</span>
+                <span class="mode-lbl-full">Modul Pembelajaran</span>
+                <span class="mode-lbl-short">Modul</span>
               </button>
               <button class="mode-btn" onclick="showPage('hiragana')">
                 <span>Hiragana</span>
@@ -847,8 +855,8 @@
 
         <div class="materi-page-container">
           <!-- Filter Tingkatan Level (JLPT / Kurikulum SMK: N5, N4, N3, dll.) -->
-          <div class="char-filter-section materi-level-filter-section">
-            <div class="char-filter-label">Pilih Tingkatan Level:</div>
+          <div class="char-filter-section materi-level-filter-section" style="display:none;">
+            <div class="char-filter-label">Tingkatan:</div>
             <div class="char-filter-bar category-filter-bar" id="materi-level-pills-bar">
               <!-- Rendered dynamically by js/materi.js -->
             </div>
@@ -856,10 +864,7 @@
 
           <!-- Section Title Identik dengan Hiragana (Gaya Gambar 2) -->
           <div class="char-group-title" style="margin-top: 14px; margin-bottom: 18px;">
-            <span class="group-dot" id="materi-group-dot" style="background:#B55242;"></span>
             <span class="group-name" id="materi-group-name">Pengetahuan Umum Jepang</span>
-            <span class="group-category-badge cat-tag-dasar" id="materi-group-badge" style="background:#FEE2E2; color:#B55242; border-color:#FECACA;">N5</span>
-            <span class="group-count" id="materi-section-count">(16 Pelajaran)</span>
           </div>
 
           <!-- Lessons List Berurutan (1..16) -->
@@ -867,23 +872,7 @@
             <!-- Populated dynamically by js/materi.js -->
           </div>
 
-          <!-- Latihan Aksara Tambahan -->
-          <div class="kana-minigames-cta" style="margin-top: 28px;">
-            <div class="kana-cta-text-wrap">
-              <span class="kana-cta-badge">Latihan Aksara</span>
-              <h3 class="kana-cta-title">Latihan Aksara Hiragana &amp; Katakana</h3>
-              <p class="kana-cta-desc">Perkuat kemampuan membaca huruf Jepang melalui modul aksara interaktif.</p>
-            </div>
-            <div class="kana-cta-btn-wrap">
-              <button class="kana-cta-btn-primary" onclick="showPage('hiragana')">
-                <span>あ Latihan Hiragana (104 Aksara)</span>
-              </button>
-              <button class="kana-cta-btn-primary" style="background:#3C6682;" onclick="showPage('katakana')">
-                <span>ア Latihan Katakana (104 Aksara)</span>
-              </button>
-            </div>
           </div>
-        </div>
       </div>
 
       <!-- 2. DETAIL LESSON VIEW (9-STEP STEPPER NIHONGOTOJAPAN) -->
@@ -896,8 +885,8 @@
               <span>Daftar Modul</span>
             </button>
 
-            <div class="lesson-top-title">
-              <span id="lesson-top-title-text">Pelajaran 1: Bahasa Jepang Itu Seperti Apa?</span>
+            <div class="lesson-top-meta" id="lesson-top-title-text">
+              <span class="lesson-chapter-label">Pelajaran 1</span>
             </div>
           </div>
 
@@ -2058,14 +2047,14 @@
 
           <!-- MINI GAMES PAGE -->
     <div id="page-games" class="page">
-      <div class="page-header red-header">
+      <div class="page-header coral-header">
         <div class="page-header-content">
           <button class="back-btn" id="games-back-btn" onclick="handleGamesBack()">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
             <span>Kembali</span>
           </button>
           <div class="page-title-wrap">
-            <h1>ミニゲーム <span class="sub-title" id="game-page-title">Mini Games</span></h1>
+            <h1 id="game-page-title">Mini Games <span class="sub-title">Bahasa Jepang</span></h1>
             <p id="game-page-subtitle">Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.</p>
           </div>
           <div class="page-mode-toggle">
@@ -2086,7 +2075,7 @@
       </div>
 
       <div id="game-menu" class="game-menu">
-        <div class="game-card" onclick="startGame('kana-blast')" data-game-category="action">
+        <div class="game-card game-card-blast" onclick="startGame('kana-blast')" data-game-category="action">
           <div class="game-icon-wrap icon-cyan-blast">
             <svg viewBox="0 0 24 24" class="svg-icon-large">
               <circle cx="12" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
@@ -2097,12 +2086,11 @@
             </svg>
           </div>
           <h3>Kana Blast</h3>
-          <p>Tembak gelembung aksara sesuai target romaji sebelum menyentuh batas bawah.</p>
-          <div class="game-difficulty"><span class="diff-dot cyan-dot"></span> Tingkat: Cepat &amp; Seru</div>
+          <p>Refleks cepat menembak gelembung huruf sesuai bacaan romaji.</p>
         </div>
 
-        <div class="game-card game-card-monster" onclick="showPage('monster')" data-game-category="action">
-          <div class="game-icon-wrap icon-purple">
+        <div class="game-card game-card-defense" onclick="showPage('monster')" data-game-category="action">
+          <div class="game-icon-wrap icon-indigo">
             <svg viewBox="0 0 24 24" class="svg-icon-large">
               <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
               <line x1="13" x2="19" y1="19" y2="13"/>
@@ -2111,47 +2099,42 @@
             </svg>
           </div>
           <h3>Sky Atk Defense</h3>
-          <p>Pertahankan batas desa dengan mengetik pelafalan aksara siluman.</p>
-          <div class="game-difficulty"><span class="diff-dot purple-dot"></span> Tingkat: Pertahanan Refleks</div>
+          <p>Ketik bacaan aksara siluman sebelum mencapai gerbang desa.</p>
         </div>
 
-        <div class="game-card" onclick="startGame('flash-card')" data-game-category="quiz">
+        <div class="game-card game-card-flash" onclick="startGame('flash-card')" data-game-category="quiz">
           <div class="game-icon-wrap icon-cyan">
             <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           </div>
           <h3>Flash Card</h3>
-          <p>Latih hafalan huruf Hiragana dan Katakana lewat kartu bolak-balik.</p>
-          <div class="game-difficulty"><span class="diff-dot green-dot"></span> Tingkat: Fleksibel &amp; Hafalan</div>
+          <p>Latihan hafalan visual aksara bolak-balik interaktif.</p>
         </div>
 
-        <div class="game-card" onclick="startGame('karakuri-kotodama')" data-game-category="action">
-          <div class="game-icon-wrap" style="background:#FDF2F0; color:#BA5444;">
+        <div class="game-card game-card-karakuri" onclick="startGame('karakuri-kotodama')" data-game-category="action">
+          <div class="game-icon-wrap icon-terracotta">
             <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3"/>
               <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
             </svg>
           </div>
           <h3>Karakuri Kotodama</h3>
-          <p>Pilih balok aksara yang sesuai pada lintasan putar sebelum waktu habis.</p>
-          <div class="game-difficulty"><span class="diff-dot orange-dot"></span> Tingkat: Refleks &amp; Kosakata</div>
+          <p>Tangkap tablet aksara yang sesuai pada lintasan bergerak.</p>
         </div>
 
-        <div class="game-card" onclick="startGame('speed-quiz')" data-game-category="quiz">
+        <div class="game-card game-card-speed" onclick="startGame('speed-quiz')" data-game-category="quiz">
           <div class="game-icon-wrap icon-orange">
             <svg viewBox="0 0 24 24" class="svg-icon-large"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="m13 2 4 4"/></svg>
           </div>
           <h3>Speed Quiz</h3>
-          <p>Kuis cepat pilihan ganda aksara dan kosakata dalam batas waktu.</p>
-          <div class="game-difficulty"><span class="diff-dot orange-dot"></span> Tingkat: Cepat</div>
+          <p>Kuis kilat berbatas waktu untuk menguji refleks aksara.</p>
         </div>
 
-        <div class="game-card" onclick="startGame('word-builder')" data-game-category="quiz">
+        <div class="game-card game-card-builder" onclick="startGame('word-builder')" data-game-category="quiz">
           <div class="game-icon-wrap icon-rose">
             <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
           </div>
           <h3>Word Builder</h3>
-          <p>Rangkai potongan aksara menjadi kosakata yang tepat.</p>
-          <div class="game-difficulty"><span class="diff-dot red-dot"></span> Tingkat: Tantangan</div>
+          <p>Susun potongan suku kata menjadi kosakata yang utuh.</p>
         </div>
       </div>
 
@@ -2160,7 +2143,7 @@
 
     <!-- MONSTER SLAYER PAGE -->
     <div id="page-monster" class="page">
-      <div class="page-header purple-header">
+      <div class="page-header blue-header">
         <div class="page-header-content">
           <button class="back-btn" onclick="exitMonsterGame()">
             <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
@@ -2186,23 +2169,17 @@
       <div class="monster-arena-wrapper">
         <!-- LOBBY / SETTINGS SCREEN -->
         <div id="ms-lobby" class="ms-lobby-card">
-          <div class="game-top-bar" style="margin-bottom:1.2rem; background:rgba(255,255,255,0.06); border-color:rgba(255,255,255,0.12);">
-            <button class="btn-game-back" onclick="exitMonsterGame()" style="background:rgba(15,23,42,0.8); color:#F8FAFC; border-color:#475569;">
-              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
-              <span>Kembali ke Menu Game</span>
-            </button>
-            <span class="game-top-title" style="color:#F8FAFC;">Sky Atk Defense</span>
-          </div>
+          
           <div class="ms-lobby-hero">
             <div class="ms-lobby-mascot-art">
               <svg class="lobby-banner-svg" viewBox="0 0 140 100">
-                <circle cx="70" cy="50" r="42" fill="#7C3AED" opacity="0.15"/>
+                <circle cx="70" cy="50" r="42" fill="#C6533E" opacity="0.12"/>
                 <!-- Crossed Katanas -->
-                <line x1="25" y1="25" x2="115" y2="75" stroke="#7C3AED" stroke-width="4" stroke-linecap="round"/>
-                <line x1="25" y1="75" x2="115" y2="25" stroke="#DC2626" stroke-width="4" stroke-linecap="round"/>
+                <line x1="25" y1="25" x2="115" y2="75" stroke="#C6533E" stroke-width="3.5" stroke-linecap="round"/>
+                <line x1="25" y1="75" x2="115" y2="25" stroke="#8C3F33" stroke-width="3.5" stroke-linecap="round"/>
                 <!-- Center Shield Crest -->
-                <polygon points="70,30 88,44 82,72 70,80 58,72 52,44" fill="#1F2937" stroke="#F59E0B" stroke-width="2"/>
-                <text x="70" y="60" text-anchor="middle" fill="#FFFFFF" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14">討</text>
+                <polygon points="70,28 88,43 82,73 70,82 58,73 52,43" fill="#2D2520" stroke="#C98A2C" stroke-width="2"/>
+                <text x="70" y="60" text-anchor="middle" fill="#FAF6F0" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14">討</text>
               </svg>
             </div>
             <h2>Sky Atk Defense</h2>
@@ -2212,21 +2189,45 @@
           <div class="ms-settings-grid">
             <div class="ms-setting-group">
               <label>Pilihan Aksara Latihan:</label>
-              <div class="ms-pill-selector">
-                <button class="ms-pill active" data-mode="hiragana" onclick="setMonsterMode('hiragana')" title="Hiragana (ひらがな)">Hiragana</button>
-                <button class="ms-pill" data-mode="katakana" onclick="setMonsterMode('katakana')" title="Katakana (カタカナ)">Katakana</button>
-                <button class="ms-pill" data-mode="kanji-n5" onclick="setMonsterMode('kanji-n5')" title="Kanji N5 Dasar">Kanji N5</button>
-                <button class="ms-pill" data-mode="mix" onclick="setMonsterMode('mix')" title="Campuran (Kana)">Campuran</button>
-                <button class="ms-pill" data-mode="words" onclick="setMonsterMode('words')" title="Kosakata Pendek">Kosakata</button>
+              <div class="ms-pill-selector ms-mode-selector">
+                <button class="ms-pill active" data-mode="hiragana" onclick="setMonsterMode('hiragana')" title="Hiragana (ひらがな)">
+                  <span class="ms-pill-badge">あ</span>
+                  <span>Hiragana</span>
+                </button>
+                <button class="ms-pill" data-mode="katakana" onclick="setMonsterMode('katakana')" title="Katakana (カタカナ)">
+                  <span class="ms-pill-badge">ア</span>
+                  <span>Katakana</span>
+                </button>
+                <button class="ms-pill" data-mode="kanji-n5" onclick="setMonsterMode('kanji-n5')" title="Kanji N5 Dasar">
+                  <span class="ms-pill-badge">漢</span>
+                  <span>Kanji N5</span>
+                </button>
+                <button class="ms-pill" data-mode="mix" onclick="setMonsterMode('mix')" title="Campuran (Kana)">
+                  <span class="ms-pill-badge">混</span>
+                  <span>Campuran</span>
+                </button>
+                <button class="ms-pill" data-mode="words" onclick="setMonsterMode('words')" title="Kosakata Pendek">
+                  <span class="ms-pill-badge">語</span>
+                  <span>Kosakata</span>
+                </button>
               </div>
             </div>
 
             <div class="ms-setting-group">
               <label>Kecepatan Jatuh Monster:</label>
-              <div class="ms-pill-selector">
-                <button class="ms-pill" data-speed="slow" onclick="setMonsterSpeed('slow')">Santai (Pemula)</button>
-                <button class="ms-pill active" data-speed="normal" onclick="setMonsterSpeed('normal')">Sedang (Standar)</button>
-                <button class="ms-pill" data-speed="fast" onclick="setMonsterSpeed('fast')">Kilat (Tantangan)</button>
+              <div class="ms-pill-selector ms-speed-selector">
+                <button class="ms-pill" data-speed="slow" onclick="setMonsterSpeed('slow')">
+                  <span class="ms-speed-dot speed-slow"></span>
+                  <span>Santai (Pemula)</span>
+                </button>
+                <button class="ms-pill active" data-speed="normal" onclick="setMonsterSpeed('normal')">
+                  <span class="ms-speed-dot speed-normal"></span>
+                  <span>Sedang (Standar)</span>
+                </button>
+                <button class="ms-pill" data-speed="fast" onclick="setMonsterSpeed('fast')">
+                  <span class="ms-speed-dot speed-fast"></span>
+                  <span>Kilat (Tantangan)</span>
+                </button>
               </div>
             </div>
           </div>
@@ -2460,7 +2461,7 @@
   <!-- CUSTOM CONFIRMATION MODAL (ZERO BROWSER POPUP) -->
   <div id="custom-confirm-modal" class="modal-overlay hidden" style="z-index: 999999;">
     <div class="modal-card" style="max-width: 440px; padding: 28px 24px; text-align: center; border-radius: 24px; border: 1.5px solid var(--border); box-shadow: 0 16px 40px rgba(45,37,32,0.18);" onclick="event.stopPropagation()">
-      <div id="custom-confirm-icon-wrap" style="width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: #FAF1EE; color: #BA5444;">
+      <div id="custom-confirm-icon-wrap" style="width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: #FAF1EE; color: #C6533E;">
         <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;"><circle cx="12" cy="12" r="10"/><line x1="12" cy="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
       <h3 id="custom-confirm-title" style="font-size: 1.25rem; font-weight: 800; color: #2F2620; margin-bottom: 8px;">Konfirmasi</h3>
@@ -2469,7 +2470,7 @@
         <button type="button" id="custom-confirm-cancel-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: 1.5px solid var(--border); background: #FAF6F0; color: #2F2620; font-weight: 700; cursor: pointer; transition: 0.2s;">
           Batal
         </button>
-        <button type="button" id="custom-confirm-ok-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: none; background: #BA5444; color: #FFFFFF; font-weight: 700; cursor: pointer; transition: 0.2s;">
+        <button type="button" id="custom-confirm-ok-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: none; background: #C6533E; color: #FFFFFF; font-weight: 700; cursor: pointer; transition: 0.2s;">
           Lanjutkan
         </button>
       </div>
@@ -2515,7 +2516,7 @@
       <div class="auth-modal-header">
         <div class="auth-logo-badge"></div>
         <h2 class="auth-modal-title">SIJapanese Akun</h2>
-        <p class="auth-modal-sub">Masuk untuk menyimpan poin, kemajuan belajar &amp; akses dashboard!</p>
+        <p class="auth-modal-sub">Masuk untuk menyimpan nilai, kemajuan belajar &amp; akses dashboard!</p>
       </div>
 
       <!-- Tab Buttons -->
@@ -2580,52 +2581,11 @@
     </div>
   </div>
 
-  <!-- PROFILE EDIT MODAL -->
-  <div id="profile-edit-modal" class="modal-overlay hidden" onclick="closeProfileModal()">
-    <div class="modal-card auth-modal-card" onclick="event.stopPropagation()">
-      <button class="modal-close" onclick="closeProfileModal()" title="Tutup Modal">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-
-      <div class="auth-modal-header">
-        <div class="auth-logo-badge" style="background:#EFF6FF;">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#2563EB" stroke-width="2.5"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
-        </div>
-        <h2 class="auth-modal-title">Pengaturan Profil</h2>
-        <p class="auth-modal-sub">Ubah nama tampilan atau avatar karaktermu</p>
-      </div>
-
-      <form onsubmit="handleProfileUpdate(event)" class="auth-form">
-        <div class="form-group">
-          <label>Nama Lengkap</label>
-          <input type="text" id="profile-edit-name" required />
-        </div>
-
-        <div class="form-group">
-          <label>Jenis Kelamin</label>
-          <select id="profile-edit-gender">
-            <option value="Laki-laki (MALE)">Laki-laki (MALE)</option>
-            <option value="Perempuan (FEMALE)">Perempuan (FEMALE)</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Ganti Kata Sandi (Opsional)</label>
-          <input type="password" id="profile-edit-password" placeholder="Biarkan kosong jika tidak diubah" />
-        </div>
-
-        <button type="submit" class="btn-auth-submit btn-green">
-          <span>Simpan Perubahan</span>
-        </button>
-      </form>
-    </div>
-  </div>
-
   <div id="toast" class="toast hidden"></div>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=20261116_karakuri_v12"></script>
-  <script src="js/materi.js?v=20261116_synopsis_v1"></script>
-  <script src="js/auth.js?v=20261112_game_mobile_fix_v3"></script>
+  <script src="js/app.js?v=20261119_v23_solid_progressbar"></script>
+  <script src="js/materi.js?v=20261119_v23_solid_progressbar"></script>
+  <script src="js/auth.js?v=20261119_v23_solid_progressbar"></script>
 </body>
 </html>

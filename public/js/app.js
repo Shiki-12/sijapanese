@@ -2,6 +2,16 @@
 // にほんごGO! - Main App Logic & Educational Engine
 // ====================================================
 
+// Strict scroll restoration override: mencegah browser melompat ke tengah halaman saat refresh
+if (typeof window !== 'undefined') {
+  if ('scrollRestoration' in window.history) {
+    window.history.scrollRestoration = 'manual';
+  }
+  window.addEventListener('beforeunload', () => {
+    window.scrollTo(0, 0);
+  });
+}
+
 // ===== STATE =====
 let state = {
   score: 0,
@@ -502,8 +512,15 @@ if ('speechSynthesis' in window) {
 
 // ===== NAVIGATION =====
 let currentSpaPage = 'home';
+const spaPageHistory = [];
 
 function showPage(page, fromPopState = false) {
+  if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
+    if (spaPageHistory.length === 0 || spaPageHistory[spaPageHistory.length - 1] !== currentSpaPage) {
+      spaPageHistory.push(currentSpaPage);
+      if (spaPageHistory.length > 25) spaPageHistory.shift();
+    }
+  }
   try {
     sessionStorage.setItem('sijapanese_active_page', page);
   } catch (e) {}
@@ -552,7 +569,12 @@ function showPage(page, fromPopState = false) {
     }, 450);
   }
 
-  window.scrollTo(0, 0);
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
+  const appContainer = document.getElementById('app');
+  if (appContainer) appContainer.scrollTop = 0;
+  if (targetPage) targetPage.scrollTop = 0;
 
   // Footer hanya tampil di Landing Page / Beranda (tidak di materi, games, atau modul interaktif lainnya)
   const siteFooter = document.querySelector('.site-footer');
@@ -582,6 +604,14 @@ function showPage(page, fromPopState = false) {
   if (page === 'materi') {
     if (typeof initMateriPage === 'function') initMateriPage();
   }
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+    const appEl = document.getElementById('app');
+    if (appEl) appEl.scrollTop = 0;
+  });
 }
 
 // ===== ELEGANT SAKURA ANIMATION (NO-FREEZE, 3D FLUTTER & NATURAL WIND) =====
@@ -732,7 +762,7 @@ function toggleRomajiVisibility(type) {
   }
   const label = document.getElementById(type + '-romaji-label');
   if (label) {
-    label.textContent = romajiVisibility[type] ? 'Romaji: ON' : 'Romaji: OFF (Hafalan)';
+    label.textContent = romajiVisibility[type] ? 'Romaji: ON' : 'Romaji: OFF';
   }
   showToast(romajiVisibility[type] ? 'Romaji Ditampilkan' : 'Romaji Disembunyikan (Mode Hafalan Murni)', 'info');
 }
@@ -779,15 +809,15 @@ function renderCharGrid(type) {
 
   // Categories list
   const categories = [
-    { id: 'Semua', name: 'Semua Huruf', count: data.length },
-    { id: 'Dasar', name: 'Huruf Dasar', count: data.filter(c => c.category === 'Dasar').length },
-    { id: 'Tenten', name: 'Huruf Tenten', count: data.filter(c => c.category === 'Tenten').length },
-    { id: 'Maru', name: 'Huruf Maru', count: data.filter(c => c.category === 'Maru').length },
-    { id: 'Gabungan', name: 'Huruf Gabungan', count: data.filter(c => c.category === 'Gabungan').length }
+    { id: 'Semua', name: 'Semua', count: data.length },
+    { id: 'Dasar', name: 'Dasar', count: data.filter(c => c.category === 'Dasar').length },
+    { id: 'Tenten', name: 'Tenten', count: data.filter(c => c.category === 'Tenten').length },
+    { id: 'Maru', name: 'Maru', count: data.filter(c => c.category === 'Maru').length },
+    { id: 'Gabungan', name: 'Gabungan', count: data.filter(c => c.category === 'Gabungan').length }
   ];
 
   // Build row pills based on category in strict Gojuon order
-  let rowPillList = [{ id: 'Semua', label: 'Semua Baris' }];
+  let rowPillList = [{ id: 'Semua', label: 'Semua' }];
   if (currentCat === 'Semua' || currentCat === 'Dasar') {
     KANA_ROW_DEFS.Dasar.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
   } else if (currentCat === 'Tenten') {
@@ -802,20 +832,20 @@ function renderCharGrid(type) {
   let html = `
     <div class="char-filter-wrapper">
       <div class="char-filter-section">
-        <div class="char-filter-label">Pilih Kategori:</div>
+        <div class="char-filter-label">Kategori:</div>
         <div class="char-filter-bar category-filter-bar">
           ${categories.map(cat => `
             <button class="filter-pill filter-cat-pill ${(currentCat === cat.id) ? 'active cat-active-' + cat.id.toLowerCase() : ''}"
                     onclick="filterKanaCategory('${type}', '${cat.id}')">
               <span>${cat.name}</span>
-              <span class="pill-count">${cat.count}</span>
+              
             </button>
           `).join('')}
         </div>
       </div>
 
       <div class="char-filter-section sub-filter-section">
-        <div class="char-filter-label">Pilih Baris:</div>
+        <div class="char-filter-label">Baris:</div>
         <div class="char-filter-bar group-filter-bar">
           ${rowPillList.map(g => `
             <button class="filter-pill filter-grp-pill ${(currentGrp === g.id) ? 'active' : ''}"
@@ -831,20 +861,20 @@ function renderCharGrid(type) {
   // Determine which sections to render
   const sectionsToRender = [];
   if (currentCat === 'Semua') {
-    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar (46 Huruf)', count: 46, rows: KANA_ROW_DEFS.Dasar });
+    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar });
     if (currentGrp === 'Semua') {
-      sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten (20 Huruf)', count: 20, rows: KANA_ROW_DEFS.Tenten });
-      sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru (5 Huruf)', count: 5, rows: KANA_ROW_DEFS.Maru });
-      sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan (33 Huruf)', count: 33, rows: KANA_ROW_DEFS.Gabungan });
+      sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten });
+      sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru });
+      sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan });
     }
   } else if (currentCat === 'Dasar') {
-    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar (46 Huruf)', count: 46, rows: KANA_ROW_DEFS.Dasar });
+    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar });
   } else if (currentCat === 'Tenten') {
-    sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten (20 Huruf)', count: 20, rows: KANA_ROW_DEFS.Tenten });
+    sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten });
   } else if (currentCat === 'Maru') {
-    sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru (5 Huruf)', count: 5, rows: KANA_ROW_DEFS.Maru });
+    sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru });
   } else if (currentCat === 'Gabungan') {
-    sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan (33 Huruf)', count: 33, rows: KANA_ROW_DEFS.Gabungan });
+    sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan });
   }
 
   // Render each section table
@@ -861,10 +891,7 @@ function renderCharGrid(type) {
     html += `
       <div class="gojuon-section">
         <div class="char-group-title">
-          <span class="group-dot ${catClass}"></span>
           <span class="group-name">${sec.title}</span>
-          <span class="group-category-badge ${catClass}">${sec.cat}</span>
-          <span class="group-count">(${rows.length} baris)</span>
         </div>
 
         <div class="gojuon-table-wrap">
@@ -975,7 +1002,7 @@ function markLearned() {
   renderCharGrid(type, type === 'hiragana' ? state.currentHiraganaFilter : state.currentKatakanaFilter);
 
   if (isNew) {
-    showToast('Tersimpan! +5 Poin untuk hafalan aksara ' + char + ' (' + state.currentModalChar.romaji + ')', 'success');
+    showToast('Tersimpan! Aksara ' + char + ' (' + state.currentModalChar.romaji + ') berhasil ditandai hafal', 'success');
   } else {
     showToast('Aksara ' + char + ' sudah tercatat sebelumnya.', 'info');
   }
@@ -995,26 +1022,58 @@ function handleKanaBack(type) {
     setMode(type, 'learn');
     return;
   }
-  showPage('home');
+  // Kembali ke halaman sebelumnya di riwayat navigasi jika ada
+  if (spaPageHistory.length > 0) {
+    let prev = spaPageHistory.pop();
+    while (prev === type && spaPageHistory.length > 0) {
+      prev = spaPageHistory.pop();
+    }
+    if (prev && prev !== type) {
+      showPage(prev, true);
+      return;
+    }
+  }
+  // Default terarah: kembali ke materi
+  showPage('materi');
 }
 window.handleKanaBack = handleKanaBack;
 
-// Tombol kembali di header kosakata: jika di mode flashcard/kuis, kembali ke kamus; jika di kamus, kembali ke beranda
+// Tombol kembali di header kosakata: jika di mode flashcard/kuis, kembali ke kamus; jika di kamus, kembali ke beranda / halaman sebelumnya
 function handleVocabBack() {
   if (typeof activeVocabMode !== 'undefined' && activeVocabMode !== 'explore') {
     switchVocabMode('explore');
     return;
   }
+  if (spaPageHistory.length > 0) {
+    let prev = spaPageHistory.pop();
+    while (prev === 'vocabulary' && spaPageHistory.length > 0) {
+      prev = spaPageHistory.pop();
+    }
+    if (prev && prev !== 'vocabulary') {
+      showPage(prev, true);
+      return;
+    }
+  }
   showPage('home');
 }
 window.handleVocabBack = handleVocabBack;
 
-// Tombol kembali di header materi: jika sedang membaca modul pelajaran, tutup dan kembali ke katalog; jika di katalog, kembali ke beranda
+// Tombol kembali di header materi: jika sedang membaca modul pelajaran, tutup dan kembali ke katalog; jika di katalog, kembali ke halaman sebelumnya (atau beranda)
 function handleMateriBack() {
   const lessonView = document.getElementById('materi-lesson-view');
   if (lessonView && (lessonView.classList.contains('active') || lessonView.style.display === 'block')) {
     if (typeof closeLessonToCatalog === 'function') {
       closeLessonToCatalog();
+      return;
+    }
+  }
+  if (spaPageHistory.length > 0) {
+    let prev = spaPageHistory.pop();
+    while (prev === 'materi' && spaPageHistory.length > 0) {
+      prev = spaPageHistory.pop();
+    }
+    if (prev && prev !== 'materi') {
+      showPage(prev, true);
       return;
     }
   }
@@ -1910,7 +1969,7 @@ function finishFlashcardSession() {
 
   if (totalEl) totalEl.textContent = `${total} Kartu`;
   if (reviewsEl) reviewsEl.textContent = `${flashcardReviewCount}x Ulang`;
-  if (pointsEl) pointsEl.textContent = `+${earnedBonus} XP`;
+  if (pointsEl) pointsEl.textContent = '100%';
 
   // Efek audio selesai
   if (typeof playSoundEffect === 'function') {
@@ -1920,7 +1979,7 @@ function finishFlashcardSession() {
   showToast('Luar biasa! Seluruh flashcard deck ini tuntas dihafal dan tersimpan ke database Guru!', 'success');
 
   // Sinkronisasi data penguasaan flashcard ke Database Guru
-  syncFlashcardToGuruDatabase(total, flashcardReviewCount, earnedBonus);
+  syncFlashcardToGuruDatabase(total, flashcardReviewCount, 0);
 }
 window.finishFlashcardSession = finishFlashcardSession;
 
@@ -3462,7 +3521,7 @@ function showGameMenu() {
   }
   const title = document.getElementById('game-page-title');
   const sub = document.getElementById('game-page-subtitle');
-  if (title) title.textContent = 'Mini Games Bahasa Jepang';
+  if (title) title.innerHTML = 'Mini Games <span class="sub-title">Bahasa Jepang</span>';
   if (sub) sub.textContent = 'Uji pemahaman dan kecepatan refleks membaca aksara Jepang';
 
   const backBtn = document.getElementById('games-back-btn');
@@ -3483,10 +3542,15 @@ function filterGameCards(category) {
   if (quizBtn) quizBtn.classList.toggle('active', category === 'quiz');
 
   const cards = document.querySelectorAll('#game-menu .game-card');
+  let visibleIdx = 0;
   cards.forEach(card => {
     const cardCat = card.getAttribute('data-game-category');
     if (category === 'all' || cardCat === category) {
       card.style.display = '';
+      card.style.animation = 'none';
+      void card.offsetHeight;
+      card.style.animation = `gameCardEntrance 0.38s cubic-bezier(0.16, 1, 0.3, 1) ${visibleIdx * 0.05}s both`;
+      visibleIdx++;
     } else {
       card.style.display = 'none';
     }
@@ -3731,7 +3795,7 @@ function startFlashCard(mode = null, batchSize = null) {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.textContent = 'Flash Card Mode';
+  if (title) title.innerHTML = 'Flash Card <span class="sub-title">Mode</span>';
 
   if (mode) {
     flashState.mode = mode;
@@ -4041,7 +4105,7 @@ function revealFlash() {
     btns.innerHTML = `
       <button class="flash-btn know" onclick="flashAnswer(true)">
         <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="20 6 9 17 4 12"/></svg>
-        <span>Sudah Hafal (+2 Poin)</span>
+        <span>Sudah Hafal</span>
       </button>
       <button class="flash-btn dontknow" onclick="flashAnswer(false)">
         <span>Belum Hafal</span>
@@ -4057,7 +4121,6 @@ function flashAnswer(know) {
   if (know) {
     flashState.know++;
     flashState.knowCards.push(card);
-    addScore(2);
   } else {
     flashState.dontknow++;
     flashState.unlearnedCards.push(card);
@@ -4180,7 +4243,7 @@ function startSushiConveyorImpl(mode = null) {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.textContent = 'Karakuri Kotodama';
+  if (title) title.innerHTML = 'Karakuri Kotodama <span class="sub-title">Mode</span>';
 
   if (mode) sushiState.mode = mode;
   else if (!sushiState.mode) sushiState.mode = 'all';
@@ -4656,7 +4719,7 @@ function endSushiConveyor() {
       user_name: activeUser.name || 'Siswa',
       user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
       lesson_id: 996,
-      exercise_title: 'Mini Game: Sushi Conveyor Rush (' + modeLabel + ')',
+      exercise_title: 'Mini Game: Karakuri Kotodama (' + modeLabel + ')',
       exercise_type: 'minigame',
       total_questions: Math.max(totalAttempts, served, 1),
       correct_count: served,
@@ -4674,7 +4737,7 @@ function endSushiConveyor() {
     window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Karakuri Kotodama (' + modeLabel + ')');
   }
   let stars = 1;
-  let titleMsg = 'Penyelidikan Selesai!';
+  let titleMsg = 'Tantangan Selesai!';
   if (served >= 10) {
     stars = 3;
     titleMsg = 'Luar Biasa! Master Karakuri Kotodama!';
@@ -4719,7 +4782,7 @@ function endSushiConveyor() {
       </div>
 
       <div class="sushi-plates-stack">
-        ${stackHtml || '<span style="font-size:0.8rem; color:var(--text-soft);">Belum ada piring disajikan</span>'}
+        ${stackHtml || '<span style="font-size:0.8rem; color:var(--text-soft);">Belum ada tablet terjawab</span>'}
       </div>
 
       <div class="sushi-hud" style="max-width:500px; margin:0 auto 16px;">
@@ -4764,7 +4827,7 @@ function startSpeedQuiz(mode = null) {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.textContent = 'Speed Quiz Mode';
+  if (title) title.innerHTML = 'Speed Quiz <span class="sub-title">Mode</span>';
 
   clearInterval(gameTimer);
 
@@ -4990,7 +5053,7 @@ function startWordBuilder() {
   document.body.scrollTop = 0;
 
   const title = document.getElementById('game-page-title');
-  if (title) title.textContent = 'Word Builder Mode';
+  if (title) title.innerHTML = 'Word Builder <span class="sub-title">Mode</span>';
 
   let words = [...WORD_BUILDER_WORDS];
   if (typeof GameConfigManager !== 'undefined') {
@@ -5370,7 +5433,7 @@ function startKanaBlast() {
   loadBlastStats();
   const title = document.getElementById('game-page-title');
   const sub = document.getElementById('game-page-subtitle');
-  if (title) title.textContent = 'Kana Blast';
+  if (title) title.innerHTML = 'Kana Blast <span class="sub-title">Mode</span>';
   if (sub) sub.textContent = 'Perhatikan bacaan romaji pada turret meriam di bawah, lalu tembak bubble huruf Jepang yang melayang!';
 
   renderBlastLobby();
@@ -7226,95 +7289,42 @@ async function exitMonsterGame() {
   showPage('games');
 }
 
-// ===== INTERACTIVE FLOATING KANA CARDS (HERO) =====
+// ===== HERO KANA CARDS (STATIC & AUDIO ON CLICK, NO DRAG / NO FLOAT) =====
 function initFloatingCards() {
   const container = document.getElementById('hero-floating-cards');
   if (!container) return;
 
   const cards = container.querySelectorAll('.float-card');
   cards.forEach(card => {
-    // Bersihkan posisi inline lama yang sebelumnya merusak layout kartu
+    // Reset dan pastikan posisi selalu statis sesuai CSS grid/layout
     card.style.left = '';
     card.style.top = '';
     card.style.bottom = '';
     card.style.right = '';
     card.style.transform = '';
+    card.style.transition = '';
+    card.style.touchAction = 'auto';
 
-    let isDragging = false;
-    let startX = 0;
-    let startY = 0;
-    let hasMoved = false;
-
-    // Cegah ghost drag bawaan browser
+    card.setAttribute('draggable', 'false');
     card.addEventListener('dragstart', (e) => e.preventDefault());
 
-    card.addEventListener('pointerdown', (e) => {
-      if (e.button !== undefined && e.button !== 0) return;
-      isDragging = true;
-      hasMoved = false;
-      startX = e.clientX;
-      startY = e.clientY;
-
-      card.classList.add('is-dragging');
-      card.style.transition = 'none';
-
-      try {
-        card.setPointerCapture(e.pointerId);
-      } catch (_) {}
-    });
-
-    card.addEventListener('pointermove', (e) => {
-      if (!isDragging) return;
-      const dx = e.clientX - startX;
-      const dy = e.clientY - startY;
-
-      if (Math.abs(dx) > 4 || Math.abs(dy) > 4) {
-        hasMoved = true;
-      }
-
-      if (hasMoved) {
-        // Gunakan transform translate3d saat digeser sehingga posisi CSS asli (top, bottom, left, right) tidak rusak
-        card.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.12)`;
-      }
-    });
-
-    const endDrag = (e) => {
-      if (!isDragging) return;
-      isDragging = false;
-      card.classList.remove('is-dragging');
-
-      try {
-        card.releasePointerCapture(e.pointerId);
-      } catch (_) {}
-
-      if (hasMoved) {
-        // Jika kartu digeser, kembalikan secara halus ke posisi semula (spring back)
-        card.style.transition = 'transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1)';
-        card.style.transform = '';
-        setTimeout(() => {
-          card.style.transition = '';
-        }, 400);
-      } else {
-        // Jika hanya diklik/ditekan: beri efek bounce dan ucapkan pelafalan kana
-        card.style.transform = '';
+    // Cukup klik untuk audio pelafalan huruf Jepang tanpa drag
+    card.addEventListener('click', (e) => {
+      e.stopPropagation();
+      card.classList.remove('card-bounce');
+      void card.offsetWidth;
+      card.classList.add('card-bounce');
+      setTimeout(() => {
         card.classList.remove('card-bounce');
-        void card.offsetWidth; // trigger reflow
-        card.classList.add('card-bounce');
-        setTimeout(() => {
-          card.classList.remove('card-bounce');
-        }, 500);
+      }, 500);
 
-        const kana = card.getAttribute('data-kana') || card.querySelector('.card-jp')?.textContent?.trim();
-        if (kana) {
-          try {
-            speakJapanese(kana);
-          } catch (_) {}
-        }
+      const kana = card.getAttribute('data-kana') || card.querySelector('.card-jp')?.textContent?.trim();
+      if (kana) {
+        try {
+          speakJapanese(kana);
+        } catch (_) {}
       }
-    };
-
-    card.addEventListener('pointerup', endDrag);
-    card.addEventListener('pointercancel', endDrag);
+    });
   });
 }
 
@@ -7642,6 +7652,9 @@ window.speakCurrentDailyExample = speakCurrentDailyExample;
 
 // ===== DOM INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
+  window.scrollTo(0, 0);
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
   let initialPage = 'home';
   try {
     const savedPage = sessionStorage.getItem('sijapanese_active_page');
@@ -7692,4 +7705,21 @@ document.addEventListener('DOMContentLoaded', () => {
   renderCharGrid('hiragana', 'Semua');
   renderCharGrid('katakana', 'Semua');
   initVocabularySystem();
+
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  });
+  setTimeout(() => {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    document.documentElement.scrollTop = 0;
+    document.body.scrollTop = 0;
+  }, 100);
+});
+
+window.addEventListener('load', () => {
+  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+  document.documentElement.scrollTop = 0;
+  document.body.scrollTop = 0;
 });

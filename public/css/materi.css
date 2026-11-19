@@ -1,3 +1,9 @@
+:root {
+  --font-base: 'Quicksand', 'Klee One', sans-serif;
+  --font-heading: 'Kiwi Maru', 'Quicksand', 'Klee One', serif;
+  --font-jp: 'Klee One', 'Kiwi Maru', sans-serif;
+}
+
 /* ====================================================
    SIJapanese - Materi Interaktif Berwarna & Story Quest
    Aesthetic: Vibrant Multi-Color (Merah, Biru, Kuning, Hijau, Ungu)
@@ -62,7 +68,7 @@
   align-items: center;
   gap: 0.4rem;
   background: var(--red-pale, #FAF1EE);
-  color: var(--red, #BA5444);
+  color: var(--red, #C6533E);
   border: 1px solid var(--red-border, #F1D6CF);
   font-size: 0.75rem;
   font-weight: 800;
@@ -76,7 +82,7 @@
   align-items: center;
   gap: 0.3rem;
   background: var(--blue-pale, #EFF4F8);
-  color: var(--blue, #3E6B89);
+  color: var(--blue, #4A7C8C);
   border: 1px solid var(--blue-border, #D1DFE9);
   font-size: 0.75rem;
   font-weight: 700;
@@ -93,11 +99,9 @@
 }
 
 .materi-banner-jp {
-  font-family: 'Noto Sans JP', sans-serif;
-  background: linear-gradient(90deg, var(--red), var(--purple));
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  font-weight: 900;
+  font-family: var(--font-jp);
+  color: var(--primary);
+  font-weight: 700;
 }
 
 .materi-banner-desc {
@@ -194,7 +198,7 @@
 .materi-level-btn.lvl-n5.active {
   background: var(--red-pale);
   border-color: var(--red);
-  box-shadow: 0 3px 12px rgba(186, 84, 68, 0.12);
+  box-shadow: 0 3px 12px rgba(198, 83, 62, 0.12);
 }
 .materi-level-btn.lvl-n5.active .lvl-name { color: var(--red); }
 .materi-level-btn.lvl-n5.active .lvl-sub { color: var(--red-dark); font-weight: 700; }
@@ -236,239 +240,391 @@
 /* ====================================================
    3. LESSON CARDS LIST (GAYA NIHONGO TO JAPAN)
    ==================================================== */
-.materi-lesson-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
+/* ====================================================
+   3. IRODORI LESSON ROADMAP & CURRICULUM (生活の日本語)
+   Clean Japanese textbook editorial design: Zero neon, Zero morph AI slop.
+   ==================================================== */
+
+/* Hide redundant old group title on materi page */
+#page-materi .char-group-title {
+  display: none !important;
 }
 
-/* Tampilan Grid Responsif di Layar Tablet & Laptop (2 Kolom Seimbang) */
-@media (min-width: 768px) {
-  .materi-lesson-list {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 16px !important;
-  }
+/* Overview Header Card */
+.irodori-curriculum-overview {
+  background: #FFFDFB;
+  border: 1.5px solid #E8DDD3;
+  border-radius: 16px;
+  padding: 1.25rem 1.4rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 1px 4px rgba(43, 33, 30, 0.03);
 }
 
-.materi-nihongo-catalog-row {
+.irodori-overview-top {
   display: flex;
+  justify-content: space-between;
   align-items: flex-start;
-  background: #FFFFFF;
-  border: 1px solid #EBE4DC;
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04);
   gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
 }
 
-/* Nihongo Row Meta & Level Chips */
-.nihongo-row-meta {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-}
-
-.nihongo-level-chip {
-  font-size: 0.7rem;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 6px;
+.irodori-kicker {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: #C6533E;
+  margin-bottom: 0.25rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
-  background: #F1F5F9;
-  color: #475569;
-  border: 1px solid #E2E8F0;
-  line-height: 1.3;
 }
 
-.nihongo-level-chip.chip-n4 {
-  background: #E0E7FF;
-  color: #3730A3;
-  border-color: #C7D2FE;
-}
-
-.nihongo-level-chip.chip-n3 {
-  background: #D1FAE5;
-  color: #065F46;
-  border-color: #A7F3D0;
-}
-
-.nihongo-level-chip.chip-n2,
-.nihongo-level-chip.chip-n1 {
-  background: #FEF3C7;
-  color: #92400E;
-  border-color: #FDE68A;
-}
-
-.nihongo-done-chip {
-  font-size: 0.7rem;
-  font-weight: 600;
-  padding: 2px 7px;
-  border-radius: 6px;
-  background: #F0FDF4;
-  color: #166534;
-  border: 1px solid #BBF7D0;
-  display: inline-flex;
-  align-items: center;
-  gap: 3px;
-  line-height: 1.3;
-}
-
-/* State Tampilan Kosong Jika Level Baru Ditambahkan di Admin & Belum Diisi */
-.materi-empty-level-card {
-  text-align: center;
-  padding: 48px 24px;
-  background: #FFFFFF;
-  border: 1.5px dashed #E2D9CE;
-  border-radius: 20px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  margin: 12px 0 24px;
-  grid-column: 1 / -1;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.02);
-}
-
-.empty-icon-wrap {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: #FDF2F0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 16px;
-}
-
-.empty-level-title {
+.irodori-curriculum-heading {
+  font-family: var(--font-heading);
   font-size: 1.25rem;
   font-weight: 800;
-  color: #2D2520;
-  margin-bottom: 8px;
+  color: #2B211E;
+  margin: 0 0 0.3rem 0;
+  line-height: 1.3;
 }
 
-.empty-level-desc {
-  font-size: 0.92rem;
-  color: #78716C;
-  max-width: 500px;
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-
-.btn-empty-return-n5 {
-  background: #BA5444;
-  color: #FFFFFF;
-  border: none;
-  border-radius: 12px;
-  padding: 10px 24px;
-  font-size: 0.9rem;
-  font-weight: 700;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 4px 14px rgba(186, 84, 68, 0.25);
-  font-family: inherit;
-}
-
-.btn-empty-return-n5:hover {
-  background: #A34537;
-  transform: translateY(-1px);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .materi-nihongo-catalog-row:hover {
-    transform: translateY(-2px);
-    border-color: #BA5444;
-    background: #FFFDFB;
-    box-shadow: 0 4px 14px rgba(186, 84, 68, 0.08);
-  }
-}
-.materi-nihongo-catalog-row:active {
-  background: #FAF6F0;
-  transform: scale(0.995);
-}
-
-.nihongo-row-num {
-  width: 40px;
-  height: 40px;
-  border-radius: 10px;
-  background: #FAF6F0;
-  border: 1px solid #E4D9CF;
-  color: #574A43;
-  font-weight: 700;
-  font-size: 1.05rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  margin-top: 2px;
-  transition: all 0.2s ease;
-}
-
-.materi-nihongo-catalog-row:hover .nihongo-row-num {
-  background: #FAF1EE;
-  border-color: #BA5444;
-  color: #BA5444;
-}
-
-.nihongo-row-num.done {
-  background: #F0FDF4;
-  color: #166534;
-  border-color: #BBF7D0;
-}
-
-.nihongo-row-content {
-  flex: 1;
-}
-
-.nihongo-row-title {
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #0F172A;
-  margin: 0 0 0.25rem 0;
-  line-height: 1.35;
-}
-
-.nihongo-row-subtitle {
-  font-size: 0.88rem;
-  color: #64748B;
+.irodori-curriculum-desc {
+  font-size: 0.85rem;
+  color: #6E5D57;
   margin: 0;
   line-height: 1.45;
 }
 
-.nihongo-row-right {
+.irodori-progress-stat {
   display: flex;
   align-items: center;
-  align-self: center;
-  flex-shrink: 0;
-}
-
-.nihongo-row-time {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #64748B;
-  background: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  padding: 2px 8px;
-  border-radius: 6px;
+  gap: 6px;
+  background: #FAF4EE;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid #E8DDD3;
+  font-size: 0.8rem;
+  color: #2B211E;
   white-space: nowrap;
 }
 
-.nihongo-row-arrow {
-  font-size: 1.4rem;
-  color: #CBD5E1;
-  font-weight: 700;
-  line-height: 1;
-  transition: transform 0.2s ease, color 0.2s ease;
+.irodori-progress-stat strong {
+  color: var(--green, #5A8F69);
+  font-weight: 800;
 }
 
-.materi-nihongo-catalog-row:hover .nihongo-row-arrow {
-  color: #BA5444;
+.irodori-progress-track {
+  width: 100%;
+  height: 6px;
+  background: #E8DDD3;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.irodori-progress-fill {
+  height: 100%;
+  background: #C6533E;
+  border-radius: 999px;
+  transition: width 0.4s ease;
+}
+
+/* Topic Milestones (Pacing Dividers) */
+.irodori-topic-milestone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 1.6rem 0 0.85rem 0;
+  padding-bottom: 0.45rem;
+  border-bottom: 1.5px solid #E8DDD3;
+}
+
+.irodori-topic-milestone:first-of-type {
+  margin-top: 0.25rem;
+}
+
+.irodori-topic-badge {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  padding: 3px 8px;
+  background: #2B211E;
+  color: #FFFFFF;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.irodori-topic-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #2B211E;
+  margin: 0;
+  flex: 1;
+}
+
+.irodori-topic-sub {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #6E5D57;
+  white-space: nowrap;
+}
+
+/* Lesson List Container */
+.materi-lesson-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+/* Individual Irodori Lesson Card */
+.irodori-lesson-card {
+  display: flex;
+  gap: 1rem;
+  background: #FFFDFB;
+  border: 1.5px solid #E8DDD3;
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  cursor: pointer;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+  box-shadow: 0 1px 3px rgba(43, 33, 30, 0.03);
+  position: relative;
+  text-decoration: none;
+}
+
+.irodori-lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: #C6533E;
+  box-shadow: 0 4px 14px rgba(198, 83, 62, 0.08);
+}
+
+.irodori-lesson-card.is-current {
+  border-color: #C6533E;
+  background: #FFFDFB;
+  box-shadow: 0 4px 14px rgba(198, 83, 62, 0.09);
+}
+
+.irodori-lesson-card.is-done {
+  border-color: #E8DDD3;
+  background: #FFFDFB;
+}
+
+/* Left Spine & Step Node */
+.irodori-card-spine {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.irodori-step-node {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #FAF4EE;
+  border: 1.5px solid #E8DDD3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #6E5D57;
+  font-weight: 800;
+  font-size: 0.88rem;
+  transition: all 0.2s ease;
+}
+
+.irodori-step-node.node-done {
+  background: var(--green-pale, #EAF3EC);
+  border-color: var(--green, #5A8F69);
+  color: var(--green-dark, #447452);
+}
+
+.node-check-svg {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.node-seal-jp {
+  font-family: var(--font-heading);
+  font-size: 0.95rem;
+  font-weight: 800;
+}
+
+.irodori-step-node.node-current {
+  background: #FAF1EE;
+  border-color: #C6533E;
+  color: #C6533E;
+}
+
+.irodori-lesson-card:hover .irodori-step-node:not(.node-done) {
+  border-color: #C6533E;
+  color: #C6533E;
+  background: #FAF1EE;
+}
+
+/* Card Content Area */
+.irodori-card-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-width: 0;
+}
+
+.irodori-card-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.irodori-lesson-kicker {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #A8422F;
+  letter-spacing: 0.04em;
+}
+
+.irodori-time-badge {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: #6E5D57;
+}
+
+.irodori-lesson-title {
+  font-family: var(--font-heading);
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #2B211E;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* Can-do Box (Core Irodori Textbook Identity) */
+.irodori-cando-card {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  background: #FAF4EE;
+  border: 1px solid #E8DDD3;
+  border-radius: 8px;
+  padding: 6px 10px;
+  margin: 2px 0 4px 0;
+}
+
+.irodori-cando-chip {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  background: #2B211E;
+  color: #FFFFFF;
+  padding: 1px 6px;
+  border-radius: 4px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+
+.irodori-cando-desc {
+  font-size: 0.82rem;
+  color: #4A3E37;
+  margin: 0;
+  line-height: 1.45;
+}
+
+/* Card Bottom Action Bar */
+.irodori-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 4px;
+  padding-top: 6px;
+  border-top: 1px dashed #E8DDD3;
+}
+
+.irodori-status-tag {
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.status-done {
+  background: var(--green-pale, #EAF3EC);
+  color: var(--green-dark, #447452);
+  border: 1px solid var(--green-border, #CDE2D3);
+}
+
+.status-current {
+  background: #FAF1EE;
+  color: #A8422F;
+  border: 1px solid #F1D6CF;
+}
+
+.status-ready {
+  background: #FAF4EE;
+  color: #6E5D57;
+  border: 1px solid #E8DDD3;
+}
+
+.irodori-card-arrow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #6E5D57;
+  transition: all 0.2s ease;
+}
+
+.irodori-arrow-svg {
+  width: 14px;
+  height: 14px;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.2s ease;
+}
+
+.irodori-lesson-card:hover .irodori-card-arrow {
+  color: #C6533E;
+}
+
+.irodori-lesson-card:hover .irodori-arrow-svg {
   transform: translateX(3px);
+}
+
+@media (max-width: 640px) {
+  .irodori-curriculum-overview {
+    padding: 1rem;
+    margin-bottom: 1rem;
+  }
+  .irodori-topic-milestone {
+    margin: 1.25rem 0 0.65rem 0;
+    gap: 8px;
+  }
+  .irodori-topic-title {
+    font-size: 0.95rem;
+  }
+  .irodori-topic-sub {
+    display: none;
+  }
+  .irodori-lesson-card {
+    padding: 0.9rem 1rem;
+    gap: 0.75rem;
+  }
+  .irodori-step-node {
+    width: 34px;
+    height: 34px;
+    font-size: 0.8rem;
+  }
+  .irodori-lesson-title {
+    font-size: 0.98rem;
+  }
 }
 
 .materi-lesson-card {
@@ -601,27 +757,180 @@
 /* ==================================================== */
 /* NIHONGOTOJAPAN HORIZONTAL STEPPER NAVIGATION TABS     */
 /* ==================================================== */
+/* Modern Clean Pill Stepper Navigation */
+.lesson-nav-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 1rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.btn-back-catalog {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  transition: all 0.2s ease;
+  box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04);
+}
+
+.btn-back-catalog:hover {
+  border-color: var(--red);
+  color: var(--red);
+  transform: translateX(-2px);
+}
+
+.lesson-top-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-base, 'Quicksand', sans-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #574A43;
+  background: transparent;
+  border: none;
+  padding: 0;
+  letter-spacing: 0.02em;
+}
+
+.lesson-top-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: #574A43;
+}
+
+
+/* ==================================================== */
+/* SLEEK COMPACT LESSON TOP NAVIGATION HEADER           */
+/* ==================================================== */
+.lesson-nav-top {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+  padding: 8px 0 12px 0 !important;
+  margin-bottom: 1rem !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid var(--border) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.btn-back-catalog {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  background: #FFFFFF !important;
+  border: 1px solid var(--border) !important;
+  font-family: var(--font-base) !important;
+  font-size: 0.82rem !important;
+  font-weight: 700 !important;
+  color: var(--text) !important;
+  cursor: pointer !important;
+  padding: 7px 16px !important;
+  border-radius: var(--radius-pill) !important;
+  transition: all 0.2s ease !important;
+  box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04) !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  align-self: center !important;
+  text-decoration: none !important;
+}
+
+.btn-back-catalog:hover {
+  border-color: var(--red) !important;
+  color: var(--red) !important;
+  background: #FAF1EE !important;
+  transform: translateX(-2px) !important;
+}
+
+.btn-back-catalog svg {
+  width: 14px !important;
+  height: 14px !important;
+  stroke: currentColor !important;
+  stroke-width: 2.5 !important;
+  fill: none !important;
+  transition: transform 0.2s ease !important;
+}
+
+.btn-back-catalog:hover svg {
+  transform: translateX(-2px) !important;
+}
+
+.lesson-top-meta {
+  display: inline-flex !important;
+  align-items: center !important;
+  font-family: var(--font-base, 'Quicksand', sans-serif) !important;
+  font-size: 0.88rem !important;
+  font-weight: 700 !important;
+  color: #5C4D44 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  flex-shrink: 0 !important;
+}
+
+.lesson-top-meta .lesson-chapter-label {
+  color: #5C4D44 !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.lesson-top-badge {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  font-family: var(--font-base) !important;
+  font-size: 0.86rem !important;
+  font-weight: 700 !important;
+  color: #5C4D44 !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
 .nihongo-stepper-container {
   width: 100%;
-  border-bottom: 2px solid #E5E7EB;
-  margin-bottom: 1.8rem;
-  background: transparent;
+  margin-bottom: 1.25rem;
+  background: #EFE9E1;
+  border-radius: 14px;
+  padding: 4px;
   position: sticky;
-  top: 0;
+  top: 56px;
   z-index: 20;
-  background: #FAF6F0;
-  padding-top: 0.25rem;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.04);
 }
 
 .nihongo-stepper-scroll {
   display: flex;
   align-items: center;
-  gap: 1.5rem;
+  gap: 4px;
   overflow-x: auto;
   white-space: nowrap;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
-  padding: 0 0.25rem;
 }
 
 .nihongo-stepper-scroll::-webkit-scrollbar {
@@ -631,26 +940,29 @@
 .nihongo-step-tab-btn {
   background: transparent;
   border: none;
-  border-bottom: 3.5px solid transparent;
-  padding: 0.75rem 0.4rem;
-  font-family: inherit;
-  font-size: 0.95rem;
+  padding: 7px 14px;
+  font-family: var(--font-base);
+  font-size: 0.82rem;
   font-weight: 700;
-  color: #64748B;
+  color: #64554B;
+  border-radius: 10px;
   cursor: pointer;
   transition: all 0.2s ease;
   white-space: nowrap;
-  position: relative;
-  margin-bottom: -2px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
 .nihongo-step-tab-btn:hover {
-  color: #0F172A;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.5);
 }
 
 .nihongo-step-tab-btn.active {
-  color: #9A3F31;
-  border-bottom-color: #BA5444;
+  background: #FFFFFF;
+  color: #C6533E;
+  box-shadow: 0 2px 6px rgba(45, 37, 32, 0.08);
   font-weight: 800;
 }
 
@@ -670,22 +982,22 @@
 .step-label-pill {
   display: inline-block;
   font-size: 0.76rem;
-  font-weight: 800;
-  color: #BA5444;
-  background: #FAF1EE;
-  border: 1px solid #F1D6CF;
-  padding: 0.25rem 0.75rem;
-  border-radius: 9999px;
+  font-weight: 700;
+  color: #8C7A6B;
+  background: transparent;
+  border: none;
+  padding: 0;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.35rem;
 }
 
 .step-main-title {
-  font-size: 1.85rem;
-  font-weight: 900;
-  color: #0F172A;
-  line-height: 1.25;
+  font-family: var(--font-heading);
+  font-size: clamp(1.35rem, 3.2vw, 1.7rem);
+  font-weight: 800;
+  color: var(--text, #2D2520);
+  line-height: 1.3;
   margin: 0 0 0.4rem 0;
 }
 
@@ -774,15 +1086,15 @@
 }
 
 .btn-step-nav-next {
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
-  box-shadow: 0 2px 8px rgba(186, 84, 68, 0.2);
+  box-shadow: 0 2px 8px rgba(198, 83, 62, 0.2);
 }
 
 .btn-step-nav-next:hover {
   background: #9A3F31;
   transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(186, 84, 68, 0.3);
+  box-shadow: 0 4px 12px rgba(198, 83, 62, 0.3);
 }
 
 @media (max-width: 640px) {
@@ -800,10 +1112,10 @@
 /* Level Filter Active Pill - Sesuai Web Palette SIJapanese */
 .materi-level-filter-section .filter-pill.active,
 .materi-level-filter-section .filter-cat-pill.active {
-  background: #BA5444 !important;
+  background: #C6533E !important;
   color: #FFFFFF !important;
-  border-color: #BA5444 !important;
-  box-shadow: 0 2px 8px rgba(186, 84, 68, 0.22);
+  border-color: #C6533E !important;
+  box-shadow: 0 2px 8px rgba(198, 83, 62, 0.22);
 }
 
 .materi-level-filter-section .filter-pill.active .pill-count,
@@ -831,15 +1143,15 @@
 }
 
 .romaji-vowel-card:hover {
-  border-color: #BA5444;
+  border-color: #C6533E;
   transform: translateY(-3px);
-  box-shadow: 0 6px 18px rgba(186, 84, 68, 0.12);
+  box-shadow: 0 6px 18px rgba(198, 83, 62, 0.12);
 }
 
 .romaji-vowel-kana {
   font-size: 2.2rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   color: #BA3D27;
   margin-bottom: 0.2rem;
 }
@@ -899,14 +1211,14 @@
 }
 
 .latihan-vocab-card:hover {
-  border-color: #BA5444;
+  border-color: #C6533E;
   background: #FFFBF7;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(186, 84, 68, 0.08);
+  box-shadow: 0 4px 12px rgba(198, 83, 62, 0.08);
 }
 
 .latihan-vocab-jp {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 1.2rem;
   font-weight: 800;
   color: #0F172A;
@@ -936,171 +1248,16 @@
 }
 
 .btn-latihan-speaker:hover {
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
-  border-color: #BA5444;
+  border-color: #C6533E;
 }
 
 /* ====================================================
    4. LESSON STEPPER BAR (WARNA-WARNI KONTEMPORER)
    ==================================================== */
 
-/* ==================================================== */
-/* MODERN LESSON HEADER & SELECTOR (WARM PALETTE)       */
-/* ==================================================== */
-.lesson-nav-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 1.25rem;
-  padding-bottom: 0.9rem;
-  border-bottom: 1.5px solid var(--border);
-  flex-wrap: wrap;
-}
 
-.btn-back-catalog {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  font-size: 0.88rem;
-  font-weight: 700;
-  color: var(--text-soft);
-  cursor: pointer;
-  padding: 0.5rem 1.1rem;
-  border-radius: var(--radius-pill);
-  transition: all 0.2s ease;
-  flex-shrink: 0;
-  box-shadow: 0 1px 3px rgba(60, 45, 30, 0.04);
-}
-
-.btn-back-catalog:hover {
-  border-color: var(--red);
-  color: var(--red);
-  background: #FFFBF7;
-  transform: translateX(-2px);
-}
-
-.lesson-top-title {
-  flex: 1;
-  text-align: right;
-  font-size: 1.15rem;
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1.35;
-  letter-spacing: -0.01em;
-}
-
-.lesson-quick-switcher-wrap {
-  display: inline-flex;
-  align-items: center;
-  gap: 4px;
-  background: var(--card);
-  padding: 3px 6px;
-  border-radius: 9999px;
-  border: 1.5px solid var(--border);
-  box-shadow: 0 1px 4px rgba(60, 45, 30, 0.05);
-  flex-shrink: 0;
-}
-
-.btn-quick-nav-prev, .btn-quick-nav-next {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  border: 1px solid var(--border);
-  background: var(--card-inner);
-  color: var(--text);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: all 0.18s ease;
-  padding: 0;
-}
-
-.btn-quick-nav-prev:hover, .btn-quick-nav-next:hover {
-  background: var(--red);
-  color: #FFFFFF;
-  border-color: var(--red);
-  transform: scale(1.08);
-}
-
-.btn-quick-nav-prev:active, .btn-quick-nav-next:active {
-  transform: scale(0.92);
-}
-
-.lesson-select-custom-wrapper {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-}
-
-.lesson-quick-select {
-  appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
-  background: transparent;
-  border: none;
-  padding: 4px 24px 4px 10px;
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 800;
-  color: var(--text);
-  cursor: pointer;
-  outline: none;
-}
-
-.select-chevron {
-  position: absolute;
-  right: 6px;
-  pointer-events: none;
-  color: var(--text-soft);
-  transition: color 0.15s ease;
-}
-
-.lesson-select-custom-wrapper:hover .select-chevron {
-  color: var(--red);
-}
-
-@media (max-width: 680px) {
-  .lesson-nav-top {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 8px;
-    margin-bottom: 0.85rem;
-    padding-bottom: 0.65rem;
-  }
-  .lesson-top-title {
-    width: 100%;
-    min-width: 100%;
-    text-align: left;
-    white-space: normal;
-    font-size: 1.05rem;
-    margin-top: 2px;
-  }
-}
-
-/* ==================================================== */
-/* CELEBRATE / COMPLETION CARD (PREMIUM & NO EMOJIS)    */
-/* ==================================================== */
-.celebrate-card {
-  background: var(--card);
-  border: 1.5px solid var(--border);
-  border-radius: 24px;
-  padding: 40px 32px;
-  text-align: center;
-  max-width: 620px;
-  margin: 20px auto 40px auto;
-  box-shadow: 0 12px 32px rgba(60, 45, 30, 0.08);
-  animation: fadeInCelebrate 0.4s ease forwards;
-}
-
-@keyframes fadeInCelebrate {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: translateY(0); }
-}
 
 .celebrate-crest {
   display: none !important;
@@ -1489,7 +1646,7 @@
   border: 2px solid #1E293B;
   border-radius: 12px;
   padding: 0.65rem 1.15rem;
-  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+  font-family: var(--font-base);
   font-size: 0.92rem;
   font-weight: 800;
   color: #0F172A;
@@ -1684,7 +1841,7 @@
 
 .manga-audio-text strong {
   color: #0F172A;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 1.05rem;
   margin-right: 0.3rem;
 }
@@ -1769,7 +1926,7 @@
 .type-symbol {
   font-size: 3.4rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   line-height: 1.1;
   margin-bottom: 0.4rem;
 }
@@ -1817,7 +1974,7 @@
   justify-content: center;
   font-size: 1.65rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   border: 2px solid transparent;
   transition: all 0.25s ease;
   cursor: pointer;
@@ -2445,7 +2602,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .huruf-big-char {
   font-size: 3.4rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   line-height: 1;
   margin-bottom: 0.35rem;
 }
@@ -2519,7 +2676,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   justify-content: center;
   font-size: 1.45rem;
   font-weight: 800;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   cursor: pointer;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   user-select: none;
@@ -2628,7 +2785,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   justify-content: center;
   font-size: 1.65rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   flex-shrink: 0;
 }
 .huruf-row-card.row-kanji .huruf-circle-badge {
@@ -2727,7 +2884,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   flex-direction: column;
 }
 .ex-japanese {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 1.15rem;
   font-weight: 800;
   color: #0F172A;
@@ -2758,7 +2915,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .kalimat-step-tag {
-  color: #BA5444;
+  color: #C6533E;
   font-size: 0.88rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -2860,7 +3017,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   justify-content: center;
   font-size: 1.85rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
   user-select: none;
@@ -2905,7 +3062,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .kalimat-char-bubble.pulse-glow {
   transform: scale(1.18);
-  box-shadow: 0 0 20px rgba(186, 84, 68, 0.5) !important;
+  box-shadow: 0 0 20px rgba(198, 83, 62, 0.5) !important;
   animation: bounceMini 0.4s ease;
 }
 
@@ -3013,7 +3170,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   border-radius: 9999px;
   font-size: 1.15rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   text-align: center;
   flex-shrink: 0;
   box-shadow: 0 2px 6px rgba(0,0,0,0.03);
@@ -3187,7 +3344,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   border-color: #FED7AA;
 }
 .nihongo-kana-cell.cell-hira:hover {
-  border-color: #BA5444;
+  border-color: #C6533E;
 }
 
 .nihongo-kana-cell.cell-kata {
@@ -3207,7 +3364,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .nihongo-kana-char {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 1.75rem;
   font-weight: 900;
   color: #0F172A;
@@ -3255,8 +3412,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .ko-so-a-do-card:hover {
   transform: translateY(-3px);
-  border-color: #BA5444;
-  box-shadow: 0 8px 24px rgba(186, 84, 68, 0.12);
+  border-color: #C6533E;
+  box-shadow: 0 8px 24px rgba(198, 83, 62, 0.12);
 }
 
 .ko-so-a-do-tag {
@@ -3272,7 +3429,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .ko-so-a-do-jp {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 2.2rem;
   font-weight: 900;
   color: #0F172A;
@@ -3351,18 +3508,18 @@ body.is-dragging-gesture .quest-opt-btn * {
   padding: 0.85rem 1.8rem;
   border-radius: 9999px;
   border: none;
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
   font-size: 0.95rem;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(186, 84, 68, 0.35);
+  box-shadow: 0 4px 14px rgba(198, 83, 62, 0.35);
   transition: all 0.22s ease;
 }
 .btn-step-orange-next:hover {
-  background: #BA5444;
+  background: #C6533E;
   transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(186, 84, 68, 0.45);
+  box-shadow: 0 6px 20px rgba(198, 83, 62, 0.45);
 }
 
 @media (max-width: 768px) {
@@ -3466,7 +3623,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .quest-audio-label {
   display: inline-flex;
   align-items: center;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 0.88rem;
   font-weight: 800;
   color: #1E293B;
@@ -3940,7 +4097,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .sort-progress-bar-fill {
   height: 100%;
-  background: linear-gradient(90deg, var(--red), #E07A5F);
+  background: #C6533E;
   border-radius: 9999px;
   transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -3962,7 +4119,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .sort-word-text {
   font-size: 3rem;
   font-weight: 900;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   color: #2B241F;
   line-height: 1.25;
   margin-bottom: 6px;
@@ -4246,100 +4403,9 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 
-/* ====================================================
-   CLEAN LESSON TOP NAVIGATION HEADER
-   Header datar bersih & rapi tanpa kotak card mengapung
-   ==================================================== */
-.lesson-nav-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 0 1rem 0;
-  background: transparent !important;
-  border: none !important;
-  border-bottom: 1.5px solid var(--border, #E4D9CF) !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  margin-bottom: 1.25rem;
-}
 
-.lesson-nav-top .btn-back-catalog,
-.btn-back-catalog {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1.15rem;
-  border-radius: 9999px;
-  background: #FFFFFF;
-  border: 1.5px solid #E2D7CC;
-  color: #4A3B32;
-  font-weight: 700;
-  font-size: 0.88rem;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 1px 3px rgba(60, 45, 30, 0.05);
-  flex-shrink: 0;
-  align-self: flex-start !important;
-  margin: 0 !important;
-}
 
-.lesson-nav-top .btn-back-catalog:hover,
-.btn-back-catalog:hover {
-  background: #FAF1EE;
-  border-color: #BA5444;
-  color: #BA5444;
-  transform: translateX(-3px);
-  box-shadow: 0 3px 8px rgba(186, 84, 68, 0.12);
-}
 
-.lesson-nav-top .btn-back-catalog svg,
-.btn-back-catalog svg {
-  width: 16px;
-  height: 16px;
-  stroke: currentColor;
-  stroke-width: 2.2;
-  fill: none;
-  transition: transform 0.2s ease;
-}
-
-.lesson-nav-top .btn-back-catalog:hover svg,
-.btn-back-catalog:hover svg {
-  transform: translateX(-2px);
-}
-
-.lesson-top-title {
-  flex: 1;
-  text-align: right;
-  font-size: 1.12rem;
-  font-weight: 800;
-  color: #2D2520;
-  line-height: 1.35;
-  margin: 0;
-}
-
-@media (max-width: 768px) {
-  .lesson-nav-top {
-    flex-direction: column !important;
-    align-items: flex-start !important;
-    text-align: left !important;
-    gap: 0.65rem !important;
-    padding: 0 0 0.85rem 0 !important;
-    margin-bottom: 1rem !important;
-  }
-  .lesson-nav-top .btn-back-catalog,
-  .btn-back-catalog {
-    align-self: flex-start !important;
-    margin: 0 !important;
-  }
-  .lesson-top-title {
-    width: 100% !important;
-    text-align: left !important;
-    font-size: 1.05rem !important;
-    line-height: 1.35 !important;
-    margin: 0 !important;
-  }
-}
 
 .lesson-nav-quick-actions {
   display: flex;
@@ -4364,8 +4430,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-lesson-mode-tab.active {
-  background: #BA5444;
-  border-color: #BA5444;
+  background: #C6533E;
+  border-color: #C6533E;
   color: #FFFFFF;
 }
 
@@ -4407,7 +4473,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   text-transform: uppercase;
   letter-spacing: 0.5px;
   background: #FAF1EE;
-  color: #BA5444;
+  color: #C6533E;
   border: 1px solid #F1D6CF;
 }
 
@@ -4417,11 +4483,12 @@ body.is-dragging-gesture .quest-opt-btn * {
   font-size: 0.78rem;
   font-weight: 700;
   background: #EFF4F8;
-  color: #3E6B89;
+  color: #4A7C8C;
   border: 1px solid #D1DFE9;
 }
 
-.nihongo-points-chip {
+.nihongo-points-chip { display: none !important; }
+.nihongo-points-chip-legacy {
   padding: 0.35rem 0.85rem;
   border-radius: 9999px;
   font-size: 0.78rem;
@@ -4467,7 +4534,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
   font-size: 0.88rem;
   font-weight: 800;
@@ -4487,7 +4554,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 /* Formula Box */
 .grammar-formula-box {
   background: #FDFBF8;
-  border: 2px dashed #BA5444;
+  border: 2px dashed #C6533E;
   border-radius: 14px;
   padding: 1.2rem 1.4rem;
   margin-bottom: 1.4rem;
@@ -4496,7 +4563,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .grammar-formula-title {
   font-size: 0.82rem;
   font-weight: 800;
-  color: #BA5444;
+  color: #C6533E;
   text-transform: uppercase;
   letter-spacing: 0.5px;
   margin-bottom: 0.4rem;
@@ -4546,7 +4613,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .example-romaji-phrase {
   font-size: 0.95rem;
   font-weight: 700;
-  color: #3E6B89;
+  color: #4A7C8C;
   margin-bottom: 0.2rem;
 }
 
@@ -4561,9 +4628,9 @@ body.is-dragging-gesture .quest-opt-btn * {
   gap: 0.4rem;
   padding: 0.55rem 1rem;
   border-radius: 10px;
-  border: 1.5px solid #3E6B89;
+  border: 1.5px solid #4A7C8C;
   background: #FFFFFF;
-  color: #3E6B89;
+  color: #4A7C8C;
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
@@ -4572,7 +4639,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-phrase-audio:hover {
-  background: #3E6B89;
+  background: #4A7C8C;
   color: #FFFFFF;
 }
 
@@ -4598,7 +4665,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .study-vocab-item:hover {
   transform: translateY(-2px);
-  border-color: #BA5444;
+  border-color: #C6533E;
 }
 
 .vocab-item-jp {
@@ -4611,7 +4678,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .vocab-item-romaji {
   font-size: 0.86rem;
   font-weight: 700;
-  color: #3E6B89;
+  color: #4A7C8C;
   margin-top: 0.15rem;
 }
 
@@ -4635,8 +4702,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-vocab-item-audio:hover {
-  background: #BA5444;
-  border-color: #BA5444;
+  background: #C6533E;
+  border-color: #C6533E;
   color: #FFFFFF;
 }
 
@@ -4658,7 +4725,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .study-culture-desc {
   font-size: 0.92rem;
-  color: #3E6B89;
+  color: #4A7C8C;
   line-height: 1.55;
 }
 
@@ -4695,17 +4762,17 @@ body.is-dragging-gesture .quest-opt-btn * {
   padding: 0.85rem 2rem;
   border-radius: 12px;
   border: none;
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 1rem;
   cursor: pointer;
   transition: all 0.2s;
-  box-shadow: 0 4px 12px rgba(186, 84, 68, 0.25);
+  box-shadow: 0 4px 12px rgba(198, 83, 62, 0.25);
 }
 
 .btn-start-lesson-quiz:hover {
-  background: #A34537;
+  background: #A8422F;
   transform: translateY(-2px);
 }
 
@@ -4786,7 +4853,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .quiz-q-badge {
   padding: 0.3rem 0.75rem;
   border-radius: 6px;
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
   font-weight: 800;
   font-size: 0.8rem;
@@ -4806,9 +4873,9 @@ body.is-dragging-gesture .quest-opt-btn * {
   gap: 0.4rem;
   padding: 0.45rem 0.9rem;
   border-radius: 8px;
-  border: 1.5px solid #3E6B89;
+  border: 1.5px solid #4A7C8C;
   background: #FFFFFF;
-  color: #3E6B89;
+  color: #4A7C8C;
   font-weight: 700;
   font-size: 0.85rem;
   cursor: pointer;
@@ -4816,7 +4883,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-quiz-chokai-audio:hover {
-  background: #3E6B89;
+  background: #4A7C8C;
   color: #FFFFFF;
 }
 
@@ -4841,9 +4908,9 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-quiz-option:hover:not(:disabled) {
-  border-color: #BA5444;
+  border-color: #C6533E;
   background: #FAF1EE;
-  color: #BA5444;
+  color: #C6533E;
 }
 
 .btn-quiz-option.correct {
@@ -4934,7 +5001,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .btn-quiz-action-next {
   padding: 0.8rem 1.6rem;
   border-radius: 10px;
-  background: #BA5444;
+  background: #C6533E;
   color: #FFFFFF;
   border: none;
   font-weight: 800;
@@ -4944,7 +5011,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .btn-quiz-action-next:hover {
-  background: #A34537;
+  background: #A8422F;
 }
 
 .btn-quiz-action-retry {
@@ -5018,7 +5085,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   background: #FFFDF9;
 }
 .card-hiragana:hover {
-  border-color: #BA5444;
+  border-color: #C6533E;
 }
 
 .card-katakana {
@@ -5054,7 +5121,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .card-kanji .writing-card-badge { background: #FEE2E2; color: #991B1B; }
 
 .writing-card-main-jp {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 2.2rem;
   font-weight: 900;
   color: #0F172A;
@@ -5062,7 +5129,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   margin-bottom: 0.35rem;
 }
 
-.card-hiragana .writing-card-main-jp { color: #BA5444; }
+.card-hiragana .writing-card-main-jp { color: #C6533E; }
 .card-katakana .writing-card-main-jp { color: #2563EB; }
 .card-kanji .writing-card-main-jp { color: #BA3D27; }
 
@@ -5105,7 +5172,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 .writing-card-example .ex-val {
   font-weight: 700;
   color: #0F172A;
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
 }
 
 .btn-writing-audio {
@@ -5158,7 +5225,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .kanji-symbol-large {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 2.8rem;
   font-weight: 900;
   color: #BA3D27;
@@ -5370,7 +5437,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  box-shadow: 0 4px 14px rgba(186, 84, 68, 0.08);
+  box-shadow: 0 4px 14px rgba(198, 83, 62, 0.08);
 }
 
 .city-detail-header {
@@ -5391,7 +5458,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .city-kanji-large {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 2.3rem;
   font-weight: 900;
   color: #BA3D27;
@@ -5513,9 +5580,9 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .kalimat-breakdown-card.active-focus {
-  border-color: #BA5444;
+  border-color: #C6533E;
   background: #FAF1EE;
-  box-shadow: 0 4px 16px rgba(186, 84, 68, 0.15);
+  box-shadow: 0 4px 16px rgba(198, 83, 62, 0.15);
   transform: translateY(-2px);
 }
 
@@ -5625,7 +5692,7 @@ body.is-dragging-gesture .quest-opt-btn * {
   border-color: #FED7AA;
 }
 .nihongo-kana-cell.cell-hira:hover {
-  border-color: #BA5444;
+  border-color: #C6533E;
 }
 
 .nihongo-kana-cell.cell-kata {
@@ -5645,7 +5712,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .nihongo-kana-char {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 1.75rem;
   font-weight: 900;
   color: #0F172A;
@@ -5693,8 +5760,8 @@ body.is-dragging-gesture .quest-opt-btn * {
 
 .ko-so-a-do-card:hover {
   transform: translateY(-3px);
-  border-color: #BA5444;
-  box-shadow: 0 8px 24px rgba(186, 84, 68, 0.12);
+  border-color: #C6533E;
+  box-shadow: 0 8px 24px rgba(198, 83, 62, 0.12);
 }
 
 .ko-so-a-do-tag {
@@ -5710,7 +5777,7 @@ body.is-dragging-gesture .quest-opt-btn * {
 }
 
 .ko-so-a-do-jp {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 2.2rem;
   font-weight: 900;
   color: #0F172A;
@@ -5767,7 +5834,7 @@ ruby {
 }
 
 rt {
-  font-family: 'Noto Sans JP', sans-serif;
+  font-family: var(--font-jp);
   font-size: 0.60em;
   line-height: 1;
   font-weight: 600;
@@ -5834,4 +5901,142 @@ rt {
   color: #0F172A;
   margin-bottom: 0.25rem;
   font-size: 0.95rem;
+}
+
+/* REFINED LESSON ORIENTATION (STEP 1) */
+.step-meta-tag-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  margin-bottom: 0.6rem !important;
+}
+
+.step-est-time {
+  font-size: 0.76rem !important;
+  font-weight: 600 !important;
+  color: #786C62 !important;
+  background: var(--card-warm, #FAF6F0) !important;
+  border: 1px solid var(--border-light, #EBE4D8) !important;
+  padding: 3px 10px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+}
+
+.study-goals-box {
+  background: var(--card-warm, #FAF6F0);
+  border: 1px solid var(--border, #E4D9CF);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.4rem;
+}
+
+.study-goals-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text, #2D2520);
+  margin-bottom: 0.5rem;
+}
+
+.study-goals-list {
+  margin: 0 0 0 1.1rem;
+  padding: 0;
+  color: #4A3E39;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.study-goals-list li {
+  margin-bottom: 0.35rem;
+}
+
+.study-characters-box {
+  background: #FFFFFF;
+  border: 1px solid var(--border, #E4D9CF);
+  border-radius: 14px;
+  padding: 1.1rem 1.3rem;
+  margin-bottom: 1.4rem;
+}
+
+.study-characters-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text, #2D2520);
+  margin-bottom: 0.75rem;
+}
+
+.study-characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem;
+}
+
+.character-card {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.8rem;
+  background: var(--card-warm, #FAF6F0);
+  border: 1px solid var(--border, #E4D9CF);
+  border-radius: 12px;
+}
+
+.character-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  flex-shrink: 0;
+}
+
+.avatar-rin {
+  background: var(--red-pale, #FAF1EE);
+  color: var(--red, #C6533E);
+  border: 1px solid var(--red-border, #F1D6CF);
+}
+
+.avatar-sensei {
+  background: #FAF6F0;
+  color: #5C4F48;
+  border: 1px solid var(--border, #E4D9CF);
+  font-size: 0.72rem;
+}
+
+.character-name {
+  font-weight: 700;
+  font-size: 0.86rem;
+  color: var(--text, #2D2520);
+}
+
+.character-role {
+  font-size: 0.74rem;
+  color: var(--text-soft, #6E6157);
+}
+
+.btn-start-step-next {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 22px;
+  border-radius: var(--radius-pill);
+  border: none;
+  background: var(--red, #C6533E);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: inherit;
+  box-shadow: 0 2px 8px rgba(198, 83, 62, 0.2);
+}
+
+.btn-start-step-next:hover {
+  background: #A8422F;
+  transform: translateY(-1px);
 }

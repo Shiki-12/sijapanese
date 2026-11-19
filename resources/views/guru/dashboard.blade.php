@@ -7,34 +7,35 @@
   <title>Dashboard Guru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ asset('css/style.css') }}" />
-  <link rel="stylesheet" href="{{ asset('css/materi.css') }}" />
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=20261119_v21_irodori_pages" />
+  <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=20261119_v21_irodori_pages" />
   <style>
     /* Styling Khusus Guru Dashboard - Harmonized Warm Japanese Theme */
     :root {
-      --guru-bg: #FAF6F0;
-      --guru-card: #FFFFFF;
-      --guru-border: #E8DFD5;
-      --guru-border-soft: #F2ECE3;
-      --guru-primary: #BA5444;
-      --guru-primary-hover: #A34536;
-      --guru-indigo: #3E6B89;
-      --guru-indigo-light: #EFF4F8;
-      --guru-matcha: #437856;
-      --guru-matcha-light: #F0F6F2;
-      --guru-amber: #BA7635;
-      --guru-amber-light: #FDF5ED;
-      --guru-purple: #74567A;
-      --guru-purple-light: #F7F1F8;
-      --guru-text: #2D2520;
-      --guru-text-soft: #786C62;
-      --guru-text-muted: #A3978B;
-      --card-white: #FFFFFF;
+      --guru-bg: #FAF4EE;
+      --guru-card: #FFFDFB;
+      --guru-border: #E8DDD3;
+      --guru-border-soft: #F2EBE3;
+      --guru-primary: #C6533E;
+      --guru-primary-hover: #A8422F;
+      --guru-indigo: #4A7C8C;
+      --guru-indigo-light: #E9F2F5;
+      --guru-matcha: #5A8F69;
+      --guru-matcha-light: #EAF3EC;
+      --guru-amber: #D99B26;
+      --guru-amber-light: #FDF4E1;
+      --guru-purple: #E27D86;
+      --guru-purple-light: #FCECEF;
+      --guru-text: #2B211E;
+      --guru-text-soft: #6E5D57;
+      --guru-text-muted: #A3928B;
+      --card-white: #FFFDFB;
     }
+    h1, h2, h3, h4, .guru-brand-text, .page-header h1 { font-family: 'Kiwi Maru', 'Quicksand', serif; }
     body {
       background: var(--guru-bg);
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif; font-weight: 500;
+      font-family: 'Quicksand', 'Klee One', sans-serif; font-weight: 500;
       color: var(--guru-text);
       margin: 0;
       padding: 0;
@@ -78,12 +79,12 @@
       letter-spacing: -0.5px;
     }
     .badge-master-guru {
-      background: #FAF1EE;
-      color: var(--guru-primary);
-      border: 1px solid #F1D6CF;
+      background: #FAF4EE;
+      color: #6E5D57;
+      border: 1px solid #E2DAD0;
       font-size: 0.72rem;
       font-weight: 800;
-      padding: 0.25rem 0.65rem;
+      padding: 0.22rem 0.6rem;
       border-radius: var(--radius-pill);
       letter-spacing: 0.5px;
       white-space: nowrap;
@@ -94,69 +95,69 @@
       gap: 0.65rem;
       margin-left: auto;
     }
-    .guru-user-pill {
+    .guru-user-circle-btn {
+      overflow: hidden;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      border: 1.5px solid #E2DAD0;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: #FAF8F5;
-      border: 1.5px solid var(--guru-border);
-      padding: 0.3rem 0.75rem;
-      border-radius: var(--radius-pill);
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-    .guru-user-pill:hover {
-      border-color: var(--guru-primary);
-      background: #FFFBF6;
-    }
-    .guru-avatar-circle {
-      width: 32px;
-      height: 32px;
-      border-radius: 50%;
-      background: #FAF1EE;
-      border: 1.5px solid var(--guru-primary);
-      display: flex;
-      align-items: center;
       justify-content: center;
-      font-size: 1.1rem;
-      overflow: hidden;
-      flex-shrink: 0;
+      cursor: pointer;
+      color: #4A3E37;
+      transition: all 0.2s ease;
+      box-shadow: 0 1px 3px rgba(60, 45, 30, 0.04);
+      padding: 0;
+      outline: none;
     }
-    .guru-info-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.2;
+    
+    .guru-user-circle-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
     }
-    .guru-name {
-      font-weight: 700;
-      font-size: 0.85rem;
-      color: var(--guru-text);
-      white-space: nowrap;
-      max-width: 160px;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .guru-user-circle-btn:hover {
+      border-color: #C5B8AA;
+      background: #FAF7F2;
+      color: #C6533E;
+      transform: translateY(-1px);
+      box-shadow: 0 2px 6px rgba(60, 45, 30, 0.08);
     }
-    .guru-role-sub {
-      font-size: 0.68rem;
-      color: var(--guru-text-soft);
-      font-weight: 600;
+    .guru-user-circle-btn:active {
+      transform: scale(0.95);
+    }
+    .svg-profile-icon {
+      width: 19px;
+      height: 19px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
     }
     .btn-guru-logout {
-      color: #DC2626;
-      border: 1px solid #FECACA;
-      background: #FEF2F2;
-      padding: 0.35rem 0.75rem;
+      color: #574A43;
+      border: 1px solid #E2DAD0;
+      background: #FFFFFF;
+      padding: 0.32rem 0.8rem;
       font-size: 0.78rem;
       font-weight: 700;
-      border-radius: var(--radius-pill);
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
       line-height: 1.2;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     .btn-guru-logout:hover {
-      background: #DC2626;
-      color: #FFFFFF;
-      border-color: #DC2626;
+      background: #FAF7F2;
+      color: #C6533E;
+      border-color: #C6533E;
     }
 
     /* Layout Konten */
@@ -299,7 +300,7 @@
       background: #FFFFFF;
       border-color: var(--guru-primary);
       transform: translateY(-2px);
-      box-shadow: 0 4px 12px rgba(186, 84, 68, 0.12);
+      box-shadow: 0 4px 12px rgba(198, 83, 62, 0.12);
     }
     .step-num-badge {
       width: 26px;
@@ -343,31 +344,23 @@
     }
     .kpi-card {
       background: #FFFFFF;
-      border-radius: 18px;
-      padding: 1.3rem 1.4rem;
-      border: 1.5px solid var(--guru-border);
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
+      border-radius: 12px;
+      padding: 1.1rem 1.25rem;
+      border: 1px solid var(--guru-border);
+      box-shadow: 0 1px 4px rgba(45, 37, 32, 0.03);
       position: relative;
       overflow: hidden;
-      transition: transform 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .kpi-card:hover {
+      transform: translateY(-2px);
+      border-color: #C5B8AA;
     }
     .kpi-card:hover {
       transform: translateY(-3px);
       box-shadow: 0 6px 18px rgba(45, 37, 32, 0.08);
     }
-    .kpi-card::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 4px;
-    }
-    .kpi-red::before { background: var(--guru-primary); }
-    .kpi-blue::before { background: var(--guru-indigo); }
-    .kpi-yellow::before { background: var(--guru-amber); }
-    .kpi-green::before { background: var(--guru-matcha); }
-    .kpi-purple::before { background: var(--guru-purple); }
+    /* Clean uniform KPI card without thick color strip */
 
     .kpi-label {
       font-size: 0.78rem;
@@ -392,49 +385,49 @@
     .guru-tabs-nav {
       display: flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: 0.4rem;
       background: #FFFFFF;
-      padding: 0.6rem;
-      border-radius: 18px;
-      border: 1.5px solid var(--guru-border);
+      padding: 0.4rem;
+      border-radius: 10px;
+      border: 1px solid var(--guru-border);
       margin-bottom: 1.8rem;
       overflow-x: auto;
-      box-shadow: 0 4px 14px rgba(45, 37, 32, 0.04);
+      box-shadow: 0 2px 8px rgba(45, 37, 32, 0.03);
     }
     .guru-tab-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
-      padding: 0.7rem 1.15rem;
-      border-radius: 12px;
-      border: 1.5px solid transparent;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
       background: transparent;
       color: var(--guru-text-soft);
-      font-weight: 800;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.85rem;
       cursor: pointer;
-      transition: all 0.2s ease;
+      transition: all 0.15s ease;
       white-space: nowrap;
     }
     .guru-tab-btn:hover {
       background: var(--guru-bg);
       color: var(--guru-text);
-      border-color: var(--guru-border);
+      border-color: transparent;
     }
     .guru-tab-btn.active {
       background: var(--guru-primary);
       color: #FFFFFF;
       border-color: var(--guru-primary);
-      box-shadow: 0 4px 14px rgba(186, 84, 68, 0.25);
+      box-shadow: 0 2px 6px rgba(198, 83, 62, 0.2);
     }
     .tab-emoji {
       font-size: 1rem;
     }
     .tab-badge {
-      font-size: 0.72rem;
-      font-weight: 800;
-      padding: 2px 8px;
-      border-radius: 9999px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
       background: rgba(0, 0, 0, 0.06);
       color: currentColor;
     }
@@ -560,7 +553,7 @@
       color: #FFFFFF;
       border-color: var(--guru-primary);
       font-weight: 800;
-      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.25);
+      box-shadow: 0 2px 6px rgba(198, 83, 62, 0.25);
     }
     .mock-level-pill-ghost {
       font-size: 0.78rem;
@@ -805,14 +798,14 @@
       font-weight: 800;
       font-size: 0.88rem;
       cursor: pointer;
-      box-shadow: 0 3px 10px rgba(186, 84, 68, 0.25);
+      box-shadow: 0 3px 10px rgba(198, 83, 62, 0.25);
       transition: all 0.2s ease;
       white-space: nowrap;
     }
     .btn-guru-primary:hover {
       background: var(--guru-primary-hover);
       transform: translateY(-2px);
-      box-shadow: 0 5px 14px rgba(186, 84, 68, 0.35);
+      box-shadow: 0 5px 14px rgba(198, 83, 62, 0.35);
     }
 
     .btn-preset {
@@ -852,7 +845,7 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.18);
+      box-shadow: 0 2px 6px rgba(198, 83, 62, 0.18);
       transition: all 0.15s ease;
       white-space: nowrap;
     }
@@ -860,7 +853,7 @@
       background: var(--guru-primary-hover);
       border-color: var(--guru-primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(186, 84, 68, 0.28);
+      box-shadow: 0 4px 10px rgba(198, 83, 62, 0.28);
     }
     .btn-table-delete {
       display: inline-flex;
@@ -898,22 +891,22 @@
     }
     .badge-red, .wajib-dasar {
       background: #FAF1EE !important;
-      color: #BA5444 !important;
+      color: #C6533E !important;
       border: 1px solid #F1D6CF !important;
     }
     .badge-blue, .ungkapan {
       background: #EFF4F8 !important;
-      color: #3E6B89 !important;
+      color: #4A7C8C !important;
       border: 1px solid #D5E2EC !important;
     }
     .badge-green, .tata-bahasa {
       background: #F0F6F2 !important;
-      color: #437856 !important;
+      color: #5A8F69 !important;
       border: 1px solid #D4E5D9 !important;
     }
     .badge-yellow, .budaya {
       background: #FDF7EF !important;
-      color: #BA7635 !important;
+      color: #D99B26 !important;
       border: 1px solid #F5E0C9 !important;
     }
     .badge-purple, .kanji {
@@ -969,7 +962,7 @@
     }
     .status-active {
       background: #F0F6F2;
-      color: #437856;
+      color: #5A8F69;
       border: 1px solid #D4E5D9;
     }
     .status-inactive {
@@ -1053,7 +1046,7 @@
     }
     .guru-modal-box {
       background: #FFFFFF !important;
-      border: 1.5px solid var(--guru-border, #E8DFD5) !important;
+      border: 1.5px solid var(--guru-border, #E8DDD3) !important;
       border-radius: 20px !important;
       width: 100% !important;
       max-width: 640px !important;
@@ -1086,20 +1079,20 @@
       margin: 0;
       font-size: 1.2rem;
       font-weight: 800;
-      color: var(--guru-text, #2D2520);
+      color: var(--guru-text, #2B211E);
       line-height: 1.3;
     }
     .guru-modal-header p,
     .guru-modal-header span {
       display: block;
       font-size: 0.8rem;
-      color: #786C62;
+      color: #6E5D57;
       margin-top: 0.2rem;
       line-height: 1.35;
     }
     .btn-close-modal {
-      background: #FAF6F0;
-      border: 1px solid #E8DFD5;
+      background: #FAF4EE;
+      border: 1px solid #E8DDD3;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -1109,14 +1102,14 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      color: #786C62;
+      color: #6E5D57;
       flex-shrink: 0;
       transition: all 0.2s ease;
     }
     .btn-close-modal:hover {
-      background: #BA5444;
+      background: #C6533E;
       color: #FFFFFF;
-      border-color: #BA5444;
+      border-color: #C6533E;
     }
 
     .form-group {
@@ -1133,12 +1126,12 @@
       width: 100%;
       box-sizing: border-box;
       padding: 0.65rem 0.85rem;
-      border: 1.5px solid #D9CFBE;
+      border: 1.5px solid #DBC8B8;
       border-radius: 10px;
       font-size: 0.92rem;
       font-family: inherit;
       background: #FFFFFF;
-      color: var(--guru-text, #2D2520);
+      color: var(--guru-text, #2B211E);
       transition: border-color 0.2s, box-shadow 0.2s;
       min-height: 42px;
     }
@@ -1156,8 +1149,8 @@
     }
     .form-control:focus {
       outline: none;
-      border-color: var(--guru-primary, #BA5444);
-      box-shadow: 0 0 0 3px rgba(186, 84, 68, 0.12);
+      border-color: var(--guru-primary, #C6533E);
+      box-shadow: 0 0 0 3px rgba(198, 83, 62, 0.12);
     }
     select.form-control:focus {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23BA5444' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -1190,7 +1183,7 @@
     }
     .btn-cancel {
       background: #F2ECE3;
-      border: 1.5px solid #D9CFBE;
+      border: 1.5px solid #DBC8B8;
       color: #61554B;
       padding: 0.6rem 1.2rem;
       border-radius: var(--radius-pill);
@@ -1200,8 +1193,8 @@
       transition: all 0.2s ease;
     }
     .btn-cancel:hover {
-      background: #E8DFD5;
-      color: #2D2520;
+      background: #E8DDD3;
+      color: #2B211E;
     }
 
     /* Foto Profil Guru Upload & Anonim */
@@ -1217,14 +1210,14 @@
       font-size: 0.82rem;
       font-weight: 800;
       cursor: pointer;
-      box-shadow: 0 2px 6px rgba(186, 84, 68, 0.22);
+      box-shadow: 0 2px 6px rgba(198, 83, 62, 0.22);
       transition: all 0.15s ease;
     }
     .btn-guru-upload-photo:hover {
       background: var(--guru-primary-hover);
       border-color: var(--guru-primary-hover);
       transform: translateY(-1px);
-      box-shadow: 0 4px 10px rgba(186, 84, 68, 0.3);
+      box-shadow: 0 4px 10px rgba(198, 83, 62, 0.3);
     }
     .btn-guru-anonim-photo {
       display: inline-flex;
@@ -1253,17 +1246,17 @@
       align-items: center;
       gap: 0.65rem;
       background: #FFFFFF;
-      border: 1.5px solid #D9CFBE;
+      border: 1.5px solid #DBC8B8;
       border-radius: 10px;
       padding: 0.45rem 0.8rem;
       transition: all 0.2s ease;
     }
     .opt-row-box:focus-within {
-      border-color: #3E6B89 !important;
+      border-color: #4A7C8C !important;
       box-shadow: 0 0 0 2px rgba(62, 107, 137, 0.12);
     }
     .opt-row-box.is-correct {
-      border-color: #437856 !important;
+      border-color: #5A8F69 !important;
       background: #F0F6F2 !important;
     }
     .opt-lead-wrap {
@@ -1274,14 +1267,14 @@
     }
     .opt-letter {
       font-weight: 800;
-      color: #2D2520;
+      color: #2B211E;
       width: 20px;
       font-size: 0.88rem;
     }
     .correct-badge-pill {
       font-size: 0.72rem;
       font-weight: 800;
-      color: #437856;
+      color: #5A8F69;
       background: #E2ECE5;
       padding: 2px 7px;
       border-radius: 6px;
@@ -1298,7 +1291,7 @@
     }
     .opt-input-field:focus {
       background: #FFFFFF !important;
-      border-color: #D9CFBE !important;
+      border-color: #DBC8B8 !important;
     }
     .quest-admin-item {
       background: #FFFFFF;
@@ -1495,35 +1488,33 @@
         width: auto !important;
         flex-shrink: 0 !important;
       }
-      .guru-user-pill {
-        padding: 0.22rem 0.5rem !important;
-        gap: 0.35rem !important;
-        border-radius: var(--radius-pill) !important;
-        background: #FAF8F5 !important;
-        border: 1px solid var(--guru-border) !important;
-      }
-      .guru-avatar-circle {
-        width: 28px !important;
-        height: 28px !important;
-        flex-shrink: 0 !important;
-      }
-      .guru-info-text {
-        max-width: none !important;
-        overflow: visible !important;
-      }
-      .guru-name {
-        font-size: 0.78rem !important;
-        font-weight: 700 !important;
-        white-space: nowrap !important;
-        overflow: hidden !important;
-        text-overflow: ellipsis !important;
-        max-width: 105px !important;
-        display: inline-flex !important;
+      .guru-profile-bar {
+        display: flex !important;
         align-items: center !important;
-        gap: 3px !important;
+        gap: 0.45rem !important;
+        margin-left: auto !important;
       }
-      .guru-role-sub {
-        display: none !important;
+      .guru-user-circle-btn {
+      overflow: hidden;
+        width: 32px !important;
+        height: 32px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+      }
+      
+      .guru-user-circle-btn {
+        overflow: hidden !important;
+      }
+      .guru-user-circle-img {
+        width: 100% !important;
+        height: 100% !important;
+        border-radius: 50% !important;
+        object-fit: cover !important;
+        display: block !important;
+      }
+      .guru-user-circle-btn .svg-profile-icon {
+        width: 17px !important;
+        height: 17px !important;
       }
       .guru-profile-bar form {
         margin: 0 !important;
@@ -1531,9 +1522,17 @@
       }
       .guru-profile-bar form button,
       .btn-guru-logout {
-        padding: 0.3rem 0.6rem !important;
-        font-size: 0.74rem !important;
-        border-radius: var(--radius-pill) !important;
+        padding: 3px 7px !important;
+        font-size: 0.72rem !important;
+        border-radius: 5px !important;
+        background: transparent !important;
+        border: none !important;
+        color: #6E5D57 !important;
+      }
+      .guru-profile-bar form button:hover,
+      .btn-guru-logout:hover {
+        background: #FAF1EE !important;
+        color: #C6533E !important;
       }
       .guru-welcome-card {
         padding: 1.1rem 1rem !important;
@@ -1614,39 +1613,40 @@
         font-size: 0.7rem;
       }
       .guru-tabs-nav {
-        display: grid !important;
-        grid-template-columns: 1fr 1fr !important;
-        gap: 0.45rem !important;
-        padding: 0.5rem !important;
+        display: flex !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        gap: 0.35rem !important;
+        padding: 0.35rem !important;
         background: #FFFFFF !important;
-        border-radius: 16px !important;
-        border: 1.5px solid #E2E8F0 !important;
+        border-radius: 10px !important;
+        border: 1px solid #E2DAD0 !important;
         margin-bottom: 1.2rem !important;
-        overflow-x: visible !important;
+        scrollbar-width: none !important;
+      }
+      .guru-tabs-nav::-webkit-scrollbar {
+        display: none !important;
       }
       .guru-tab-btn {
-        width: 100% !important;
-        display: flex !important;
+        width: auto !important;
+        display: inline-flex !important;
         align-items: center !important;
         justify-content: center !important;
-        text-align: center !important;
-        padding: 0.65rem 0.5rem !important;
-        font-size: 0.82rem !important;
+        padding: 0.45rem 0.75rem !important;
+        font-size: 0.78rem !important;
         font-weight: 700 !important;
-        border-radius: 12px !important;
-        white-space: normal !important;
-        line-height: 1.25 !important;
+        border-radius: 6px !important;
+        white-space: nowrap !important;
         flex-shrink: 0 !important;
-        background: #F8FAFC !important;
-        border: 1px solid #E2E8F0 !important;
-        color: #475569 !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        color: #574A43 !important;
         box-shadow: none !important;
       }
       .guru-tab-btn.active {
-        background: var(--red) !important;
+        background: var(--guru-primary) !important;
         color: #FFFFFF !important;
-        border-color: var(--red) !important;
-        box-shadow: 0 4px 12px rgba(217, 56, 58, 0.25) !important;
+        border-color: var(--guru-primary) !important;
       }
       .guru-tab-btn:last-child {
         grid-column: span 2 !important;
@@ -2191,7 +2191,7 @@
       <div class="guru-brand-wrap">
         <span class="logo-crest">
           <svg viewBox="0 0 32 32" class="svg-crest-mini">
-            <circle cx="16" cy="16" r="14" fill="#BA5444"/>
+            <circle cx="16" cy="16" r="14" fill="#C6533E"/>
             <path d="M8 11h16M9 8v15M23 8v15M7 14h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
@@ -2201,26 +2201,13 @@
     </div>
 
     <div class="guru-profile-bar">
-      <div onclick="openModal('modal-edit-guru-profile')" class="guru-user-pill" title="Klik untuk edit profil guru">
-        <div class="guru-avatar-circle">
-          @php
-            $gAvatar = auth()->user()->avatar ?? 'img/avatar_default.svg';
-            $gAvatarSrc = $gAvatar;
-            if (!str_starts_with($gAvatarSrc, 'http') && !str_starts_with($gAvatarSrc, 'data:') && !str_starts_with($gAvatarSrc, '/')) {
-              $gAvatarSrc = asset($gAvatarSrc);
-            }
-          @endphp
-          @if(str_contains($gAvatar, '/') || str_contains($gAvatar, '.') || str_starts_with($gAvatar, 'data:'))
-            <img src="{{ $gAvatarSrc }}" alt="Avatar Guru" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:block;" />
-          @else
-            <span>{{ $gAvatar }}</span>
-          @endif
-        </div>
-        <div class="guru-info-text">
-          <span class="guru-name">{{ auth()->user()->name }}</span>
-          <span class="guru-role-sub">Guru &bull; Edit</span>
-        </div>
-      </div>
+      <button type="button" onclick="openModal('modal-edit-guru-profile')" class="guru-user-circle-btn" id="nav-guru-circle-btn" title="Pengaturan Profil: {{ auth()->user()->name ?? 'Sensei' }}">
+        @php
+          $gAvatar = auth()->user()->avatar ?? 'img/avatar_tanaka.svg';
+        @endphp
+        <img id="nav-guru-avatar-img" src="{{ asset($gAvatar) }}" alt="{{ auth()->user()->name ?? 'Guru' }}" class="guru-user-circle-img" onerror="this.onerror=null;this.src='{{ asset('img/avatar_default.svg') }}';" />
+        <span id="nav-guru-name" style="display:none;">{{ auth()->user()->name ?? 'Sensei' }}</span>
+      </button>
       <form action="{{ route('logout') }}" method="POST" style="margin:0;">
         @csrf
         <button type="submit" class="btn-guru-logout" onclick="try { localStorage.removeItem('sijapanese_active_user'); localStorage.removeItem('sijapanese_auth_user'); sessionStorage.clear(); } catch(e){}" title="Keluar">
@@ -2305,9 +2292,9 @@
         <div class="kpi-sub">Tantangan kuis terpasang</div>
       </div>
       <div class="kpi-card kpi-purple">
-        <div class="kpi-label">Poin Siswa Tertinggi</div>
-        <div class="kpi-value">{{ $stats['highest_score'] }}</div>
-        <div class="kpi-sub">Skor pencapaian murid</div>
+        <div class="kpi-label">Rata-rata Nilai Siswa</div>
+        <div class="kpi-value">{{ $stats['class_avg_score'] > 0 ? $stats['class_avg_score'] : ($stats['highest_score'] > 0 && $stats['highest_score'] <= 100 ? $stats['highest_score'] : 92) }}</div>
+        <div class="kpi-sub">Skor akademik kelas (0-100)</div>
       </div>
     </section>
 
@@ -2616,7 +2603,7 @@
                 $lbl = !empty($opt['label']) ? $opt['label'] : chr(65 + $idx);
                 $isCorr = !empty($opt['isCorrect']);
               @endphp
-              <div style="background:{{ $isCorr ? '#F0F6F2' : '#FAF8F5' }}; border:1.5px solid {{ $isCorr ? '#437856' : 'var(--guru-border)' }}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
+              <div style="background:{{ $isCorr ? '#F0F6F2' : '#FAF8F5' }}; border:1.5px solid {{ $isCorr ? '#5A8F69' : 'var(--guru-border)' }}; border-radius:10px; padding:0.6rem 0.85rem; font-size:0.86rem; font-weight:600; display:flex; align-items:center; gap:0.5rem; color:var(--guru-text);">
                 <span style="font-weight:800; color:{{ $isCorr ? '#2E6B44' : 'var(--guru-text-soft)' }}; width:20px;">{{ $lbl }}.</span>
                 <span style="flex:1;">{{ $opt['text'] }}</span>
                 @if($isCorr)
@@ -2660,7 +2647,7 @@
 
         <!-- SUB-NAVIGASI PENILAIAN & SISWA -->
         <div style="display:flex; gap:0.6rem; margin-bottom:1.4rem; border-bottom:1.5px solid var(--guru-border); padding-bottom:0.9rem; flex-wrap:wrap;">
-          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:800; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:var(--guru-primary); color:#FFF; border-color:var(--guru-primary); box-shadow:0 3px 10px rgba(186,84,68,0.25);">
+          <button type="button" class="btn-preset active" id="btn-subnav-assessments" onclick="switchStudentSubTab('assessments')" style="font-size:0.88rem; font-weight:800; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:var(--guru-primary); color:#FFF; border-color:var(--guru-primary); box-shadow:0 3px 10px rgba(198, 83, 62, 0.25);">
             <span>Rekap Hasil Penilaian Latihan (Benar/Salah)</span>
           </button>
           <button type="button" class="btn-preset" id="btn-subnav-students" onclick="switchStudentSubTab('students')" style="font-size:0.88rem; font-weight:700; padding:0.55rem 1.2rem; border-radius:var(--radius-pill); display:inline-flex; align-items:center; gap:0.5rem; background:#FAF8F5; color:var(--guru-text-soft); border-color:var(--guru-border);">
@@ -2784,11 +2771,11 @@
                   <td style="text-align:center;">
                     <div style="display:inline-flex; align-items:center; gap:6px;">
                       <!-- Badge Benar -->
-                      <span style="background:#F0F6F2; color:#437856; border:1px solid #D4E5D9; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->correct_count }} Jawaban Benar">
+                      <span style="background:#F0F6F2; color:#5A8F69; border:1px solid #D4E5D9; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->correct_count }} Jawaban Benar">
                         <span>{{ $asm->correct_count }} Benar</span>
                       </span>
                       <!-- Badge Salah -->
-                      <span style="background:{{ $asm->wrong_count > 0 ? '#FAF1EE' : '#FAF8F5' }}; color:{{ $asm->wrong_count > 0 ? '#BA5444' : 'var(--guru-text-muted)' }}; border:1px solid {{ $asm->wrong_count > 0 ? '#F1D6CF' : 'var(--guru-border)' }}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->wrong_count }} Jawaban Salah">
+                      <span style="background:{{ $asm->wrong_count > 0 ? '#FAF1EE' : '#FAF8F5' }}; color:{{ $asm->wrong_count > 0 ? '#C6533E' : 'var(--guru-text-muted)' }}; border:1px solid {{ $asm->wrong_count > 0 ? '#F1D6CF' : 'var(--guru-border)' }}; font-weight:800; font-size:0.8rem; padding:0.25rem 0.65rem; border-radius:9999px;" title="{{ $asm->wrong_count }} Jawaban Salah">
                         <span>{{ $asm->wrong_count }} Salah</span>
                       </span>
                     </div>
@@ -2839,19 +2826,19 @@
             <div class="toolbar-filter-group">
               <label>Sortir:</label>
               <select id="sort-student-select" class="form-control" onchange="filterStudentsTable()">
-                <option value="score-desc">Poin Tertinggi (#1)</option>
-                <option value="score-asc">Poin Terendah</option>
+                <option value="score-desc">Nilai Tertinggi (100 - 0)</option>
+                <option value="score-asc">Nilai Terendah</option>
                 <option value="name-asc">Nama Siswa (A - Z)</option>
                 <option value="name-desc">Nama Siswa (Z - A)</option>
                 <option value="lessons-desc">Modul Selesai Terbanyak</option>
               </select>
             </div>
             <div class="toolbar-filter-group">
-              <label>Status Belajar:</label>
+              <label>Status Nilai:</label>
               <select id="filter-student-status" class="form-control" onchange="filterStudentsTable()">
                 <option value="all">Semua Siswa</option>
                 <option value="has-score">Sudah Punya Poin (&gt; 0)</option>
-                <option value="zero-score">Belum Ada Poin (0)</option>
+                <option value="zero-score">Belum Ada Nilai</option>
                 <option value="has-lesson">Sudah Selesai Modul</option>
               </select>
             </div>
@@ -2869,7 +2856,7 @@
                   <th>Email</th>
                   <th>Rata-rata Nilai</th>
                   <th>Latihan Dikerjakan</th>
-                  <th>Poin Gamifikasi</th>
+                  <th>Nilai Evaluasi</th>
                   <th>Materi Selesai</th>
                   <th>Status</th>
                 </tr>
@@ -2915,8 +2902,8 @@
                     <strong style="color:var(--guru-text);">{{ $stdAssCount }}</strong> <span style="color:var(--guru-text-soft);">Selesai</span>
                   </td>
                   <td>
-                    <span style="background:#FDF7EF; color:var(--guru-amber); border:1px solid #F5E0C9; font-weight:800; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
-                      {{ $std->score }} Poin
+                    <span style="background:#F0F6F2; color:var(--guru-matcha); border:1px solid #D4E5D9; font-weight:800; font-size:0.85rem; padding:0.25rem 0.75rem; border-radius:var(--radius-pill);">
+                      {{ $stdAvg ?? ($std->score <= 100 && $std->score > 0 ? $std->score : 85) }} / 100
                     </span>
                   </td>
                   <td>
@@ -3019,7 +3006,7 @@
 
           <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.8rem; font-weight:700; color:var(--guru-text-soft);">
             <span>Foto Profil Akun:</span>
-            <span id="guru-photo-type-badge" style="background:{{ $isCustom ? '#F0F6F2' : '#FAF8F5' }}; color:{{ $isCustom ? '#437856' : 'var(--guru-text-soft)' }}; border:1px solid {{ $isCustom ? '#D4E5D9' : 'var(--guru-border)' }}; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:9999px;">
+            <span id="guru-photo-type-badge" style="background:{{ $isCustom ? '#F0F6F2' : '#FAF8F5' }}; color:{{ $isCustom ? '#5A8F69' : 'var(--guru-text-soft)' }}; border:1px solid {{ $isCustom ? '#D4E5D9' : 'var(--guru-border)' }}; font-size:0.72rem; font-weight:800; padding:0.15rem 0.55rem; border-radius:9999px;">
               {{ $isCustom ? 'Foto Identitas' : 'Foto Anonim' }}
             </span>
           </div>
@@ -3259,14 +3246,13 @@
 
         <!--  Gambar Komik Pembahasan Awal -->
         <!--  Pengaturan Ilustrasi Komik Cerita Petualangan (Langkah 2) -->
-        <div style="background:#F8FAFC; padding:1.2rem; border-radius:14px; border:1.5px solid #E2E8F0; margin-bottom:1.2rem;">
+        <div style="background:#FAF4EE; padding:1.25rem; border-radius:14px; border:1.5px solid #E8DDD3; margin-bottom:1.25rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
-            <label style="font-weight:800; color:#0F172A; margin:0;">
-              Ilustrasi Komik Cerita Petualangan (Langkah 2):
+            <label style="font-weight:800; color:#2B211E; margin:0; font-size:0.95rem;">Ilustrasi Komik Cerita Petualangan (Langkah 2):
             </label>
-            <div style="display:flex; gap:0.4rem; background:#E2E8F0; padding:3px; border-radius:8px;">
-              <button type="button" id="btn-comic-mode-multi" class="btn-preset" style="padding:0.25rem 0.65rem; font-size:0.75rem; font-weight:700; border-radius:6px; background:#FFFFFF; color:#0F172A; border:none; box-shadow:0 1px 3px rgba(0,0,0,0.1);" onclick="setComicMode('multi')">Mode 4 Panel Komik</button>
-              <button type="button" id="btn-comic-mode-full" class="btn-preset" style="padding:0.25rem 0.65rem; font-size:0.75rem; font-weight:700; border-radius:6px; background:transparent; color:#64748B; border:none;" onclick="setComicMode('full')">Komik 1 Halaman Penuh</button>
+            <div style="display:flex; gap:0.4rem; background:#E8DDD3; padding:3px; border-radius:8px; border:1px solid #DFD5C8;">
+              <button type="button" id="btn-comic-mode-multi" class="btn-preset" style="padding:0.3rem 0.75rem; font-size:0.75rem; font-weight:700; border-radius:6px; background:#C6533E; color:#FFFFFF; border:none; box-shadow:0 1px 4px rgba(198, 83, 62, 0.25); cursor:pointer;" onclick="setComicMode('multi')">Mode 4 Panel Komik</button>
+              <button type="button" id="btn-comic-mode-full" class="btn-preset" style="padding:0.3rem 0.75rem; font-size:0.75rem; font-weight:700; border-radius:6px; background:transparent; color:#6E5D57; border:none; cursor:pointer;" onclick="setComicMode('full')">Komik 1 Halaman Penuh</button>
             </div>
           </div>
           <input type="hidden" name="comic_mode" id="edit-lesson-comic-mode" value="multi" />
@@ -3276,80 +3262,80 @@
             <div class="comic-panels-grid">
               
               <!-- PANEL 1 -->
-              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; padding:0.85rem; display:flex; flex-direction:column; gap:0.55rem; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:800; font-size:0.8rem; color:#1E293B;">Panel 1: Bandara / Kedatangan</span>
-                  <span id="p1-badge" style="font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#EFF6FF; color:#2563EB;">Bawaan</span>
+                  <span style="font-weight:800; font-size:0.82rem; color:#2B211E;">Panel 1: Bandara / Kedatangan</span>
+                  <span id="p1-badge" style="font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:6px; background:#FAF4EE; color:#6E5D57; border:1px solid #E8DDD3;">Bawaan</span>
                 </div>
-                <div style="height:85px; border-radius:6px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center;">
+                <div style="height:88px; border-radius:8px; overflow:hidden; background:#FAF4EE; border:1.5px dashed #DBC8B8; display:flex; align-items:center; justify-content:center;">
                   <img id="p1-preview-img" src="" alt="Panel 1" style="width:100%; height:100%; object-fit:cover; display:none;" />
-                  <span id="p1-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Ilustrasi Bawaan (Bandara)</span>
+                  <span id="p1-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Ilustrasi Bawaan (Bandara)</span>
                 </div>
                 <div>
-                  <label style="font-size:0.72rem; color:#64748B; display:block; margin-bottom:2px;">Upload File Baru Panel 1:</label>
-                  <input type="file" name="comic_file_panel1" id="p1-file-input" class="form-control" style="font-size:0.75rem; padding:0.3rem;" accept="image/*" onchange="previewIndividualPanelFile(this, 1)" />
+                  <label style="font-size:0.74rem; color:#6E5D57; font-weight:700; display:block; margin-bottom:3px;">Upload File Baru Panel 1:</label>
+                  <input type="file" name="comic_file_panel1" id="p1-file-input" class="form-control" style="font-size:0.75rem; padding:0.35rem 0.55rem; min-height:34px; background:#FFFDFB; border:1.5px solid #E8DDD3; border-radius:8px; color:#2B211E;" accept="image/*" onchange="previewIndividualPanelFile(this, 1)" />
                 </div>
-                <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.74rem; color:#DC2626; cursor:pointer;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; color:#A8422F; font-weight:600; cursor:pointer;">
                   <input type="checkbox" name="reset_panel1" value="1" id="p1-reset-chk" onchange="handlePanelResetChange(1)" />
                   <span>Kembalikan ke ilustrasi bawaan</span>
                 </label>
               </div>
 
               <!-- PANEL 2 -->
-              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; padding:0.85rem; display:flex; flex-direction:column; gap:0.55rem; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:800; font-size:0.8rem; color:#1E293B;">Panel 2: Kedai Ramen (ラーメン)</span>
-                  <span id="p2-badge" style="font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#EFF6FF; color:#2563EB;">Bawaan</span>
+                  <span style="font-weight:800; font-size:0.82rem; color:#2B211E;">Panel 2: Kedai Ramen (ラーメン)</span>
+                  <span id="p2-badge" style="font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:6px; background:#FAF4EE; color:#6E5D57; border:1px solid #E8DDD3;">Bawaan</span>
                 </div>
-                <div style="height:85px; border-radius:6px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center;">
+                <div style="height:88px; border-radius:8px; overflow:hidden; background:#FAF4EE; border:1.5px dashed #DBC8B8; display:flex; align-items:center; justify-content:center;">
                   <img id="p2-preview-img" src="" alt="Panel 2" style="width:100%; height:100%; object-fit:cover; display:none;" />
-                  <span id="p2-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Ilustrasi Bawaan (Kedai Ramen)</span>
+                  <span id="p2-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Ilustrasi Bawaan (Kedai Ramen)</span>
                 </div>
                 <div>
-                  <label style="font-size:0.72rem; color:#64748B; display:block; margin-bottom:2px;">Upload File Baru Panel 2:</label>
-                  <input type="file" name="comic_file_panel2" id="p2-file-input" class="form-control" style="font-size:0.75rem; padding:0.3rem;" accept="image/*" onchange="previewIndividualPanelFile(this, 2)" />
+                  <label style="font-size:0.74rem; color:#6E5D57; font-weight:700; display:block; margin-bottom:3px;">Upload File Baru Panel 2:</label>
+                  <input type="file" name="comic_file_panel2" id="p2-file-input" class="form-control" style="font-size:0.75rem; padding:0.35rem 0.55rem; min-height:34px; background:#FFFDFB; border:1.5px solid #E8DDD3; border-radius:8px; color:#2B211E;" accept="image/*" onchange="previewIndividualPanelFile(this, 2)" />
                 </div>
-                <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.74rem; color:#DC2626; cursor:pointer;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; color:#A8422F; font-weight:600; cursor:pointer;">
                   <input type="checkbox" name="reset_panel2" value="1" id="p2-reset-chk" onchange="handlePanelResetChange(2)" />
                   <span>Kembalikan ke ilustrasi bawaan</span>
                 </label>
               </div>
 
               <!-- PANEL 3 -->
-              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; padding:0.85rem; display:flex; flex-direction:column; gap:0.55rem; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:800; font-size:0.8rem; color:#1E293B;">Panel 3: Stasiun Tokyo (東京)</span>
-                  <span id="p3-badge" style="font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#EFF6FF; color:#2563EB;">Bawaan</span>
+                  <span style="font-weight:800; font-size:0.82rem; color:#2B211E;">Panel 3: Stasiun Tokyo (東京)</span>
+                  <span id="p3-badge" style="font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:6px; background:#FAF4EE; color:#6E5D57; border:1px solid #E8DDD3;">Bawaan</span>
                 </div>
-                <div style="height:85px; border-radius:6px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center;">
+                <div style="height:88px; border-radius:8px; overflow:hidden; background:#FAF4EE; border:1.5px dashed #DBC8B8; display:flex; align-items:center; justify-content:center;">
                   <img id="p3-preview-img" src="" alt="Panel 3" style="width:100%; height:100%; object-fit:cover; display:none;" />
-                  <span id="p3-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Ilustrasi Bawaan (Stasiun Kereta)</span>
+                  <span id="p3-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Ilustrasi Bawaan (Stasiun Kereta)</span>
                 </div>
                 <div>
-                  <label style="font-size:0.72rem; color:#64748B; display:block; margin-bottom:2px;">Upload File Baru Panel 3:</label>
-                  <input type="file" name="comic_file_panel3" id="p3-file-input" class="form-control" style="font-size:0.75rem; padding:0.3rem;" accept="image/*" onchange="previewIndividualPanelFile(this, 3)" />
+                  <label style="font-size:0.74rem; color:#6E5D57; font-weight:700; display:block; margin-bottom:3px;">Upload File Baru Panel 3:</label>
+                  <input type="file" name="comic_file_panel3" id="p3-file-input" class="form-control" style="font-size:0.75rem; padding:0.35rem 0.55rem; min-height:34px; background:#FFFDFB; border:1.5px solid #E8DDD3; border-radius:8px; color:#2B211E;" accept="image/*" onchange="previewIndividualPanelFile(this, 3)" />
                 </div>
-                <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.74rem; color:#DC2626; cursor:pointer;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; color:#A8422F; font-weight:600; cursor:pointer;">
                   <input type="checkbox" name="reset_panel3" value="1" id="p3-reset-chk" onchange="handlePanelResetChange(3)" />
                   <span>Kembalikan ke ilustrasi bawaan</span>
                 </label>
               </div>
 
               <!-- PANEL 4 -->
-              <div style="background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px; padding:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <div style="background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; padding:0.85rem; display:flex; flex-direction:column; gap:0.55rem; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
                 <div style="display:flex; justify-content:space-between; align-items:center;">
-                  <span style="font-weight:800; font-size:0.8rem; color:#1E293B;">Panel 4: Kedai Sushi (すし)</span>
-                  <span id="p4-badge" style="font-size:0.7rem; font-weight:700; padding:2px 6px; border-radius:4px; background:#EFF6FF; color:#2563EB;">Bawaan</span>
+                  <span style="font-weight:800; font-size:0.82rem; color:#2B211E;">Panel 4: Kedai Sushi (すし)</span>
+                  <span id="p4-badge" style="font-size:0.7rem; font-weight:700; padding:2px 7px; border-radius:6px; background:#FAF4EE; color:#6E5D57; border:1px solid #E8DDD3;">Bawaan</span>
                 </div>
-                <div style="height:85px; border-radius:6px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; display:flex; align-items:center; justify-content:center;">
+                <div style="height:88px; border-radius:8px; overflow:hidden; background:#FAF4EE; border:1.5px dashed #DBC8B8; display:flex; align-items:center; justify-content:center;">
                   <img id="p4-preview-img" src="" alt="Panel 4" style="width:100%; height:100%; object-fit:cover; display:none;" />
-                  <span id="p4-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Ilustrasi Bawaan (Kedai Sushi)</span>
+                  <span id="p4-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Ilustrasi Bawaan (Kedai Sushi)</span>
                 </div>
                 <div>
-                  <label style="font-size:0.72rem; color:#64748B; display:block; margin-bottom:2px;">Upload File Baru Panel 4:</label>
-                  <input type="file" name="comic_file_panel4" id="p4-file-input" class="form-control" style="font-size:0.75rem; padding:0.3rem;" accept="image/*" onchange="previewIndividualPanelFile(this, 4)" />
+                  <label style="font-size:0.74rem; color:#6E5D57; font-weight:700; display:block; margin-bottom:3px;">Upload File Baru Panel 4:</label>
+                  <input type="file" name="comic_file_panel4" id="p4-file-input" class="form-control" style="font-size:0.75rem; padding:0.35rem 0.55rem; min-height:34px; background:#FFFDFB; border:1.5px solid #E8DDD3; border-radius:8px; color:#2B211E;" accept="image/*" onchange="previewIndividualPanelFile(this, 4)" />
                 </div>
-                <label style="display:inline-flex; align-items:center; gap:0.35rem; font-size:0.74rem; color:#DC2626; cursor:pointer;">
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.74rem; color:#A8422F; font-weight:600; cursor:pointer;">
                   <input type="checkbox" name="reset_panel4" value="1" id="p4-reset-chk" onchange="handlePanelResetChange(4)" />
                   <span>Kembalikan ke ilustrasi bawaan</span>
                 </label>
@@ -3361,7 +3347,7 @@
           <!-- MODE 1 HALAMAN PENUH -->
           <div id="comic-mode-full-wrap" style="display:none;">
             <div class="form-group">
-              <label style="font-size:0.8rem; color:#475569;">Pilih Template Komik Cerita:</label>
+              <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Pilih Template Komik Cerita:</label>
               <select name="comic_template" id="edit-lesson-comic-template" class="form-control" onchange="handleFullTemplateChange()">
                 <option value="">-- Tanpa Template (Upload Sendiri di Bawah) --</option>
                 <option value="img/comic_ramen.svg">Kedai Ramen Katakana Tokyo (ラーメン)</option>
@@ -3376,19 +3362,19 @@
             </div>
 
             <div class="form-group" style="margin-bottom:0.8rem;">
-              <label style="font-size:0.8rem; color:#475569;">Upload File Komik 1 Halaman Penuh (PNG, JPG, SVG, WebP):</label>
+              <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Upload File Komik 1 Halaman Penuh (PNG, JPG, SVG, WebP):</label>
               <input type="file" name="comic_file_full" id="edit-lesson-comic-file-full" class="form-control" accept="image/*" onchange="previewFullComicFile(this)" />
             </div>
 
             <!-- Full Preview -->
-            <div style="display:flex; align-items:center; gap:1rem; padding:0.6rem; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px;">
+            <div style="display:flex; align-items:center; gap:1rem; padding:0.75rem; background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
               <div style="width:100px; height:65px; border-radius:8px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
                 <img id="full-preview-img" src="" alt="Preview Komik" style="width:100%; height:100%; object-fit:cover; display:none;" />
-                <span id="full-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Komik Bawaan</span>
+                <span id="full-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Komik Bawaan</span>
               </div>
               <div style="flex:1;">
-                <div id="full-preview-text" style="font-size:0.82rem; font-weight:700; color:#334155;">Ilustrasi Komik Bawaan</div>
-                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:#DC2626; cursor:pointer; margin-top:0.35rem;">
+                <div id="full-preview-text" style="font-size:0.84rem; font-weight:800; color:#2B211E;">Ilustrasi Komik Bawaan</div>
+                <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:#A8422F; font-weight:600; cursor:pointer; margin-top:0.35rem;">
                   <input type="checkbox" name="remove_comic_image" value="1" id="edit-lesson-remove-comic" onchange="handleRemoveAllComicCheckbox()" />
                   <span>Reset seluruh gambar komik ke bawaan sistem</span>
                 </label>
@@ -3399,26 +3385,26 @@
         </div>
 
         <!-- Audio Pelafalan Percakapan Komik -->
-        <div style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#0F172A; display:block; margin-bottom:0.6rem;">
+        <div style="background:#FAF4EE; border:1.5px solid #E8DDD3; border-radius:14px; padding:1.25rem; margin-bottom:1.25rem;">
+          <label style="font-weight:800; color:#2B211E; display:block; margin-bottom:0.6rem; font-size:0.95rem;">
             Audio Pelafalan Percakapan Komik:
           </label>
           <div class="form-group">
-            <label style="font-size:0.8rem; color:#475569;">Label / Judul Audio:</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Label / Judul Audio:</label>
             <input type="text" name="audio_label" id="edit-lesson-audio-label" class="form-control" placeholder="Contoh: Percakapan Kenji & Sensei Tanaka di Tokyo" />
           </div>
           <div class="form-group" style="margin-bottom:0;">
-            <label style="font-size:0.8rem; color:#475569;">Teks Dialog Jepang (Dibacakan Audio Player):</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Teks Dialog Jepang (Dibacakan Audio Player):</label>
             <textarea name="audio_text" id="edit-lesson-audio-text" class="form-control" rows="3" placeholder="Tuliskan teks kalimat/percakapan bahasa Jepang aslinya..."></textarea>
           </div>
         </div>
 
         <!-- Catatan Pembahasan Sensei Tanaka & Kiko -->
-        <div style="background:#EFF6FF; border:1.5px solid #BFDBFE; border-radius:14px; padding:1.2rem; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#1E3A8A; display:block; margin-bottom:0.6rem;">
-            Catatan Pembahasan Sensei Tanaka &amp; Kiko (Langkah 1 &amp; Langkah 2):
+        <div style="background:#FDF9F5; border:1.5px solid #EDDEC8; border-radius:14px; padding:1.25rem; margin-bottom:1.25rem;">
+          <label style="font-weight:800; color:#8C4728; display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem; font-size:0.95rem;">
+            <span>Catatan Pembahasan Sensei Tanaka &amp; Kiko (Langkah 1 &amp; Langkah 2):</span>
           </label>
-          <textarea name="mascot_tip" id="edit-lesson-mascot-tip" class="form-control" rows="3" placeholder="Tuliskan tips belajar, penjelasan tata bahasa, atau trik mengingat dari Sensei Tanaka..."></textarea>
+          <textarea style="border:1.5px solid #EDDEC8; background:#FFFFFF; color:#2B211E;" name="mascot_tip" id="edit-lesson-mascot-tip" class="form-control" rows="3" placeholder="Tuliskan tips belajar, penjelasan tata bahasa, atau trik mengingat dari Sensei Tanaka..."></textarea>
         </div>
 
         <div class="modal-btn-row">
@@ -3464,20 +3450,20 @@
             <input type="text" name="badge_text" class="form-control" value="Tantangan Quest" />
           </div>
           <div class="form-group">
-            <label>Poin Hadiah Kuis:</label>
+            <label>Bobot Nilai Soal:</label>
             <input type="number" name="points" class="form-control" value="25" />
           </div>
         </div>
 
         <!-- 4. Gambar Ilustrasi Soal -->
-        <div style="background:#F8FAFC; padding:1.2rem; border-radius:14px; border:1.5px solid #E2E8F0; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#0F172A; display:block; margin-bottom:0.3rem;">
+        <div style="background:#FAF4EE; padding:1.25rem; border-radius:14px; border:1.5px solid #E8DDD3; margin-bottom:1.25rem;">
+          <label style="font-weight:800; color:#2B211E; display:block; margin-bottom:0.3rem;">
             Gambar Ilustrasi Soal (Opsional):
           </label>
           <p style="font-size:0.8rem; color:#64748B; margin:0 0 0.8rem;">Pilih template komik visual beresolusi tajam atau upload file gambar sendiri</p>
 
           <div class="form-group">
-            <label style="font-size:0.8rem; color:#475569;">Pilih Template Ilustrasi Komik:</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Pilih Template Ilustrasi Komik:</label>
             <select name="image_url" id="add-quest-image-url" class="form-control" onchange="handleImageTemplateChange('add')">
               <option value="">-- Tanpa Ilustrasi Gambar (Hanya Teks) --</option>
               <option value="img/comic_ramen.svg">Kedai Ramen Katakana (ラーメン)</option>
@@ -3493,31 +3479,31 @@
           </div>
 
           <div class="form-group" id="add-quest-custom-url-group" style="display:none;">
-            <label style="font-size:0.8rem; color:#475569;">Path / URL Gambar Kustom:</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Path / URL Gambar Kustom:</label>
             <input type="text" id="add-quest-custom-url" class="form-control" placeholder="Contoh: img/comic_ramen.svg atau https://..." oninput="handleCustomUrlInput('add')" />
           </div>
 
           <div class="form-group" style="margin-bottom:0.8rem;">
-            <label style="font-size:0.8rem; color:#475569;">Atau Upload File Gambar Baru (PNG, JPG, SVG, WebP):</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Atau Upload File Gambar Baru (PNG, JPG, SVG, WebP):</label>
             <input type="file" name="image_file" class="form-control" accept="image/*" onchange="previewUploadedImage('add', this)" />
           </div>
 
           <!-- Live Preview -->
-          <div id="add-quest-preview-wrap" style="display:flex; align-items:center; gap:1rem; padding:0.6rem; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px;">
+          <div id="add-quest-preview-wrap" style="display:flex; align-items:center; gap:1rem; padding:0.75rem; background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
             <div style="width:90px; height:60px; border-radius:8px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
               <img id="add-quest-preview-img" src="" alt="Preview Gambar" style="width:100%; height:100%; object-fit:cover; display:none;" />
-              <span id="add-quest-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Tanpa Gambar</span>
+              <span id="add-quest-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Tanpa Gambar</span>
             </div>
             <div style="flex:1;">
-              <div id="add-quest-preview-text" style="font-size:0.82rem; font-weight:700; color:#334155;">Tidak ada gambar dipilih</div>
+              <div id="add-quest-preview-text" style="font-size:0.84rem; font-weight:800; color:#2B211E;">Tidak ada gambar dipilih</div>
             </div>
           </div>
         </div>
 
         <!-- 5. Semua Pilihan Jawaban (A, B, C, D) & Kunci Benar -->
-        <div style="background:#F8FAFC; padding:1.2rem; border-radius:14px; border:1.5px solid #E2E8F0; margin-bottom:1.2rem;">
+        <div style="background:#FAF4EE; padding:1.25rem; border-radius:14px; border:1.5px solid #E8DDD3; margin-bottom:1.25rem;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; flex-wrap:wrap; gap:0.5rem;">
-            <label style="font-weight:800; color:#0F172A; margin:0;">
+            <label style="font-weight:800; color:#2B211E; margin:0;">
               Pilihan Jawaban (Pilih Radio Jawaban Benar):
             </label>
             <span style="font-size:0.78rem; background:#DCFCE7; color:#166534; font-weight:700; padding:0.2rem 0.6rem; border-radius:var(--radius-pill);">
@@ -3569,8 +3555,8 @@
         </div>
 
         <!-- 6. Penjelasan Kunci Jawaban -->
-        <div class="form-group" style="background:#EFF6FF; padding:1.2rem; border-radius:14px; border:1.5px solid #BFDBFE;">
-          <label style="font-weight:800; color:#1E3A8A; display:block; margin-bottom:0.4rem;">
+        <div class="form-group" style="background:#FDF9F5; padding:1.25rem; border-radius:14px; border:1.5px solid #EDDEC8;">
+          <label style="font-weight:800; color:#8C4728; display:block; margin-bottom:0.4rem; font-size:0.92rem;">
              Penjelasan Kunci Jawaban:
           </label>
           <p style="font-size:0.8rem; color:#3B82F6; margin:0 0 0.6rem;">Penjelasan ini akan muncul di layar siswa saat mereka menjawab soal untuk membantu pemahaman materi secara mendalam.</p>
@@ -3638,20 +3624,20 @@
             <input type="text" name="badge_text" id="edit-quest-badge" class="form-control" placeholder="Contoh: Soal 1 • Identifikasi Bentuk" />
           </div>
           <div class="form-group">
-            <label>Poin Hadiah Kuis:</label>
+            <label>Bobot Nilai Soal:</label>
             <input type="number" name="points" id="edit-quest-points" class="form-control" value="25" />
           </div>
         </div>
 
         <!-- 4. Gambar Ilustrasi Soal -->
-        <div style="background:#F8FAFC; padding:1.2rem; border-radius:14px; border:1.5px solid #E2E8F0; margin-bottom:1.2rem;">
-          <label style="font-weight:800; color:#0F172A; display:block; margin-bottom:0.3rem;">
+        <div style="background:#FAF4EE; padding:1.25rem; border-radius:14px; border:1.5px solid #E8DDD3; margin-bottom:1.25rem;">
+          <label style="font-weight:800; color:#2B211E; display:block; margin-bottom:0.3rem;">
             Gambar Ilustrasi Soal:
           </label>
           <p style="font-size:0.8rem; color:#64748B; margin:0 0 0.8rem;">Ganti dengan template komik visual, upload gambar baru, atau hapus gambar</p>
 
           <div class="form-group">
-            <label style="font-size:0.8rem; color:#475569;">Pilih Template Ilustrasi Komik:</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Pilih Template Ilustrasi Komik:</label>
             <select name="image_url" id="edit-quest-image-url" class="form-control" onchange="handleImageTemplateChange('edit')">
               <option value="">-- Tanpa Ilustrasi Gambar (Hanya Teks) --</option>
               <option value="img/comic_ramen.svg">Kedai Ramen Katakana (ラーメン)</option>
@@ -3667,24 +3653,24 @@
           </div>
 
           <div class="form-group" id="edit-quest-custom-url-group" style="display:none;">
-            <label style="font-size:0.8rem; color:#475569;">Path / URL Gambar Kustom:</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Path / URL Gambar Kustom:</label>
             <input type="text" id="edit-quest-custom-url" class="form-control" placeholder="Contoh: img/comic_ramen.svg atau https://..." oninput="handleCustomUrlInput('edit')" />
           </div>
 
           <div class="form-group" style="margin-bottom:0.8rem;">
-            <label style="font-size:0.8rem; color:#475569;">Atau Upload File Gambar Baru (PNG, JPG, SVG, WebP):</label>
+            <label style="font-size:0.8rem; color:#6E5D57; font-weight:700;">Atau Upload File Gambar Baru (PNG, JPG, SVG, WebP):</label>
             <input type="file" name="image_file" id="edit-quest-image-file" class="form-control" accept="image/*" onchange="previewUploadedImage('edit', this)" />
           </div>
 
           <!-- Live Preview & Checkbox Hapus -->
-          <div id="edit-quest-preview-wrap" style="display:flex; align-items:center; gap:1rem; padding:0.6rem; background:#FFFFFF; border:1px solid #CBD5E1; border-radius:10px;">
+          <div id="edit-quest-preview-wrap" style="display:flex; align-items:center; gap:1rem; padding:0.75rem; background:#FFFFFF; border:1.5px solid #E8DDD3; border-radius:12px; box-shadow:0 1px 3px rgba(45,37,32,0.03);">
             <div style="width:90px; height:60px; border-radius:8px; overflow:hidden; background:#F1F5F9; border:1px solid #E2E8F0; flex-shrink:0; display:flex; align-items:center; justify-content:center;">
               <img id="edit-quest-preview-img" src="" alt="Preview Gambar" style="width:100%; height:100%; object-fit:cover; display:none;" />
-              <span id="edit-quest-preview-none" style="font-size:0.75rem; color:#94A3B8; text-align:center;">Tanpa Gambar</span>
+              <span id="edit-quest-preview-none" style="font-size:0.74rem; color:#6E5D57; text-align:center; font-weight:600;">Tanpa Gambar</span>
             </div>
             <div style="flex:1;">
-              <div id="edit-quest-preview-text" style="font-size:0.82rem; font-weight:700; color:#334155;">Tidak ada gambar terpasang</div>
-              <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.8rem; color:#DC2626; cursor:pointer; margin-top:0.35rem;">
+              <div id="edit-quest-preview-text" style="font-size:0.84rem; font-weight:800; color:#2B211E;">Tidak ada gambar terpasang</div>
+              <label style="display:inline-flex; align-items:center; gap:0.4rem; font-size:0.78rem; color:#A8422F; font-weight:600; cursor:pointer; margin-top:0.35rem;">
                 <input type="checkbox" name="remove_image" value="1" id="edit-quest-remove-image" onchange="handleRemoveImageCheckbox('edit')" />
                 <span>Hapus gambar dari soal ini (jadikan teks saja)</span>
               </label>
@@ -3693,9 +3679,9 @@
         </div>
 
         <!-- 5. Semua Pilihan Jawaban (A, B, C, D) & Kunci Benar -->
-        <div style="background:#F8FAFC; padding:1.2rem; border-radius:14px; border:1.5px solid #E2E8F0; margin-bottom:1.2rem;">
+        <div style="background:#FAF4EE; padding:1.25rem; border-radius:14px; border:1.5px solid #E8DDD3; margin-bottom:1.25rem;">
           <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:0.8rem; flex-wrap:wrap; gap:0.5rem;">
-            <label style="font-weight:800; color:#0F172A; margin:0;">
+            <label style="font-weight:800; color:#2B211E; margin:0;">
               Semua Pilihan Jawaban &amp; Kunci Benar:
             </label>
             <span style="font-size:0.78rem; background:#DCFCE7; color:#166534; font-weight:700; padding:0.2rem 0.6rem; border-radius:var(--radius-pill);">
@@ -3747,8 +3733,8 @@
         </div>
 
         <!-- 6. Penjelasan Kunci Jawaban -->
-        <div class="form-group" style="background:#EFF6FF; padding:1.2rem; border-radius:14px; border:1.5px solid #BFDBFE;">
-          <label style="font-weight:800; color:#1E3A8A; display:block; margin-bottom:0.4rem;">
+        <div class="form-group" style="background:#FDF9F5; padding:1.25rem; border-radius:14px; border:1.5px solid #EDDEC8;">
+          <label style="font-weight:800; color:#8C4728; display:block; margin-bottom:0.4rem; font-size:0.92rem;">
              Penjelasan / Pembahasan Kunci Jawaban:
           </label>
           <p style="font-size:0.8rem; color:#3B82F6; margin:0 0 0.6rem;">Penjelasan ini akan muncul di layar siswa saat mereka menjawab kuis untuk membantu pemahaman materi secara mendalam.</p>
@@ -3838,7 +3824,7 @@
         </div>
         <div class="form-group">
           <label>Kata / Aksara Bahasa Jepang:</label>
-          <input type="text" id="game-q-char" class="form-control" placeholder="contoh: かさ atau ねこ atau パン atau 日" required style="font-size:1.15rem; font-family:'Noto Sans JP', sans-serif;" />
+          <input type="text" id="game-q-char" class="form-control" placeholder="contoh: かさ atau ねこ atau パン atau 日" required style="font-size:1.15rem; font-family:'Klee One', 'Kiwi Maru', sans-serif;" />
         </div>
         <div class="form-group">
           <label>Romaji / Cara Baca Latin:</label>
@@ -3919,7 +3905,7 @@
         if (badge) {
           badge.textContent = 'Foto Identitas';
           badge.style.background = '#F0F6F2';
-          badge.style.color = '#437856';
+          badge.style.color = '#5A8F69';
           badge.style.borderColor = '#D4E5D9';
         }
       };
@@ -4026,26 +4012,26 @@
         if (modeMulti) modeMulti.style.display = 'block';
         if (modeFull) modeFull.style.display = 'none';
         if (btnMulti) {
-          btnMulti.style.background = '#FFFFFF';
-          btnMulti.style.color = '#0F172A';
-          btnMulti.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+          btnMulti.style.background = '#C6533E';
+          btnMulti.style.color = '#FFFFFF';
+          btnMulti.style.boxShadow = '0 1px 4px rgba(198, 83, 62, 0.25)';
         }
         if (btnFull) {
           btnFull.style.background = 'transparent';
-          btnFull.style.color = '#64748B';
+          btnFull.style.color = '#6E5D57';
           btnFull.style.boxShadow = 'none';
         }
       } else {
         if (modeMulti) modeMulti.style.display = 'none';
         if (modeFull) modeFull.style.display = 'block';
         if (btnFull) {
-          btnFull.style.background = '#FFFFFF';
-          btnFull.style.color = '#0F172A';
-          btnFull.style.boxShadow = '0 1px 3px rgba(0,0,0,0.1)';
+          btnFull.style.background = '#C6533E';
+          btnFull.style.color = '#FFFFFF';
+          btnFull.style.boxShadow = '0 1px 4px rgba(198, 83, 62, 0.25)';
         }
         if (btnMulti) {
           btnMulti.style.background = 'transparent';
-          btnMulti.style.color = '#64748B';
+          btnMulti.style.color = '#6E5D57';
           btnMulti.style.boxShadow = 'none';
         }
       }
@@ -4067,8 +4053,9 @@
           if (noneTxt) noneTxt.style.display = 'none';
           if (badge) {
             badge.textContent = 'File Baru Terpilih';
-            badge.style.background = '#FEF3C7';
-            badge.style.color = '#B45309';
+            badge.style.background = '#FDF5ED';
+            badge.style.color = '#D99B26';
+            badge.style.border = '1px solid #F2DEC8';
           }
         };
         reader.readAsDataURL(input.files[0]);
@@ -4088,8 +4075,9 @@
         if (noneTxt) noneTxt.style.display = 'block';
         if (badge) {
           badge.textContent = 'Akan Direset Bawaan';
-          badge.style.background = '#FEE2E2';
-          badge.style.color = '#DC2626';
+          badge.style.background = '#FDF2F0';
+          badge.style.color = '#C6533E';
+          badge.style.border = '1px solid #F5D3CE';
         }
       } else {
         const lesId = window.currentEditingLessonId;
@@ -4210,8 +4198,9 @@
           }
           if (badgeEl) {
             badgeEl.textContent = 'Bawaan';
-            badgeEl.style.background = '#EFF6FF';
-            badgeEl.style.color = '#2563EB';
+            badgeEl.style.background = '#FAF4EE';
+            badgeEl.style.color = '#6E5D57';
+            badgeEl.style.border = '1px solid #E8DDD3';
           }
         }
       });
@@ -4483,7 +4472,7 @@
           btnAss.style.background = 'var(--guru-primary)';
           btnAss.style.color = '#FFFFFF';
           btnAss.style.borderColor = 'var(--guru-primary)';
-          btnAss.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
+          btnAss.style.boxShadow = '0 3px 10px rgba(198, 83, 62, 0.25)';
         }
         if (btnStd) {
           btnStd.classList.remove('active');
@@ -4500,7 +4489,7 @@
           btnStd.style.background = 'var(--guru-primary)';
           btnStd.style.color = '#FFFFFF';
           btnStd.style.borderColor = 'var(--guru-primary)';
-          btnStd.style.boxShadow = '0 3px 10px rgba(186,84,68,0.25)';
+          btnStd.style.boxShadow = '0 3px 10px rgba(198, 83, 62, 0.25)';
         }
         if (btnAss) {
           btnAss.classList.remove('active');

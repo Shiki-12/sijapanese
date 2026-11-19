@@ -6,7 +6,7 @@
   <title>Daftar Akun Siswa Baru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600;1,700&family=Noto+Sans+JP:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Warm Japanese Terracotta (Akane-iro) */
@@ -36,7 +36,7 @@
       /* Warm Washi Off-White (Kinari) - Harmonis dengan Dashboard & Profil */
       --bg: #F8F4EC;
       --bg-warm: #EFE8DC;
-      --card: #FAF6F0;
+      --card: #FAF4EE;
       --card-warm: #F4EFE6;
       --card-inner: #EDE6DA;
       --border: #DFD7C8;
@@ -47,8 +47,9 @@
       margin: 0;
       padding: 0;
     }
+    h1, h2, h3, h4, .login-title, .register-title, .brand-text, .guru-brand-text { font-family: 'Kiwi Maru', 'Quicksand', serif; }
     body {
-      font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif; font-weight: 500;
+      font-family: 'Quicksand', 'Klee One', sans-serif; font-weight: 500;
       background: radial-gradient(circle at 10% 20%, #FAF1EE 0%, #F5EFE6 50%, #F8F4EC 100%);
       min-height: 100vh;
       display: flex;
@@ -170,7 +171,7 @@
       background-size: 16px 16px !important;
     }
     .form-group select option {
-      background-color: #FAF6F0;
+      background-color: #FAF4EE;
       color: #2F2620;
       padding: 0.5rem;
       font-weight: 600;

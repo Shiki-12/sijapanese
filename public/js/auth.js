@@ -199,12 +199,11 @@ function renderUserWidget() {
 
       <!-- Bubble Profil + Dropdown Menu -->
       <div class="nav-profile-dropdown-wrap" id="nav-profile-dropdown-wrap">
-        <button type="button" id="nav-profile-bubble-btn" class="nav-profile-bubble-btn ${isGuru ? 'is-guru' : ''}" onclick="toggleProfileDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Menu Akun: ${escapeHtml(currentUser.name)}">
-          <div class="bubble-avatar-circle">
-            ${renderAvatarHtml(avatarPath, currentUser.name)}
-          </div>
-          <span class="bubble-name-text">${escapeHtml(firstName)}</span>
-          <svg viewBox="0 0 24 24" class="svg-caret-mini"><polyline points="6 9 12 15 18 9"/></svg>
+        <button type="button" id="nav-profile-bubble-btn" class="nav-profile-circle-btn ${isGuru ? 'is-guru' : ''}" onclick="toggleProfileDropdown(event)" aria-expanded="false" aria-haspopup="true" title="Menu Akun: ${escapeHtml(currentUser.name)}">
+          <span class="nav-profile-avatar-circle">
+            ${renderAvatarHtml(avatarPath, currentUser.name, 'nav-profile-circle-img')}
+          </span>
+          <svg viewBox="0 0 24 24" class="svg-caret-mini" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
 
         <div class="nav-profile-dropdown" id="nav-profile-dropdown" role="menu">
@@ -346,40 +345,25 @@ function injectAuthModals() {
       <div class="sij-modal-card">
         <div class="sij-modal-header">
           <div class="sij-modal-titles">
-            <h3>Profil Peserta &amp; Sertifikat</h3>
-            <p>Data resmi yang tercetak pada rapor &amp; kemajuan belajar</p>
+            <h3>Profil Akun</h3>
           </div>
           <button class="sij-modal-close-btn" onclick="closeProfileModal()">&times;</button>
         </div>
 
         <div class="sij-modal-body">
           <!-- Informasi Akun Pengguna -->
-          <div id="prof-role-banner" style="background:#F8FAFC; border:1.5px solid #E2E8F0; border-radius:14px; padding:0.75rem 1rem; margin-bottom:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
+          <div id="prof-role-banner" style="background:var(--card-inner, #FDFCFA); border:1px solid var(--border, #E8E0D5); border-radius:14px; padding:0.75rem 1rem; margin-bottom:1.15rem; display:flex; align-items:center; justify-content:space-between; gap:0.75rem;">
             <div style="display:flex; align-items:center; gap:0.75rem;">
-              <div id="prof-role-icon-wrap"></div>
+              <div id="prof-role-icon-wrap" style="width:38px; height:38px; border-radius:50%; overflow:hidden; border:1px solid var(--border, #E8E0D5); display:flex; align-items:center; justify-content:center;"></div>
               <div>
-                <strong id="prof-role-title" style="font-size:0.86rem; color:#0F172A; display:block;">Akun Pengguna</strong>
-                <small id="prof-role-email" style="color:#64748B; font-size:0.75rem;"></small>
+                <strong id="prof-role-title" style="font-size:0.88rem; color:var(--text, #2D2520); display:block;">Akun Pengguna</strong>
+                <small id="prof-role-email" style="color:var(--text-soft, #786C62); font-size:0.75rem;"></small>
               </div>
             </div>
             <div>
-              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:9999px; border:1px solid #E2E8F0;">
-                Akun Aktif
+              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; border:1px solid var(--border, #E8E0D5); background:#F8FAFC; color:#475569;">
+                Siswa
               </span>
-            </div>
-          </div>
-
-          <!-- Rangkuman Nilai Akademik Siswa (Skala 0 - 100) -->
-          <div id="prof-academic-summary" style="background:#FFFBEB; border:1.5px solid #FDE68A; border-radius:14px; padding:0.8rem 1rem; margin-bottom:1.15rem; display:none; align-items:center; justify-content:space-between; gap:0.75rem;">
-            <div>
-              <span style="font-size:0.72rem; text-transform:uppercase; letter-spacing:0.5px; color:#92400E; font-weight:800; display:block;">Rata-rata Nilai Evaluasi</span>
-              <strong id="prof-academic-score" style="font-size:1.35rem; color:#78350F; font-weight:900;">85 / 100</strong>
-            </div>
-            <div style="text-align:right;">
-              <span id="prof-academic-status" style="font-size:0.75rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:9999px; background:#DCFCE7; color:#15803D; border:1px solid #86EFAC;">
-                LULUS (KKM 70)
-              </span>
-              <small id="prof-academic-grade" style="color:#92400E; font-size:0.72rem; display:block; margin-top:3px; font-weight:700;">Predikat: B (Baik)</small>
             </div>
           </div>
 
@@ -390,13 +374,10 @@ function injectAuthModals() {
               <div class="sij-pasfoto-box" id="profile-avatar-display-box">
                 ${renderAvatarHtml(currentUser ? currentUser.avatar : '', currentUser ? currentUser.name : '', 'profile-modal-avatar-img')}
               </div>
-              <div class="sij-pasfoto-badge-row">
-                <span>Foto Profil Akun:</span>
-                <span class="sij-badge-foto-kustom">Foto Identitas</span>
-              </div>
+              
               <div class="sij-pasfoto-buttons">
                 <input type="file" id="modal-photo-input" accept="image/jpeg,image/png,image/webp,image/jpg" style="display:none;" onchange="handleModalPhotoSelected(event)" />
-                <button type="button" class="btn-pasfoto-upload" onclick="triggerProfilePhotoUpload()" style="background:#2563EB; color:#fff; border:none;">
+                <button type="button" class="btn-pasfoto-upload" onclick="triggerProfilePhotoUpload()" style="background:var(--red, #BA5444); color:#FFFFFF; border:none;">
                   <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                   <span>Upload Foto</span>
                 </button>
@@ -408,54 +389,29 @@ function injectAuthModals() {
 
             <!-- Form Data Peserta -->
             <div class="sij-form-group">
-              <label for="prof-nama">Nama Lengkap Siswa:</label>
+              <label for="prof-nama">Nama Lengkap:</label>
               <input type="text" id="prof-nama" class="sij-form-input" required />
             </div>
+            <!-- Hidden school-form fields retained for background compatibility -->
+            <input type="hidden" id="prof-reg" value="" />
+            <input type="hidden" id="prof-class" value="Umum" />
+            <input type="hidden" id="prof-gender" value="Laki-laki (MALE)" />
 
-            <div class="sij-form-group">
-              <label for="prof-reg">Nomor Induk Siswa / NISN:</label>
-              <input type="text" id="prof-reg" class="sij-form-input" required />
+            <!-- Akses Guru: tombol navigasi bersih -->
+            <div id="guru-shortcut-area" style="display:none; margin-bottom:14px;">
+              <a href="${guruUrl}" class="btn-sij-guru-clean" style="display:flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:12px; background:var(--card-inner); border:1px solid var(--border); color:var(--text); font-weight:700; font-size:0.86rem; text-decoration:none;">
+                <span>Masuk ke Dashboard Guru</span> &rarr;
+              </a>
             </div>
 
-            <div class="sij-form-row">
-              <div class="sij-form-group">
-                <label for="prof-class">Kelas / Rombel:</label>
-                <select id="prof-class" class="sij-form-input sij-form-select">
-                  <option value="Kelas X-A">Kelas X-A</option>
-                  <option value="Kelas X-B">Kelas X-B</option>
-                  <option value="Kelas XI-A">Kelas XI-A</option>
-                  <option value="Kelas XI-B">Kelas XI-B</option>
-                  <option value="Kelas XII">Kelas XII</option>
-                  <option value="Siswa Umum">Siswa Umum / Mandiri</option>
-                  <option value="Guru">Guru</option>
-                </select>
-              </div>
-              <div class="sij-form-group">
-                <label for="prof-gender">Jenis Kelamin:</label>
-                <select id="prof-gender" class="sij-form-input sij-form-select">
-                  <option value="Laki-laki (MALE)">Laki-laki (MALE)</option>
-                  <option value="Perempuan (FEMALE)">Perempuan (FEMALE)</option>
-                </select>
-              </div>
-            </div>
-
-            <!-- Akses Guru jika akun guru -->
-            <div id="guru-shortcut-area" style="display:none;" class="guru-access-box">
-              <div>
-                <strong style="color:#B91C1C; font-size:0.86rem; display:block;">Hak Akses Guru Pengajar</strong>
-                <small style="color:#64748B;">Kelola modul pelajaran, bank soal &amp; rapor siswa</small>
-              </div>
-              <a href="${guruUrl}" class="btn-open-guru-dash">Buka Dashboard Guru &rarr;</a>
-            </div>
-
-            <button type="submit" class="btn-sij-save-profile">
+            <button type="submit" class="btn-sij-save-profile" style="background:var(--red, #BA5444); color:#FFFFFF; border:none; border-radius:12px; padding:12px; font-weight:700; width:100%; display:flex; align-items:center; justify-content:center; gap:8px; cursor:pointer;">
               <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
-              <span>Simpan Perubahan Data Profil</span>
+              <span>Simpan Profil</span>
             </button>
           </form>
 
           <div class="modal-actions-row" style="justify-content:center; padding-top:0.75rem;">
-            <button type="button" class="btn-modal-logout" onclick="logoutFromModal()" style="width:100%; justify-content:center; padding:0.7rem 1rem; border-radius:12px; background:#FEF2F2; border:1px solid #FECACA;">
+            <button type="button" class="btn-modal-logout" onclick="logoutFromModal()" style="width:100%; justify-content:center; padding:0.7rem 1rem; border-radius:12px; background:var(--card-inner); border:1px solid var(--border); color:var(--text-soft); cursor:pointer;">
               <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
               <span>Keluar dari Akun (Logout)</span>
             </button>
@@ -522,25 +478,32 @@ function openProfileModal() {
 
   const isGuru = currentUser.role === 'guru';
 
-  document.getElementById('prof-nama').value = currentUser.name || '';
-  document.getElementById('prof-reg').value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : 'JFT-2026-51720');
-  document.getElementById('prof-gender').value = currentUser.gender || 'Laki-laki (MALE)';
+  const nameEl = document.getElementById('prof-nama');
+  if (nameEl) nameEl.value = currentUser.name || '';
+
+  const regEl = document.getElementById('prof-reg');
+  if (regEl) regEl.value = currentUser.reg_no || (isGuru ? 'SIJ-2026-GURU01' : 'JFT-2026-51720');
+
+  const genEl = document.getElementById('prof-gender');
+  if (genEl) genEl.value = currentUser.gender || 'Laki-laki (MALE)';
   
   const classField = document.getElementById('prof-class');
   if (classField) {
     const targetClass = currentUser.class_room || (isGuru ? 'Guru' : 'Kelas X-A');
-    let exists = false;
-    for (let i = 0; i < classField.options.length; i++) {
-      if (classField.options[i].value === targetClass) {
-        exists = true;
-        break;
+    if (classField.tagName === 'SELECT' && classField.options) {
+      let exists = false;
+      for (let i = 0; i < classField.options.length; i++) {
+        if (classField.options[i].value === targetClass) {
+          exists = true;
+          break;
+        }
       }
-    }
-    if (!exists) {
-      const opt = document.createElement('option');
-      opt.value = targetClass;
-      opt.textContent = targetClass;
-      classField.appendChild(opt);
+      if (!exists) {
+        const opt = document.createElement('option');
+        opt.value = targetClass;
+        opt.textContent = targetClass;
+        classField.appendChild(opt);
+      }
     }
     classField.value = targetClass;
   }
@@ -558,13 +521,13 @@ function openProfileModal() {
   if (roleIconWrap) {
     roleIconWrap.innerHTML = renderAvatarHtml(currentUser.avatar, currentUser.name, 'prof-role-avatar-thumb');
   }
-  if (roleTitle) roleTitle.textContent = isGuru ? 'Guru Pengajar' : 'Siswa Belajar';
+  if (roleTitle) roleTitle.textContent = currentUser.name || (isGuru ? 'Guru Pengajar' : 'Siswa');
   if (roleEmail) roleEmail.textContent = currentUser.email || '';
   if (roleBadge) {
-    roleBadge.textContent = isGuru ? 'Guru' : 'Siswa Aktif';
-    roleBadge.style.background = isGuru ? '#FEF2F2' : '#EFF6FF';
-    roleBadge.style.color = isGuru ? '#D9383A' : '#2563EB';
-    roleBadge.style.borderColor = isGuru ? '#FECACA' : '#BFDBFE';
+    roleBadge.textContent = isGuru ? 'Guru' : 'Siswa';
+    roleBadge.style.background = isGuru ? '#FEF2F2' : '#F8FAFC';
+    roleBadge.style.color = isGuru ? '#BA5444' : '#475569';
+    roleBadge.style.borderColor = isGuru ? '#FECACA' : '#E2E8F0';
   }
 
   const guruBox = document.getElementById('guru-shortcut-area');
@@ -574,25 +537,7 @@ function openProfileModal() {
 
   const acadBox = document.getElementById('prof-academic-summary');
   if (acadBox) {
-    if (isGuru) {
-      acadBox.style.display = 'none';
-    } else {
-      acadBox.style.display = 'flex';
-      const avg = getStudentAverageScore();
-      const isLulus = avg >= 70;
-      const grade = avg >= 85 ? 'A (Sangat Baik)' : (avg >= 70 ? 'B (Baik)' : (avg >= 60 ? 'C (Cukup)' : 'D (Remedial)'));
-      const scoreEl = document.getElementById('prof-academic-score');
-      const statusEl = document.getElementById('prof-academic-status');
-      const gradeEl = document.getElementById('prof-academic-grade');
-      if (scoreEl) scoreEl.textContent = `${avg} / 100`;
-      if (statusEl) {
-        statusEl.textContent = isLulus ? 'LULUS (KKM 70)' : 'PERLU REMEDIAL';
-        statusEl.style.background = isLulus ? '#DCFCE7' : '#FEE2E2';
-        statusEl.style.color = isLulus ? '#15803D' : '#B91C1C';
-        statusEl.style.borderColor = isLulus ? '#86EFAC' : '#FCA5A5';
-      }
-      if (gradeEl) gradeEl.textContent = `Predikat: ${grade}`;
-    }
+    acadBox.style.display = 'none';
   }
 
   modal.classList.add('show');
@@ -600,8 +545,9 @@ function openProfileModal() {
 
 function closeProfileModal() {
   const modal = document.getElementById('modal-user-profile');
-  if (!modal) return;
-  modal.classList.remove('show');
+  if (modal) modal.classList.remove('show');
+  const oldModal = document.getElementById('profile-edit-modal');
+  if (oldModal) oldModal.classList.add('hidden');
 }
 
 function pickNextAvatar() {
@@ -628,17 +574,20 @@ function setAnonymousAvatar() {
 }
 
 async function saveProfileModal(e) {
-  e.preventDefault();
+  if (e && e.preventDefault) e.preventDefault();
   if (!currentUser) return;
 
-  currentUser.name = document.getElementById('prof-nama').value.trim();
-  currentUser.reg_no = document.getElementById('prof-reg').value.trim();
-  currentUser.gender = document.getElementById('prof-gender').value;
+  const nameEl = document.getElementById('prof-nama');
+  if (nameEl) currentUser.name = nameEl.value.trim();
+
+  const regEl = document.getElementById('prof-reg');
+  if (regEl) currentUser.reg_no = regEl.value.trim();
+
+  const genEl = document.getElementById('prof-gender');
+  if (genEl) currentUser.gender = genEl.value;
   
   const classField = document.getElementById('prof-class');
-  if (classField) {
-    currentUser.class_room = classField.value.trim();
-  }
+  if (classField) currentUser.class_room = classField.value.trim();
 
   saveUser(currentUser);
 
@@ -663,7 +612,7 @@ async function saveProfileModal(e) {
   } catch (err) {}
 
   closeProfileModal();
-  await showLoadingOverlay('Menyimpan Profil...', 'Memperbarui data identitas peserta...', currentUser.avatar, 600);
+  await showLoadingOverlay('Menyimpan Profil...', 'Memperbarui data identitas...', currentUser.avatar, 500);
   renderUserWidget();
 }
 
