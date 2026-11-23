@@ -5,11 +5,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=7" />
-<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=7" />
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=7" />
-<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=7" />
-<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=7" />
+<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=8" />
+<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=8" />
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=8" />
+<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=8" />
+<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=8" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   html, body {

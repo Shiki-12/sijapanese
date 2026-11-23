@@ -2,7 +2,7 @@
   $navItems = config('navigation');
   $currentPage = $currentPage ?? '';
 @endphp
-<nav class="bottom-nav" id="bottom-nav" aria-label="Navigasi Utama">
+<nav class="mobile-bottom-nav" id="bottom-nav" aria-label="Navigasi Utama">
   @foreach($navItems as $item)
     @if($item['bottom_nav'] ?? false)
       @php
@@ -19,7 +19,7 @@
         @else
           {!! $item['icon'] !!}
         @endif
-        <span>{{ $item['label'] }}</span>
+        <span class="mob-label">{{ $item['label'] }}</span>
       </a>
     @endif
   @endforeach
