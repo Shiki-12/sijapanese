@@ -37,3 +37,6 @@ test_perm.txt
 !/public/uploads/avatars/.gitkeep
 /uploads/avatars/*
 !/uploads/avatars/.gitkeep
+
+/.codex/
+/.gemini/
