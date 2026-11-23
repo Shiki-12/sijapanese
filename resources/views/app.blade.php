@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261123_v28_remove_progress_bug" />
-  <link rel="stylesheet" href="css/materi.css?v=20261123_v28_remove_progress_bug" />
-  <link rel="stylesheet" href="css/auth.css?v=20261123_v28_remove_progress_bug" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261123_v28_remove_progress_bug" />
-  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=20261123_round2_visual" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/materi.css?v=3" />
+  <link rel="stylesheet" href="css/auth.css?v=3" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=3" />
+  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=3" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <style>
     html, body {
@@ -2789,8 +2789,8 @@
   </script>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=20261119_v23_solid_progressbar"></script>
-  <script src="js/materi.js?v=20261119_v23_solid_progressbar"></script>
-  <script src="js/auth.js?v=20261119_v23_solid_progressbar"></script>
+  <script src="js/app.js?v=3"></script>
+  <script src="js/materi.js?v=3"></script>
+  <script src="js/auth.js?v=3"></script>
 </body>
 </html>
