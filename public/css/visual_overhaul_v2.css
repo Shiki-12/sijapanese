@@ -923,6 +923,14 @@ body[data-home-layout="flat-v5"],
 }
 
 /* 4. HERO ILLUSTRATION: No Box, No Background Container, No Shadow */
+#page-home .hero-visual {
+  width: 100% !important;
+  max-width: 440px !important;
+  margin: 12px auto 24px auto !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
 #page-home .hero-seamless-art {
   background: transparent !important;
   border: none !important;

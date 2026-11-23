@@ -1,4 +1,4 @@
-@extends('layouts.app')
+﻿@extends('layouts.app')
 
 @section('title', 'SIJapanese - Belajar Bahasa Jepang Interaktif')
 
@@ -14,9 +14,9 @@
           </div>
         </div>
 
-        <div class="hero-inner">
-        <div class="hero-content">
-          <h1 class="hero-title">
+                <div class="hero-inner">
+          <div class="hero-content">
+<h1 class="hero-title">
             Belajar Bahasa Jepang<br/>
             Lebih Mudah &amp; Terstruktur
           </h1>
@@ -25,42 +25,8 @@
             Platform belajar aksara, percakapan, dan kosakata bahasa Jepang terstruktur dengan latihan interaktif.
           </p>
 
-          <div class="hero-action-cards">
-            <a href="{{ route('materi') }}" class="hero-act-card card-learn" role="button" aria-label="Mulai Belajar 16 Modul Terstruktur">
-              <div class="act-card-top">
-                <span class="act-kanji-badge">学</span>
-                <span class="act-pill-tag">Kurikulum</span>
-              </div>
-              <div class="act-card-body">
-                <h3 class="act-card-title">Mulai Belajar</h3>
-                <p class="act-card-desc">16 Modul Terstruktur &amp; Budaya</p>
-              </div>
-              <div class="act-card-footer">
-                <span>Buka Modul</span>
-                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </a>
-
-            <a href="{{ route('games') }}" class="hero-act-card card-play" role="button" aria-label="Buka Mini Games Edukasi">
-              <div class="act-card-top">
-                <span class="act-kanji-badge badge-gold">遊</span>
-                <span class="act-pill-tag tag-gold">Interaktif</span>
-              </div>
-              <div class="act-card-body">
-                <h3 class="act-card-title">Mini Games</h3>
-                <p class="act-card-desc">Tantangan Refleks &amp; Kuis</p>
-              </div>
-              <div class="act-card-footer">
-                <span>Mulai Main</span>
-                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-              </div>
-            </a>
-          </div>
-
-          </div>
-        </div>
-
-        <div class="hero-visual">
+            <!-- ILUSTRASI SVG ART NAIK KE ATAS -->
+            <div class="hero-visual">
           <div class="hero-seamless-art">
             <svg class="seamless-art-bg-svg" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
               <defs>
@@ -124,6 +90,41 @@
             </div>
           </div>
         </div>
+
+            <!-- KARTU AKSI DI BAWAH SVG -->
+            <div class="hero-action-cards">
+            <a href="{{ route('materi') }}" class="hero-act-card card-learn" role="button" aria-label="Mulai Belajar 16 Modul Terstruktur">
+              <div class="act-card-top">
+                <span class="act-kanji-badge">学</span>
+                <span class="act-pill-tag">Kurikulum</span>
+              </div>
+              <div class="act-card-body">
+                <h3 class="act-card-title">Mulai Belajar</h3>
+                <p class="act-card-desc">16 Modul Terstruktur &amp; Budaya</p>
+              </div>
+              <div class="act-card-footer">
+                <span>Buka Modul</span>
+                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </a>
+
+            <a href="{{ route('games') }}" class="hero-act-card card-play" role="button" aria-label="Buka Mini Games Edukasi">
+              <div class="act-card-top">
+                <span class="act-kanji-badge badge-gold">遊</span>
+                <span class="act-pill-tag tag-gold">Interaktif</span>
+              </div>
+              <div class="act-card-body">
+                <h3 class="act-card-title">Mini Games</h3>
+                <p class="act-card-desc">Tantangan Refleks &amp; Kuis</p>
+              </div>
+              <div class="act-card-footer">
+                <span>Mulai Main</span>
+                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
       </section>
 
       <section class="features-section">

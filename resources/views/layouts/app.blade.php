@@ -14,10 +14,10 @@
     @include('partials.bottom-nav', ['currentPage' => $currentPage ?? 'home'])
   </div>
 
-  <script src="{{ asset('js/data.js') }}?v=11"></script>
-  <script src="{{ asset('js/app.js') }}?v=11"></script>
-  <script src="{{ asset('js/materi.js') }}?v=11"></script>
-  <script src="{{ asset('js/auth.js') }}?v=11"></script>
+  <script src="{{ asset('js/data.js') }}?v=12"></script>
+  <script src="{{ asset('js/app.js') }}?v=12"></script>
+  <script src="{{ asset('js/materi.js') }}?v=12"></script>
+  <script src="{{ asset('js/auth.js') }}?v=12"></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page

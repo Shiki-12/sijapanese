@@ -3871,7 +3871,7 @@
     </div>
   </div>
 
-  <script src="{{ asset('js/app.js?v=11') }}"></script>
+  <script src="{{ asset('js/app.js?v=12') }}"></script>
   <script>
     // Tab Switching
     function switchGuruTab(tabKey, targetBtn = null) {
