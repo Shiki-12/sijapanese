@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="description" content="SIJapanese - Platform Edukasi Bahasa Jepang Interaktif untuk Menguasai Hiragana, Katakana, Kosakata, dan Sky Atk Defense." />
   <title>SIJapanese - Belajar Bahasa Jepang Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -398,7 +398,7 @@
                   <li><span>Audio Penutur Asli</span></li>
                   <li><span>Rapor Nilai Siswa</span></li>
                   <li><span>Papan Evaluasi Guru</span></li>
-                  <li><span>Latihan Interaktif Bebas Slop</span></li>
+                  <li><span>Latihan Interaktif Terstruktur</span></li>
                 </ul>
               </div>
             </div>
@@ -2584,31 +2584,27 @@
     </div>
   </div>
 
-  <!-- MOBILE BOTTOM NAVIGATION BAR -->
-  <nav class="mobile-bottom-nav">
-    <button class="mob-nav-btn active" data-page="home" onclick="showPage('home')">
-      <svg viewBox="0 0 24 24" class="svg-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+  <!-- MOBILE BOTTOM NAVIGATION BAR (MAX 5 TABS PER GUIDELINES) -->
+  <nav class="mobile-bottom-nav" aria-label="Navigasi Utama Mobile">
+    <button class="mob-nav-btn active" data-page="home" onclick="showPage('home')" aria-label="Beranda">
+      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
       <span class="mob-label">Beranda</span>
     </button>
-    <button class="mob-nav-btn" data-page="materi" onclick="showPage('materi')">
-      <svg viewBox="0 0 24 24" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
+    <button class="mob-nav-btn" data-page="materi" onclick="showPage('materi')" aria-label="Materi">
+      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
       <span class="mob-label">Materi</span>
     </button>
-    <button class="mob-nav-btn" data-page="hiragana" onclick="showPage('hiragana')">
-      <span class="mob-kana-badge">あ</span>
+    <button class="mob-nav-btn" data-page="hiragana" onclick="showPage('hiragana')" aria-label="Hiragana">
+      <span class="mob-kana-badge" lang="ja">あ</span>
       <span class="mob-label">Hiragana</span>
     </button>
-    <button class="mob-nav-btn" data-page="katakana" onclick="showPage('katakana')">
-      <span class="mob-kana-badge">ア</span>
+    <button class="mob-nav-btn" data-page="katakana" onclick="showPage('katakana')" aria-label="Katakana">
+      <span class="mob-kana-badge" lang="ja">ア</span>
       <span class="mob-label">Katakana</span>
     </button>
-    <button class="mob-nav-btn" data-page="vocabulary" onclick="showPage('vocabulary')">
-      <svg viewBox="0 0 24 24" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+    <button class="mob-nav-btn" data-page="vocabulary" onclick="showPage('vocabulary')" aria-label="Kosakata">
+      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
       <span class="mob-label">Kosakata</span>
-    </button>
-    <button class="mob-nav-btn" data-page="games" onclick="showPage('games')">
-      <svg viewBox="0 0 24 24" class="svg-icon"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
-      <span class="mob-label">Games</span>
     </button>
   </nav>
 
