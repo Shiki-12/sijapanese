@@ -7830,3 +7830,28 @@ body {
     text-align: center;
   }
 }
+
+/* ===== Impeccable & Web Interface Guidelines: Focus & Touch ===== */
+:focus-visible {
+  outline: 2px solid var(--red, #B93826) !important;
+  outline-offset: 2px !important;
+}
+
+button:focus-visible, 
+a:focus-visible, 
+[role="button"]:focus-visible,
+input:focus-visible, 
+select:focus-visible {
+  outline: 2px solid var(--red, #B93826) !important;
+  outline-offset: 2px !important;
+}
+
+/* Touch targets min 44x44px for interactive elements on mobile */
+@media (max-width: 768px) {
+  .nav-btn, .mode-btn, .mode-sub-btn, .btn-flash-nav, .btn-flash-flip, .back-btn {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
