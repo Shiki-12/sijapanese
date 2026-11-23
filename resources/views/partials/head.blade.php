@@ -5,13 +5,21 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=9" />
-<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=9" />
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=9" />
-<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=9" />
-<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=9" />
+<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=10" />
+<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=10" />
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=10" />
+<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=10" />
+<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=10" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
+  a, a:hover, a:focus, a:active, a:visited,
+  .hero-act-card, .hero-act-card *,
+  .mob-nav-btn, .mob-nav-btn *,
+  .nav-btn, .nav-btn *,
+  .module-flat-row, .module-flat-row *,
+  .seamless-kana-link, .seamless-kana-link * {
+    text-decoration: none !important;
+  }
   html, body {
     background-color: #FAF4EE !important;
     color: #2B211E;

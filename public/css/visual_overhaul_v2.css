@@ -1,5 +1,32 @@
 
 /* ==========================================================================
+   GLOBAL RESET: HILANGKAN SEMUA GARIS BAWAH (TEXT-DECORATION: NONE)
+   ========================================================================== */
+a,
+a:hover,
+a:focus,
+a:active,
+a:visited,
+.hero-act-card,
+.hero-act-card *,
+.mob-nav-btn,
+.mob-nav-btn *,
+.nav-btn,
+.nav-btn *,
+.module-flat-row,
+.module-flat-row *,
+.seamless-kana-link,
+.seamless-kana-link *,
+.feature-card,
+.feature-card *,
+.back-btn,
+.back-btn *,
+.mode-btn,
+.mode-btn * {
+  text-decoration: none !important;
+}
+
+/* ==========================================================================
    SIJAPANESE ROUND 2: RADICAL VISUAL REFACTOR (IMPECCABLE BOLDER & EDITORIAL)
    ========================================================================== */
 

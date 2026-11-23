@@ -79,6 +79,14 @@
   padding: 0;
 }
 
+a,
+a:hover,
+a:focus,
+a:active,
+a:visited {
+  text-decoration: none;
+}
+
 ::selection {
   background: rgba(198, 83, 62, 0.18);
   color: #2D2520;
