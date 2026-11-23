@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=5" />
-  <link rel="stylesheet" href="css/materi.css?v=5" />
-  <link rel="stylesheet" href="css/auth.css?v=5" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=5" />
-  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=5" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
+  <link rel="stylesheet" href="css/materi.css?v=6" />
+  <link rel="stylesheet" href="css/auth.css?v=6" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=6" />
+  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=6" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <style>
     html, body {
@@ -32,7 +32,7 @@
     }
   </style>
 </head>
-<body data-home-layout="flat-v5">
+<body data-home-layout="flat-v6">
 
     <!-- ZERO-FLICKER SESSION PRELOADER (Mencegah Dashboard Muncul Singkat Saat Reload) -->
     <script>
@@ -99,7 +99,7 @@
     </nav>
 
     <!-- HOME PAGE -->
-    <div id="page-home" class="page active" data-home-layout="flat-v5">
+    <div id="page-home" class="page active" data-home-layout="flat-v6">
       <section class="hero">
         <div class="hero-bg">
           <div class="sakura-container" id="sakura-container"></div>
@@ -155,12 +155,19 @@
             </div>
           </div>
 
-          <div class="hero-pillars-strip hero-pillars-flat">
-            <span class="pillar-flat-item">Kurikulum N5 · Tata Bahasa</span>
-            <span class="pillar-flat-dot" aria-hidden="true">·</span>
-            <span class="pillar-flat-item">Audio Asli · Pelafalan Jernih</span>
-            <span class="pillar-flat-dot" aria-hidden="true">·</span>
-            <span class="pillar-flat-item">Kuis Rapor · Evaluasi Guru</span>
+          <div class="hero-pillars-strip hero-pillars-flat-v6">
+            <div class="pillar-v6-row">
+              <strong class="pillar-v6-label">Kurikulum N5</strong>
+              <span class="pillar-v6-desc">Tata Bahasa &amp; Etika</span>
+            </div>
+            <div class="pillar-v6-row">
+              <strong class="pillar-v6-label">Audio Asli</strong>
+              <span class="pillar-v6-desc">Pelafalan Jernih Penutur</span>
+            </div>
+            <div class="pillar-v6-row">
+              <strong class="pillar-v6-label">Kuis Rapor</strong>
+              <span class="pillar-v6-desc">Evaluasi &amp; Penilaian Guru</span>
+            </div>
           </div>
         </div>
 
@@ -214,19 +221,21 @@
                 <span class="seamless-romaji-tag">NIHONGO • SIJAPANESE</span>
               </div>
 
-              <div class="seamless-kana-row">
-                <div class="seamless-kana-chip" onclick="speakJapanese('あ')" title="Huruf dasar Hiragana: あ (a)">
+              <div class="seamless-kana-row flat-kana-links">
+                <a href="javascript:void(0)" class="seamless-kana-link" onclick="showPage('hiragana')" role="button" aria-label="Buka Huruf Hiragana">
                   <span class="s-kana-char">あ</span>
                   <span class="s-kana-sub">Hiragana</span>
-                </div>
-                <div class="seamless-kana-chip" onclick="speakJapanese('ア')" title="Huruf serapan Katakana: ア (a)">
+                </a>
+                <span class="kana-link-divider" aria-hidden="true"></span>
+                <a href="javascript:void(0)" class="seamless-kana-link" onclick="showPage('katakana')" role="button" aria-label="Buka Huruf Katakana">
                   <span class="s-kana-char">ア</span>
                   <span class="s-kana-sub">Katakana</span>
-                </div>
-                <div class="seamless-kana-chip" onclick="speakJapanese('ことば')" title="Kosakata: ことば (Kotoba)">
+                </a>
+                <span class="kana-link-divider" aria-hidden="true"></span>
+                <a href="javascript:void(0)" class="seamless-kana-link" onclick="showPage('vocabulary')" role="button" aria-label="Buka Kosakata">
                   <span class="s-kana-char s-kana-kotoba">ことば</span>
                   <span class="s-kana-sub">Kosakata</span>
-                </div>
+                </a>
               </div>
 
               <div class="seamless-quote-wrap">
@@ -2746,8 +2755,8 @@
   </script>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=5"></script>
-  <script src="js/materi.js?v=5"></script>
-  <script src="js/auth.js?v=5"></script>
+  <script src="js/app.js?v=6"></script>
+  <script src="js/materi.js?v=6"></script>
+  <script src="js/auth.js?v=6"></script>
 </body>
 </html>
