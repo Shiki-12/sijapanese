@@ -665,13 +665,7 @@
 }
 
 .materi-lesson-card::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: 5px;
-  background: var(--card-accent, var(--red));
+  display: none;
 }
 
 .materi-lesson-card:hover {
