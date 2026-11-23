@@ -14,7 +14,7 @@ Branch: `refactor/multi-page`
 | 5 | Verifikasi semua halaman (kosakata, materi, games, monster) | ✅ Done | `d4e3e46` |
 | 6 | Guru dashboard (sudah punya route sendiri) | ✅ Existing | — |
 | 7 | Home verification | ✅ Done | `d4e3e46` |
-| 8 | Responsive verification + final report | 🔲 Pending | — |
+| 8 | Responsive verification + final report | ✅ Done | `4346007` |
 
 ## Route Table
 
