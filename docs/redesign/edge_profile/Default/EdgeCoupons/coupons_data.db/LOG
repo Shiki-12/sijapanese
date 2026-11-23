@@ -1,0 +1,5 @@
+2026/11/23-11:35:53.885 1610 Creating DB C:\Program Files\xampp\htdocs\PlatformPembalajaranBahasaJepang\docs\redesign\edge_profile\Default\EdgeCoupons/coupons_data.db since it was missing.
+2026/11/23-11:35:53.894 1610 Reusing MANIFEST C:\Program Files\xampp\htdocs\PlatformPembalajaranBahasaJepang\docs\redesign\edge_profile\Default\EdgeCoupons/coupons_data.db/MANIFEST-000001
+2026/11/23-11:35:54.118 5df8 Level-0 table #5: started
+2026/11/23-11:35:54.126 5df8 Level-0 table #5: 683273 bytes OK
+2026/11/23-11:35:54.128 5df8 Delete type=0 #3
