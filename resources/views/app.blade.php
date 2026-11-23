@@ -12,6 +12,7 @@
   <link rel="stylesheet" href="css/materi.css?v=20261123_v28_remove_progress_bug" />
   <link rel="stylesheet" href="css/auth.css?v=20261123_v28_remove_progress_bug" />
   <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261123_v28_remove_progress_bug" />
+  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=20261123_round2_visual" />
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <style>
     html, body {
