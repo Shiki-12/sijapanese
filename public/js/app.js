@@ -619,6 +619,7 @@ function createSakura() {
   const container = document.getElementById('sakura-container');
   if (!container) return;
   container.innerHTML = '';
+  return; // Disabled: Emil Kowalski restraint (cognitive calm, no continuous loop background distractions)
 
   const isMobile = window.innerWidth <= 768;
   const count = isMobile ? 18 : 28;

@@ -7855,3 +7855,32 @@ select:focus-visible {
     justify-content: center;
   }
 }
+
+/* ===== Emil Kowalski Motion Refinements ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Snappy 140ms micro-press feedback for actionable elements */
+button:active:not(:disabled),
+.nav-btn:active,
+.hero-act-card:active,
+.feature-card:active,
+.char-card:active,
+.btn-primary:active,
+.btn-secondary:active,
+.mode-btn:active,
+.mode-sub-btn:active {
+  transform: scale(0.98) !important;
+  transition: transform 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* Disable slow transitions on high-frequency nav tab switches */
+.nav-links .nav-btn {
+  transition: background-color 140ms ease, color 140ms ease !important;
+}

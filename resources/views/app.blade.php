@@ -56,15 +56,15 @@
   <div id="app">
     <!-- TOP NAVIGATION -->
     <nav class="navbar" id="navbar">
-      <div class="nav-logo" onclick="showPage('home')" style="cursor:pointer" title="Beranda SIJapanese">
-        <span class="logo-crest">
+      <a href="javascript:void(0)" class="nav-logo" onclick="showPage('home')" title="Beranda SIJapanese" aria-label="Beranda SIJapanese">
+        <span class="logo-crest" aria-hidden="true">
           <svg viewBox="0 0 32 32" class="svg-crest">
             <circle cx="16" cy="16" r="14" fill="#C6533E"/>
             <path d="M8 11h16M9 8v15M23 8v15M7 14h18" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </span>
         <span class="logo-text">SI<span class="logo-accent">Japanese</span></span>
-      </div>
+      </a>
 
       <div class="nav-links">
         <button class="nav-btn active" data-page="home" onclick="showPage('home')">
@@ -122,7 +122,7 @@
 
           <div class="hero-action-cards">
             <!-- KARTU 1: MULAI BELAJAR (学) -->
-            <div class="hero-act-card card-learn" onclick="showPage('materi')" role="button" tabindex="0">
+            <div class="hero-act-card card-learn" onclick="showPage('materi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('materi');}" role="button" tabindex="0" aria-label="Mulai Belajar 16 Modul Terstruktur">
               <div class="act-card-top">
                 <span class="act-kanji-badge">学</span>
                 <span class="act-pill-tag">Kurikulum</span>
@@ -138,7 +138,7 @@
             </div>
 
             <!-- KARTU 2: MINI GAMES (遊) -->
-            <div class="hero-act-card card-play" onclick="showPage('games')" role="button" tabindex="0">
+            <div class="hero-act-card card-play" onclick="showPage('games')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('games');}" role="button" tabindex="0" aria-label="Buka Mini Games Edukasi">
               <div class="act-card-top">
                 <span class="act-kanji-badge badge-gold">遊</span>
                 <span class="act-pill-tag tag-gold">Interaktif</span>

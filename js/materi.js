@@ -843,7 +843,7 @@ const LESSON_DETAIL_DATA = {
     "id": 6,
     "num": 6,
     "level": "N5",
-    "title": "Modul 6: Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+    "title": "Modul 6: Keberadaan: Arimasu dan Imasu",
     "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
     "estMinutes": 15,
     "rewardPoints": 50,
@@ -967,7 +967,7 @@ const LESSON_DETAIL_DATA = {
     "id": 7,
     "num": 7,
     "level": "N5",
-    "title": "Modul 7: Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+    "title": "Modul 7: Kata Sifat (Keiyoushi): Rasa, Harga, dan Suasana",
     "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
     "estMinutes": 15,
     "rewardPoints": 50,
@@ -2056,7 +2056,7 @@ const LESSON_DETAIL_DATA = {
         "speaker": "Sensei",
         "jp": "<ruby>素晴らしい<rt>すばらしい</rt></ruby>ですね！<ruby>奈良<rt>なら</rt></ruby>で<ruby>鹿<rt>しか</rt></ruby>にせんべいをあげましょう。",
         "romaji": "Subarashii desu ne! Nara de shika ni senbei o agemashou.",
-        "meaning": "Luar biasa! Mari memberi makan biskuit kepada rusa di Nara.",
+        "meaning": "Bagus sekali. Mari beri makan biskuit kepada rusa di Nara.",
         "audio": "すばらしいですね！ならでしかにせんべいをあげましょう。"
       }
     ],
@@ -2106,7 +2106,7 @@ const LESSON_DETAIL_DATA = {
       {
         "num": 1,
         "title": "Empat Musim di Jepang (Shiki)",
-        "desc": "Jepang memiliki 4 musim yang sangat khas:\n1. 春 (Haru — Musim Semi: Maret–Mei): Bunga Sakura mekar dan tradisi Hanami (piknik di bawah sakura).\n2. 夏 (Natsu — Musim Panas: Juni–Agustus): Festival Matsuri, pakaian Yukata, dan Hanabi (kembang api).\n3. 秋 (Aki — Musim Gugur: September–November): Daun Momiji berubah merah keemasan dengan udara sejuk.\n4. 冬 (Fuyu — Musim Dingin: Desember–Februari): Salju putih (Yuki), iluminasi kota, dan menghangatkan diri dengan Kotatsu atau Onsen.",
+        "desc": "Jepang memiliki 4 musim:\n1. 春 (Haru: Musim Semi, Maret–Mei): Bunga Sakura mekar dan tradisi Hanami (piknik di bawah sakura).\n2. 夏 (Natsu: Musim Panas, Juni–Agustus): Festival Matsuri, pakaian Yukata, dan Hanabi (kembang api).\n3. 秋 (Aki: Musim Gugur, September–November): Daun Momiji berubah merah keemasan dengan udara sejuk.\n4. 冬 (Fuyu: Musim Dingin, Desember–Februari): Salju putih (Yuki), iluminasi kota, dan menghangatkan diri dengan Kotatsu atau Onsen.",
         "dialogues": [
           {
             "jp": "<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>きます。",
@@ -2185,7 +2185,7 @@ const LESSON_DETAIL_DATA = {
           "A. Natsu (Musim Panas)",
           "B. Aki (Musim Gugur)",
           "C. Fuyu (Musim Dingin)",
-          "D. Haru (春 — Musim Semi)"
+          "D. Haru (春: Musim Semi)"
         ],
         "answer": 3,
         "explanation": "Bunga Sakura mekar pada musim semi (Haru) sekitar akhir Maret hingga April.",
@@ -2270,14 +2270,14 @@ const LESSON_CATALOG_DATA = [
   },
   {
     "id": 6,
-    "title": "Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+    "title": "Keberadaan: Arimasu dan Imasu",
     "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
     "time": "15 menit",
     "level": "N5"
   },
   {
     "id": 7,
-    "title": "Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+    "title": "Kata Sifat (Keiyoushi): Rasa, Harga, dan Suasana",
     "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
     "time": "18 menit",
     "level": "N5"
@@ -2568,7 +2568,6 @@ function renderLessonCatalogList() {
     <div class="irodori-curriculum-overview">
       <div class="irodori-overview-top">
         <div>
-          <span class="irodori-kicker">生活の日本語 • SILABUS STANDAR N5</span>
           <h2 class="irodori-curriculum-heading">${escapeHtml(currentLevelObj.name)}</h2>
           <p class="irodori-curriculum-desc">16 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
         </div>
@@ -2607,13 +2606,15 @@ function renderLessonCatalogList() {
       <div class="irodori-lesson-card ${isDone ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}" onclick="openLesson(${les.id})">
         <div class="irodori-card-spine">
           <div class="irodori-step-node ${isDone ? 'node-done' : ''} ${isCurrent ? 'node-current' : ''}">
-            ${isDone ? '<span class="node-seal-jp">済</span>' : `<span class="node-num">${String(lesNum).padStart(2, '0')}</span>`}
+            ${isDone
+        ? '<svg class="node-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>'
+        : `<span class="node-num">${String(lesNum).padStart(2, '0')}</span>`}
           </div>
         </div>
 
         <div class="irodori-card-content">
           <div class="irodori-card-topbar">
-            <span class="irodori-lesson-kicker">第 ${lesNum} 課</span>
+            <span class="irodori-lesson-kicker">Pelajaran ${lesNum}</span>
             <span class="irodori-time-badge">${escapeHtml(timeText)}</span>
           </div>
 
@@ -3138,82 +3139,82 @@ function renderLessonDynamicComic(lesson) {
     `;
   }
 
-  let panel1Tag = "Situasi Rin di Jepang";
-  let panel1Rin = "Sensei, bagaimana cara menggunakannya dalam situasi nyata?";
-  let panel1Sensei = "Perhatikan pola kalimat dan situasinya berikut ini, Rin!";
-  let panel2Rin = "Wah, ternyata polanya sangat jelas dan mudah dipahami!";
-  let panel2Sensei = "Tepat sekali! Sekarang mari kita bedah satu per satu di langkah selanjutnya.";
+  let panel1Tag = "Situasi Percakapan Harian";
+  let panel1Rin = "Sensei, bagaimana penerapan materi ini dalam komunikasi nyata?";
+  let panel1Sensei = "Perhatikan pola kalimat dan konteks penggunaannya berikut, Rin.";
+  let panel2Rin = "Pola ini langsung bisa digunakan dalam percakapan terstruktur ya.";
+  let panel2Sensei = "Tepat. Pelajari variasi bentuk dan penerapannya pada langkah selanjutnya.";
 
   if (lesson.id === 2) {
-    comicTitle = "Rin Mengenal Aksara Asli Hiragana";
+    comicTitle = "Pengenalan Aksara Asli Hiragana";
     panel1Tag = "Di Kedai Tradisional Tokyo";
-    panel1Rin = "Huruf yang melengkung halus ini cara bacanya bagaimana, Sensei?";
-    panel1Sensei = "Itu Hiragana! Huruf asli Jepang untuk kata seperti すし (sushi) dan ありがとう (arigatou)!";
-    panel2Rin = "Bentuknya melengkung lentur ya, aku ingin bisa membaca semuanya!";
-    panel2Sensei = "Ada 46 huruf dasar dari あ sampai ん. Ayo kita kuasai bersama!";
+    panel1Rin = "Sensei, bagaimana cara membaca karakter melengkung pada plang kedai ini?";
+    panel1Sensei = "Itu aksara Hiragana, dipakai untuk menulis kata asli Jepang seperti すし (sushi) dan ありがとう (arigatou).";
+    panel2Rin = "Bentuknya melengkung lentur. Berapa jumlah karakter dasar yang perlu dikuasai?";
+    panel2Sensei = "Terdapat 46 huruf dasar dari あ sampai ん. Kita pelajari bertahap.";
   } else if (lesson.id === 3) {
-    comicTitle = "Rin Menemukan Kata Serapan Katakana";
+    comicTitle = "Aksara Katakana pada Kata Serapan";
     panel1Tag = "Di Depan Kafe Modern";
-    panel1Rin = "Huruf yang bersudut kotak kaku ini berbeda dengan Hiragana kemarin...";
-    panel1Sensei = "Tepat! Itu Katakana! Dipakai untuk kata serapan asing seperti コーヒー (kopi) dan パン (roti)!";
-    panel2Rin = "Garis lurus strip panjang ー itu fungsinya apa?";
-    panel2Sensei = "Itu tanda vokal panjang dua ketukan! Ko-o-hi-i!";
+    panel1Rin = "Huruf yang bersudut kaku ini fungsinya berbeda dengan Hiragana, Sensei?";
+    panel1Sensei = "Benar. Katakana digunakan untuk kata serapan asing seperti コーヒー (kopi) dan パン (roti).";
+    panel2Rin = "Garis datar panjang ー pada kata serapan fungsinya apa?";
+    panel2Sensei = "Itu tanda vokal panjang dua ketukan, seperti pelafalan kōhī.";
   } else if (lesson.id === 4) {
-    comicTitle = "Perkenalan Pertama Rin di Kelas";
-    panel1Tag = "Bertemu Teman Baru";
-    panel1Rin = "Halo! Namaku Rin dari Indonesia. Bagaimana cara memperkenalkan diri secara sopan di Jepang?";
-    panel1Sensei = "Gunakan pola sakti: わたし は リン です (Watashi wa Rin desu)!";
-    panel2Rin = "Kalau mau bertanya nama teman bagaimana?";
-    panel2Sensei = "Tinggal tambahkan 'ka' di ujung kalimat: おなまえ は なん ですか？";
+    comicTitle = "Perkenalan Pertama di Kelas (Jikoshoukai)";
+    panel1Tag = "Pertemuan Pertama";
+    panel1Rin = "Sensei, bagaimana cara memperkenalkan diri secara formal dan santun?";
+    panel1Sensei = "Awali dengan nama: わたし は リン です (Watashi wa Rin desu).";
+    panel2Rin = "Bagaimana jika ingin menanyakan nama lawan bicara?";
+    panel2Sensei = "Gunakan kalimat tanya: おなまえ は なん ですか (O-namae wa nan desu ka).";
   } else if (lesson.id === 5) {
-    comicTitle = "Rin Belajar Salam Sopan Santun (Aisatsu)";
+    comicTitle = "Tata Krama Sapaan Harian (Aisatsu)";
     panel1Tag = "Pagi Hari di Tokyo";
-    panel1Rin = "Sensei, selamat pagi! Di Jepang salamnya apa ya?";
-    panel1Sensei = "Ucapkan おはようございます (Ohayou gozaimasu) sambil membungkuk sopan 15 derajat!";
-    panel2Rin = "Kalau tidak sengaja menyenggol orang di stasiun?";
-    panel2Sensei = "Gunakan kata ajaib すみません (Sumimasen)! Itu kata penyelamat di Jepang!";
+    panel1Rin = "Sensei, sapaan apa yang digunakan saat berpapasan di pagi hari?";
+    panel1Sensei = "Ucapkan おはようございます (Ohayou gozaimasu) sambil membungkuk hormat sekitar 15 derajat.";
+    panel2Rin = "Bagaimana jika tidak sengaja menyenggol orang di stasiun?";
+    panel2Sensei = "Gunakan ungkapan すみません (Sumimasen). Ungkapan ini serbaguna untuk meminta maaf dan meminta perhatian.";
   } else if (lesson.id === 6) {
-    comicTitle = "Rin Memperkenalkan Diri dengan Pola A wa B desu";
-    panel1Tag = "Pola A wa B desu";
-    panel1Rin = "わたし は がくせい です！ Saya adalah seorang murid!";
-    panel1Sensei = "Bagus sekali Rin! Ingat, partikel は di sini wajib dilafalkan 'WA' bukan 'ha'!";
-    panel2Rin = "Kalau bukan murid, bilangnya bagaimana?";
-    panel2Sensei = "Ganti 'desu' menjadi 'ja arimasen': がくせい じゃ ありません!";
+    comicTitle = "Struktur Kalimat Identitas: A wa B desu";
+    panel1Tag = "Pola Kalimat Dasar";
+    panel1Rin = "わたし は がくせい です (Saya seorang siswa).";
+    panel1Sensei = "Pelafalan partikel は pada posisi ini dibaca 'wa', bukan 'ha'.";
+    panel2Rin = "Bagaimana membentuk kalimat negatifnya?";
+    panel2Sensei = "Ubah desu menjadi ja arimasen: がくせい じゃ ありません.";
   } else if (lesson.id === 7) {
-    comicTitle = "Payung Tertinggal: Ini, Itu, atau Sana?";
+    comicTitle = "Kata Tunjuk Benda: Kore, Sore, dan Are";
     panel1Tag = "Di Kedai Teh";
-    panel1Rin = "Sensei! Ada payung tertinggal di dekat mejaku. Kore wa dare no kasa desu ka?";
-    panel1Sensei = "Pintar! Karena payungnya ada di dekatmu, gunakan これ (Kore - Ini)!";
-    panel2Rin = "Kalau payung yang di dekat Sensei?";
-    panel2Sensei = "Gunakan それ (Sore - Itu)! Dan kalau jauh di seberang sana, gunakan あれ (Are)!";
+    panel1Rin = "Ada payung di dekat meja saya. Kata tunjuk mana yang tepat?";
+    panel1Sensei = "Karena bendanya dekat denganmu, gunakan これ (Kore: Ini): Kore wa dare no kasa desu ka.";
+    panel2Rin = "Jika bendanya berada di dekat lawan bicara atau jauh dari keduanya?";
+    panel2Sensei = "Gunakan それ (Sore) untuk posisi dekat lawan bicara, dan あれ (Are) untuk posisi jauh dari keduanya.";
   } else if (lesson.id === 8) {
-    comicTitle = "Rin Bertanya Lokasi dan Benda";
+    comicTitle = "Kata Tanya Lokasi dan Benda";
     panel1Tag = "Di Pusat Kota";
-    panel1Rin = "Sensei, aku ingin bertanya letak dan nama benda, kata tanyanya apa saja?";
-    panel1Sensei = "なに (Nani) untuk apa, だれ (Dare) untuk siapa, どこ (Doko) untuk di mana, dan いつ (Itsu) untuk kapan!";
-    panel2Rin = "Kalau ditambah partikel 'mo'?";
-    panel2Sensei = "Artinya menjadi menyeluruh: どこも (di mana pun), だれも (siapa pun)!";
+    panel1Rin = "Sensei, apa saja kata tanya dasar untuk benda, orang, dan lokasi?";
+    panel1Sensei = "Gunakan なに (apa), だれ (siapa), どこ (di mana), dan いつ (kapan).";
+    panel2Rin = "Bagaimana maknanya jika digabung partikel mo?";
+    panel2Sensei = "Partikel mo memberi makna menyeluruh: どこも (di mana pun), だれも (siapa pun).";
   } else if (lesson.id === 9) {
-    comicTitle = "Rin Mencari Toilet di Stasiun Shinjuku";
-    panel1Tag = "Stasiun Kereta Ramai";
-    panel1Rin = "Gawat Sensei, stasiun ini besar sekali! Toilet ada di sebelah mana ya?";
-    panel1Sensei = "Tanyakan ke petugas: すみません、トイレ は どこ ですか？";
-    panel2Rin = "Petugas menjawab: あそこ ですよ (Di sebelah sana)!";
-    panel2Sensei = "Tepat! Koko (sini), Soko (situ), Asoko (sana)! Mudah kan?";
+    comicTitle = "Menanyakan Lokasi Fasilitas Umum";
+    panel1Tag = "Stasiun Kereta";
+    panel1Rin = "Sensei, bagaimana cara menanyakan letak toilet kepada petugas?";
+    panel1Sensei = "Tanyakan dengan sopan: すみません、トイレ は どこ ですか (Sumimasen, toire wa doko desu ka).";
+    panel2Rin = "Petugas menjawab: あそこ です (Di sebelah sana).";
+    panel2Sensei = "Koko merujuk posisi sini, Soko posisi situ, dan Asoko posisi jauh di sana.";
   } else if (lesson.id === 10) {
-    comicTitle = "Rin Membeli Suvenir dan Menanyakan Harga";
+    comicTitle = "Menanyakan Harga Saat Berbelanja";
     panel1Tag = "Toko Suvenir Asakusa";
-    panel1Rin = "Gantungan kunci Shiba ini lucu sekali! Berapa harganya ya?";
-    panel1Sensei = "Tunjuk barangnya dan tanyakan: これ は いくら ですか？ (Kore wa ikura desu ka?)";
-    panel2Rin = "Kasir bilang: さんびゃく えん (300 Yen)!";
-    panel2Sensei = "Uang Yen dibaca 'En'! Keluarkan 3 koin seratus yen!";
+    panel1Rin = "Bagaimana cara menanyakan harga barang yang ingin dibeli?";
+    panel1Sensei = "Tunjuk barang tersebut dan gunakan: これ は いくら ですか (Kore wa ikura desu ka).";
+    panel2Rin = "Kasir menyebutkan: さんびゃく えん (300 Yen).";
+    panel2Sensei = "Mata uang Yen dilafalkan en, artinya 300 yen.";
   } else {
     comicTitle = `Situasi Cerita: ${lesson.title}`;
-    panel1Tag = "Situasi Rin di Jepang";
-    panel1Rin = `Sensei, bagaimana cara mempraktikkan materi ${lesson.title} ini?`;
-    panel1Sensei = "Ayo perhatikan pola dasar dan contoh dialog yang sering digunakan oleh penutur asli Jepang!";
-    panel2Rin = "Siap Sensei, aku akan mendengarkan pelafalan audionya!";
-    panel2Sensei = "Bagus sekali! Latih secara rutin agar lancar saat traveling ke Jepang.";
+    panel1Tag = "Penerapan Praktis";
+    panel1Rin = `Sensei, bagaimana penerapan materi ${lesson.title} ini?`;
+    panel1Sensei = "Perhatikan pola dasar dan contoh dialog yang digunakan oleh penutur asli Jepang.";
+    panel2Rin = "Saya akan mempelajari contoh kalimat dan melatih pelafalannya.";
+    panel2Sensei = "Latih secara konsisten agar terbiasa menggunakannya dalam konteks nyata.";
   }
 
   return `
@@ -4261,7 +4262,7 @@ function renderStepSelesai(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 9 • Selesai</span>
       <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
-      <p class="step-desc-text">Selamat! Kamu telah menuntaskan seluruh tahapan modul ini.</p>
+      <p class="step-desc-text">Seluruh tahapan modul ini telah tuntas dipelajari.</p>
     </div>
 
     <div class="celebrate-card">
@@ -4890,8 +4891,8 @@ function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
     if (pointsEl) pointsEl.textContent = grade;
     if (descEl) {
       descEl.innerHTML = isPassed
-        ? `Luar biasa! Kamu berhasil menyelesaikan evaluasi dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru.`
-        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru. Silakan pelajari kembali materi pada langkah sebelumnya.`;
+        ? `Evaluasi tuntas dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat di Rapor Guru.`
+        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai tercatat di Rapor Guru. Silakan ulas kembali materi pada langkah sebelumnya.`;
     }
 
     finalCard.classList.add('show');
