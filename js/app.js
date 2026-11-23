@@ -515,6 +515,23 @@ let currentSpaPage = 'home';
 const spaPageHistory = [];
 
 function showPage(page, fromPopState = false) {
+  // Multi-page mode: redirect to dedicated URL when target page element not in DOM
+  const targetCheck = document.getElementById('page-' + page);
+  if (!targetCheck) {
+    const pageUrls = {
+      home: '/',
+      materi: '/materi',
+      hiragana: '/hiragana',
+      katakana: '/katakana',
+      vocabulary: '/kosakata',
+      games: '/games',
+      monster: '/games/sky-attack'
+    };
+    if (pageUrls[page]) {
+      window.location.href = pageUrls[page];
+      return;
+    }
+  }
   if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
     if (spaPageHistory.length === 0 || spaPageHistory[spaPageHistory.length - 1] !== currentSpaPage) {
       spaPageHistory.push(currentSpaPage);
@@ -7656,43 +7673,55 @@ document.addEventListener('DOMContentLoaded', () => {
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
-  let initialPage = 'home';
-  try {
-    const savedPage = sessionStorage.getItem('sijapanese_active_page');
-    const validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
-    if (savedPage && savedPage !== 'home' && validPages.includes(savedPage) && document.getElementById('page-' + savedPage)) {
-      initialPage = savedPage;
-      showPage(savedPage, true);
-      if (savedPage === 'materi') {
-        const savedLesson = sessionStorage.getItem('sijapanese_active_lesson_id');
-        const savedStep = sessionStorage.getItem('sijapanese_active_step');
-        if (savedLesson && typeof openLesson === 'function') {
-          openLesson(parseInt(savedLesson, 10), savedStep || 'mulai');
+
+  // Jika di mode multi-page (Laravel Blade dengan data-page), inisialisasi rute diatur oleh URL dan server
+  const isMultiPage = !!(document.body && document.body.dataset && document.body.dataset.page);
+
+  if (!isMultiPage) {
+    let initialPage = 'home';
+    try {
+      const savedPage = sessionStorage.getItem('sijapanese_active_page');
+      const validPages = ['home', 'materi', 'hiragana', 'katakana', 'vocabulary', 'games', 'monster'];
+      if (savedPage && savedPage !== 'home' && validPages.includes(savedPage) && document.getElementById('page-' + savedPage)) {
+        initialPage = savedPage;
+        showPage(savedPage, true);
+        if (savedPage === 'materi') {
+          const savedLesson = sessionStorage.getItem('sijapanese_active_lesson_id');
+          const savedStep = sessionStorage.getItem('sijapanese_active_step');
+          if (savedLesson && typeof openLesson === 'function') {
+            openLesson(parseInt(savedLesson, 10), savedStep || 'mulai');
+          }
         }
+      } else {
+        showPage('home', true);
       }
-    } else {
-      showPage('home', true);
+    } catch (e) {
+      try { showPage('home', true); } catch (err) {}
     }
-  } catch (e) {
-    try { showPage('home', true); } catch (err) {}
-  }
 
-  // Inisialisasi riwayat SPA & cegah tombol kembali langsung keluar ke dashboard admin (/guru)
-  if (window.history && window.history.replaceState) {
-    const cameFromGuru = /\/guru(\/|$|\?)|guru\.html/i.test(document.referrer || '');
-    window.history.replaceState({ page: initialPage, guardHome: cameFromGuru }, '', window.location.href);
-    if (cameFromGuru) {
-      window.history.pushState({ page: initialPage }, '', window.location.href);
+    // Inisialisasi riwayat SPA & cegah tombol kembali langsung keluar ke dashboard admin (/guru)
+    if (window.history && window.history.replaceState) {
+      const cameFromGuru = /\/guru(\/|$|\?)|guru\.html/i.test(document.referrer || '');
+      window.history.replaceState({ page: initialPage, guardHome: cameFromGuru }, '', window.location.href);
+      if (cameFromGuru) {
+        window.history.pushState({ page: initialPage }, '', window.location.href);
+      }
     }
-  }
 
-  window.addEventListener('popstate', (event) => {
-    const targetPage = (event.state && event.state.page) ? event.state.page : 'home';
-    showPage(targetPage, true);
-    if (event.state && event.state.guardHome && window.history && window.history.pushState) {
-      window.history.pushState({ page: 'home' }, '', window.location.href);
-    }
-  });
+    window.addEventListener('popstate', (event) => {
+      const targetPage = (event.state && event.state.page) ? event.state.page : 'home';
+      showPage(targetPage, true);
+      if (event.state && event.state.guardHome && window.history && window.history.pushState) {
+        window.history.pushState({ page: 'home' }, '', window.location.href);
+      }
+    });
+  } else {
+    // Mode multi-page: sinkronkan riwayat dan sesi
+    const activePage = document.body.dataset.page;
+    try {
+      sessionStorage.setItem('sijapanese_active_page', activePage);
+    } catch (e) {}
+  }
 
   // Bersihkan pre-active style setelah showPage aktif
   const pre = document.getElementById('pre-active-style');

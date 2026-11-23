@@ -111,8 +111,8 @@ h1, .hero-title, .page-header h1 {
 .hero-act-card.card-learn .act-card-footer {
   color: #FFFFFF !important;
   font-weight: 600 !important;
-  border-top: 1px solid rgba(255, 255, 255, 0.2) !important;
-  padding-top: 8px !important;
+  border-top: none !important;
+  padding-top: 6px !important;
 }
 
 .hero-act-card.card-learn .svg-act-arrow {
@@ -142,8 +142,8 @@ h1, .hero-title, .page-header h1 {
 }
 
 .hero-act-card.card-play .act-card-footer {
-  border-top: 1px solid #EFE8DF !important;
-  padding-top: 8px !important;
+  border-top: none !important;
+  padding-top: 6px !important;
   color: #7D7065 !important;
   font-size: 0.82rem !important;
 }

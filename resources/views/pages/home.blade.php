@@ -75,7 +75,6 @@
                 </linearGradient>
               </defs>
               <circle cx="190" cy="148" r="102" fill="url(#ensoRed)"/>
-              <circle cx="190" cy="148" r="92" fill="none" stroke="#B33E2B" stroke-width="2.5" stroke-dasharray="18 8 36 6 8 8" opacity="0.22"/>
               <path d="M90 245 L165 95 L178 95 L184 108 L196 108 L202 95 L215 95 L290 245 Z" fill="url(#fujiGrad)"/>
               <path d="M165 95 L178 95 L184 108 L196 108 L202 95 L215 95 L226 122 L212 130 L204 120 L195 132 L185 118 L175 130 L165 120 Z" fill="#FFFFFF" opacity="0.9"/>
               <g transform="translate(268, 178) scale(0.65)" opacity="0.55">
@@ -85,8 +84,6 @@
                 <line x1="42" y1="12" x2="42" y2="52" stroke="#B33E2B" stroke-width="4.5"/>
                 <rect x="27" y="13" width="6" height="6" fill="#B33E2B"/>
               </g>
-              <path d="M60 252 C120 246 160 256 220 250 C270 246 300 252 340 248" stroke="#D8CFC2" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
-              <path d="M100 262 C150 258 200 264 260 260" stroke="#D8CFC2" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
             </svg>
 
             <div class="seamless-art-content">
