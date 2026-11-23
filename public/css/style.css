@@ -643,11 +643,11 @@ body {
   box-shadow: 0 8px 22px rgba(28, 25, 23, 0.08);
 }
 .hero-act-card.card-learn {
-  border-top: 3px solid var(--red);
+  border: 1px solid var(--border); border-top: 2px solid var(--red);
   background: linear-gradient(180deg, #FFFCFA 0%, #FFFFFF 100%);
 }
 .hero-act-card.card-play {
-  border-top: 3px solid var(--yellow);
+  border: 1px solid var(--border); border-top: 2px solid var(--yellow);
   background: linear-gradient(180deg, #FFFEFA 0%, #FFFFFF 100%);
 }
 
@@ -1212,7 +1212,7 @@ body {
   flex-shrink: 0;
   background: var(--card-inner, #FDFCFA);
   border: 1px solid var(--border-light, #EFE8DE);
-  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.28s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .feature-card:hover .feature-icon-wrap {
@@ -1500,11 +1500,11 @@ body {
   margin-bottom: 24px;
   border-bottom: 1px solid rgba(0, 0, 0, 0.06);
 }
-.red-header { background: linear-gradient(135deg, #C6533E 0%, #A8422F 100%); color: white; }
-.blue-header { background: linear-gradient(135deg, #4A7C8C 0%, #365D6A 100%); color: white; }
-.yellow-header { background: linear-gradient(135deg, #D99B26 0%, #B87F17 100%); color: white; }
-.green-header { background: linear-gradient(135deg, #5A8F69 0%, #477653 100%); color: white; }
-.coral-header { background: linear-gradient(135deg, #E27D86 0%, #C85E68 100%); color: white; }
+.red-header { background: linear-gradient(135deg, #A12F1C 0%, #822212 100%); color: #FFFFFF; }
+.blue-header { background: linear-gradient(135deg, #204B5A 0%, #153643 100%); color: #FFFFFF; }
+.yellow-header { background: linear-gradient(135deg, #85530E 0%, #6B3F06 100%); color: #FFFFFF; }
+.green-header { background: linear-gradient(135deg, #26593A 0%, #1A442A 100%); color: #FFFFFF; }
+.coral-header { background: linear-gradient(135deg, #9C333E 0%, #7A242D 100%); color: #FFFFFF; }
 .purple-header { background: linear-gradient(135deg, #7C608A 0%, #634771 100%); color: white; }
 
 .page-header-content {
@@ -1526,7 +1526,7 @@ body {
   font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1);
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -1534,7 +1534,7 @@ body {
   backdrop-filter: blur(8px);
 }
 .back-btn .svg-icon-mini {
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .back-btn:hover {
   background: rgba(255, 255, 255, 0.3);
@@ -3253,11 +3253,11 @@ body {
   justify-content: center;
   margin-bottom: 16px;
   perspective: 800px;
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1),
+  transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1),
               box-shadow 0.28s ease;
 }
 .game-icon-wrap svg {
-  transition: transform 0.32s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.32s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .icon-cyan { background: #ECFEFF; color: #0891B2; }
@@ -3296,7 +3296,7 @@ body {
   box-shadow: 0 6px 16px -2px rgba(2, 132, 199, 0.22);
 }
 .game-card-blast:hover .game-icon-wrap svg {
-  animation: blastBubblePop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) infinite alternate;
+  animation: blastBubblePop 0.6s cubic-bezier(0.23, 1, 0.32, 1) infinite alternate;
 }
 
 /* 2. Sky Atk Defense */
@@ -4184,7 +4184,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 .sushi-customer-img {
@@ -5236,7 +5236,7 @@ body {
   letter-spacing: 0.08em;
   z-index: 30;
   box-shadow: 0 0 25px rgba(245, 158, 11, 0.5);
-  animation: waveBannerPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  animation: waveBannerPop 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
 @keyframes waveBannerPop {
   0% { transform: translate(-50%, -50%) scale(0.7); opacity: 0; }
@@ -7252,7 +7252,7 @@ body {
   min-height: 295px;
   position: relative;
   transform-style: preserve-3d;
-  transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: transform 0.65s cubic-bezier(0.23, 1, 0.32, 1);
   cursor: pointer;
   border-radius: 12px;
 }

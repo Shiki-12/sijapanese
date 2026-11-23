@@ -61,7 +61,7 @@ body {
 .materi-level-btn,
 .mode-btn,
 .quest-opt-btn {
-  transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease !important;
+  transition: transform 0.12s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.12s ease !important;
   user-select: none;
   -webkit-user-select: none;
 }
@@ -290,7 +290,7 @@ body {
     font-size: 0.72rem !important;
     font-weight: 700 !important;
     color: #64748B !important;
-    transition: color 0.2s ease, background 0.25s ease, transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transition: color 0.2s ease, background 0.25s ease, transform 0.15s cubic-bezier(0.23, 1, 0.32, 1) !important;
     position: relative !important;
     overflow: visible !important;
     display: flex !important;
@@ -316,7 +316,7 @@ body {
     background: transparent;
     opacity: 0;
     transform: scale(0.7);
-    transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transition: all 0.25s cubic-bezier(0.23, 1, 0.32, 1) !important;
     z-index: 0;
     pointer-events: none;
   }
@@ -340,13 +340,13 @@ body {
   .mob-nav-btn .svg-icon {
     position: relative;
     z-index: 1;
-    transition: stroke 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: stroke 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   /* Active & Animating Spring Pop for SVG Icons */
   .mob-nav-btn.active .svg-icon,
   .mob-nav-btn.is-animating .svg-icon {
-    animation: mobIconSpringPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: mobIconSpringPop 0.42s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   }
 
   @keyframes mobIconSpringPop {
@@ -378,13 +378,13 @@ body {
     color: #475569 !important;
     position: relative;
     z-index: 1;
-    transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1) !important;
   }
 
   /* Active & Animating Spring Pop for Kana Badges */
   .mob-nav-btn.active .mob-kana-badge,
   .mob-nav-btn.is-animating .mob-kana-badge {
-    animation: mobBadgeSpringPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: mobBadgeSpringPop 0.42s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   }
 
   @keyframes mobBadgeSpringPop {
@@ -406,13 +406,13 @@ body {
   .mob-nav-btn .mob-label {
     position: relative;
     z-index: 1;
-    transition: color 0.2s ease, font-weight 0.2s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition: color 0.2s ease, font-weight 0.2s ease, transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
   }
 
   .mob-nav-btn.active .mob-label,
   .mob-nav-btn.is-animating .mob-label {
     font-weight: 700 !important;
-    animation: mobLabelSpring 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: mobLabelSpring 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   }
 
   @keyframes mobLabelSpring {
@@ -437,7 +437,7 @@ body {
     height: 3px;
     border-radius: 50px;
     background: transparent;
-    transition: width 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.2s ease;
+    transition: width 0.25s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.2s ease;
     margin-top: 1px;
     position: relative;
     z-index: 1;
@@ -447,7 +447,7 @@ body {
   .mob-nav-btn.is-animating::after {
     width: 14px;
     background: currentColor !important;
-    animation: mobIndicatorExpand 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    animation: mobIndicatorExpand 0.35s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   }
 
   @keyframes mobIndicatorExpand {
@@ -1100,7 +1100,7 @@ body {
     border: 1px solid var(--border, #DFD7C8) !important;
     box-shadow: 0 1px 3px rgba(60, 45, 30, 0.04) !important;
     flex-shrink: 0 !important;
-    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    transition: all 0.18s cubic-bezier(0.23, 1, 0.32, 1) !important;
     outline: none !important;
   }
 
