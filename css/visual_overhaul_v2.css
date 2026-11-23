@@ -754,3 +754,414 @@ html, body {
     margin-bottom: 16px !important;
   }
 }
+
+
+/* ==========================================================================
+   SIJAPANESE HOMEPAGE: STRICT 2-CARD BUDGET & FLAT ARCHITECTURE (v5)
+   ========================================================================== */
+
+/* 1. Global Page Background Harmony: Single Continuous Paper Canvas */
+body[data-home-layout="flat-v5"],
+#page-home[data-home-layout="flat-v5"] {
+  background-color: #FAF4EE !important;
+}
+
+#page-home .hero {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+  box-sizing: border-box !important;
+}
+
+#page-home .hero-inner {
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+
+/* Container Horizontal Padding Uniform 20px Across Sections */
+@media (max-width: 768px) {
+  #page-home .hero,
+  #page-home .features-section,
+  #page-home .footer-inner {
+    padding-left: 20px !important;
+    padding-right: 20px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* 2. ONLY 2 CARDS IN THE ENTIRE HOMEPAGE: hero-action-cards */
+#page-home .hero-action-cards {
+  display: flex !important;
+  gap: 12px !important;
+  margin-bottom: 24px !important;
+  max-width: 520px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 640px) {
+  #page-home .hero-action-cards {
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+}
+
+/* Card 1: Mulai Belajar (Primary Cinnabar) */
+#page-home .hero-act-card.card-learn {
+  flex: 1.2 !important;
+  background: #B33E2B !important;
+  border: 1px solid #993120 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 14px rgba(179, 62, 43, 0.18) !important;
+  padding: 16px 18px !important;
+  min-height: 80px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: transform 140ms ease, box-shadow 140ms ease !important;
+  outline: none !important;
+}
+
+#page-home .hero-act-card.card-learn:active {
+  transform: scale(0.98) !important;
+  box-shadow: 0 2px 6px rgba(179, 62, 43, 0.15) !important;
+}
+
+#page-home .hero-act-card.card-learn:focus-visible {
+  outline: 2px solid #2B211E !important;
+  outline-offset: 3px !important;
+}
+
+/* Card 2: Mini Games (Secondary Crisp White with 1px hairline) */
+#page-home .hero-act-card.card-play {
+  flex: 1 !important;
+  background: #FFFFFF !important;
+  border: 1px solid #D8CFC3 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.04) !important;
+  padding: 16px 18px !important;
+  min-height: 80px !important;
+  box-sizing: border-box !important;
+  cursor: pointer !important;
+  transition: transform 140ms ease, box-shadow 140ms ease !important;
+  outline: none !important;
+}
+
+#page-home .hero-act-card.card-play:active {
+  transform: scale(0.98) !important;
+  background: #FDFBF8 !important;
+}
+
+#page-home .hero-act-card.card-play:focus-visible {
+  outline: 2px solid #B33E2B !important;
+  outline-offset: 3px !important;
+}
+
+/* 3. HERO PILLARS STRIP: Completely Flat Single Inline / Wrap Line */
+#page-home .hero-pillars-strip.hero-pillars-flat {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 0 28px 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-size: 13px !important;
+  color: #6B5F55 !important;
+  line-height: 1.5 !important;
+  max-width: 520px !important;
+}
+
+.pillar-flat-item {
+  font-size: 13px !important;
+  color: #5A4E45 !important;
+  font-weight: 500 !important;
+}
+
+.pillar-flat-dot {
+  color: #B5A89B !important;
+  font-weight: 700 !important;
+  user-select: none !important;
+}
+
+/* 4. HERO ILLUSTRATION: No Box, No Background Container, No Shadow */
+#page-home .hero-seamless-art {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  padding: 12px 0 0 0 !important;
+  max-width: 420px !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  #page-home .hero-seamless-art {
+    max-height: 240px !important;
+    overflow: hidden !important;
+    padding-top: 0 !important;
+  }
+
+  #page-home .seamless-top-bar .hanko-seal,
+  #page-home .seamless-rubi,
+  #page-home .seamless-quote-wrap {
+    display: none !important; /* Hide furigana and stamp on mobile */
+  }
+
+  #page-home .seamless-center-kanji .seamless-main-kanji {
+    font-size: clamp(2.8rem, 14vw, 4.2rem) !important;
+  }
+}
+
+/* Kana links: Flat horizontal inline text links with min 48px touch target */
+.seamless-kana-strip.flat-kana-links {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  margin-top: 14px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.seamless-kana-link {
+  display: inline-flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 48px !important;
+  min-width: 56px !important;
+  padding: 4px 8px !important;
+  text-decoration: none !important;
+  color: #2B211E !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  transition: color 140ms ease !important;
+  outline: none !important;
+}
+
+.seamless-kana-link:hover {
+  color: #B33E2B !important;
+}
+
+.seamless-kana-link:focus-visible {
+  outline: 2px solid #B33E2B !important;
+  outline-offset: 2px !important;
+  border-radius: 4px !important;
+}
+
+.seamless-kana-link .s-kana-char {
+  font-family: var(--font-jp-serif, 'Shippori Mincho', serif) !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  line-height: 1.1 !important;
+}
+
+.seamless-kana-link .s-kana-sub {
+  font-size: 0.72rem !important;
+  color: #7D7065 !important;
+  margin-top: 2px !important;
+}
+
+.kana-link-divider {
+  width: 1px !important;
+  height: 28px !important;
+  background-color: #E2D7CB !important;
+}
+
+/* 5. SECTIONS HARMONY: Single Unified Canvas Background */
+#page-home .features-section {
+  background: transparent !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  padding: 56px 20px 64px !important;
+  max-width: 1140px !important;
+  margin: 0 auto !important;
+  box-sizing: border-box !important;
+}
+
+@media (max-width: 768px) {
+  #page-home .features-section {
+    padding: 40px 20px 48px !important;
+  }
+}
+
+#page-home .features-section .section-header {
+  margin-bottom: 24px !important;
+  text-align: left !important;
+}
+
+#page-home .features-section .section-tag {
+  color: #B33E2B !important;
+  font-size: 0.76rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  margin-bottom: 6px !important;
+  display: block !important;
+}
+
+#page-home .features-section .section-header h2 {
+  font-family: var(--font-jp-serif, 'Shippori Mincho', serif) !important;
+  font-size: clamp(1.6rem, 3.2vw, 2.2rem) !important;
+  color: #1A1513 !important;
+  font-weight: 700 !important;
+  margin: 0 0 6px 0 !important;
+}
+
+#page-home .features-section .section-header p {
+  font-size: 0.95rem !important;
+  color: #5C5148 !important;
+  margin: 0 !important;
+}
+
+/* 6. FLAT MODULE LIST: Clean 1px Hairline Rows, No Box, No Shadow */
+.feature-cards.module-flat-list {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0 !important;
+  border-top: 1px solid #E5DCD2 !important;
+  background: transparent !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.feature-card.module-flat-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  min-height: 64px !important;
+  padding: 18px 8px !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 1px solid #E5DCD2 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  text-decoration: none !important;
+  color: inherit !important;
+  box-sizing: border-box !important;
+  transition: background-color 140ms ease !important;
+  outline: none !important;
+  transform: none !important;
+}
+
+.feature-card.module-flat-row:hover {
+  background-color: rgba(235, 226, 216, 0.4) !important;
+  transform: none !important;
+  box-shadow: none !important;
+  border-color: #E5DCD2 !important;
+}
+
+.feature-card.module-flat-row:active {
+  background-color: rgba(225, 214, 202, 0.6) !important;
+  transform: none !important;
+}
+
+.feature-card.module-flat-row:focus-visible {
+  outline: 2px solid #B33E2B !important;
+  outline-offset: -2px !important;
+}
+
+.module-flat-left {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 44px !important;
+  flex-shrink: 0 !important;
+  margin-right: 14px !important;
+}
+
+.module-flat-glyph {
+  font-family: var(--font-jp-serif, 'Shippori Mincho', serif) !important;
+  font-size: 1.6rem !important;
+  font-weight: 700 !important;
+  color: #B33E2B !important;
+  line-height: 1 !important;
+}
+
+.module-flat-center {
+  flex: 1 !important;
+  min-width: 0 !important;
+}
+
+.module-flat-title {
+  font-family: var(--font-jp-serif, 'Shippori Mincho', serif) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  color: #1A1513 !important;
+  margin: 0 0 3px 0 !important;
+  line-height: 1.25 !important;
+}
+
+.module-flat-desc {
+  font-size: 0.86rem !important;
+  color: #64554B !important;
+  margin: 0 !important;
+  line-height: 1.4 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.module-flat-right {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.module-flat-meta {
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #8C7E72 !important;
+  letter-spacing: 0.02em !important;
+}
+
+.svg-flat-arrow {
+  width: 18px !important;
+  height: 18px !important;
+  stroke: #A89B8E !important;
+  fill: none !important;
+  stroke-width: 2 !important;
+  stroke-linecap: round !important;
+  stroke-linejoin: round !important;
+  transition: transform 140ms ease, stroke 140ms ease !important;
+}
+
+.feature-card.module-flat-row:hover .svg-flat-arrow {
+  transform: translateX(3px) !important;
+  stroke: #B33E2B !important;
+}
+
+/* 7. FOOTER PLAIN NOTE: Remove pill badge styling */
+.footer-plain-note {
+  font-size: 0.82rem !important;
+  color: #8C7E72 !important;
+  font-weight: 600 !important;
+  margin-top: 14px !important;
+  background: transparent !important;
+  border: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 8. ACCESSIBILITY: PREFERS-REDUCED-MOTION */
+@media (prefers-reduced-motion: reduce) {
+  #page-home .hero-act-card,
+  #page-home .module-flat-row,
+  .svg-flat-arrow,
+  .seamless-kana-link {
+    transition: none !important;
+    transform: none !important;
+  }
+}

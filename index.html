@@ -8,11 +8,11 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=3" />
-  <link rel="stylesheet" href="css/materi.css?v=3" />
-  <link rel="stylesheet" href="css/auth.css?v=3" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=3" />
-  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
+  <link rel="stylesheet" href="css/materi.css?v=5" />
+  <link rel="stylesheet" href="css/auth.css?v=5" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=5" />
+  <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=5" />
   <style>
     html, body {
       background-color: #FAF4EE !important;
@@ -31,7 +31,7 @@
     }
   </style>
 </head>
-<body>
+<body data-home-layout="flat-v5">
 
     <!-- ZERO-FLICKER SESSION PRELOADER (Mencegah Dashboard Muncul Singkat Saat Reload) -->
     <script>
@@ -98,7 +98,7 @@
     </nav>
 
     <!-- HOME PAGE -->
-    <div id="page-home" class="page active">
+    <div id="page-home" class="page active" data-home-layout="flat-v5">
       <section class="hero">
         <div class="hero-bg">
           <div class="sakura-container" id="sakura-container"></div>
@@ -154,36 +154,12 @@
             </div>
           </div>
 
-          <div class="hero-pillars-strip">
-            <div class="pillar-item">
-              <div class="pillar-icon-wrap icon-red">
-                <svg viewBox="0 0 24 24" class="svg-pillar" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
-              </div>
-              <div class="pillar-text">
-                <strong>Kurikulum N5</strong>
-                <span>Tata Bahasa &amp; Etika</span>
-              </div>
-            </div>
-            <div class="pillar-divider"></div>
-            <div class="pillar-item">
-              <div class="pillar-icon-wrap icon-blue">
-                <svg viewBox="0 0 24 24" class="svg-pillar" aria-hidden="true"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
-              </div>
-              <div class="pillar-text">
-                <strong>Audio Asli</strong>
-                <span>Pelafalan Jernih</span>
-              </div>
-            </div>
-            <div class="pillar-divider"></div>
-            <div class="pillar-item">
-              <div class="pillar-icon-wrap icon-green">
-                <svg viewBox="0 0 24 24" class="svg-pillar" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
-              </div>
-              <div class="pillar-text">
-                <strong>Kuis Rapor</strong>
-                <span>Evaluasi Guru</span>
-              </div>
-            </div>
+          <div class="hero-pillars-strip hero-pillars-flat">
+            <span class="pillar-flat-item">Kurikulum N5 · Tata Bahasa</span>
+            <span class="pillar-flat-dot" aria-hidden="true">·</span>
+            <span class="pillar-flat-item">Audio Asli · Pelafalan Jernih</span>
+            <span class="pillar-flat-dot" aria-hidden="true">·</span>
+            <span class="pillar-flat-item">Kuis Rapor · Evaluasi Guru</span>
           </div>
         </div>
 
@@ -270,79 +246,60 @@
           <p>Pilihan materi dan latihan terstruktur sesuai jenjang belajar</p>
         </div>
 
-        <div class="feature-cards">
-          <div class="feature-card card-orange feature-card-materi" onclick="showPage('materi')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('materi');}" role="button" tabindex="0" aria-label="Buka Modul Pembelajaran">
-            <span class="feature-watermark" aria-hidden="true">文</span>
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-materi">
-                <svg viewBox="0 0 24 24" class="svg-icon-large" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
-              </div>
+        <div class="feature-cards module-flat-list">
+          <div class="feature-card module-flat-row feature-card-materi" onclick="showPage('materi')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('materi');}" aria-label="Buka Materi Pembelajaran">
+            <div class="module-flat-left">
+              <span class="module-flat-glyph" lang="ja">文</span>
             </div>
-            <h3>Materi Pembelajaran</h3>
-            <p>16 modul tematik tata bahasa, percakapan, dan budaya.</p>
-            <div class="feature-footer">
-              <span>Buka Modul</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-mini" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="module-flat-center">
+              <h3 class="module-flat-title">Materi Pembelajaran</h3>
+              <p class="module-flat-desc">16 modul tematik tata bahasa, percakapan, dan budaya.</p>
             </div>
-          </div>
-
-          <div class="feature-card card-red feature-card-hiragana" onclick="showPage('hiragana')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('hiragana');}" role="button" tabindex="0" aria-label="Buka Modul Hiragana">
-            <span class="feature-watermark" aria-hidden="true">あ</span>
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-hiragana">
-                <span class="feature-kana">ひ</span>
-              </div>
-            </div>
-            <h3>Hiragana</h3>
-            <p>104 aksara dasar, variasi bunyi tenten/maru, dan gabungan.</p>
-            <div class="feature-footer">
-              <span>Buka Modul</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-mini" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="module-flat-right">
+              <span class="module-flat-meta">16 Modul</span>
+              <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </div>
 
-          <div class="feature-card card-blue feature-card-katakana" onclick="showPage('katakana')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('katakana');}" role="button" tabindex="0" aria-label="Buka Modul Katakana">
-            <span class="feature-watermark" aria-hidden="true">ア</span>
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-katakana">
-                <span class="feature-kana">カ</span>
-              </div>
+          <div class="feature-card module-flat-row feature-card-hiragana" onclick="showPage('hiragana')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('hiragana');}" aria-label="Buka Huruf Hiragana">
+            <div class="module-flat-left">
+              <span class="module-flat-glyph" lang="ja">ひ</span>
             </div>
-            <h3>Katakana</h3>
-            <p>104 aksara serapan asing dan penulisan nama luar negeri.</p>
-            <div class="feature-footer">
-              <span>Buka Modul</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-mini" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="module-flat-center">
+              <h3 class="module-flat-title">Hiragana</h3>
+              <p class="module-flat-desc">104 aksara dasar, variasi bunyi tenten/maru, dan gabungan.</p>
             </div>
-          </div>
-
-          <div class="feature-card card-yellow feature-card-vocab" onclick="showPage('vocabulary')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('vocabulary');}" role="button" tabindex="0" aria-label="Buka Modul Kosakata">
-            <span class="feature-watermark" aria-hidden="true">語</span>
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-vocab">
-                <svg viewBox="0 0 24 24" class="svg-icon-large" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
-              </div>
-            </div>
-            <h3>Kosakata</h3>
-            <p>200+ kosakata esensial harian dengan audio dan kartu.</p>
-            <div class="feature-footer">
-              <span>Buka Modul</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-mini" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="module-flat-right">
+              <span class="module-flat-meta">104 Aksara</span>
+              <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </div>
 
-          <div class="feature-card card-green feature-card-games" onclick="showPage('games')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('games');}" role="button" tabindex="0" aria-label="Buka Modul Mini Games Edukasi">
-            <span class="feature-watermark" aria-hidden="true">技</span>
-            <div class="feature-header-row">
-              <div class="feature-icon-wrap icon-games">
-                <svg viewBox="0 0 24 24" class="svg-icon-large" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
-              </div>
+          <div class="feature-card module-flat-row feature-card-katakana" onclick="showPage('katakana')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('katakana');}" aria-label="Buka Huruf Katakana">
+            <div class="module-flat-left">
+              <span class="module-flat-glyph" lang="ja">カ</span>
             </div>
-            <h3>Mini Games Edukasi</h3>
-            <p>Latihan refleks membaca dan daya ingat interaktif.</p>
-            <div class="feature-footer">
-              <span>Buka Mini Games</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-mini" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            <div class="module-flat-center">
+              <h3 class="module-flat-title">Katakana</h3>
+              <p class="module-flat-desc">104 aksara serapan asing dan penulisan nama luar negeri.</p>
+            </div>
+            <div class="module-flat-right">
+              <span class="module-flat-meta">104 Aksara</span>
+              <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </div>
+          </div>
+
+          <div class="feature-card module-flat-row feature-card-vocab" onclick="showPage('vocabulary')" role="button" tabindex="0" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();showPage('vocabulary');}" aria-label="Buka Bank Kosakata">
+            <div class="module-flat-left">
+              <span class="module-flat-glyph" lang="ja">語</span>
+            </div>
+            <div class="module-flat-center">
+              <h3 class="module-flat-title">Kosakata</h3>
+              <p class="module-flat-desc">200+ kosakata esensial harian dengan audio dan kartu.</p>
+            </div>
+            <div class="module-flat-right">
+              <span class="module-flat-meta">200+ Kata</span>
+              <svg viewBox="0 0 24 24" class="svg-flat-arrow" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
             </div>
           </div>
         </div>
@@ -368,7 +325,7 @@
                 <p class="footer-brand-desc">
                   Platform pembelajaran interaktif aksara, tata bahasa, dan kosakata bahasa Jepang terstruktur untuk pembelajar pemula dan menengah.
                 </p>
-                <div class="footer-badge-clean">Kurikulum Acuan JLPT N5</div>
+                <div class="footer-plain-note">Kurikulum Acuan JLPT N5</div>
               </div>
 
               <div class="footer-col">
@@ -2731,8 +2688,8 @@
   <div id="toast" class="toast hidden"></div>
 
   <script src="js/data.js"></script>
-  <script src="js/app.js?v=3"></script>
-  <script src="js/materi.js?v=3"></script>
-  <script src="js/auth.js?v=3"></script>
+  <script src="js/app.js?v=5"></script>
+  <script src="js/materi.js?v=5"></script>
+  <script src="js/auth.js?v=5"></script>
 </body>
 </html>
