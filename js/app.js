@@ -515,6 +515,12 @@ let currentSpaPage = 'home';
 const spaPageHistory = [];
 
 function showPage(page, fromPopState = false) {
+  // Cegah redirect jika sedang berada di dashboard guru, halaman login, atau register
+  const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
+  if (currentPath.includes('/guru') || currentPath.endsWith('guru.html') || currentPath.includes('/login') || currentPath.includes('/register')) {
+    return;
+  }
+
   // Multi-page mode: redirect to dedicated URL when target page element not in DOM
   const targetCheck = document.getElementById('page-' + page);
   if (!targetCheck) {
@@ -7670,6 +7676,15 @@ window.speakCurrentDailyExample = speakCurrentDailyExample;
 
 // ===== DOM INITIALIZATION =====
 document.addEventListener('DOMContentLoaded', () => {
+  const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
+  const isGuruPage = currentPath.includes('/guru') || currentPath.endsWith('guru.html');
+  const isAuthPage = currentPath.includes('/login') || currentPath.includes('/register');
+
+  // Halaman Guru dan Auth memiliki logika mandiri, jangan jalankan inisialisasi SPA siswa
+  if (isGuruPage || isAuthPage) {
+    return;
+  }
+
   window.scrollTo(0, 0);
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;

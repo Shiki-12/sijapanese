@@ -2212,7 +2212,7 @@
 
 </style>
 </head>
-<body>
+<body data-page="guru">
 
   <!-- TOP NAVBAR GURU -->
   <header class="guru-navbar">
@@ -3871,7 +3871,7 @@
     </div>
   </div>
 
-  <script src="{{ asset('js/app.js') }}"></script>
+  <script src="{{ asset('js/app.js?v=11') }}"></script>
   <script>
     // Tab Switching
     function switchGuruTab(tabKey, targetBtn = null) {
