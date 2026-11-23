@@ -643,12 +643,20 @@ html, body {
 
 @media (max-width: 768px) {
   /* Halaman Kana: Grid 4 atau 5 kolom proporsional di mobile */
-  .char-grid-container, .kana-catalog-grid {
+  .kana-catalog-grid {
     display: grid !important;
     grid-template-columns: repeat(5, 1fr) !important;
     gap: 8px !important;
     padding: 12px 14px 28px !important;
     max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  .char-grid-container {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 12px 14px 40px !important;
     box-sizing: border-box !important;
   }
 
