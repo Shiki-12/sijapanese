@@ -175,7 +175,7 @@ class DatabaseSeeder extends Seeder
         "id": 6,
         "level_id": 1,
         "lesson_number": 6,
-        "title": "Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+        "title": "Keberadaan: Arimasu dan Imasu",
         "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
         "badge": "Teori & Survival",
         "badge_class": "badge-blue",
@@ -194,7 +194,7 @@ class DatabaseSeeder extends Seeder
         "id": 7,
         "level_id": 1,
         "lesson_number": 7,
-        "title": "Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+        "title": "Kata Sifat (Keiyoushi): Rasa, Harga, dan Suasana",
         "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
         "badge": "Teori & Belanja",
         "badge_class": "badge-red",
@@ -1491,7 +1491,7 @@ JSON
             },
             {
                 "label": "D",
-                "text": "Haru (春 — Musim Semi)",
+                "text": "Haru (春: Musim Semi)",
                 "isCorrect": true
             }
         ],

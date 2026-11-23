@@ -7,15 +7,18 @@
   <title>SIJapanese - Belajar Bahasa Jepang Interaktif</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261119_v23_solid_progressbar" />
-  <link rel="stylesheet" href="css/materi.css?v=20261119_v23_solid_progressbar" />
-  <link rel="stylesheet" href="css/auth.css?v=20261119_v23_solid_progressbar" />
-  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261119_v23_solid_progressbar" />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=20261123_v28_remove_progress_bug" />
+  <link rel="stylesheet" href="css/materi.css?v=20261123_v28_remove_progress_bug" />
+  <link rel="stylesheet" href="css/auth.css?v=20261123_v28_remove_progress_bug" />
+  <link rel="stylesheet" href="css/mobile_vibrant.css?v=20261123_v28_remove_progress_bug" />
   <style>
     html, body {
       background-color: #FAF4EE !important;
       color: #2B211E;
+      margin: 0;
+      padding: 0;
+      padding-bottom: 0 !important;
     }
     #app {
       min-height: 100vh;
@@ -23,6 +26,7 @@
       display: flex;
       flex-direction: column;
       background-color: #FAF4EE;
+      margin-bottom: 0 !important;
     }
   </style>
 </head>
@@ -104,6 +108,7 @@
           </div>
         </div>
 
+        <div class="hero-inner">
         <div class="hero-content">
           <h1 class="hero-title">
             Belajar Bahasa Jepang<br/>
@@ -114,58 +119,145 @@
             Platform belajar aksara, percakapan, dan kosakata bahasa Jepang terstruktur dengan latihan interaktif.
           </p>
 
-          <div class="hero-cta">
-            <button class="btn-primary" onclick="showPage('materi')">
-              <svg viewBox="0 0 24 24" class="svg-icon"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-              <span>Mulai Belajar</span>
-              <svg viewBox="0 0 24 24" class="svg-icon-arrow"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </button>
-            <button class="btn-secondary" onclick="showPage('games')">
-              <svg viewBox="0 0 24 24" class="svg-icon"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
-              <span>Mini Games</span>
-            </button>
+          <div class="hero-action-cards">
+            <!-- KARTU 1: MULAI BELAJAR (学) -->
+            <div class="hero-act-card card-learn" onclick="showPage('materi')" role="button" tabindex="0">
+              <div class="act-card-top">
+                <span class="act-kanji-badge">学</span>
+                <span class="act-pill-tag">Kurikulum</span>
+              </div>
+              <div class="act-card-body">
+                <h3 class="act-card-title">Mulai Belajar</h3>
+                <p class="act-card-desc">16 Modul Terstruktur &amp; Budaya</p>
+              </div>
+              <div class="act-card-footer">
+                <span>Buka Modul</span>
+                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
+
+            <!-- KARTU 2: MINI GAMES (遊) -->
+            <div class="hero-act-card card-play" onclick="showPage('games')" role="button" tabindex="0">
+              <div class="act-card-top">
+                <span class="act-kanji-badge badge-gold">遊</span>
+                <span class="act-pill-tag tag-gold">Interaktif</span>
+              </div>
+              <div class="act-card-body">
+                <h3 class="act-card-title">Mini Games</h3>
+                <p class="act-card-desc">Tantangan Refleks &amp; Kuis</p>
+              </div>
+              <div class="act-card-footer">
+                <span>Mulai Main</span>
+                <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+            </div>
           </div>
 
-          <div class="hero-stats">
-            <div class="stat-item">
-              <span class="stat-number">104</span>
-              <span class="stat-label">Huruf Hiragana</span>
+          <div class="hero-pillars-strip">
+            <div class="pillar-item">
+              <div class="pillar-icon-wrap icon-red">
+                <svg viewBox="0 0 24 24" class="svg-pillar"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
+              </div>
+              <div class="pillar-text">
+                <strong>Kurikulum N5</strong>
+                <span>Tata Bahasa &amp; Etika</span>
+              </div>
             </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">104</span>
-              <span class="stat-label">Huruf Katakana</span>
+            <div class="pillar-divider"></div>
+            <div class="pillar-item">
+              <div class="pillar-icon-wrap icon-blue">
+                <svg viewBox="0 0 24 24" class="svg-pillar"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </div>
+              <div class="pillar-text">
+                <strong>Audio Asli</strong>
+                <span>Pelafalan Jernih</span>
+              </div>
             </div>
-            <div class="stat-divider"></div>
-            <div class="stat-item">
-              <span class="stat-number">200+</span>
-              <span class="stat-label">Kosakata</span>
+            <div class="pillar-divider"></div>
+            <div class="pillar-item">
+              <div class="pillar-icon-wrap icon-green">
+                <svg viewBox="0 0 24 24" class="svg-pillar"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+              </div>
+              <div class="pillar-text">
+                <strong>Kuis Rapor</strong>
+                <span>Evaluasi Guru</span>
+              </div>
             </div>
           </div>
         </div>
 
         <div class="hero-visual">
-          <div class="floating-cards" id="hero-floating-cards" draggable="false">
-            <div class="float-card card-a" data-kana="あ" draggable="false"><span class="card-jp">あ</span><span class="card-ro">a</span></div>
-            <div class="float-card card-b" data-kana="か" draggable="false"><span class="card-jp">か</span><span class="card-ro">ka</span></div>
-            <div class="float-card card-c" data-kana="さ" draggable="false"><span class="card-jp">さ</span><span class="card-ro">sa</span></div>
-            <div class="float-card card-d" data-kana="ア" draggable="false"><span class="card-jp">ア</span><span class="card-ro">a</span></div>
-            <div class="float-card card-e" data-kana="な" draggable="false"><span class="card-jp">な</span><span class="card-ro">na</span></div>
-          </div>
-          <div class="hero-mascot-art" draggable="false" onclick="speakJapanese('にほんご')" title="SIJapanese - にほんご" style="cursor:pointer">
-            <svg class="mascot-emblem-svg" viewBox="0 0 120 120">
-              <circle cx="60" cy="60" r="54" fill="#C6533E" opacity="0.95"/>
-              <circle cx="60" cy="60" r="46" fill="none" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.6"/>
-              <!-- Torii Gate Silhouette -->
-              <path d="M30 46Q60 41 90 46" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-              <line x1="36" y1="52" x2="84" y2="52" stroke="#FFFFFF" stroke-width="2.5"/>
-              <line x1="42" y1="46" x2="42" y2="86" stroke="#FFFFFF" stroke-width="3.5"/>
-              <line x1="78" y1="46" x2="78" y2="86" stroke="#FFFFFF" stroke-width="3.5"/>
-              <rect x="55" y="47" width="10" height="9" fill="#FFFFFF"/>
-              <!-- Sun / Cloud Accent -->
-              <path d="M26 86h68" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" opacity="0.8"/>
+          <div class="hero-seamless-art">
+            <!-- Ornamen Artistik Latar: Lingkaran Enso, Gunung Fuji, Torii -->
+            <svg class="seamless-art-bg-svg" viewBox="0 0 380 320" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="fujiGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.95"/>
+                  <stop offset="28%" stop-color="#EAE3D9" stop-opacity="0.8"/>
+                  <stop offset="100%" stop-color="#DDD3C5" stop-opacity="0.45"/>
+                </linearGradient>
+                <linearGradient id="ensoRed" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#B33E2B" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#C94C38" stop-opacity="0.04"/>
+                </linearGradient>
+              </defs>
+              <!-- Enso Circle -->
+              <circle cx="190" cy="148" r="102" fill="url(#ensoRed)"/>
+              <circle cx="190" cy="148" r="92" fill="none" stroke="#B33E2B" stroke-width="2.5" stroke-dasharray="18 8 36 6 8 8" opacity="0.22"/>
+              <!-- Mount Fuji Silhouette -->
+              <path d="M90 245 L165 95 L178 95 L184 108 L196 108 L202 95 L215 95 L290 245 Z" fill="url(#fujiGrad)"/>
+              <!-- Snow cap zigzag -->
+              <path d="M165 95 L178 95 L184 108 L196 108 L202 95 L215 95 L226 122 L212 130 L204 120 L195 132 L185 118 L175 130 L165 120 Z" fill="#FFFFFF" opacity="0.9"/>
+              <!-- Torii Gate Silhouette (Right side accent) -->
+              <g transform="translate(268, 178) scale(0.65)" opacity="0.55">
+                <path d="M8 12 Q30 8 52 12" stroke="#B33E2B" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <line x1="12" y1="18" x2="48" y2="18" stroke="#B33E2B" stroke-width="3.5"/>
+                <line x1="18" y1="12" x2="18" y2="52" stroke="#B33E2B" stroke-width="4.5"/>
+                <line x1="42" y1="12" x2="42" y2="52" stroke="#B33E2B" stroke-width="4.5"/>
+                <rect x="27" y="13" width="6" height="6" fill="#B33E2B"/>
+              </g>
+              <!-- Gentle mist ripples -->
+              <path d="M60 252 C120 246 160 256 220 250 C270 246 300 252 340 248" stroke="#D8CFC2" stroke-width="1.8" stroke-linecap="round" fill="none" opacity="0.7"/>
+              <path d="M100 262 C150 258 200 264 260 260" stroke="#D8CFC2" stroke-width="1.4" stroke-linecap="round" fill="none" opacity="0.5"/>
             </svg>
+
+            <!-- Foreground Interactive Content -->
+            <div class="seamless-art-content">
+              <div class="seamless-top-bar">
+                <span class="seamless-sub-label">SIJapanese • Belajar Bahasa Jepang</span>
+                <div class="hanko-seal" onclick="speakJapanese('にほんご')" title="Klik untuk mendengarkan: にほんご">
+                  <span class="hanko-text">日本<br/>語</span>
+                </div>
+              </div>
+
+              <div class="seamless-center-kanji" onclick="speakJapanese('にほんご')" title="Klik untuk memutar audio: にほんご">
+                <span class="seamless-rubi">にほんご</span>
+                <span class="seamless-kanji-title">日本語</span>
+                <span class="seamless-romaji-tag">NIHONGO • SIJAPANESE</span>
+              </div>
+
+              <div class="seamless-kana-row">
+                <div class="seamless-kana-chip" onclick="speakJapanese('あ')" title="Huruf dasar Hiragana: あ (a)">
+                  <span class="s-kana-char">あ</span>
+                  <span class="s-kana-sub">Hiragana</span>
+                </div>
+                <div class="seamless-kana-chip" onclick="speakJapanese('ア')" title="Huruf serapan Katakana: ア (a)">
+                  <span class="s-kana-char">ア</span>
+                  <span class="s-kana-sub">Katakana</span>
+                </div>
+                <div class="seamless-kana-chip" onclick="speakJapanese('ことば')" title="Kosakata: ことば (Kotoba)">
+                  <span class="s-kana-char s-kana-kotoba">ことば</span>
+                  <span class="s-kana-sub">Kosakata</span>
+                </div>
+              </div>
+
+              <div class="seamless-quote-wrap">
+                <span class="seamless-quote-jp">「はじめの一歩」</span>
+                <span class="seamless-quote-id">Langkah awal terstruktur menguasai bahasa Jepang</span>
+              </div>
+            </div>
           </div>
+        </div>
         </div>
       </section>
 
@@ -255,59 +347,66 @@
         </div>
       </section>
 
-      <!-- PROGRESS SECTION -->
-      <section class="progress-section">
-        <div class="section-header">
-          <span class="section-tag">PENCAPAIAN PRIBADI</span>
-          <h2>Pantauan Kemajuan Belajar</h2>
-          <p>Lacak hafalan aksara dan pencapaian nilai belajar yang telah kamu selesaikan</p>
-        </div>
-
-        <div class="progress-cards">
-          <div class="progress-card">
-            <div class="progress-label">
-              <div class="progress-title-wrap">
-                <span class="progress-name">Hiragana Dikuasai</span>
-              </div>
-              <span id="hiragana-progress-text" class="progress-count">0 / 104</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar red" id="hiragana-progress-bar" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="progress-card">
-            <div class="progress-label">
-              <div class="progress-title-wrap">
-                <span class="progress-name">Katakana Dikuasai</span>
-              </div>
-              <span id="katakana-progress-text" class="progress-count">0 / 104</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar blue" id="katakana-progress-bar" style="width:0%"></div>
-            </div>
-          </div>
-
-          <div class="progress-card">
-            <div class="progress-label">
-              <div class="progress-title-wrap">
-                <span class="progress-name">Kosakata Dikuasai</span>
-              </div>
-              <span id="vocab-progress-text" class="progress-count">0 / 200</span>
-            </div>
-            <div class="progress-bar-wrap">
-              <div class="progress-bar yellow" id="vocab-progress-bar" style="width:0%"></div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FOOTER COPYRIGHT (Hanya di Landing Page / Beranda) -->
-        <footer class="site-footer">
+      <!-- FOOTER STANDAR EDUKASI (Hanya di Landing Page / Beranda) -->
+      <footer class="site-footer">
           <div class="footer-inner">
-            <p class="footer-copy">&copy; 2026 SIJapanese. All rights reserved.</p>
+            <div class="footer-grid">
+              <div class="footer-col footer-col-brand">
+                <div class="footer-brand-header">
+                  <span class="footer-crest-svg" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="M7 9 Q12 6 17 9"/>
+                      <line x1="8" y1="12" x2="16" y2="12"/>
+                      <line x1="10" y1="9" x2="10" y2="18"/>
+                      <line x1="14" y1="9" x2="14" y2="18"/>
+                    </svg>
+                  </span>
+                  <span class="footer-brand-name">SIJapanese</span>
+                </div>
+                <p class="footer-brand-desc">
+                  Platform pembelajaran interaktif aksara, tata bahasa, dan kosakata bahasa Jepang terstruktur untuk pembelajar pemula dan menengah.
+                </p>
+                <div class="footer-badge-clean">Kurikulum Acuan JLPT N5</div>
+              </div>
+
+              <div class="footer-col">
+                <h4 class="footer-col-title">Kurikulum Materi</h4>
+                <ul class="footer-nav-list">
+                  <li><a href="javascript:void(0)" onclick="showPage('materi')">16 Modul Terstruktur</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('hiragana')">104 Aksara Hiragana</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('katakana')">104 Aksara Katakana</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('vocabulary')">Bank Kosakata Tematik</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4 class="footer-col-title">Latihan &amp; Permainan</h4>
+                <ul class="footer-nav-list">
+                  <li><a href="javascript:void(0)" onclick="startGame('kana-blast')">Kana Blast</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('monster')">Sky Atk Defense</a></li>
+                  <li><a href="javascript:void(0)" onclick="startGame('flash-card')">Flash Card Interaktif</a></li>
+                  <li><a href="javascript:void(0)" onclick="showPage('games')">Semua Mini Games</a></li>
+                </ul>
+              </div>
+
+              <div class="footer-col">
+                <h4 class="footer-col-title">Fasilitas Belajar</h4>
+                <ul class="footer-nav-list">
+                  <li><span>Audio Penutur Asli</span></li>
+                  <li><span>Rapor Nilai Siswa</span></li>
+                  <li><span>Papan Evaluasi Guru</span></li>
+                  <li><span>Latihan Interaktif Bebas Slop</span></li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="footer-bottom-bar">
+              <p class="footer-copy">&copy; 2026 SIJapanese. Hak Cipta Dilindungi Undang-Undang.</p>
+              <div class="footer-sub-note">Sistem Edukasi Bahasa Jepang Berkelanjutan</div>
+            </div>
           </div>
         </footer>
-      </section>
     </div>
 
     <!-- HIRAGANA PAGE -->
@@ -490,12 +589,12 @@
             <div class="vocab-flashcard-progress-bar-wrap">
               <div class="vocab-flashcard-progress-info">
                 <div style="display: flex; align-items: center; gap: 8px;">
-                  <span id="flashcard-round-badge" style="font-size: 0.75rem; font-weight: 800; padding: 2px 8px; border-radius: 9999px; background: #EFF6FF; color: #1D4ED8;">Putaran 1</span>
+                  <span id="flashcard-round-badge" style="font-size: 0.75rem; font-weight: 700; padding: 2px 8px; border-radius: 50px; background: #EFF6FF; color: #1D4ED8;">Putaran 1</span>
                   <span id="flashcard-counter-text">Sisa 0 dari 0 kartu</span>
                 </div>
                 <div style="display:flex; gap:8px; align-items:center;">
-                  <span style="font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:9999px; background:#DCFCE7; color:#15803D;"><strong id="flashcard-mastered-text">0 Dikuasai</strong></span>
-                  <span style="font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:9999px; background:#FEF3C7; color:#B45309;"><strong id="flashcard-review-badge">0 Perlu Ulang</strong></span>
+                  <span style="font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:50px; background:#DCFCE7; color:#15803D;"><strong id="flashcard-mastered-text">0 Dikuasai</strong></span>
+                  <span style="font-size:0.75rem; font-weight:700; padding:2px 8px; border-radius:50px; background:#FEF3C7; color:#B45309;"><strong id="flashcard-review-badge">0 Perlu Ulang</strong></span>
                 </div>
               </div>
               <div class="vocab-progress-track">
@@ -559,20 +658,20 @@
           </div>
 
           <!-- QUIZLET-STYLE ROUND CHECKPOINT CARD (JIKA ADA KARTU BELUM HAFAL) -->
-          <div id="vocab-flashcard-checkpoint" class="vocab-flashcard-checkpoint hidden" style="background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 32px 24px; text-align: center; margin-top: 10px; box-shadow: 0 12px 32px rgba(45,37,32,0.08);">
+          <div id="vocab-flashcard-checkpoint" class="vocab-flashcard-checkpoint hidden" style="background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 32px 24px; text-align: center; margin-top: 10px; box-shadow: 0 12px 32px rgba(45,37,32,0.08);">
             <div style="width: 68px; height: 68px; border-radius: 50%; background: #FEF3C7; color: #D97706; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
               <svg viewBox="0 0 24 24" style="width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round;"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
             </div>
-            <span style="display: inline-block; padding: 4px 14px; border-radius: 9999px; background: #FEF3C7; color: #B45309; font-size: 0.8rem; font-weight: 800; margin-bottom: 10px;">PUTARAN <span id="flash-checkpoint-round-num">1</span> SELESAI</span>
-            <h2 style="font-size: 1.45rem; font-weight: 800; color: #2F2620; margin-bottom: 8px;">Progres Bagus! Mari Tuntaskan Sisanya</h2>
+            <span style="display: inline-block; padding: 4px 14px; border-radius: 50px; background: #FEF3C7; color: #B45309; font-size: 0.8rem; font-weight: 700; margin-bottom: 10px;">PUTARAN <span id="flash-checkpoint-round-num">1</span> SELESAI</span>
+            <h2 style="font-size: 1.45rem; font-weight: 700; color: #2F2620; margin-bottom: 8px;">Progres Bagus! Mari Tuntaskan Sisanya</h2>
             <p style="font-size: 0.92rem; color: #6E6157; max-width: 480px; margin: 0 auto 20px; line-height: 1.5;">Kamu telah menyelesaikan kartu di putaran ini. Yuk fokus ulangi sisa kartu yang belum hafal sampai semuanya tuntas 100%!</p>
 
             <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; max-width: 400px; margin: 0 auto 24px;">
-              <div style="background: #DCFCE7; padding: 14px 12px; border-radius: 16px; border: 1.5px solid #86EFAC;">
+              <div style="background: #DCFCE7; padding: 14px 12px; border-radius: 12px; border: 1px solid #86EFAC;">
                 <span style="font-size: 0.75rem; color: #15803D; font-weight: 700; display: block; margin-bottom: 4px;">Sudah Hafal</span>
                 <strong id="flash-checkpoint-mastered-count" style="font-size: 1.45rem; color: #166534;">0 Kartu</strong>
               </div>
-              <div style="background: #FEF2F2; padding: 14px 12px; border-radius: 16px; border: 1.5px solid #FECACA;">
+              <div style="background: #FEF2F2; padding: 14px 12px; border-radius: 12px; border: 1px solid #FECACA;">
                 <span style="font-size: 0.75rem; color: #B91C1C; font-weight: 700; display: block; margin-bottom: 4px;">Perlu Diulang</span>
                 <strong id="flash-checkpoint-unmastered-count" style="font-size: 1.45rem; color: #991B1B;">0 Kartu</strong>
               </div>
@@ -589,24 +688,24 @@
           </div>
 
           <!-- QUIZLET-STYLE COMPLETION CARD (OTOMATIS MASUK DATABASE GURU) -->
-          <div id="vocab-flashcard-complete" class="vocab-flashcard-complete hidden" style="background: var(--card); border: 2px solid var(--border); border-radius: 24px; padding: 36px 24px; text-align: center; margin-top: 10px; box-shadow: 0 12px 32px rgba(45,37,32,0.08);">
+          <div id="vocab-flashcard-complete" class="vocab-flashcard-complete hidden" style="background: var(--card); border: 2px solid var(--border); border-radius: 12px; padding: 36px 24px; text-align: center; margin-top: 10px; box-shadow: 0 12px 32px rgba(45,37,32,0.08);">
             <div style="width: 72px; height: 72px; border-radius: 50%; background: #DCFCE7; color: #16A34A; display: flex; align-items: center; justify-content: center; margin: 0 auto 16px;">
               <svg viewBox="0 0 24 24" style="width: 38px; height: 38px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round;"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
             </div>
-            <span style="display: inline-block; padding: 5px 16px; border-radius: 9999px; background: #DCFCE7; color: #15803D; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 12px;">SELESAI 100% &bull; TERSIMPAN KE DATABASE GURU</span>
-            <h2 style="font-size: 1.55rem; font-weight: 800; color: #2F2620; margin-bottom: 8px;">Semua Kartu Berhasil Dikuasai!</h2>
-            <p style="font-size: 0.95rem; color: #6E6157; max-width: 480px; margin: 0 auto 24px; line-height: 1.55;">Hebat! Kamu telah menghafal seluruh kosakata di deck ini persis seperti Quizlet. Semua kartu yang belum hafal telah diulang hingga tuntas, dan hasil latihanmu otomatis tercatat di database Guru.</p>
+            <span style="display: inline-block; padding: 5px 16px; border-radius: 50px; background: #DCFCE7; color: #15803D; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.5px; margin-bottom: 12px;">SELESAI 100% &bull; TERSIMPAN KE DATABASE GURU</span>
+            <h2 style="font-size: 1.55rem; font-weight: 700; color: #2F2620; margin-bottom: 8px;">Semua Kartu Berhasil Dikuasai</h2>
+            <p style="font-size: 0.95rem; color: #6E6157; max-width: 480px; margin: 0 auto 24px; line-height: 1.55;">Seluruh kosakata pada set ini selesai dihafal. Kartu yang belum hafal telah diulang hingga tuntas, dan hasil latihan tercatat di sistem.</p>
 
             <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 14px; max-width: 520px; margin: 0 auto 28px;">
-              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 16px; border: 1.5px solid var(--border);">
+              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 12px; border: 1px solid var(--border);">
                 <span style="font-size: 0.75rem; color: #6E6157; font-weight: 700; display: block; margin-bottom: 4px;">Total Kosakata</span>
                 <strong id="flash-result-total" style="font-size: 1.45rem; color: #2F2620;">0 Kartu</strong>
               </div>
-              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 16px; border: 1.5px solid var(--border);">
+              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 12px; border: 1px solid var(--border);">
                 <span style="font-size: 0.75rem; color: #6E6157; font-weight: 700; display: block; margin-bottom: 4px;">Pengulangan</span>
                 <strong id="flash-result-reviews" style="font-size: 1.45rem; color: #D97706;">0x Ulang</strong>
               </div>
-              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 16px; border: 1.5px solid var(--border);">
+              <div style="background: var(--card-warm); padding: 16px 12px; border-radius: 12px; border: 1px solid var(--border);">
                 <span style="font-size: 0.75rem; color: #6E6157; font-weight: 700; display: block; margin-bottom: 4px;">Tingkat Kuasai</span>
                 <strong id="flash-result-points" style="font-size: 1.45rem; color: #16A34A;">100%</strong>
               </div>
@@ -637,7 +736,7 @@
             <p>Uji penguasaan kosakata melalui kuis pilihan ganda. Nilai latihan otomatis tercatat di laporan Guru.</p>
           </div>
 
-          <div class="vocab-quiz-settings-bar" style="background: var(--card); border: 1.5px solid var(--border); border-radius: 16px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
+          <div class="vocab-quiz-settings-bar" style="background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 20px; margin-bottom: 20px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 10px;">
               <label for="vocab-quiz-count-select" style="font-size: 0.88rem; font-weight: 700; color: var(--text);">Jumlah Soal per Paket:</label>
               <select id="vocab-quiz-count-select" class="vocab-select-control" style="padding: 6px 14px; font-weight: 700; border-radius: 10px;">
@@ -650,7 +749,7 @@
               </select>
             </div>
             <div id="vocab-quiz-resume-badge" class="hidden" style="display: flex; align-items: center; gap: 8px;">
-              <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 9999px; background: #FEF3C7; color: #B45309;">Ada sesi kuis tersimpan</span>
+              <span style="font-size: 0.78rem; font-weight: 700; padding: 4px 10px; border-radius: 50px; background: #FEF3C7; color: #B45309;">Ada sesi kuis tersimpan</span>
               <button type="button" onclick="resumeSavedQuizSession()" style="padding: 5px 14px; font-size: 0.82rem; font-weight: 700; border-radius: 8px; background: #C6533E; color: #FFF; border: none; cursor: pointer;">Lanjutkan</button>
             </div>
           </div>
@@ -1197,14 +1296,14 @@
                         <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Huruf kotak itu... nggak kebaca!</text>
                       </g>
 
-                      <!-- BUBBLE GURU KUCING -->
+                      <!-- BUBBLE SENSEI TANAKA -->
                       <g transform="translate(425, 20)">
                         <rect x="0" y="0" width="245" height="48" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
                         <polygon points="70,48 60,60 52,48" fill="#FFFFFF"/>
                         <polyline points="70,48 60,60 52,48" stroke="#1E293B" stroke-width="2.5"/>
                         <line x1="53" y1="48" x2="69" y2="48" stroke="#FFFFFF" stroke-width="3"/>
-                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Guru Kucing</text>
-                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu namanya katakana! ラーメン = ramen~</text>
+                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Sensei Tanaka</text>
+                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu aksara Katakana: ラーメン dibaca ramen.</text>
                       </g>
                     </svg>
                     <div class="manga-panel-num-tag">2</div>
@@ -1287,14 +1386,14 @@
                         <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="12.5" fill="#0F172A">Yang ini aku bisa baca! Tokyo!</text>
                       </g>
 
-                      <!-- BUBBLE GURU KUCING -->
+                      <!-- BUBBLE SENSEI TANAKA -->
                       <g transform="translate(425, 18)">
                         <rect x="0" y="0" width="245" height="48" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
                         <polygon points="40,48 30,60 24,48" fill="#FFFFFF"/>
                         <polyline points="40,48 30,60 24,48" stroke="#1E293B" stroke-width="2.5"/>
                         <line x1="25" y1="48" x2="39" y2="48" stroke="#FFFFFF" stroke-width="3"/>
-                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Guru Kucing</text>
-                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu kanji! Tiap huruf punya arti~</text>
+                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Sensei Tanaka</text>
+                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu aksara Kanji, tiap lambang memiliki makna.</text>
                       </g>
                     </svg>
                     <div class="manga-panel-num-tag">3</div>
@@ -1380,17 +1479,17 @@
                         <polyline points="160,48 170,60 178,48" stroke="#1E293B" stroke-width="2.5"/>
                         <line x1="161" y1="48" x2="177" y2="48" stroke="#FFFFFF" stroke-width="3"/>
                         <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#EA580C"> Rin</text>
-                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Kalau yang bulat ini...? Pusing~</text>
+                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Bentuk melengkung ini aksara apa?</text>
                       </g>
 
-                      <!-- BUBBLE GURU KUCING -->
+                      <!-- BUBBLE SENSEI TANAKA -->
                       <g transform="translate(425, 20)">
                         <rect x="0" y="0" width="245" height="48" rx="12" fill="#FFFFFF" stroke="#1E293B" stroke-width="2.5"/>
                         <polygon points="50,48 40,60 32,48" fill="#FFFFFF"/>
                         <polyline points="50,48 40,60 32,48" stroke="#1E293B" stroke-width="2.5"/>
                         <line x1="33" y1="48" x2="49" y2="48" stroke="#FFFFFF" stroke-width="3"/>
-                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Guru Kucing</text>
-                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Hiragana! Huruf paling dasar~</text>
+                        <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Sensei Tanaka</text>
+                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu Hiragana, aksara fonetik dasar Jepang.</text>
                       </g>
                     </svg>
                     <div class="manga-panel-num-tag">4</div>
@@ -1405,9 +1504,12 @@
                   <img src="img/avatar_tanaka.svg" alt="Sensei Tanaka" />
                 </div>
                 <div class="manga-teacher-body">
-                  <div class="manga-teacher-title">Catatan Sensei Tanaka &amp; Kiko:</div>
+                  <div class="manga-teacher-title">Catatan Sensei Tanaka</div>
                   <div class="manga-teacher-text">
-                    <strong>びよういん</strong> itu salon kecantikan, <strong>びょういん</strong> itu rumah sakit: satu aksara kecil mengubah segalanya! Di Jepang, 1 kalimat memadukan <strong>Kanji</strong> (makna), <strong>Hiragana</strong> (tata bahasa), dan <strong>Katakana</strong> (serapan). Furigana kecil di atas Kanji adalah kunci penyelamat cara baca!
+                    <strong>びよういん</strong> = salon kecantikan<br>
+                    <strong>びょういん</strong> = rumah sakit<br><br>
+                    Vokal panjang (<strong>ょ</strong> vs <strong>よ</strong>) mengubah arti kata.<br>
+                    Satu kalimat Jepang memadukan tiga aksara: <strong>Kanji</strong>, <strong>Hiragana</strong>, dan <strong>Katakana</strong>.
                   </div>
                 </div>
               </div>
@@ -1891,11 +1993,11 @@
           <div class="lesson-step-content" id="step-content-romaji">
             <div style="margin-bottom:1.5rem;">
               <span class="badge-pill-sub">Langkah 5 • Alfabet Latin</span>
-              <h2 style="font-size:1.6rem; font-weight:800; color:var(--text); margin:0.4rem 0 0.2rem;">Kedudukan Romaji dalam Bahasa Jepang</h2>
+              <h2 style="font-size:1.6rem; font-weight:700; color:var(--text); margin:0.4rem 0 0.2rem;">Kedudukan Romaji dalam Bahasa Jepang</h2>
               <p style="color:var(--text-soft); font-size:0.92rem;">Romaji (ローマ字) adalah transkripsi bunyi aksara Jepang ke huruf latin (a, b, c...)</p>
             </div>
 
-            <div style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:16px; padding:1.8rem; margin-bottom:1.5rem;">
+            <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:16px; padding:1.8rem; margin-bottom:1.5rem;">
               <h3 style="font-size:1.15rem; color:#92400E; margin-bottom:0.8rem;"> Catatan Penting untuk Siswa di Kelas:</h3>
               <p style="color:#78350F; line-height:1.6; margin-bottom:1rem;">
                 Meskipun Romaji mudah dibaca, masyarakat Jepang <strong>tidak pernah menggunakan Romaji</strong> untuk komunikasi resmi atau buku bacaan. Romaji hanya berfungsi sebagai:
@@ -1915,21 +2017,21 @@
           <div class="lesson-step-content" id="step-content-kuis">
             <div style="margin-bottom:1.5rem;">
               <span class="badge-pill-brand">Langkah 6 • Tantangan Quest Kelas</span>
-              <h2 style="font-size:1.6rem; font-weight:800; color:var(--text); margin:0.4rem 0 0.2rem;">Quest Evaluasi: Uji Pemahamanmu!</h2>
+              <h2 style="font-size:1.6rem; font-weight:700; color:var(--text); margin:0.4rem 0 0.2rem;">Quest Evaluasi: Uji Pemahamanmu!</h2>
               <p style="color:var(--text-soft); font-size:0.92rem;">Jawab 3 soal tantangan orisinal berikut untuk mengklaim reward poin pembelajaran.</p>
             </div>
 
                         <!-- Wadah Soal Dinamis dari Database Guru / SQLite -->
             <div id="dynamic-quests-container">
               <!-- Soal Quest Bersih Terpadu Scroll ke Bawah -->
-              <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Guru Kucing menjelaskan bahwa kata 東京 ditulis dengan Kanji, sedangkan ラーメン ditulis dengan Katakana." data-points="25">
+              <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Sensei Tanaka menjelaskan bahwa kata 東京 ditulis dengan Kanji, sedangkan ラーメン ditulis dengan Katakana." data-points="25">
                 <div class="quest-illustration-card">
                   <img src="img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" />
                 </div>
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 1</span>
                   <span class="quest-q-content" style="font-size:1.22rem; font-weight:700; line-height:1.5;">
-                    Dengarkan percakapan antara Rin dan Guru Kucing di depan stasiun. Berdasarkan penjelasan Guru Kucing, aksara apakah yang digunakan untuk menulis kata 「東京」(Tōkyō)?
+                    Dengarkan percakapan antara Rin dan Sensei Tanaka di depan stasiun. Berdasarkan penjelasan sensei, aksara apakah yang digunakan untuk menulis kata 「東京」(Tōkyō)?
                   </span>
                 </div>
                 <div class="chokai-audio-player">
@@ -1940,22 +2042,22 @@
                 </div>
                 <div class="quest-pill-options">
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="1" onclick="handleQuestOptionClick(this, event)">
-                    <span>Kanji (漢字) — Aksara lambang makna asal Tiongkok</span>
+                    <span>Kanji (漢字): Aksara lambang makna asal Tiongkok</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Katakana (カタカナ) — Aksara serapan luar negeri</span>
+                    <span>Katakana (カタカナ): Aksara serapan luar negeri</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Hiragana (ひらがな) — Aksara tata bahasa asli Jepang</span>
+                    <span>Hiragana (ひらがな): Aksara tata bahasa asli Jepang</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Romaji — Aksara alfabet latin</span>
+                    <span>Romaji: Aksara alfabet latin</span>
                   </button>
                 </div>
                 <div class="quest-feedback-box"></div>
               </div>
 
-              <div class="quest-card quest-box" data-quest-id="2" data-explanation="Rin dan gurunya membahas penulisan すし dengan aksara Hiragana yang berkarakter melengkung lentur dan halus khas asli Jepang." data-points="25">
+              <div class="quest-card quest-box" data-quest-id="2" data-explanation="Rin dan gurunya membahas penulisan すし dengan aksara Hiragana yang berkarakter melengkung lentur khas Jepang." data-points="25">
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 2</span>
                   <span class="quest-q-content" style="font-size:1.22rem; font-weight:700; line-height:1.5;">
@@ -1970,16 +2072,16 @@
                 </div>
                 <div class="quest-pill-options">
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="1" onclick="handleQuestOptionClick(this, event)">
-                    <span>Hiragana — Berbentuk garis melengkung lentur asli Jepang</span>
+                    <span>Hiragana: Berbentuk garis melengkung lentur asli Jepang</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Kanji — Berasal dari guratan ribuan simbol makna</span>
+                    <span>Kanji: Berasal dari guratan simbol makna</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Katakana — Bergaris kaku dan lurus tegas</span>
+                    <span>Katakana: Bergaris kaku dan lurus tegas</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Romaji — Ditulis dengan alfabet latin barat</span>
+                    <span>Romaji: Ditulis dengan alfabet latin</span>
                   </button>
                 </div>
                 <div class="quest-feedback-box"></div>
@@ -2076,65 +2178,113 @@
 
       <div id="game-menu" class="game-menu">
         <div class="game-card game-card-blast" onclick="startGame('kana-blast')" data-game-category="action">
-          <div class="game-icon-wrap icon-cyan-blast">
-            <svg viewBox="0 0 24 24" class="svg-icon-large">
-              <circle cx="12" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
-              <line x1="12" y1="12" x2="12" y2="4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-              <line x1="9" y1="7" x2="15" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="6" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
-              <circle cx="18" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
+          <span class="game-watermark-kanji" aria-hidden="true">撃</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-cyan-blast">
+              <svg viewBox="0 0 24 24" class="svg-icon-large">
+                <circle cx="12" cy="17" r="5" fill="none" stroke="currentColor" stroke-width="2"/>
+                <line x1="12" y1="12" x2="12" y2="4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="9" y1="7" x2="15" y2="7" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="6" cy="7" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 2"/>
+                <circle cx="18" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <span class="game-badge-tag tag-blue">Refleks Cepat</span>
           </div>
           <h3>Kana Blast</h3>
-          <p>Refleks cepat menembak gelembung huruf sesuai bacaan romaji.</p>
+          <p>Tembak gelembung huruf sesuai bacaan romaji secara akurat dan tepat waktu.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
 
         <div class="game-card game-card-defense" onclick="showPage('monster')" data-game-category="action">
-          <div class="game-icon-wrap icon-indigo">
-            <svg viewBox="0 0 24 24" class="svg-icon-large">
-              <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
-              <line x1="13" x2="19" y1="19" y2="13"/>
-              <line x1="16" x2="20" y1="16" y2="20"/>
-              <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
-            </svg>
+          <span class="game-watermark-kanji" aria-hidden="true">防</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-indigo">
+              <svg viewBox="0 0 24 24" class="svg-icon-large">
+                <polyline points="14.5 17.5 3 6 3 3 6 3 17.5 14.5"/>
+                <line x1="13" x2="19" y1="19" y2="13"/>
+                <line x1="16" x2="20" y1="16" y2="20"/>
+                <polyline points="14.5 6.5 18 3 21 3 21 6 17.5 9.5"/>
+              </svg>
+            </div>
+            <span class="game-badge-tag tag-indigo">Pertahanan</span>
           </div>
           <h3>Sky Atk Defense</h3>
-          <p>Ketik bacaan aksara siluman sebelum mencapai gerbang desa.</p>
+          <p>Ketik bacaan aksara siluman untuk melindungi gerbang desa.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
 
         <div class="game-card game-card-flash" onclick="startGame('flash-card')" data-game-category="quiz">
-          <div class="game-icon-wrap icon-cyan">
-            <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+          <span class="game-watermark-kanji" aria-hidden="true">札</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-cyan">
+              <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <span class="game-badge-tag tag-cyan">Hafalan Visual</span>
           </div>
           <h3>Flash Card</h3>
-          <p>Latihan hafalan visual aksara bolak-balik interaktif.</p>
+          <p>Latihan hafalan visual aksara bolak-balik interaktif dengan pelafalan audio.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
 
         <div class="game-card game-card-karakuri" onclick="startGame('karakuri-kotodama')" data-game-category="action">
-          <div class="game-icon-wrap icon-terracotta">
-            <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="3"/>
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-            </svg>
+          <span class="game-watermark-kanji" aria-hidden="true">機</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-terracotta">
+              <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </div>
+            <span class="game-badge-tag tag-red">Lintasan Aksara</span>
           </div>
           <h3>Karakuri Kotodama</h3>
-          <p>Tangkap tablet aksara yang sesuai pada lintasan bergerak.</p>
+          <p>Tangkap tablet aksara yang sesuai pada lintasan mekanik bergerak.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
 
         <div class="game-card game-card-speed" onclick="startGame('speed-quiz')" data-game-category="quiz">
-          <div class="game-icon-wrap icon-orange">
-            <svg viewBox="0 0 24 24" class="svg-icon-large"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="m13 2 4 4"/></svg>
+          <span class="game-watermark-kanji" aria-hidden="true">速</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-orange">
+              <svg viewBox="0 0 24 24" class="svg-icon-large"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="m13 2 4 4"/></svg>
+            </div>
+            <span class="game-badge-tag tag-yellow">Tantangan Waktu</span>
           </div>
           <h3>Speed Quiz</h3>
-          <p>Kuis kilat berbatas waktu untuk menguji refleks aksara.</p>
+          <p>Kuis kilat berbatas waktu untuk menguji refleks dan kecepatan membaca.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
 
         <div class="game-card game-card-builder" onclick="startGame('word-builder')" data-game-category="quiz">
-          <div class="game-icon-wrap icon-rose">
-            <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+          <span class="game-watermark-kanji" aria-hidden="true">組</span>
+          <div class="game-card-header-row">
+            <div class="game-icon-wrap icon-rose">
+              <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>
+            </div>
+            <span class="game-badge-tag tag-green">Susun Kata</span>
           </div>
           <h3>Word Builder</h3>
-          <p>Susun potongan suku kata menjadi kosakata yang utuh.</p>
+          <p>Susun potongan suku kata menjadi kosakata yang utuh dan tepat.</p>
+          <div class="game-card-action">
+            <span>Mulai Main</span>
+            <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
         </div>
       </div>
 
@@ -2460,14 +2610,14 @@
 
   <!-- CUSTOM CONFIRMATION MODAL (ZERO BROWSER POPUP) -->
   <div id="custom-confirm-modal" class="modal-overlay hidden" style="z-index: 999999;">
-    <div class="modal-card" style="max-width: 440px; padding: 28px 24px; text-align: center; border-radius: 24px; border: 1.5px solid var(--border); box-shadow: 0 16px 40px rgba(45,37,32,0.18);" onclick="event.stopPropagation()">
+    <div class="modal-card" style="max-width: 440px; padding: 28px 24px; text-align: center; border-radius: 12px; border: 1px solid var(--border); box-shadow: 0 16px 40px rgba(45,37,32,0.18);" onclick="event.stopPropagation()">
       <div id="custom-confirm-icon-wrap" style="width: 58px; height: 58px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center; background: #FAF1EE; color: #C6533E;">
         <svg viewBox="0 0 24 24" style="width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round;"><circle cx="12" cy="12" r="10"/><line x1="12" cy="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
       </div>
-      <h3 id="custom-confirm-title" style="font-size: 1.25rem; font-weight: 800; color: #2F2620; margin-bottom: 8px;">Konfirmasi</h3>
+      <h3 id="custom-confirm-title" style="font-size: 1.25rem; font-weight: 700; color: #2F2620; margin-bottom: 8px;">Konfirmasi</h3>
       <p id="custom-confirm-msg" style="font-size: 0.92rem; color: #6E6157; line-height: 1.55; margin-bottom: 24px;">Apakah Anda yakin ingin melanjutkan tindakan ini?</p>
       <div style="display: flex; gap: 12px; justify-content: center;">
-        <button type="button" id="custom-confirm-cancel-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: 1.5px solid var(--border); background: #FAF6F0; color: #2F2620; font-weight: 700; cursor: pointer; transition: 0.2s;">
+        <button type="button" id="custom-confirm-cancel-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: 1px solid var(--border); background: #FAF6F0; color: #2F2620; font-weight: 700; cursor: pointer; transition: 0.2s;">
           Batal
         </button>
         <button type="button" id="custom-confirm-ok-btn" style="flex: 1; padding: 12px 18px; border-radius: 12px; border: none; background: #C6533E; color: #FFFFFF; font-weight: 700; cursor: pointer; transition: 0.2s;">

@@ -1976,7 +1976,7 @@ function finishFlashcardSession() {
     playSoundEffect('victory');
   }
 
-  showToast('Luar biasa! Seluruh flashcard deck ini tuntas dihafal dan tersimpan ke database Guru!', 'success');
+  showToast('Seluruh flashcard deck ini tuntas dihafal dan tersimpan.', 'success');
 
   // Sinkronisasi data penguasaan flashcard ke Database Guru
   syncFlashcardToGuruDatabase(total, flashcardReviewCount, 0);
@@ -4737,13 +4737,13 @@ function endSushiConveyor() {
     window.recordStudentEvaluation(accuracyPct, 996, 'Mini Game: Karakuri Kotodama (' + modeLabel + ')');
   }
   let stars = 1;
-  let titleMsg = 'Tantangan Selesai!';
+  let titleMsg = 'Tantangan Selesai';
   if (served >= 10) {
     stars = 3;
-    titleMsg = 'Luar Biasa! Master Karakuri Kotodama!';
+    titleMsg = 'Selesai: Akurasi Refleks Maksimal';
   } else if (served >= 6) {
     stars = 2;
-    titleMsg = 'Hebat! Refleks Pembacaan Sangat Cepat & Akurat!';
+    titleMsg = 'Selesai: Refleks Cepat dan Akurat';
   }
 
   const stackHtml = Array.from({ length: Math.min(served, 12) }).map(() => `
@@ -5240,7 +5240,7 @@ function submitWb() {
   if (isCorrect) {
     ws.score++;
     addScore(15);
-    showToast('Hebat! Susunan kata benar: ' + word.answer.join('') + ' (+15 Poin)', 'success');
+    showToast('Susunan kata tepat: ' + word.answer.join('') + ' (+15 Poin)', 'success');
     speakJapanese(word.answer.join(''));
   } else {
     showToast('Susunan kurang tepat. Kata yang benar: ' + word.answer.join(''), 'error');
@@ -6253,9 +6253,9 @@ function triggerBlastGameOver() {
       </div>
 
       <div class="blast-result-header">
-        ${isNewRecord ? '<div class="new-record-pill">REKOR BARU TERCIPTA!</div>' : ''}
-        <h2>Sesi Kana Blast Selesai!</h2>
-        <p>Refleks menembak dan membaca aksara Jepangmu luar biasa!</p>
+        ${isNewRecord ? '<div class="new-record-pill">REKOR TERTINGGI BARU</div>' : ''}
+        <h2>Sesi Kana Blast Selesai</h2>
+        <p>Akurasi dan kecepatan membaca aksara teruji dengan baik.</p>
       </div>
 
       <div class="blast-score-banner">

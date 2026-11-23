@@ -173,8 +173,8 @@ function renderUserWidget() {
 
     container.innerHTML = `
       <div class="nav-auth-wrap not-logged-in" style="display:flex; align-items:center; gap:0.5rem;">
-        <a href="${loginUrl}" class="btn-nav-masuk" style="text-decoration:none; padding:0.4rem 0.95rem; border-radius:9999px; font-weight:700; font-size:0.85rem; border:1.5px solid #CBD5E1; color:#1E293B; background:transparent;">Masuk</a>
-        <a href="${registerUrl}" class="btn-nav-daftar" style="text-decoration:none; padding:0.4rem 0.95rem; border-radius:9999px; font-weight:700; font-size:0.85rem; border:1.5px solid #D9383A; color:#FFFFFF; background:#D9383A;">Daftar</a>
+        <a href="${loginUrl}" class="btn-nav-masuk">Masuk</a>
+        <a href="${registerUrl}" class="btn-nav-daftar">Daftar</a>
       </div>
     `;
     return;
@@ -361,7 +361,7 @@ function injectAuthModals() {
               </div>
             </div>
             <div>
-              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:9999px; border:1px solid var(--border, #E8E0D5); background:#F8FAFC; color:#475569;">
+              <span id="prof-role-badge" style="font-size:0.75rem; font-weight:700; padding:0.25rem 0.65rem; border-radius:50px; border:1px solid var(--border, #E8E0D5); background:#F8FAFC; color:#475569;">
                 Siswa
               </span>
             </div>

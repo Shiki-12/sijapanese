@@ -843,7 +843,7 @@ const LESSON_DETAIL_DATA = {
     "id": 6,
     "num": 6,
     "level": "N5",
-    "title": "Modul 6: Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+    "title": "Modul 6: Keberadaan: Arimasu dan Imasu",
     "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
     "estMinutes": 15,
     "rewardPoints": 50,
@@ -967,7 +967,7 @@ const LESSON_DETAIL_DATA = {
     "id": 7,
     "num": 7,
     "level": "N5",
-    "title": "Modul 7: Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+    "title": "Modul 7: Kata Sifat (Keiyoushi): Rasa, Harga, dan Suasana",
     "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
     "estMinutes": 15,
     "rewardPoints": 50,
@@ -2056,7 +2056,7 @@ const LESSON_DETAIL_DATA = {
         "speaker": "Sensei",
         "jp": "<ruby>素晴らしい<rt>すばらしい</rt></ruby>ですね！<ruby>奈良<rt>なら</rt></ruby>で<ruby>鹿<rt>しか</rt></ruby>にせんべいをあげましょう。",
         "romaji": "Subarashii desu ne! Nara de shika ni senbei o agemashou.",
-        "meaning": "Luar biasa! Mari memberi makan biskuit kepada rusa di Nara.",
+        "meaning": "Bagus sekali. Mari beri makan biskuit kepada rusa di Nara.",
         "audio": "すばらしいですね！ならでしかにせんべいをあげましょう。"
       }
     ],
@@ -2106,7 +2106,7 @@ const LESSON_DETAIL_DATA = {
       {
         "num": 1,
         "title": "Empat Musim di Jepang (Shiki)",
-        "desc": "Jepang memiliki 4 musim yang sangat khas:\n1. 春 (Haru — Musim Semi: Maret–Mei): Bunga Sakura mekar dan tradisi Hanami (piknik di bawah sakura).\n2. 夏 (Natsu — Musim Panas: Juni–Agustus): Festival Matsuri, pakaian Yukata, dan Hanabi (kembang api).\n3. 秋 (Aki — Musim Gugur: September–November): Daun Momiji berubah merah keemasan dengan udara sejuk.\n4. 冬 (Fuyu — Musim Dingin: Desember–Februari): Salju putih (Yuki), iluminasi kota, dan menghangatkan diri dengan Kotatsu atau Onsen.",
+        "desc": "Jepang memiliki 4 musim:\n1. 春 (Haru: Musim Semi, Maret–Mei): Bunga Sakura mekar dan tradisi Hanami (piknik di bawah sakura).\n2. 夏 (Natsu: Musim Panas, Juni–Agustus): Festival Matsuri, pakaian Yukata, dan Hanabi (kembang api).\n3. 秋 (Aki: Musim Gugur, September–November): Daun Momiji berubah merah keemasan dengan udara sejuk.\n4. 冬 (Fuyu: Musim Dingin, Desember–Februari): Salju putih (Yuki), iluminasi kota, dan menghangatkan diri dengan Kotatsu atau Onsen.",
         "dialogues": [
           {
             "jp": "<ruby>春<rt>はる</rt></ruby>になると<ruby>桜<rt>さくら</rt></ruby>の<ruby>花<rt>はな</rt></ruby>が<ruby>咲<rt>さ</rt></ruby>きます。",
@@ -2185,7 +2185,7 @@ const LESSON_DETAIL_DATA = {
           "A. Natsu (Musim Panas)",
           "B. Aki (Musim Gugur)",
           "C. Fuyu (Musim Dingin)",
-          "D. Haru (春 — Musim Semi)"
+          "D. Haru (春: Musim Semi)"
         ],
         "answer": 3,
         "explanation": "Bunga Sakura mekar pada musim semi (Haru) sekitar akhir Maret hingga April.",
@@ -2270,14 +2270,14 @@ const LESSON_CATALOG_DATA = [
   },
   {
     "id": 6,
-    "title": "Keberadaan (\"Ada / Tidak Ada\" — Arimasu vs Imasu)",
+    "title": "Keberadaan: Arimasu dan Imasu",
     "subtitle": "Konsep keberadaan benda mati dan makhluk hidup serta ketersediaan tempat.",
     "time": "15 menit",
     "level": "N5"
   },
   {
     "id": 7,
-    "title": "Kata Sifat (Keiyoushi) — Mendeskripsikan Rasa, Harga & Suasana",
+    "title": "Kata Sifat (Keiyoushi): Rasa, Harga, dan Suasana",
     "subtitle": "Kata sifat -i dan -na untuk menggambarkan sifat, rasa, dan suasana.",
     "time": "18 menit",
     "level": "N5"
@@ -3049,12 +3049,12 @@ function renderStepKomik(lesson) {
         ${comicHtml}
 
         ${audioText ? `
-          <div style="background:var(--card-warm, #FAF6F0); border:1.5px solid var(--border-light, #EBE4D8); border-radius:14px; padding:0.9rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.4rem; text-align:left;">
+          <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:14px; padding:0.9rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.4rem; text-align:left;">
             <div>
-              <div style="font-size:0.75rem; font-weight:800; color:var(--red, #BA5444); text-transform:uppercase; letter-spacing:0.5px;">Audio Percakapan Komik</div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--red, #BA5444); text-transform:uppercase; letter-spacing:0.5px;">Audio Percakapan Komik</div>
               <div style="font-size:0.88rem; font-weight:700; color:#2D2520;">${escapeHtml(audioLabel)}</div>
             </div>
-            <button type="button" class="btn-audio-listen" onclick="speakJapanese('${escapeHtml(audioText).replace(/'/g, "\\'")}')" style="background:var(--red, #BA5444); color:#FFFFFF; border:none; border-radius:10px; padding:0.55rem 1rem; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; flex-shrink:0;">
+            <button type="button" class="btn-audio-listen" onclick="speakJapanese('${escapeHtml(audioText).replace(/'/g, "\\'")}')" style="background:var(--red, #BA5444); color:#FFFFFF; border:none; border-radius:10px; padding:0.55rem 1rem; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; flex-shrink:0;">
               <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
               <span>Dengar Dialog</span>
             </button>
@@ -3075,18 +3075,18 @@ function renderStepKomik(lesson) {
       </div>
 
       <div class="nihongo-study-card">
-        <div class="manga-custom-comic-box" style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:18px; padding:1.2rem; text-align:center; box-shadow:0 4px 16px rgba(15,23,42,0.06);">
-          <div style="margin-bottom:1rem; border-radius:14px; overflow:hidden; border:1.5px solid #CBD5E1; background:#F8FAFC;">
+        <div class="manga-custom-comic-box" style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:12px; padding:1.2rem; text-align:center; box-shadow:0 4px 16px rgba(15,23,42,0.06);">
+          <div style="margin-bottom:1rem; border-radius:14px; overflow:hidden; border:1px solid #CBD5E1; background:#F8FAFC;">
             <img src="${escapeHtml(singleImg)}" alt="Komik Materi" style="width:100%; max-width:850px; height:auto; display:block; margin:0 auto; object-fit:contain;" />
           </div>
 
           ${audioText ? `
-            <div style="background:var(--card-warm, #FAF6F0); border:1.5px solid var(--border-light, #EBE4D8); border-radius:14px; padding:0.9rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:0.8rem; text-align:left;">
+            <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:14px; padding:0.9rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:0.8rem; text-align:left;">
               <div>
-                <div style="font-size:0.75rem; font-weight:800; color:#B45309; text-transform:uppercase; letter-spacing:0.5px;">Audio Percakapan</div>
+                <div style="font-size:0.75rem; font-weight:700; color:#B45309; text-transform:uppercase; letter-spacing:0.5px;">Audio Percakapan</div>
                 <div style="font-size:0.88rem; font-weight:700; color:#2D2520;">${escapeHtml(audioLabel)}</div>
               </div>
-              <button type="button" class="btn-audio-listen" onclick="speakJapanese('${escapeHtml(audioText).replace(/'/g, "\\'")}')" style="background:#D9383A; color:#FFFFFF; border:none; border-radius:10px; padding:0.55rem 1rem; font-size:0.82rem; font-weight:800; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; flex-shrink:0;">
+              <button type="button" class="btn-audio-listen" onclick="speakJapanese('${escapeHtml(audioText).replace(/'/g, "\\'")}')" style="background:#D9383A; color:#FFFFFF; border:none; border-radius:10px; padding:0.55rem 1rem; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; flex-shrink:0;">
                 <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
                 <span>Dengar Dialog</span>
               </button>
@@ -3097,7 +3097,7 @@ function renderStepKomik(lesson) {
     `;
   }
 
-  // 3. Fallback: Dialog percakapan interaktif Rin & Guru Kucing
+  // 3. Fallback: Dialog percakapan interaktif Rin & Sensei
   return renderLessonDynamicComic(dbLesson);
 }
 
@@ -3110,12 +3110,12 @@ function renderLessonDynamicComic(lesson) {
       const isRin = (k.speaker || '').toLowerCase().includes('rin');
       return `
         <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem; display:flex; gap:0.9rem; align-items:flex-start;">
-          <div style="width:40px; height:40px; border-radius:50%; background:${isRin ? '#FAF1EE' : '#FEF2F2'}; border:1.5px solid ${isRin ? '#BA5444' : '#DC2626'}; display:flex; align-items:center; justify-content:center; font-weight:800; color:${isRin ? '#BA5444' : '#DC2626'}; font-size:0.85rem; flex-shrink:0;">
+          <div style="width:40px; height:40px; border-radius:50%; background:${isRin ? '#FAF1EE' : '#FEF2F2'}; border:1px solid ${isRin ? '#BA5444' : '#DC2626'}; display:flex; align-items:center; justify-content:center; font-weight:700; color:${isRin ? '#BA5444' : '#DC2626'}; font-size:0.85rem; flex-shrink:0;">
             ${isRin ? 'Rin' : 'Guru'}
           </div>
           <div style="flex:1;">
-            <div style="font-size:0.78rem; font-weight:800; color:${isRin ? '#BA5444' : '#DC2626'}; margin-bottom:0.25rem;">${escapeHtml(k.speaker)}</div>
-            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.25rem; font-weight:800; color:#0F172A; margin-bottom:0.3rem;">${renderRubyHtml(k.jp)}</div>
+            <div style="font-size:0.78rem; font-weight:700; color:${isRin ? '#BA5444' : '#DC2626'}; margin-bottom:0.25rem;">${escapeHtml(k.speaker)}</div>
+            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.25rem; font-weight:700; color:#0F172A; margin-bottom:0.3rem;">${renderRubyHtml(k.jp)}</div>
             <div style="font-size:0.85rem; font-weight:700; color:#475569; margin-bottom:0.2rem;">${escapeHtml(k.romaji)}</div>
             <div style="font-size:0.88rem; color:#64748B;">${escapeHtml(k.meaning)}</div>
           </div>
@@ -3139,82 +3139,82 @@ function renderLessonDynamicComic(lesson) {
     `;
   }
 
-  let panel1Tag = "Situasi Rin di Jepang";
-  let panel1Rin = "Guru Kucing, bagaimana cara menggunakannya dalam situasi nyata?";
-  let panel1Sensei = "Perhatikan pola kalimat dan situasinya berikut ini, Rin!";
-  let panel2Rin = "Wah, ternyata polanya sangat jelas dan mudah dipahami!";
-  let panel2Sensei = "Tepat sekali! Sekarang mari kita bedah satu per satu di langkah selanjutnya.";
+  let panel1Tag = "Situasi Percakapan Harian";
+  let panel1Rin = "Sensei, bagaimana penerapan materi ini dalam komunikasi nyata?";
+  let panel1Sensei = "Perhatikan pola kalimat dan konteks penggunaannya berikut, Rin.";
+  let panel2Rin = "Pola ini langsung bisa digunakan dalam percakapan terstruktur ya.";
+  let panel2Sensei = "Tepat. Pelajari variasi bentuk dan penerapannya pada langkah selanjutnya.";
 
   if (lesson.id === 2) {
-    comicTitle = "Rin Mengenal Aksara Asli Hiragana";
+    comicTitle = "Pengenalan Aksara Asli Hiragana";
     panel1Tag = "Di Kedai Tradisional Tokyo";
-    panel1Rin = "Huruf yang melengkung halus ini cara bacanya bagaimana, Guru Kucing?";
-    panel1Sensei = "Itu Hiragana! Huruf asli Jepang untuk kata seperti すし (sushi) dan ありがとう (arigatou)!";
-    panel2Rin = "Bentuknya melengkung lentur ya, aku ingin bisa membaca semuanya!";
-    panel2Sensei = "Ada 46 huruf dasar dari あ sampai ん. Ayo kita kuasai bersama!";
+    panel1Rin = "Sensei, bagaimana cara membaca karakter melengkung pada plang kedai ini?";
+    panel1Sensei = "Itu aksara Hiragana, dipakai untuk menulis kata asli Jepang seperti すし (sushi) dan ありがとう (arigatou).";
+    panel2Rin = "Bentuknya melengkung lentur. Berapa jumlah karakter dasar yang perlu dikuasai?";
+    panel2Sensei = "Terdapat 46 huruf dasar dari あ sampai ん. Kita pelajari bertahap.";
   } else if (lesson.id === 3) {
-    comicTitle = "Rin Menemukan Kata Serapan Katakana";
+    comicTitle = "Aksara Katakana pada Kata Serapan";
     panel1Tag = "Di Depan Kafe Modern";
-    panel1Rin = "Huruf yang bersudut kotak kaku ini berbeda dengan Hiragana kemarin...";
-    panel1Sensei = "Tepat! Itu Katakana! Dipakai untuk kata serapan asing seperti コーヒー (kopi) dan パン (roti)!";
-    panel2Rin = "Garis lurus strip panjang ー itu fungsinya apa?";
-    panel2Sensei = "Itu tanda vokal panjang dua ketukan! Ko-o-hi-i!";
+    panel1Rin = "Huruf yang bersudut kaku ini fungsinya berbeda dengan Hiragana, Sensei?";
+    panel1Sensei = "Benar. Katakana digunakan untuk kata serapan asing seperti コーヒー (kopi) dan パン (roti).";
+    panel2Rin = "Garis datar panjang ー pada kata serapan fungsinya apa?";
+    panel2Sensei = "Itu tanda vokal panjang dua ketukan, seperti pelafalan kōhī.";
   } else if (lesson.id === 4) {
-    comicTitle = "Perkenalan Pertama Rin di Kelas";
-    panel1Tag = "Bertemu Teman Baru";
-    panel1Rin = "Halo! Namaku Rin dari Indonesia. Bagaimana cara memperkenalkan diri secara sopan di Jepang?";
-    panel1Sensei = "Gunakan pola sakti: わたし は リン です (Watashi wa Rin desu)!";
-    panel2Rin = "Kalau mau bertanya nama teman bagaimana?";
-    panel2Sensei = "Tinggal tambahkan 'ka' di ujung kalimat: おなまえ は なん ですか？";
+    comicTitle = "Perkenalan Pertama di Kelas (Jikoshoukai)";
+    panel1Tag = "Pertemuan Pertama";
+    panel1Rin = "Sensei, bagaimana cara memperkenalkan diri secara formal dan santun?";
+    panel1Sensei = "Awali dengan nama: わたし は リン です (Watashi wa Rin desu).";
+    panel2Rin = "Bagaimana jika ingin menanyakan nama lawan bicara?";
+    panel2Sensei = "Gunakan kalimat tanya: おなまえ は なん ですか (O-namae wa nan desu ka).";
   } else if (lesson.id === 5) {
-    comicTitle = "Rin Belajar Salam Sopan Santun (Aisatsu)";
+    comicTitle = "Tata Krama Sapaan Harian (Aisatsu)";
     panel1Tag = "Pagi Hari di Tokyo";
-    panel1Rin = "Guru Kucing, selamat pagi! Di Jepang salamnya apa ya?";
-    panel1Sensei = "Ucapkan おはようございます (Ohayou gozaimasu) sambil membungkuk sopan 15 derajat!";
-    panel2Rin = "Kalau tidak sengaja menyenggol orang di stasiun?";
-    panel2Sensei = "Gunakan kata ajaib すみません (Sumimasen)! Itu kata penyelamat di Jepang!";
+    panel1Rin = "Sensei, sapaan apa yang digunakan saat berpapasan di pagi hari?";
+    panel1Sensei = "Ucapkan おはようございます (Ohayou gozaimasu) sambil membungkuk hormat sekitar 15 derajat.";
+    panel2Rin = "Bagaimana jika tidak sengaja menyenggol orang di stasiun?";
+    panel2Sensei = "Gunakan ungkapan すみません (Sumimasen). Ungkapan ini serbaguna untuk meminta maaf dan meminta perhatian.";
   } else if (lesson.id === 6) {
-    comicTitle = "Rin Memperkenalkan Diri dengan Pola A wa B desu";
-    panel1Tag = "Pola A wa B desu";
-    panel1Rin = "わたし は がくせい です！ Saya adalah seorang murid!";
-    panel1Sensei = "Bagus sekali Rin! Ingat, partikel は di sini wajib dilafalkan 'WA' bukan 'ha'!";
-    panel2Rin = "Kalau bukan murid, bilangnya bagaimana?";
-    panel2Sensei = "Ganti 'desu' menjadi 'ja arimasen': がくせい じゃ ありません!";
+    comicTitle = "Struktur Kalimat Identitas: A wa B desu";
+    panel1Tag = "Pola Kalimat Dasar";
+    panel1Rin = "わたし は がくせい です (Saya seorang siswa).";
+    panel1Sensei = "Pelafalan partikel は pada posisi ini dibaca 'wa', bukan 'ha'.";
+    panel2Rin = "Bagaimana membentuk kalimat negatifnya?";
+    panel2Sensei = "Ubah desu menjadi ja arimasen: がくせい じゃ ありません.";
   } else if (lesson.id === 7) {
-    comicTitle = "Payung Tertinggal: Ini, Itu, atau Sana?";
+    comicTitle = "Kata Tunjuk Benda: Kore, Sore, dan Are";
     panel1Tag = "Di Kedai Teh";
-    panel1Rin = "Guru Kucing! Ada payung tertinggal di dekat mejaku. Kore wa dare no kasa desu ka?";
-    panel1Sensei = "Pintar! Karena payungnya ada di dekatmu, gunakan これ (Kore - Ini)!";
-    panel2Rin = "Kalau payung yang di dekat Guru Kucing?";
-    panel2Sensei = "Gunakan それ (Sore - Itu)! Dan kalau jauh di seberang sana, gunakan あれ (Are)!";
+    panel1Rin = "Ada payung di dekat meja saya. Kata tunjuk mana yang tepat?";
+    panel1Sensei = "Karena bendanya dekat denganmu, gunakan これ (Kore: Ini): Kore wa dare no kasa desu ka.";
+    panel2Rin = "Jika bendanya berada di dekat lawan bicara atau jauh dari keduanya?";
+    panel2Sensei = "Gunakan それ (Sore) untuk posisi dekat lawan bicara, dan あれ (Are) untuk posisi jauh dari keduanya.";
   } else if (lesson.id === 8) {
-    comicTitle = "Rin Bertanya Lokasi dan Benda";
+    comicTitle = "Kata Tanya Lokasi dan Benda";
     panel1Tag = "Di Pusat Kota";
-    panel1Rin = "Guru Kucing, aku ingin bertanya letak dan nama benda, kata tanyanya apa saja?";
-    panel1Sensei = "なに (Nani) untuk apa, だれ (Dare) untuk siapa, どこ (Doko) untuk di mana, dan いつ (Itsu) untuk kapan!";
-    panel2Rin = "Kalau ditambah partikel 'mo'?";
-    panel2Sensei = "Artinya menjadi menyeluruh: どこも (di mana pun), だれも (siapa pun)!";
+    panel1Rin = "Sensei, apa saja kata tanya dasar untuk benda, orang, dan lokasi?";
+    panel1Sensei = "Gunakan なに (apa), だれ (siapa), どこ (di mana), dan いつ (kapan).";
+    panel2Rin = "Bagaimana maknanya jika digabung partikel mo?";
+    panel2Sensei = "Partikel mo memberi makna menyeluruh: どこも (di mana pun), だれも (siapa pun).";
   } else if (lesson.id === 9) {
-    comicTitle = "Rin Mencari Toilet di Stasiun Shinjuku";
-    panel1Tag = "Stasiun Kereta Ramai";
-    panel1Rin = "Gawat Guru Kucing, stasiun ini besar sekali! Toilet ada di sebelah mana ya?";
-    panel1Sensei = "Tanyakan ke petugas: すみません、トイレ は どこ ですか？";
-    panel2Rin = "Petugas menjawab: あそこ ですよ (Di sebelah sana)!";
-    panel2Sensei = "Tepat! Koko (sini), Soko (situ), Asoko (sana)! Mudah kan?";
+    comicTitle = "Menanyakan Lokasi Fasilitas Umum";
+    panel1Tag = "Stasiun Kereta";
+    panel1Rin = "Sensei, bagaimana cara menanyakan letak toilet kepada petugas?";
+    panel1Sensei = "Tanyakan dengan sopan: すみません、トイレ は どこ ですか (Sumimasen, toire wa doko desu ka).";
+    panel2Rin = "Petugas menjawab: あそこ です (Di sebelah sana).";
+    panel2Sensei = "Koko merujuk posisi sini, Soko posisi situ, dan Asoko posisi jauh di sana.";
   } else if (lesson.id === 10) {
-    comicTitle = "Rin Membeli Suvenir dan Menanyakan Harga";
+    comicTitle = "Menanyakan Harga Saat Berbelanja";
     panel1Tag = "Toko Suvenir Asakusa";
-    panel1Rin = "Gantungan kunci Shiba ini lucu sekali! Berapa harganya ya?";
-    panel1Sensei = "Tunjuk barangnya dan tanyakan: これ は いくら ですか？ (Kore wa ikura desu ka?)";
-    panel2Rin = "Kasir bilang: さんびゃく えん (300 Yen)!";
-    panel2Sensei = "Uang Yen dibaca 'En'! Keluarkan 3 koin seratus yen!";
+    panel1Rin = "Bagaimana cara menanyakan harga barang yang ingin dibeli?";
+    panel1Sensei = "Tunjuk barang tersebut dan gunakan: これ は いくら ですか (Kore wa ikura desu ka).";
+    panel2Rin = "Kasir menyebutkan: さんびゃく えん (300 Yen).";
+    panel2Sensei = "Mata uang Yen dilafalkan en, artinya 300 yen.";
   } else {
     comicTitle = `Situasi Cerita: ${lesson.title}`;
-    panel1Tag = "Situasi Rin di Jepang";
-    panel1Rin = `Guru Kucing, bagaimana cara mempraktikkan materi ${lesson.title} ini?`;
-    panel1Sensei = "Ayo perhatikan pola dasar dan contoh dialog yang sering digunakan oleh penutur asli Jepang!";
-    panel2Rin = "Siap Guru Kucing, aku akan mendengarkan pelafalan audionya!";
-    panel2Sensei = "Bagus sekali! Latih secara rutin agar lancar saat traveling ke Jepang.";
+    panel1Tag = "Penerapan Praktis";
+    panel1Rin = `Sensei, bagaimana penerapan materi ${lesson.title} ini?`;
+    panel1Sensei = "Perhatikan pola dasar dan contoh dialog yang digunakan oleh penutur asli Jepang.";
+    panel2Rin = "Saya akan mempelajari contoh kalimat dan melatih pelafalannya.";
+    panel2Sensei = "Latih secara konsisten agar terbiasa menggunakannya dalam konteks nyata.";
   }
 
   return `
@@ -3227,20 +3227,20 @@ function renderLessonDynamicComic(lesson) {
     <div class="nihongo-study-card">
       <div style="display:flex; flex-direction:column; gap:1.2rem;">
         <!-- Panel 1 -->
-        <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:18px; padding:1.3rem; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
-          <div style="display:inline-block; font-size:0.75rem; font-weight:800; background:#FAF1EE; color:#BA5444; border:1px solid #F1D6CF; padding:0.2rem 0.65rem; border-radius:9999px; margin-bottom:0.8rem; text-transform:uppercase;">${escapeHtml(panel1Tag)}</div>
+        <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:12px; padding:1.3rem; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+          <div style="display:inline-block; font-size:0.75rem; font-weight:700; background:#FAF1EE; color:#BA5444; border:1px solid #F1D6CF; padding:0.2rem 0.65rem; border-radius:50px; margin-bottom:0.8rem; text-transform:uppercase;">${escapeHtml(panel1Tag)}</div>
           <div style="display:flex; flex-direction:column; gap:0.8rem;">
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:700; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
               <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel1Rin)}</div>
               </div>
             </div>
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FEF2F2; border:1.5px solid #EF4444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#DC2626; font-size:0.85rem; flex-shrink:0;">Guru</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FEF2F2; border:1px solid #EF4444; display:flex; align-items:center; justify-content:center; font-weight:700; color:#DC2626; font-size:0.85rem; flex-shrink:0;">Guru</div>
               <div style="background:#FFFBFB; border:1px solid #FEE2E2; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#DC2626; margin-bottom:0.2rem;">Guru Kucing (Sensei Tanaka)</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#DC2626; margin-bottom:0.2rem;">Sensei Tanaka</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel1Sensei)}</div>
               </div>
             </div>
@@ -3248,20 +3248,20 @@ function renderLessonDynamicComic(lesson) {
         </div>
 
         <!-- Panel 2 -->
-        <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:18px; padding:1.3rem; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
-          <div style="display:inline-block; font-size:0.75rem; font-weight:800; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:0.2rem 0.65rem; border-radius:9999px; margin-bottom:0.8rem; text-transform:uppercase;">Penyelesaian Kasus</div>
+        <div style="background:#FFFFFF; border:2px solid #E2E8F0; border-radius:12px; padding:1.3rem; box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+          <div style="display:inline-block; font-size:0.75rem; font-weight:700; background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0; padding:0.2rem 0.65rem; border-radius:50px; margin-bottom:0.8rem; text-transform:uppercase;">Penyelesaian Kasus</div>
           <div style="display:flex; flex-direction:column; gap:0.8rem;">
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1.5px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FAF1EE; border:1px solid #BA5444; display:flex; align-items:center; justify-content:center; font-weight:700; color:#BA5444; font-size:0.85rem; flex-shrink:0;">Rin</div>
               <div style="background:#F8FAFC; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#BA5444; margin-bottom:0.2rem;">Rin (Siswa)</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel2Rin)}</div>
               </div>
             </div>
             <div style="display:flex; gap:0.8rem; align-items:flex-start;">
-              <div style="width:36px; height:36px; border-radius:50%; background:#FEF2F2; border:1.5px solid #EF4444; display:flex; align-items:center; justify-content:center; font-weight:800; color:#DC2626; font-size:0.85rem; flex-shrink:0;">Guru</div>
+              <div style="width:36px; height:36px; border-radius:50%; background:#FEF2F2; border:1px solid #EF4444; display:flex; align-items:center; justify-content:center; font-weight:700; color:#DC2626; font-size:0.85rem; flex-shrink:0;">Guru</div>
               <div style="background:#FFFBFB; border:1px solid #FEE2E2; border-radius:12px; padding:0.8rem 1rem; flex:1;">
-                <div style="font-size:0.78rem; font-weight:800; color:#DC2626; margin-bottom:0.2rem;">Guru Kucing (Sensei Tanaka)</div>
+                <div style="font-size:0.78rem; font-weight:700; color:#DC2626; margin-bottom:0.2rem;">Sensei Tanaka</div>
                 <div style="font-size:0.95rem; font-weight:600; color:#0F172A; line-height:1.5;">${escapeHtml(panel2Sensei)}</div>
               </div>
             </div>
@@ -3373,17 +3373,17 @@ function renderStepRomaji(lesson) {
       </div>
 
       <div class="nihongo-study-card">
-        <div style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:16px; padding:1.6rem; margin-bottom:1.8rem;">
+        <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:12px; padding:1.6rem; margin-bottom:1.8rem;">
           <h4 style="font-size:1.1rem; color:#92400E; margin:0 0 0.6rem 0;">Catatan Penting untuk Siswa di Kelas:</h4>
           <p style="color:#78350F; line-height:1.6; margin:0 0 0.8rem 0;">
             Masyarakat Jepang <strong>tidak pernah menggunakan Romaji</strong> untuk komunikasi resmi, papan nama, atau buku bacaan. Romaji hanya berfungsi sebagai alat bantu fonetik di awal belajar atau saat mengetik di keyboard smartphone.
           </p>
-          <div style="background:var(--card-warm, #FAF6F0); border:1.5px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
+          <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
             Kunci Sukses: Jangan terlalu lama bergantung pada Romaji. Di Pelajaran 2, kita akan langsung menaklukkan Hiragana bersama-sama!
           </div>
         </div>
 
-        <h3 style="font-size:1.2rem; font-weight:800; color:#0F172A; margin:0 0 0.4rem 0;">5 Vokal Murni Bahasa Jepang</h3>
+        <h3 style="font-size:1.2rem; font-weight:700; color:#0F172A; margin:0 0 0.4rem 0;">5 Vokal Murni Bahasa Jepang</h3>
         <p style="color:#64748B; font-size:0.9rem; margin:0 0 1rem 0;">Tekan tombol audio di bawah untuk mendengar pelafalan jelas masing-masing vokal:</p>
 
         <div class="romaji-vowels-grid">
@@ -3451,12 +3451,12 @@ function renderStepRomaji(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:16px; padding:1.6rem; margin-bottom:1.5rem;">
+      <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:12px; padding:1.6rem; margin-bottom:1.5rem;">
         <h4 style="font-size:1.1rem; color:#92400E; margin:0 0 0.6rem 0;">Tips Guru:</h4>
         <p style="color:#78350F; line-height:1.6; margin:0 0 0.8rem 0;">
           ${escapeHtml(lesson.cultureTip || 'Pahami pola kalimat dengan baik dan lafalkan dialog dengan suara lantang agar kebiasaan berbicara terasah secara alami.')}
         </p>
-        <div style="background:var(--card-warm, #FAF6F0); border:1.5px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
+        <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
           Latih pendengaranmu dengan menekan tombol audio pada setiap kalimat sebelum melanjutkan ke kuis evaluasi pemahaman.
         </div>
       </div>
@@ -3564,28 +3564,28 @@ function renderTentenMaruStep(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div class="grammar-formula-box" style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:14px; padding:1.2rem; margin-bottom:1.5rem;">
-        <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Aturan Sederhana:</div>
-        <div style="font-size:1.15rem; font-weight:800; color:#78350F; font-family:'Noto Sans JP', sans-serif;">Tenten (゛): K &rarr; G, S &rarr; Z, T &rarr; D, H &rarr; B | Maru (゜): H &rarr; P</div>
+      <div class="grammar-formula-box" style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:14px; padding:1.2rem; margin-bottom:1.5rem;">
+        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Aturan Sederhana:</div>
+        <div style="font-size:1.15rem; font-weight:700; color:#78350F; font-family:'Noto Sans JP', sans-serif;">Tenten (゛): K &rarr; G, S &rarr; Z, T &rarr; D, H &rarr; B | Maru (゜): H &rarr; P</div>
       </div>
 
-      <h4 style="font-size:1.1rem; font-weight:800; color:#0F172A; margin:1.5rem 0 0.8rem 0;">1. Deret Tenten (Dakuon - 20 Huruf):</h4>
+      <h4 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:1.5rem 0 0.8rem 0;">1. Deret Tenten (Dakuon - 20 Huruf):</h4>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:0.75rem; margin-bottom:1.8rem;">
         ${dakuonList.map(item => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.8rem; font-weight:900; color:#0F172A;">${item.changed}</div>
-            <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
             <div style="font-size:0.75rem; color:#64748B;">${item.base}</div>
           </div>
         `).join('')}
       </div>
 
-      <h4 style="font-size:1.1rem; font-weight:800; color:#0F172A; margin:1.5rem 0 0.8rem 0;">2. Deret Maru (Handakuon - 5 Huruf P):</h4>
+      <h4 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:1.5rem 0 0.8rem 0;">2. Deret Maru (Handakuon - 5 Huruf P):</h4>
       <div style="display:grid; grid-template-columns:repeat(auto-fill, minmax(130px, 1fr)); gap:0.75rem;">
         ${handakuonList.map(item => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${item.audio}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:0.8rem; text-align:center; transition:all 0.2s;">
             <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.8rem; font-weight:900; color:#0F172A;">${item.changed}</div>
-            <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
+            <div style="font-size:0.85rem; font-weight:700; color:#475569; font-weight:600; margin:0.15rem 0;">${item.romaji}</div>
             <div style="font-size:0.75rem; color:#64748B;">${item.base}</div>
           </div>
         `).join('')}
@@ -3618,12 +3618,12 @@ function renderYoonStep(lesson) {
     <div class="nihongo-study-card">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
         ${yoonGroups.map(grp => `
-          <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem;">
-            <div style="font-weight:800; font-size:0.85rem; color:#92400E; margin-bottom:0.75rem; text-transform:uppercase;">${grp.label}</div>
+          <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem;">
+            <div style="font-weight:700; font-size:0.85rem; color:#92400E; margin-bottom:0.75rem; text-transform:uppercase;">${grp.label}</div>
             <div style="display:flex; gap:0.5rem; justify-content:space-between;">
               ${grp.items.map(it => `
                 <div onclick="speakJapanese('${it.kana}')" style="cursor:pointer; flex:1; background:#F8FAFC; border:1px solid #CBD5E1; border-radius:10px; padding:0.6rem 0.3rem; text-align:center;">
-                  <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.45rem; font-weight:800; color:#0F172A;">${it.kana}</div>
+                  <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.45rem; font-weight:700; color:#0F172A;">${it.kana}</div>
                   <div style="font-size:0.78rem; font-weight:700; color:#475569; font-weight:600; margin-top:0.2rem;">${it.romaji}</div>
                 </div>
               `).join('')}
@@ -3703,10 +3703,10 @@ function renderChoonLoanwordsStep(lesson) {
     <div class="nihongo-study-card">
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:1rem;">
         ${words.map(w => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${w.audio}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem; display:flex; align-items:center; justify-content:space-between; gap:0.8rem; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${w.audio}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem; display:flex; align-items:center; justify-content:space-between; gap:0.8rem; transition:all 0.2s;">
             <div>
               <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.6rem; font-weight:900; color:#0369A1;">${w.jp}</div>
-              <div style="font-size:0.85rem; font-weight:800; color:#475569; font-weight:600; margin:0.15rem 0;">${w.romaji}</div>
+              <div style="font-size:0.85rem; font-weight:700; color:#475569; font-weight:600; margin:0.15rem 0;">${w.romaji}</div>
               <div style="font-size:0.85rem; color:#475569;">${w.meaning}</div>
             </div>
             <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${w.audio}')">Audio</button>
@@ -3727,8 +3727,8 @@ function renderKatakanaDakuonStep(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div style="background:#F0F9FF; border:1.5px solid #BAE6FD; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:1.05rem; font-weight:800; color:#0369A1; margin:0 0 0.5rem 0;">Nama Orang Indonesia Wajib Ditulis Katakana:</h4>
+      <div style="background:#F0F9FF; border:1px solid #BAE6FD; border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h4 style="font-size:1.05rem; font-weight:700; color:#0369A1; margin:0 0 0.5rem 0;">Nama Orang Indonesia Wajib Ditulis Katakana:</h4>
         <p style="color:#0C4A6E; font-size:0.92rem; line-height:1.6; margin:0 0 1rem 0;">
           Karena nama non-Jepang berasal dari bahasa asing, penulisannya wajib menggunakan Katakana yang paling mendekati bunyi aslinya:
         </p>
@@ -3826,34 +3826,34 @@ function renderKonoNoStep(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div class="grammar-formula-box" style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:14px; padding:1.2rem; margin-bottom:1.5rem;">
-        <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola:</div>
-        <div style="font-size:1.25rem; font-weight:800; color:#78350F; font-family:'Noto Sans JP', sans-serif;">この [Benda] • [Pemilik] の [Benda]</div>
+      <div class="grammar-formula-box" style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:14px; padding:1.2rem; margin-bottom:1.5rem;">
+        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola:</div>
+        <div style="font-size:1.25rem; font-weight:700; color:#78350F; font-family:'Noto Sans JP', sans-serif;">この [Benda] • [Pemilik] の [Benda]</div>
         <div style="font-size:0.88rem; color:#92400E; margin-top:0.3rem;">Kore berdiri sendiri (Kore wa kasa desu). Kono wajib ditempel kata benda (Kono kasa wa watashi no desu).</div>
       </div>
 
       <div style="display:flex; flex-direction:column; gap:1rem;">
-        <div class="study-dialogue-card" onclick="speakJapanese('このかさはわたしのです')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+        <div class="study-dialogue-card" onclick="speakJapanese('このかさはわたしのです')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
-            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">この かさ は わたし の です。</div>
+            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:700; color:#0F172A;">この かさ は わたし の です。</div>
             <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Kono kasa wa watashi no desu.</div>
             <div style="font-size:0.92rem; color:#475569;">Payung ini adalah milik saya.</div>
           </div>
           <button type="button" class="btn-latihan-speaker">Audio</button>
         </div>
 
-        <div class="study-dialogue-card" onclick="speakJapanese('それはだれのかさですか')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+        <div class="study-dialogue-card" onclick="speakJapanese('それはだれのかさですか')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
-            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">それ は だれ の かさ ですか？</div>
+            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:700; color:#0F172A;">それ は だれ の かさ ですか？</div>
             <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Sore wa dare no kasa desu ka?</div>
             <div style="font-size:0.92rem; color:#475569;">Itu payung milik siapa ya?</div>
           </div>
           <button type="button" class="btn-latihan-speaker">Audio</button>
         </div>
 
-        <div class="study-dialogue-card" onclick="speakJapanese('これはたなかさんのほんです')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
+        <div class="study-dialogue-card" onclick="speakJapanese('これはたなかさんのほんです')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.2rem; display:flex; align-items:center; justify-content:space-between;">
           <div>
-            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A;">これ は たなかさん の ほん です。</div>
+            <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:700; color:#0F172A;">これ は たなかさん の ほん です。</div>
             <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin:0.2rem 0;">Kore wa Tanaka-san no hon desu.</div>
             <div style="font-size:0.92rem; color:#475569;">Ini adalah buku milik Tuan Tanaka.</div>
           </div>
@@ -3874,22 +3874,22 @@ function renderKoreQuizPreviewStep(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div style="background:#FAF6F0; border:1.5px solid #E2D7CC; border-radius:16px; padding:1.5rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:1.1rem; font-weight:800; color:#64554B; margin:0 0 0.8rem 0;">Dialog Bertanya Pemilik Barang:</h4>
+      <div style="background:#FAF6F0; border:1px solid #E2D7CC; border-radius:12px; padding:1.5rem; margin-bottom:1.5rem;">
+        <h4 style="font-size:1.1rem; font-weight:700; color:#64554B; margin:0 0 0.8rem 0;">Dialog Bertanya Pemilik Barang:</h4>
         <div style="display:flex; flex-direction:column; gap:0.9rem;">
           <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:12px; padding:0.9rem;">
-            <span style="font-size:0.75rem; font-weight:800; color:#BA3D27; text-transform:uppercase;">Tanya</span>
-            <div style="font-size:1.1rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">すみません、これ は リンさん の ですか？</div>
+            <span style="font-size:0.75rem; font-weight:700; color:#BA3D27; text-transform:uppercase;">Tanya</span>
+            <div style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:0.2rem 0;">すみません、これ は リンさん の ですか？</div>
             <div style="font-size:0.85rem; color:#64748B;">Permisi, apakah ini milik Rin?</div>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:12px; padding:0.9rem;">
-            <span style="font-size:0.75rem; font-weight:800; color:#16A34A; text-transform:uppercase;">Jawaban Ya</span>
-            <div style="font-size:1.1rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">はい、わたし の です。ありがとう ございます！</div>
+            <span style="font-size:0.75rem; font-weight:700; color:#16A34A; text-transform:uppercase;">Jawaban Ya</span>
+            <div style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:0.2rem 0;">はい、わたし の です。ありがとう ございます！</div>
             <div style="font-size:0.85rem; color:#64748B;">Ya, itu milik saya. Terima kasih banyak!</div>
           </div>
           <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:12px; padding:0.9rem;">
-            <span style="font-size:0.75rem; font-weight:800; color:#DC2626; text-transform:uppercase;">Jawaban Bukan</span>
-            <div style="font-size:1.1rem; font-weight:800; color:#0F172A; margin:0.2rem 0;">いいえ、わたし の じゃ ありません。</div>
+            <span style="font-size:0.75rem; font-weight:700; color:#DC2626; text-transform:uppercase;">Jawaban Bukan</span>
+            <div style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:0.2rem 0;">いいえ、わたし の じゃ ありません。</div>
             <div style="font-size:0.85rem; color:#64748B;">Bukan, ini bukan milik saya.</div>
           </div>
         </div>
@@ -3915,9 +3915,9 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
   let formulaHtml = '';
   if (sec.formula) {
     formulaHtml = `
-      <div class="grammar-formula-box" style="background:#FFFBEB; border:1.5px solid #FCD34D; border-radius:14px; padding:1.2rem 1.4rem; margin:1.2rem 0;">
-        <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola Kalimat:</div>
-        <div style="font-size:1.25rem; font-weight:800; color:#78350F; font-family:'Noto Sans JP', sans-serif; margin-bottom:0.4rem;">${renderRubyHtml(sec.formula)}</div>
+      <div class="grammar-formula-box" style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:14px; padding:1.2rem 1.4rem; margin:1.2rem 0;">
+        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola Kalimat:</div>
+        <div style="font-size:1.25rem; font-weight:700; color:#78350F; font-family:'Noto Sans JP', sans-serif; margin-bottom:0.4rem;">${renderRubyHtml(sec.formula)}</div>
         ${sec.formulaDesc ? `<div style="font-size:0.88rem; color:#92400E; line-height:1.5;">${escapeHtml(sec.formulaDesc)}</div>` : ''}
       </div>
     `;
@@ -3928,9 +3928,9 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
     dialoguesHtml = `
       <div class="section-dialogue-list" style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.9rem;">
         ${sec.dialogues.map(d => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')" style="cursor:pointer; background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
             <div style="flex:1;">
-              <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:800; color:#0F172A; margin-bottom:0.25rem;">${renderRubyHtml(d.jp)}</div>
+              <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:700; color:#0F172A; margin-bottom:0.25rem;">${renderRubyHtml(d.jp)}</div>
               <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin-bottom:0.3rem;">${escapeHtml(d.romaji)}</div>
               <div style="font-size:0.92rem; color:#475569;">${escapeHtml(d.meaning)}</div>
             </div>
@@ -4030,7 +4030,7 @@ function renderStepKuis(lesson) {
       <div class="lesson-quiz-item-card ${cardExtraClass}" id="lesson-quiz-card-${qIdx}">
         <div class="quiz-item-header">
           <span class="quiz-q-badge">Soal ${qIdx + 1} dari ${quizList.length}</span>
-          ${hasAnswered ? (isCorrect ? '<span style="font-size:0.82rem; font-weight:800; color:#059669;">✓ Benar</span>' : '<span style="font-size:0.82rem; font-weight:800; color:#DC2626;">✗ Salah</span>') : ''}
+          ${hasAnswered ? (isCorrect ? '<span style="font-size:0.82rem; font-weight:700; color:#059669;">✓ Benar</span>' : '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Salah</span>') : ''}
         </div>
         <div class="quiz-q-prompt">${renderRubyHtml(item.q)}</div>
 
@@ -4083,9 +4083,9 @@ function renderStepKuis(lesson) {
       <div class="nihongo-quiz-header" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:0.9rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
         <div style="display:flex; align-items:center; gap:0.6rem;">
           <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#BA5444;"></span>
-          <span style="font-size:0.92rem; font-weight:800; color:#1E293B;">Soal Evaluasi Pilihan Ganda</span>
+          <span style="font-size:0.92rem; font-weight:700; color:#1E293B;">Soal Evaluasi Pilihan Ganda</span>
         </div>
-        <div id="quiz-progress-indicator" style="font-size:0.84rem; font-weight:700; background:${isAlreadyDone ? '#ECFDF5' : '#FAF1EE'}; color:${isAlreadyDone ? '#065F46' : '#BA5444'}; border:1px solid ${isAlreadyDone ? '#A7F3D0' : '#F1D6CF'}; padding:0.3rem 0.8rem; border-radius:9999px;">
+        <div id="quiz-progress-indicator" style="font-size:0.84rem; font-weight:700; background:${isAlreadyDone ? '#ECFDF5' : '#FAF1EE'}; color:${isAlreadyDone ? '#065F46' : '#BA5444'}; border:1px solid ${isAlreadyDone ? '#A7F3D0' : '#F1D6CF'}; padding:0.3rem 0.8rem; border-radius:50px;">
           ${isAlreadyDone ? `Nilai Resmi: ${displayScore} / 100 (${displayGrade})` : `Progress: ${answeredCount} / ${quizList.length} Soal`}
         </div>
       </div>
@@ -4209,15 +4209,15 @@ function renderStepTambahan(lesson) {
           </p>
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.8rem; margin-top:0.8rem;">
             <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:800; color:#BA3D27; font-size:0.9rem;">Eshaku (15°)</div>
+              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Eshaku (15°)</div>
               <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan ringan saat berpapasan dengan rekan atau tetangga.</div>
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:800; color:#BA3D27; font-size:0.9rem;">Keirei (30°)</div>
+              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Keirei (30°)</div>
               <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan hormat kepada guru, atasan, atau pelanggan.</div>
             </div>
             <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:800; color:#BA3D27; font-size:0.9rem;">Saikeirei (45°)</div>
+              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Saikeirei (45°)</div>
               <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan sangat mendalam untuk permintaan maaf atau rasa terima kasih tulus.</div>
             </div>
           </div>
@@ -4235,15 +4235,15 @@ function renderStepTambahan(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div style="background:#FAF6F0; border:1.5px solid #E2D7CC; border-radius:18px; padding:1.8rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:1.15rem; font-weight:800; color:#64554B; margin:0 0 0.8rem 0;">Wawasan Budaya Jepang:</h4>
+      <div style="background:#FAF6F0; border:1px solid #E2D7CC; border-radius:12px; padding:1.8rem; margin-bottom:1.5rem;">
+        <h4 style="font-size:1.15rem; font-weight:700; color:#64554B; margin:0 0 0.8rem 0;">Wawasan Budaya Jepang:</h4>
         <p style="font-size:0.98rem; line-height:1.7; color:#4A3B32; margin:0;">
           ${escapeHtml(lesson.cultureTip || 'Di Jepang, kesopanan dan tata krama dalam berkomunikasi sangat dihargai. Mengucapkan salam dengan jelas dan nada santun akan membuka pintu pertemanan yang hangat.')}
         </p>
       </div>
 
-      <div style="background:#FFFFFF; border:1.5px solid #E2E8F0; border-radius:16px; padding:1.4rem;">
-        <h4 style="font-size:1.05rem; font-weight:800; color:#0F172A; margin:0 0 0.6rem 0;">Tips Praktis Penggunaan:</h4>
+      <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1.4rem;">
+        <h4 style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:0 0 0.6rem 0;">Tips Praktis Penggunaan:</h4>
         <ul style="margin:0 0 0 1.2rem; color:#475569; font-size:0.92rem; line-height:1.7;">
           <li>Lafalkan setiap kata dengan tenang dan tidak perlu terburu-buru.</li>
           <li>Gunakan bentuk sopan "desu" dan "masu" kepada orang yang baru pertama kali kamu temui.</li>
@@ -4262,7 +4262,7 @@ function renderStepSelesai(lesson) {
     <div class="step-header-banner">
       <span class="step-label-pill">Langkah 9 • Selesai</span>
       <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
-      <p class="step-desc-text">Selamat! Kamu telah menuntaskan seluruh tahapan modul ini.</p>
+      <p class="step-desc-text">Seluruh tahapan modul ini telah tuntas dipelajari.</p>
     </div>
 
     <div class="celebrate-card">
@@ -4891,8 +4891,8 @@ function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
     if (pointsEl) pointsEl.textContent = grade;
     if (descEl) {
       descEl.innerHTML = isPassed
-        ? `Luar biasa! Kamu berhasil menyelesaikan evaluasi dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru.`
-        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat secara permanen di Rapor Guru. Silakan pelajari kembali materi pada langkah sebelumnya.`;
+        ? `Evaluasi tuntas dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat di Rapor Guru.`
+        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai tercatat di Rapor Guru. Silakan ulas kembali materi pada langkah sebelumnya.`;
     }
 
     finalCard.classList.add('show');
