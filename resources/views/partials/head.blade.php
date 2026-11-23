@@ -1,0 +1,31 @@
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="description" content="SIJapanese - Platform Edukasi Bahasa Jepang Interaktif untuk Menguasai Hiragana, Katakana, Kosakata, dan Sky Atk Defense." />
+<title>@yield('title', 'SIJapanese - Belajar Bahasa Jepang Interaktif')</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=7" />
+<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=7" />
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=7" />
+<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=7" />
+<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=7" />
+<meta name="csrf-token" content="{{ csrf_token() }}">
+<style>
+  html, body {
+    background-color: #FAF4EE !important;
+    color: #2B211E;
+    margin: 0;
+    padding: 0;
+    padding-bottom: 0 !important;
+  }
+  #app {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #FAF4EE;
+    margin-bottom: 0 !important;
+  }
+</style>
+@stack('head')

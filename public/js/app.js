@@ -515,6 +515,23 @@ let currentSpaPage = 'home';
 const spaPageHistory = [];
 
 function showPage(page, fromPopState = false) {
+  // Multi-page mode: redirect to dedicated URL when target page element not in DOM
+  const targetCheck = document.getElementById('page-' + page);
+  if (!targetCheck) {
+    const pageUrls = {
+      home: '/',
+      materi: '/materi',
+      hiragana: '/hiragana',
+      katakana: '/katakana',
+      vocabulary: '/kosakata',
+      games: '/games',
+      monster: '/games/sky-attack'
+    };
+    if (pageUrls[page]) {
+      window.location.href = pageUrls[page];
+      return;
+    }
+  }
   if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
     if (spaPageHistory.length === 0 || spaPageHistory[spaPageHistory.length - 1] !== currentSpaPage) {
       spaPageHistory.push(currentSpaPage);
