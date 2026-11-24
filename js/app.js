@@ -510,138 +510,415 @@ if ('speechSynthesis' in window) {
   };
 }
 
-// ===== NAVIGATION =====
+// ===== NAVIGATION & SEAMLESS INSTANT ROUTER =====
 let currentSpaPage = 'home';
 const spaPageHistory = [];
 
-function showPage(page, fromPopState = false) {
-  // Cegah redirect jika sedang berada di dashboard guru, halaman login, atau register
+const APP_ROUTES = {
+  home: { url: '/', id: 'page-home', title: 'SIJapanese - Platform Pembelajaran Bahasa Jepang Interaktif' },
+  hiragana: { url: '/hiragana', id: 'page-hiragana', title: 'Hiragana - SIJapanese' },
+  katakana: { url: '/katakana', id: 'page-katakana', title: 'Katakana - SIJapanese' },
+  vocabulary: { url: '/kosakata', id: 'page-vocabulary', title: 'Bank Kosakata - SIJapanese' },
+  materi: { url: '/materi', id: 'page-materi', title: 'Modul Pembelajaran - SIJapanese' },
+  games: { url: '/games', id: 'page-games', title: 'Mini Games - SIJapanese' },
+  monster: { url: '/games/sky-attack', id: 'page-monster', title: 'Sky Atk Defense - SIJapanese' }
+};
+
+const URL_TO_PAGE_MAP = {
+  '/': 'home',
+  '/index.html': 'home',
+  '/hiragana': 'hiragana',
+  '/katakana': 'katakana',
+  '/kosakata': 'vocabulary',
+  '/materi': 'materi',
+  '/games': 'games',
+  '/games/sky-attack': 'monster'
+};
+
+function getPageNameFromUrl(urlString) {
+  if (!urlString) return null;
+  try {
+    const url = new URL(urlString, window.location.origin);
+    let pathname = url.pathname;
+    if (pathname.length > 1 && pathname.endsWith('/')) {
+      pathname = pathname.slice(0, -1);
+    }
+    return URL_TO_PAGE_MAP[pathname] || null;
+  } catch (e) {
+    return null;
+  }
+}
+
+let currentNavRequestId = 0;
+let isPageLoaderRunning = false;
+
+function startPageLoader() {
+  let loader = document.getElementById('spa-page-loader');
+  if (!loader) {
+    loader = document.createElement('div');
+    loader.id = 'spa-page-loader';
+    document.body.appendChild(loader);
+  }
+  isPageLoaderRunning = true;
+  loader.classList.add('active');
+  loader.style.width = '35%';
+  setTimeout(() => {
+    if (isPageLoaderRunning && loader) {
+      loader.style.width = '75%';
+    }
+  }, 120);
+}
+
+function finishPageLoader() {
+  isPageLoaderRunning = false;
+  const loader = document.getElementById('spa-page-loader');
+  if (!loader) return;
+  loader.style.width = '100%';
+  setTimeout(() => {
+    loader.classList.remove('active');
+    setTimeout(() => {
+      loader.style.width = '0%';
+    }, 200);
+  }, 160);
+}
+
+function mountPageElement(newPageEl) {
+  const appContainer = document.getElementById('app');
+  if (!appContainer) {
+    document.body.appendChild(newPageEl);
+    return;
+  }
+  const modals = document.getElementById('modals-root') || document.querySelector('.modal');
+  const bottomNav = document.getElementById('bottom-nav');
+  const refNode = modals || bottomNav;
+  if (refNode && refNode.parentNode === appContainer) {
+    appContainer.insertBefore(newPageEl, refNode);
+  } else {
+    appContainer.appendChild(newPageEl);
+  }
+}
+
+async function fetchAndMountPage(pageName, targetUrl) {
+  const route = APP_ROUTES[pageName];
+  if (!route) return null;
+
+  startPageLoader();
+  try {
+    const res = await fetch(targetUrl, {
+      headers: { 'X-Requested-With': 'XMLHttpRequest' }
+    });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const htmlText = await res.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(htmlText, 'text/html');
+    const incomingPageEl = doc.getElementById(route.id);
+    if (!incomingPageEl) {
+      window.location.href = targetUrl;
+      return null;
+    }
+    const newTitle = doc.title || route.title;
+    route.title = newTitle;
+    mountPageElement(incomingPageEl);
+    return { el: incomingPageEl, title: newTitle };
+  } catch (err) {
+    console.warn('Seamless navigation fetch error, falling back to full navigation:', err);
+    window.location.href = targetUrl;
+    return null;
+  } finally {
+    finishPageLoader();
+  }
+}
+
+function runPageInit(page) {
+  if (page === 'hiragana') {
+    if (typeof renderCharGrid === 'function') renderCharGrid('hiragana');
+  }
+  if (page === 'katakana') {
+    if (typeof renderCharGrid === 'function') renderCharGrid('katakana');
+  }
+  if (page === 'vocabulary') {
+    if (typeof initVocabularySystem === 'function') initVocabularySystem();
+  }
+  if (page === 'home') {
+    if (typeof updateProgressBars === 'function') updateProgressBars();
+    const sc = document.getElementById('sakura-container');
+    if (sc && sc.children.length === 0 && typeof createSakura === 'function') createSakura();
+    if (typeof initDailyWordCard === 'function') initDailyWordCard();
+  }
+  if (page === 'games') {
+    if (typeof showGameMenu === 'function') showGameMenu();
+  }
+  if (page === 'monster') {
+    if (typeof initMonsterLobby === 'function') initMonsterLobby();
+  }
+  if (page === 'materi') {
+    if (typeof initMateriPage === 'function') initMateriPage();
+  }
+}
+
+async function navigateToPage(page, targetUrl = null, fromPopState = false) {
   const currentPath = (typeof window !== 'undefined' && window.location) ? window.location.pathname : '';
   if (currentPath.includes('/guru') || currentPath.endsWith('guru.html') || currentPath.includes('/login') || currentPath.includes('/register')) {
     return;
   }
 
-  // Multi-page mode: redirect to dedicated URL when target page element not in DOM
+  if (!page || !APP_ROUTES[page]) {
+    page = 'home';
+  }
+
+  const route = APP_ROUTES[page];
   const isMultiPageMode = !!(document.body && document.body.dataset && document.body.dataset.page);
-  const targetCheck = document.getElementById('page-' + page);
-  if (!targetCheck) {
-    if (isMultiPageMode && fromPopState) {
-      return;
+  const urlToUse = targetUrl || (isMultiPageMode ? route.url : window.location.href);
+
+  // If already on this page and element is active:
+  const currentEl = document.getElementById(route.id);
+  if (currentSpaPage === page && currentEl && currentEl.classList.contains('active')) {
+    if (page === 'materi' && typeof closeLessonToCatalog === 'function') {
+      const lessonView = document.getElementById('materi-lesson-view');
+      if (lessonView && (lessonView.classList.contains('active') || lessonView.style.display === 'block')) {
+        closeLessonToCatalog();
+      }
     }
-    const pageUrls = {
-      home: '/',
-      materi: '/materi',
-      hiragana: '/hiragana',
-      katakana: '/katakana',
-      vocabulary: '/kosakata',
-      games: '/games',
-      monster: '/games/sky-attack'
-    };
-    if (pageUrls[page]) {
-      if (isMultiPageMode && page === document.body.dataset.page) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    return;
+  }
+
+  // Immediate UI feedback on navigation tabs (0ms latency visual cue)
+  const activeNavPage = (page === 'monster') ? 'games' : page;
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.page === activeNavPage);
+  });
+  document.querySelectorAll('.mob-nav-btn').forEach(b => {
+    const isTarget = (b.dataset.page === activeNavPage);
+    b.classList.toggle('active', isTarget);
+    if (isTarget) {
+      b.classList.add('is-animating');
+      setTimeout(() => b.classList.remove('is-animating'), 450);
+    } else {
+      b.classList.remove('is-animating');
+    }
+  });
+
+  const thisRequestId = ++currentNavRequestId;
+
+  let pageEl = document.getElementById(route.id);
+  let pageTitle = route.title;
+
+  if (!pageEl) {
+    if (isMultiPageMode) {
+      const result = await fetchAndMountPage(page, urlToUse);
+      if (!result || thisRequestId !== currentNavRequestId) {
         return;
       }
-      window.location.href = pageUrls[page];
-      return;
+      pageEl = result.el;
+      pageTitle = result.title;
+    } else {
+      pageEl = document.getElementById('page-home');
+      page = 'home';
     }
   }
+
+  if (thisRequestId !== currentNavRequestId) return;
+
+  // Manage history stack
   if (currentSpaPage && currentSpaPage !== page && !fromPopState) {
     if (spaPageHistory.length === 0 || spaPageHistory[spaPageHistory.length - 1] !== currentSpaPage) {
       spaPageHistory.push(currentSpaPage);
       if (spaPageHistory.length > 25) spaPageHistory.shift();
     }
   }
+
   try {
     sessionStorage.setItem('sijapanese_active_page', page);
   } catch (e) {}
-  // If navigating away from monster game, pause it
-  if (msState && msState.running && page !== 'monster') {
-    toggleMonsterPause(true);
+
+  // Pause monster game if leaving
+  if (typeof msState !== 'undefined' && msState && msState.running && page !== 'monster') {
+    if (typeof toggleMonsterPause === 'function') toggleMonsterPause(true);
   }
   if (page !== 'monster' && page !== 'games') {
     if (typeof unlockGameViewport === 'function') unlockGameViewport();
   }
-
-  // Clear any running game timer
-  if (page !== 'games') {
+  if (page !== 'games' && typeof gameTimer !== 'undefined') {
     clearInterval(gameTimer);
   }
 
+  // Deactivate all pages and activate target
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  document.querySelectorAll('.mob-nav-btn').forEach(b => {
-    b.classList.remove('active', 'is-animating');
-  });
-
-  const targetPage = document.getElementById('page-' + page);
-  if (targetPage) {
-    void targetPage.offsetWidth;
-    targetPage.classList.add('active');
-  } else {
-    const homePage = document.getElementById('page-home');
-    if (homePage) {
-      void homePage.offsetWidth;
-      homePage.classList.add('active');
-    }
-    page = 'home';
+  if (pageEl) {
+    void pageEl.offsetWidth;
+    pageEl.classList.add('active');
   }
 
-  const activeNavPage = (page === 'monster') ? 'games' : page;
-  const navBtn = document.querySelector('.nav-btn[data-page="' + activeNavPage + '"]');
-  if (navBtn) navBtn.classList.add('active');
-
-  const mobBtn = document.querySelector('.mob-nav-btn[data-page="' + activeNavPage + '"]');
-  if (mobBtn) {
-    void mobBtn.offsetWidth;
-    mobBtn.classList.add('active', 'is-animating');
-    setTimeout(() => {
-      mobBtn.classList.remove('is-animating');
-    }, 450);
+  // Update body dataset and document title
+  if (document.body && isMultiPageMode) {
+    document.body.dataset.page = page;
+  }
+  if (pageTitle) {
+    document.title = pageTitle;
   }
 
+  // Scroll to top
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   document.documentElement.scrollTop = 0;
   document.body.scrollTop = 0;
   const appContainer = document.getElementById('app');
   if (appContainer) appContainer.scrollTop = 0;
-  if (targetPage) targetPage.scrollTop = 0;
+  if (pageEl) pageEl.scrollTop = 0;
 
-  // Footer hanya tampil di Landing Page / Beranda (tidak di materi, games, atau modul interaktif lainnya)
+  // Footer only on home
   const siteFooter = document.querySelector('.site-footer');
   if (siteFooter) {
     siteFooter.style.display = (page === 'home') ? '' : 'none';
   }
 
-  // Simpan riwayat SPA agar tombol Back tetap berada di dashboard siswa
+  // History pushState
   if (!fromPopState && window.history && window.history.pushState) {
-    if (!window.history.state || window.history.state.page !== page) {
-      window.history.pushState({ page: page }, '', window.location.href);
+    const currentPath = window.location.pathname;
+    if (isMultiPageMode) {
+      if (currentPath !== urlToUse) {
+        window.history.pushState({ page: page, url: urlToUse }, pageTitle, urlToUse);
+      }
+    } else {
+      if (!window.history.state || window.history.state.page !== page) {
+        window.history.pushState({ page: page }, '', window.location.href);
+      }
     }
   }
+
   currentSpaPage = page;
 
-  if (page === 'hiragana') renderCharGrid('hiragana');
-  if (page === 'katakana') renderCharGrid('katakana');
-  if (page === 'vocabulary') initVocabularySystem();
-  if (page === 'home') {
-    updateProgressBars();
-    const sc = document.getElementById('sakura-container');
-    if (sc && sc.children.length === 0) createSakura();
-    if (typeof initDailyWordCard === 'function') initDailyWordCard();
-  }
-  if (page === 'games') showGameMenu();
-  if (page === 'monster') initMonsterLobby();
-  if (page === 'materi') {
-    if (typeof initMateriPage === 'function') initMateriPage();
+  // Run page-specific initialization
+  runPageInit(page);
+}
+
+function showPage(page, fromPopState = false) {
+  navigateToPage(page, null, fromPopState);
+}
+window.showPage = showPage;
+window.navigateToPage = navigateToPage;
+
+const prefetchedPages = new Set();
+
+function prefetchPage(pageName) {
+  const route = APP_ROUTES[pageName];
+  if (!route || prefetchedPages.has(pageName) || document.getElementById(route.id)) return;
+  prefetchedPages.add(pageName);
+
+  fetch(route.url, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+    .then(r => r.ok ? r.text() : null)
+    .then(html => {
+      if (!html) return;
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(html, 'text/html');
+      const pageEl = doc.getElementById(route.id);
+      if (pageEl && !document.getElementById(route.id)) {
+        pageEl.classList.remove('active');
+        if (doc.title) route.title = doc.title;
+        mountPageElement(pageEl);
+      }
+    })
+    .catch(() => {
+      prefetchedPages.delete(pageName);
+    });
+}
+
+function prefetchAllStudentPages() {
+  if (typeof window === 'undefined' || !window.fetch) return;
+  const isMultiPage = !!(document.body && document.body.dataset && document.body.dataset.page);
+  if (!isMultiPage) return;
+
+  const currentPath = window.location.pathname;
+  if (currentPath.includes('/guru') || currentPath.includes('/login') || currentPath.includes('/register')) return;
+
+  const routesToPrefetch = Object.keys(APP_ROUTES).filter(p => p !== currentSpaPage && !document.getElementById(APP_ROUTES[p].id));
+  let idx = 0;
+  function next() {
+    if (idx >= routesToPrefetch.length) return;
+    prefetchPage(routesToPrefetch[idx++]);
+    setTimeout(next, 120);
   }
 
-  requestAnimationFrame(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-    const appEl = document.getElementById('app');
-    if (appEl) appEl.scrollTop = 0;
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(() => setTimeout(next, 500));
+  } else {
+    setTimeout(next, 800);
+  }
+}
+
+function initSeamlessNavigation() {
+  const isMultiPage = !!(document.body && document.body.dataset && document.body.dataset.page);
+  if (document.body && document.body.dataset && document.body.dataset.page) {
+    currentSpaPage = document.body.dataset.page;
+  }
+
+  // Delegated click interceptor on internal navigation links
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) {
+      return;
+    }
+
+    const anchor = e.target.closest('a');
+    if (!anchor) return;
+
+    if (anchor.target && anchor.target !== '_self') return;
+    if (anchor.hasAttribute('download')) return;
+
+    const href = anchor.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('javascript:')) return;
+
+    let targetUrl;
+    try {
+      targetUrl = new URL(anchor.href, window.location.origin);
+    } catch (err) {
+      return;
+    }
+
+    if (targetUrl.origin !== window.location.origin) return;
+
+    const path = targetUrl.pathname;
+    if (path.startsWith('/guru') || path.startsWith('/api') || path.startsWith('/login') || path.startsWith('/register') || path.startsWith('/logout')) {
+      return;
+    }
+
+    const targetPage = anchor.dataset.page || getPageNameFromUrl(targetUrl.href);
+    if (targetPage && APP_ROUTES[targetPage]) {
+      e.preventDefault();
+      navigateToPage(targetPage, targetUrl.pathname + targetUrl.search);
+    }
   });
+
+  // Predictive hover & touch prefetch
+  if (isMultiPage) {
+    document.addEventListener('mouseover', (e) => {
+      const anchor = e.target.closest('a');
+      if (!anchor) return;
+      const targetPage = anchor.dataset.page || getPageNameFromUrl(anchor.href);
+      if (targetPage && APP_ROUTES[targetPage] && !document.getElementById(APP_ROUTES[targetPage].id)) {
+        prefetchPage(targetPage);
+      }
+    }, { passive: true });
+
+    document.addEventListener('touchstart', (e) => {
+      const anchor = e.target.closest('a');
+      if (!anchor) return;
+      const targetPage = anchor.dataset.page || getPageNameFromUrl(anchor.href);
+      if (targetPage && APP_ROUTES[targetPage] && !document.getElementById(APP_ROUTES[targetPage].id)) {
+        prefetchPage(targetPage);
+      }
+    }, { passive: true });
+  }
+
+  // Seamless browser history navigation (back & forward)
+  window.addEventListener('popstate', (e) => {
+    const pageFromState = (e.state && e.state.page) ? e.state.page : getPageNameFromUrl(window.location.href);
+    if (pageFromState && APP_ROUTES[pageFromState]) {
+      navigateToPage(pageFromState, window.location.pathname + window.location.search, true);
+    }
+  });
+
+  // Start background prefetch of student pages during idle time
+  prefetchAllStudentPages();
 }
 
 // ===== ELEGANT SAKURA ANIMATION (NO-FREEZE, 3D FLUTTER & NATURAL WIND) =====
@@ -7744,19 +8021,8 @@ document.addEventListener('DOMContentLoaded', () => {
       sessionStorage.setItem('sijapanese_active_page', activePage);
     } catch (e) {}
 
-    // Multi-page mode: tangani event popstate agar tidak memaksa redirect ke home
-    window.addEventListener('popstate', (event) => {
-      if (event.state && event.state.page) {
-        const pageTarget = event.state.page;
-        if (pageTarget !== document.body.dataset.page) {
-          const targetCheck = document.getElementById('page-' + pageTarget);
-          if (targetCheck) {
-            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
-            targetCheck.classList.add('active');
-          }
-        }
-      }
-    });
+    // Inisialisasi navigasi instan tanpa reload dan background prefetching
+    initSeamlessNavigation();
   }
 
   // Bersihkan pre-active style setelah showPage aktif
@@ -7781,21 +8047,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!isMultiPage || document.body.dataset.page === 'vocabulary') {
     initVocabularySystem();
   }
-
-  requestAnimationFrame(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  });
-  setTimeout(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-    document.documentElement.scrollTop = 0;
-    document.body.scrollTop = 0;
-  }, 100);
-});
-
-window.addEventListener('load', () => {
-  window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-  document.documentElement.scrollTop = 0;
-  document.body.scrollTop = 0;
+  if (!isMultiPage || document.body.dataset.page === 'materi') {
+    if (typeof initMateriPage === 'function') initMateriPage();
+  }
 });

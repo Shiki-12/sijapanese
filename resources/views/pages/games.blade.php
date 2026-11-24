@@ -1,10 +1,10 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Mini Games - SIJapanese')
 
 @section('content')
           <!-- MINI GAMES PAGE -->
-    <div id="page-games" class="page">
+    <div id="page-games" class="page active">
       <div class="page-header coral-header">
         <div class="page-header-content">
           <button class="back-btn" id="games-back-btn" onclick="handleGamesBack()">
@@ -34,7 +34,7 @@
 
       <div id="game-menu" class="game-menu">
         <div class="game-card game-card-blast" onclick="startGame('kana-blast')" data-game-category="action">
-          <span class="game-watermark-kanji" aria-hidden="true">æ’ƒ</span>
+          <span class="game-watermark-kanji" aria-hidden="true">撃</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-cyan-blast">
               <svg viewBox="0 0 24 24" class="svg-icon-large">
@@ -56,7 +56,7 @@
         </div>
 
         <a href="{{ route('monster') }}" class="game-card game-card-defense" data-game-category="action">
-          <span class="game-watermark-kanji" aria-hidden="true">é˜²</span>
+          <span class="game-watermark-kanji" aria-hidden="true">防</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-indigo">
               <svg viewBox="0 0 24 24" class="svg-icon-large">
@@ -74,10 +74,10 @@
             <span>Mulai Main</span>
             <svg viewBox="0 0 24 24" class="svg-act-arrow"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
           </div>
-        </div>
+        </a>
 
         <div class="game-card game-card-flash" onclick="startGame('flash-card')" data-game-category="quiz">
-          <span class="game-watermark-kanji" aria-hidden="true">æœ­</span>
+          <span class="game-watermark-kanji" aria-hidden="true">札</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-cyan">
               <svg viewBox="0 0 24 24" class="svg-icon-large"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
@@ -93,7 +93,7 @@
         </div>
 
         <div class="game-card game-card-karakuri" onclick="startGame('karakuri-kotodama')" data-game-category="action">
-          <span class="game-watermark-kanji" aria-hidden="true">æ©Ÿ</span>
+          <span class="game-watermark-kanji" aria-hidden="true">機</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-terracotta">
               <svg viewBox="0 0 24 24" class="svg-icon-large" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -112,7 +112,7 @@
         </div>
 
         <div class="game-card game-card-speed" onclick="startGame('speed-quiz')" data-game-category="quiz">
-          <span class="game-watermark-kanji" aria-hidden="true">é€Ÿ</span>
+          <span class="game-watermark-kanji" aria-hidden="true">速</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-orange">
               <svg viewBox="0 0 24 24" class="svg-icon-large"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 14 14"/><path d="m13 2 4 4"/></svg>
@@ -128,7 +128,7 @@
         </div>
 
         <div class="game-card game-card-builder" onclick="startGame('word-builder')" data-game-category="quiz">
-          <span class="game-watermark-kanji" aria-hidden="true">çµ„</span>
+          <span class="game-watermark-kanji" aria-hidden="true">組</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-rose">
               <svg viewBox="0 0 24 24" class="svg-icon-large"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></svg>

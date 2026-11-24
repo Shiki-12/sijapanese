@@ -14,10 +14,36 @@
     @include('partials.bottom-nav', ['currentPage' => $currentPage ?? 'home'])
   </div>
 
-  <script src="{{ asset('js/data.js') }}?v=14"></script>
-  <script src="{{ asset('js/app.js') }}?v=14"></script>
-  <script src="{{ asset('js/materi.js') }}?v=14"></script>
-  <script src="{{ asset('js/auth.js') }}?v=14"></script>
+  <script>
+    @if(auth()->check())
+      @php
+        $authUser = auth()->user();
+        $avatarRaw = $authUser->avatar ?: 'img/avatar_default.svg';
+        $avatarUrl = (str_starts_with($avatarRaw, 'http://') || str_starts_with($avatarRaw, 'https://') || str_starts_with($avatarRaw, 'data:'))
+          ? $avatarRaw 
+          : asset($avatarRaw);
+      @endphp
+      window.LARAVEL_USER = {
+        id: {{ $authUser->id }},
+        name: {!! json_encode($authUser->name) !!},
+        email: {!! json_encode($authUser->email) !!},
+        role: {!! json_encode($authUser->role) !!},
+        avatar: {!! json_encode($avatarUrl) !!},
+        score: {{ $authUser->score ?? 0 }},
+        reg_no: {!! json_encode($authUser->reg_no ?: ($authUser->isGuru() ? 'SIJ-2026-GURU01' : 'JFT-2026-51720')) !!},
+        class_room: {!! json_encode($authUser->class_room ?: ($authUser->isGuru() ? 'Guru' : 'Kelas X-A')) !!},
+        gender: {!! json_encode($authUser->gender ?: 'Laki-laki (MALE)') !!},
+        birthdate: {!! json_encode($authUser->birthdate ?: '2007-09-16') !!}
+      };
+    @else
+      window.LARAVEL_USER = null;
+    @endif
+  </script>
+
+  <script src="{{ asset('js/data.js') }}?v=18"></script>
+  <script src="{{ asset('js/app.js') }}?v=18"></script>
+  <script src="{{ asset('js/materi.js') }}?v=18"></script>
+  <script src="{{ asset('js/auth.js') }}?v=18"></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page

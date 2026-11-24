@@ -15,24 +15,12 @@ class AuthController extends Controller
     // Tampilkan Halaman Login Berdedikasi
     public function showLoginForm()
     {
-        if (Auth::check()) {
-            return Auth::user()->isGuru()
-                ? redirect()->route('guru.dashboard')
-                : redirect()->route('home');
-        }
-
         return view('auth.login');
     }
 
     // Tampilkan Halaman Register Berdedikasi
     public function showRegisterForm()
     {
-        if (Auth::check()) {
-            return Auth::user()->isGuru()
-                ? redirect()->route('guru.dashboard')
-                : redirect()->route('home');
-        }
-
         return view('auth.register');
     }
 

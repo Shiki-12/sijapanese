@@ -2,11 +2,11 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Masuk Portal Siswa &amp; Guru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Warm Japanese Terracotta (Akane-iro) */
@@ -47,9 +47,10 @@
       margin: 0;
       padding: 0;
     }
-    h1, h2, h3, h4, .login-title, .register-title, .brand-text, .guru-brand-text { font-family: 'Kiwi Maru', 'Quicksand', serif; }
+    h1, h2, .login-title, .register-title, .brand-text { font-family: 'Shippori Mincho', 'Noto Serif JP', serif; }
+    h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
     body {
-      font-family: 'Quicksand', 'Klee One', sans-serif; font-weight: 500;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;
       background: radial-gradient(circle at 10% 20%, #FAF1EE 0%, #F5EFE6 50%, #F8F4EC 100%);
       min-height: 100vh;
       display: flex;
@@ -64,8 +65,8 @@
     }
     .login-card {
       background: var(--card);
-      border: 1.5px solid var(--border);
-      border-radius: 24px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 2.2rem 2rem;
       box-shadow: 0 20px 40px -15px rgba(60, 45, 30, 0.10);
       position: relative;
@@ -92,7 +93,7 @@
     }
     .login-title {
       font-size: 1.6rem;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text);
       letter-spacing: -0.02em;
     }
@@ -123,12 +124,12 @@
     }
     .alert-error {
       background: #FAF1EE;
-      border: 1.5px solid #F1D6CF;
+      border: 1px solid #F1D6CF;
       color: #BA5444;
     }
     .alert-success {
       background: var(--green-pale);
-      border: 1.5px solid var(--green-border);
+      border: 1px solid var(--green-border);
       color: var(--green);
     }
     .form-group {
@@ -149,7 +150,7 @@
     .form-group input {
       width: 100%;
       padding: 0.85rem 1rem;
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       border-radius: 12px;
       font-size: 0.95rem;
       font-family: inherit;
@@ -213,9 +214,9 @@
       background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
       color: #FFFFFF;
       border: none;
-      border-radius: 14px;
+      border-radius: 12px;
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       box-shadow: 0 4px 14px rgba(186, 84, 68, 0.28);
       transition: all 0.2s ease;
@@ -235,7 +236,7 @@
     .bottom-links {
       margin-top: 1.8rem;
       padding-top: 1.25rem;
-      border-top: 1.5px solid var(--border-light);
+      border-top: 1px solid var(--border-light);
       text-align: center;
       font-size: 0.88rem;
       color: var(--text-soft);
@@ -260,7 +261,7 @@
       }
       .login-card {
         padding: 1.8rem 1.3rem;
-        border-radius: 20px;
+        border-radius: 12px;
       }
       .login-title {
         font-size: 1.45rem;

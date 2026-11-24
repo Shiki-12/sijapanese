@@ -9,17 +9,18 @@
         $isActive = ($currentPage === $item['name'])
             || (isset($item['route']) && request()->routeIs($item['route']));
         $navPage = $item['name'];
+        $displayLabel = $item['short_label'] ?? $item['label'];
       @endphp
       <a href="{{ route($item['route']) }}"
          class="mob-nav-btn {{ $isActive ? 'active' : '' }}"
          data-page="{{ $navPage }}"
          aria-label="{{ $item['label'] }}">
         @if(isset($item['kana']))
-          <span class="kana-badge">{{ $item['kana'] }}</span>
+          <span class="kana-badge" lang="ja">{{ $item['kana'] }}</span>
         @else
           {!! $item['icon'] !!}
         @endif
-        <span class="mob-label">{{ $item['label'] }}</span>
+        <span class="mob-label">{{ $displayLabel }}</span>
       </a>
     @endif
   @endforeach

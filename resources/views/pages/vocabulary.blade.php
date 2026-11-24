@@ -1,10 +1,10 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
 @section('title', 'Kosakata - SIJapanese')
 
 @section('content')
     <!-- VOCABULARY PAGE -->
-    <div id="page-vocabulary" class="page">
+    <div id="page-vocabulary" class="page active">
       <div class="page-header yellow-header">
         <div class="page-header-content">
           <button class="back-btn" onclick="handleVocabBack()">

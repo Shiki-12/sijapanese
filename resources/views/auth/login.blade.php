@@ -6,7 +6,7 @@
   <title>Masuk Portal Siswa &amp; Guru - SIJapanese</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Klee+One:wght@400;600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       /* Warm Japanese Terracotta (Akane-iro) */
@@ -47,9 +47,10 @@
       margin: 0;
       padding: 0;
     }
-    h1, h2, h3, h4, .login-title, .register-title, .brand-text, .guru-brand-text { font-family: 'Kiwi Maru', 'Quicksand', serif; }
+    h1, h2, .login-title, .register-title, .brand-text { font-family: 'Shippori Mincho', 'Noto Serif JP', serif; }
+    h3, h4 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700; }
     body {
-      font-family: 'Quicksand', 'Klee One', sans-serif; font-weight: 500;
+      font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500;
       background: radial-gradient(circle at 10% 20%, #FAF1EE 0%, #F5EFE6 50%, #F8F4EC 100%);
       min-height: 100vh;
       display: flex;

@@ -2353,6 +2353,17 @@ function initMateriPage() {
   syncLessonsFromDatabase();
   renderMateriLevelPills();
   renderLessonCatalogList();
+
+  // Kembalikan lesson aktif jika sebelumnya user sedang membuka modul
+  try {
+    const savedLesson = sessionStorage.getItem('sijapanese_active_lesson_id');
+    if (savedLesson) {
+      const lesId = parseInt(savedLesson, 10);
+      if (lesId && (LESSON_DETAIL_DATA[lesId] || (typeof LESSON_CATALOG_DATA !== 'undefined' && LESSON_CATALOG_DATA.some(l => l.id === lesId)))) {
+        openLesson(lesId);
+      }
+    }
+  } catch (e) { }
 }
 
 function syncLevelsFromDatabase() {
@@ -2510,12 +2521,23 @@ function renderLessonCatalogList() {
 
   let completedLessons = [];
   try {
-    completedLessons = JSON.parse(localStorage.getItem('sijapanese_completed_lessons') || '[]');
-  } catch (e) { }
+    const raw = localStorage.getItem('sijapanese_completed_lessons');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed)) completedLessons = parsed;
+    }
+  } catch (e) {
+    completedLessons = [];
+  }
 
-  const filteredLessons = (activeMateriLevel === 'all')
+  let filteredLessons = (activeMateriLevel === 'all')
     ? LESSON_CATALOG_DATA
     : LESSON_CATALOG_DATA.filter(l => (l.level || 'n5').toLowerCase() === activeMateriLevel.toLowerCase());
+
+  if (filteredLessons.length === 0 && LESSON_CATALOG_DATA.length > 0 && activeMateriLevel !== 'all') {
+    activeMateriLevel = 'all';
+    filteredLessons = LESSON_CATALOG_DATA;
+  }
 
   const currentLevelObj = materiLevelsData.find(l => l.code === activeMateriLevel) || { name: 'Pengetahuan Umum Jepang', sub: 'Seluruh Kurikulum' };
   const groupNameEl = document.getElementById('materi-group-name');
@@ -2554,6 +2576,45 @@ function renderLessonCatalogList() {
   const progressPercent = filteredLessons.length > 0 ? Math.round((completedCount / filteredLessons.length) * 100) : 0;
   const currentNextLesson = filteredLessons.find(l => !completedLessons.includes(l.id));
   const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
+
+  // Cek apakah kontainer sudah terisi kartu SSR dengan ID yang sesuai (Anti-flicker / Instant hydrate)
+  const existingCards = container.querySelectorAll('.irodori-lesson-card');
+  if (existingCards.length > 0 && activeMateriLevel === 'n5') {
+    const progCountEl = document.getElementById('materi-progress-count');
+    const progPctEl = document.getElementById('materi-progress-pct');
+    const progBarEl = document.getElementById('materi-progress-bar');
+    if (progCountEl) progCountEl.textContent = completedCount;
+    if (progPctEl) progPctEl.textContent = progressPercent;
+    if (progBarEl) progBarEl.style.width = progressPercent + '%';
+
+    filteredLessons.forEach(les => {
+      const card = document.getElementById('lesson-card-' + les.id);
+      if (!card) return;
+      const isDone = completedLessons.includes(les.id);
+      const isCurrent = (les.id === currentLessonId);
+      card.classList.toggle('is-done', isDone);
+      card.classList.toggle('is-current', isCurrent);
+
+      const node = document.getElementById('lesson-node-' + les.id);
+      if (node) {
+        node.classList.toggle('node-done', isDone);
+        node.classList.toggle('node-current', isCurrent);
+        if (isDone) {
+          node.innerHTML = '<svg class="node-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>';
+        } else {
+          node.innerHTML = `<span class="node-num">${String(les.lesson_number || les.num || les.id).padStart(2, '0')}</span>`;
+        }
+      }
+
+      const statusWrap = document.getElementById('lesson-status-' + les.id);
+      if (statusWrap) {
+        statusWrap.innerHTML = isDone
+          ? '<span class="irodori-status-tag status-done">✓ Selesai Dipelajari</span>'
+          : (isCurrent ? '<span class="irodori-status-tag status-current">Target Berikutnya</span>' : '<span class="irodori-status-tag status-ready">Siap Dipelajari</span>');
+      }
+    });
+    return;
+  }
 
   // Irodori Topic Milestones
   const TOPIC_CONFIG = [
@@ -2800,6 +2861,10 @@ function closeLessonToCatalog() {
   const lessonView = document.getElementById('materi-lesson-view');
   if (catalogView) catalogView.classList.remove('hidden');
   if (lessonView) lessonView.classList.remove('active');
+
+  try {
+    sessionStorage.removeItem('sijapanese_active_lesson_id');
+  } catch (e) { }
 
   renderLessonCatalogList();
   window.scrollTo({ top: 0, behavior: 'smooth' });

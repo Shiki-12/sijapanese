@@ -10,6 +10,7 @@
   --font-base: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-jp: 'Klee One', 'Noto Sans JP', sans-serif;
   --font-jp-serif: 'Shippori Mincho', 'Noto Serif JP', serif;
+  --font-title: 'Shippori Mincho', 'Noto Serif JP', serif;
 
   /* Nihon no Dentōshoku - Japanese Traditional High-Contrast Palette */
   /* Akane / Hanko Seal Vermilion */
@@ -406,6 +407,23 @@ body {
     opacity: 1;
     transform: translateY(0) scale(1);
   }
+}
+
+/* ===== SEAMLESS SPA PAGE LOADER BAR ===== */
+#spa-page-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2.5px;
+  width: 0%;
+  background: var(--red, #C6533E);
+  z-index: 999999;
+  opacity: 0;
+  transition: width 0.28s cubic-bezier(0.1, 0.9, 0.2, 1), opacity 0.2s ease;
+  pointer-events: none;
+}
+#spa-page-loader.active {
+  opacity: 1;
 }
 
 /* ===== HERO ===== */
@@ -1244,7 +1262,7 @@ body {
 /* Minimalist Japanese Hanko Seal Badge */
 .feature-badge,
 .feature-hanko-seal {
-  font-family: var(--font-body, 'Quicksand', sans-serif);
+  font-family: var(--font-base, 'Plus Jakarta Sans', sans-serif);
   font-size: 0.74rem;
   font-weight: 700;
   letter-spacing: 0.02em;

@@ -1,10 +1,13 @@
-﻿@extends('layouts.app')
+@extends('layouts.app')
 
-@section('title', 'Modul Pembelajaran - SIJapanese')
+@section('title', 'Materi Pembelajaran - SIJapanese')
 
 @section('content')
-    <!-- MATERI & STORY LEARNING PAGE -->
-    <div id="page-materi" class="page">
+<script>
+  window.LARAVEL_LEVELS = @json($levels->values());
+  window.LARAVEL_LESSONS = @json($lessons->values());
+</script>
+<div id="page-materi" class="page active">
 
       <!-- 1. CATALOG / CURRICULUM VIEW -->
       <div id="materi-catalog-view" class="materi-catalog-view">
@@ -25,12 +28,12 @@
                 <span class="mode-lbl-full">Modul Pembelajaran</span>
                 <span class="mode-lbl-short">Modul</span>
               </button>
-              <a href="{{ route('hiragana') }}" class="mode-btn">
+              <button class="mode-btn" onclick="showPage('hiragana')">
                 <span>Hiragana</span>
-              </a>
-              <a href="{{ route('katakana') }}" class="mode-btn">
+              </button>
+              <button class="mode-btn" onclick="showPage('katakana')">
                 <span>Katakana</span>
-              </a>
+              </button>
             </div>
           </div>
         </div>
@@ -49,9 +52,89 @@
             <span class="group-name" id="materi-group-name">Pengetahuan Umum Jepang</span>
           </div>
 
-          <!-- Lessons List Berurutan (1..16) -->
+          <!-- Lessons List Berurutan (1..16) dengan Server-Side Rendering (SSR Anti-Blank / Instant Load) -->
           <div class="materi-lesson-list" id="materi-lesson-items">
-            <!-- Populated dynamically by js/materi.js -->
+            @php
+              $activeLevelName = $levels->first()->name ?? 'Pengetahuan Umum Jepang';
+              $topicMilestones = [
+                1 => ['title' => 'Fondasi Bahasa & Budaya Jepang', 'sub' => 'Pelajaran 1 – 3', 'lessons' => [1, 2, 3]],
+                2 => ['title' => 'Perkenalan Diri & Lingkungan Belajar', 'sub' => 'Pelajaran 4 – 6', 'lessons' => [4, 5, 6]],
+                3 => ['title' => 'Karakter, Minat & Satuan Waktu', 'sub' => 'Pelajaran 7 – 9', 'lessons' => [7, 8, 9]],
+                4 => ['title' => 'Aktivitas Harian & Navigasi Praktis', 'sub' => 'Pelajaran 10 – 12', 'lessons' => [10, 11, 12]],
+                5 => ['title' => 'Eksplorasi Kehidupan & Budaya Jepang', 'sub' => 'Pelajaran 13 – 16', 'lessons' => [13, 14, 15, 16]],
+              ];
+              $renderedTopics = [];
+            @endphp
+
+            <div class="irodori-curriculum-overview">
+              <div class="irodori-overview-top">
+                <div>
+                  <h2 class="irodori-curriculum-heading" id="materi-group-name">{{ $activeLevelName }}</h2>
+                  <p class="irodori-curriculum-desc">16 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
+                </div>
+                <div class="irodori-progress-stat">
+                  <span>Progres: <strong id="materi-progress-count">0</strong> / {{ $lessons->count() }} Selesai (<span id="materi-progress-pct">0</span>%)</span>
+                </div>
+              </div>
+              <div class="irodori-progress-track">
+                <div class="irodori-progress-fill" id="materi-progress-bar" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            @foreach($lessons as $idx => $les)
+              @php
+                $lesId = $les->id;
+                $lesNum = $les->lesson_number ?? $les->id;
+                $topicFound = null;
+                foreach ($topicMilestones as $tNum => $tData) {
+                  if (in_array($lesId, $tData['lessons'])) {
+                    $topicFound = ['num' => $tNum] + $tData;
+                    break;
+                  }
+                }
+              @endphp
+
+              @if($topicFound && !in_array($topicFound['num'], $renderedTopics))
+                @php $renderedTopics[] = $topicFound['num']; @endphp
+                <div class="irodori-topic-milestone">
+                  <span class="irodori-topic-badge">TOPIC 0{{ $topicFound['num'] }}</span>
+                  <h3 class="irodori-topic-title">{{ $topicFound['title'] }}</h3>
+                  <span class="irodori-topic-sub">{{ $topicFound['sub'] }}</span>
+                </div>
+              @endif
+
+              <div class="irodori-lesson-card" id="lesson-card-{{ $lesId }}" onclick="openLesson({{ $lesId }})">
+                <div class="irodori-card-spine">
+                  <div class="irodori-step-node" id="lesson-node-{{ $lesId }}">
+                    <span class="node-num">{{ sprintf('%02d', $lesNum) }}</span>
+                  </div>
+                </div>
+
+                <div class="irodori-card-content">
+                  <div class="irodori-card-topbar">
+                    <span class="irodori-lesson-kicker">Pelajaran {{ $lesNum }}</span>
+                    <span class="irodori-time-badge">{{ $les->est_minutes ?? 15 }} menit</span>
+                  </div>
+
+                  <h4 class="irodori-lesson-title">{{ $les->title }}</h4>
+
+                  <div class="irodori-cando-card">
+                    <span class="irodori-cando-chip">Can-do</span>
+                    <p class="irodori-cando-desc">{{ $les->subtitle }}</p>
+                  </div>
+
+                  <div class="irodori-card-bottom">
+                    <div class="irodori-status-wrap" id="lesson-status-{{ $lesId }}">
+                      <span class="irodori-status-tag status-ready">Siap Dipelajari</span>
+                    </div>
+                    <div class="irodori-card-arrow">
+                      <span>Buka</span>
+                      <svg viewBox="0 0 24 24" class="irodori-arrow-svg"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            @endforeach
           </div>
 
           </div>
@@ -92,7 +175,7 @@
               <!-- Manga Header Sederhana -->
               <div class="manga-book-header" style="margin-bottom:1.2rem; padding-bottom:0.8rem;">
                 <div class="manga-title-wrap">
-                  <span class="manga-badge-brand">Langkah 2 â€¢ Komik</span>
+                  <span class="manga-badge-brand">Langkah 2 • Komik</span>
                   <h2>Pengalaman pertama Rin di Jepang</h2>
                   <p style="color:#64748B; font-size:0.92rem; margin:0.3rem 0 0 0;">Rin si shiba akhirnya tiba di Jepang, dengan surat tua kakeknya dan sebuah foto lama di dalam ranselnya!</p>
                 </div>
@@ -298,9 +381,9 @@
                       <polygon points="100,70 350,25 600,70" fill="url(#p2Roof)"/>
                       <polygon points="80,80 350,35 620,80" fill="#0F172A"/>
 
-                      <!-- Plang: ãƒ©ãƒ¼ãƒ¡ãƒ³ -->
+                      <!-- Plang: ラーメン -->
                       <rect x="230" y="80" width="240" height="65" rx="8" fill="url(#p2SignWood)" stroke="#92400E" stroke-width="4"/>
-                      <text x="350" y="125" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="36" fill="#78350F" text-anchor="middle" letter-spacing="4">ãƒ©ãƒ¼ãƒ¡ãƒ³</text>
+                      <text x="350" y="125" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="36" fill="#78350F" text-anchor="middle" letter-spacing="4">ラーメン</text>
 
                       <!-- Noren Curtains -->
                       <rect x="220" y="150" width="80" height="65" fill="#1E3A8A"/>
@@ -312,9 +395,9 @@
 
                       <!-- Lanterns -->
                       <ellipse cx="177" cy="140" rx="22" ry="32" fill="url(#p2Lantern)"/>
-                      <text x="177" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="16" fill="#FEF2F2" text-anchor="middle">æ‹‰éºº</text>
+                      <text x="177" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="16" fill="#FEF2F2" text-anchor="middle">拉麺</text>
                       <ellipse cx="527" cy="140" rx="22" ry="32" fill="url(#p2Lantern)"/>
-                      <text x="527" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="16" fill="#FEF2F2" text-anchor="middle">æ‹‰éºº</text>
+                      <text x="527" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="16" fill="#FEF2F2" text-anchor="middle">拉麺</text>
 
                       <!-- Ground -->
                       <rect x="0" y="240" width="700" height="120" fill="#CBD5E1"/>
@@ -386,7 +469,7 @@
                         <polyline points="70,48 60,60 52,48" stroke="#1E293B" stroke-width="2.5"/>
                         <line x1="53" y1="48" x2="69" y2="48" stroke="#FFFFFF" stroke-width="3"/>
                         <text x="12" y="19" font-family="'Plus Jakarta Sans', sans-serif" font-weight="800" font-size="11" fill="#D9383A"> Sensei Tanaka</text>
-                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu aksara Katakana: ãƒ©ãƒ¼ãƒ¡ãƒ³ dibaca ramen.</text>
+                        <text x="12" y="36" font-family="'Plus Jakarta Sans', sans-serif" font-weight="700" font-size="12.5" fill="#0F172A">Itu aksara Katakana: ラーメン dibaca ramen.</text>
                       </g>
                     </svg>
                     <div class="manga-panel-num-tag">2</div>
@@ -411,14 +494,14 @@
                       <rect width="700" height="150" fill="#E0F2FE"/>
                       <rect x="0" y="0" width="700" height="28" fill="#334155"/>
 
-                      <!-- Plang: æ±äº¬ -->
+                      <!-- Plang: 東京 -->
                       <g transform="translate(200, 35)">
                         <line x1="50" y1="-10" x2="50" y2="10" stroke="#0F172A" stroke-width="3"/>
                         <line x1="250" y1="-10" x2="250" y2="10" stroke="#0F172A" stroke-width="3"/>
                         <rect x="0" y="10" width="300" height="78" rx="8" fill="#FFFFFF" stroke="#1E293B" stroke-width="3"/>
                         <rect x="10" y="18" width="280" height="7" fill="#10B981" rx="2"/>
-                        <text x="150" y="56" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="34" fill="#0F172A" text-anchor="middle" letter-spacing="8">æ±äº¬</text>
-                        <text x="150" y="74" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="12" fill="#475569" text-anchor="middle">ã¨ã†ãã‚‡ã† â€¢ TOKYO</text>
+                        <text x="150" y="56" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="34" fill="#0F172A" text-anchor="middle" letter-spacing="8">東京</text>
+                        <text x="150" y="74" font-family="'Noto Sans JP', sans-serif" font-weight="700" font-size="12" fill="#475569" text-anchor="middle">とうきょう • TOKYO</text>
                       </g>
 
                       <!-- Train -->
@@ -507,16 +590,16 @@
                       <rect x="150" y="80" width="400" height="160" fill="#78350F"/>
                       <polygon points="110,80 350,38 590,80" fill="#1E293B"/>
 
-                      <!-- Plang: ã™ã— -->
+                      <!-- Plang: すし -->
                       <rect x="250" y="85" width="200" height="60" rx="6" fill="url(#p4Wood)" stroke="#78350F" stroke-width="3"/>
-                      <text x="350" y="128" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="36" fill="#78350F" text-anchor="middle" letter-spacing="8">ã™ã—</text>
+                      <text x="350" y="128" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="36" fill="#78350F" text-anchor="middle" letter-spacing="8">すし</text>
 
                       <!-- Noren & Lantern -->
                       <rect x="230" y="150" width="75" height="60" fill="url(#p4Noren)"/>
                       <rect x="315" y="150" width="75" height="60" fill="url(#p4Noren)"/>
                       <rect x="400" y="150" width="75" height="60" fill="url(#p4Noren)"/>
                       <ellipse cx="195" cy="140" rx="18" ry="26" fill="#DC2626"/>
-                      <text x="195" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14" fill="#FFFFFF" text-anchor="middle">å¯¿ã—</text>
+                      <text x="195" y="146" font-family="'Noto Sans JP', sans-serif" font-weight="900" font-size="14" fill="#FFFFFF" text-anchor="middle">寿し</text>
 
                       <!-- Ground & Counter -->
                       <rect x="0" y="240" width="700" height="120" fill="#E2E8F0"/>
@@ -589,9 +672,9 @@
                 <div class="manga-teacher-body">
                   <div class="manga-teacher-title">Catatan Sensei Tanaka</div>
                   <div class="manga-teacher-text">
-                    <strong>ã³ã‚ˆã†ã„ã‚“</strong> = salon kecantikan<br>
-                    <strong>ã³ã‚‡ã†ã„ã‚“</strong> = rumah sakit<br><br>
-                    Vokal panjang (<strong>ã‚‡</strong> vs <strong>ã‚ˆ</strong>) mengubah arti kata.<br>
+                    <strong>びよういん</strong> = salon kecantikan<br>
+                    <strong>びょういん</strong> = rumah sakit<br><br>
+                    Vokal panjang (<strong>ょ</strong> vs <strong>よ</strong>) mengubah arti kata.<br>
                     Satu kalimat Jepang memadukan tiga aksara: <strong>Kanji</strong>, <strong>Hiragana</strong>, dan <strong>Katakana</strong>.
                   </div>
                 </div>
@@ -614,7 +697,7 @@
                 <div class="mascot-speech-bubble">
                   Ketiganya muncul dalam satu kalimat!
                 </div>
-                <svg class="mascot-cat-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="speakJapanese('æ—¥æœ¬èªžã®æ–‡å­—ã¯ã€æ¼¢å­—ã¨ã²ã‚‰ãŒãªã¨ã‚«ã‚¿ã‚«ãƒŠã§ã™')" title="Ketuk Sensei Cat untuk dengar suara!">
+                <svg class="mascot-cat-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" onclick="speakJapanese('日本語の文字は、漢字とひらがなとカタカナです')" title="Ketuk Sensei Cat untuk dengar suara!">
                   <!-- Ears -->
                   <polygon points="28,25 45,5 54,32" fill="#EA580C" stroke="#9A3412" stroke-width="2.5" stroke-linejoin="round"/>
                   <polygon points="34,22 44,11 50,28" fill="#FDBA74"/>
@@ -669,22 +752,22 @@
             <div class="huruf-showcase-box">
               <div class="huruf-3cards-grid">
                 <!-- Kanji Card -->
-                <div class="huruf-main-card card-kanji" onclick="speakJapanese('ã‹ã‚“ã˜')">
-                  <div class="huruf-big-char">å­—</div>
+                <div class="huruf-main-card card-kanji" onclick="speakJapanese('かんじ')">
+                  <div class="huruf-big-char">字</div>
                   <div class="huruf-card-title">Kanji</div>
                   <div class="huruf-role-pill">Menunjukkan arti</div>
                 </div>
 
                 <!-- Hiragana Card -->
-                <div class="huruf-main-card card-hiragana" onclick="speakJapanese('ã²ã‚‰ãŒãª')">
-                  <div class="huruf-big-char">ã‚</div>
+                <div class="huruf-main-card card-hiragana" onclick="speakJapanese('ひらがな')">
+                  <div class="huruf-big-char">あ</div>
                   <div class="huruf-card-title">Hiragana</div>
                   <div class="huruf-role-pill">Menulis tata bahasa &amp; kata asli Jepang</div>
                 </div>
 
                 <!-- Katakana Card -->
-                <div class="huruf-main-card card-katakana" onclick="speakJapanese('ã‚«ã‚¿ã‚«ãƒŠ')">
-                  <div class="huruf-big-char">ã‚¢</div>
+                <div class="huruf-main-card card-katakana" onclick="speakJapanese('カタカナ')">
+                  <div class="huruf-big-char">ア</div>
                   <div class="huruf-card-title">Katakana</div>
                   <div class="huruf-role-pill">Menulis kata serapan asing</div>
                 </div>
@@ -694,19 +777,19 @@
               <div class="huruf-combined-box">
                 <div class="huruf-combined-label">Ketiga jenis huruf dipakai bersama: Makan ramen di Tokyo.</div>
                 <div class="huruf-chars-flex">
-                  <span class="char-circle-item c-kanji" title="Kanji: Tou" onclick="speakJapanese('ã¨ã†')">æ±</span>
-                  <span class="char-circle-item c-kanji" title="Kanji: Kyou" onclick="speakJapanese('ãã‚‡ã†')">äº¬</span>
-                  <span class="char-circle-item c-hira" title="Hiragana: de" onclick="speakJapanese('ã§')">ã§</span>
-                  <span class="char-circle-item c-kata" title="Katakana: ra" onclick="speakJapanese('ãƒ©')">ãƒ©</span>
-                  <span class="char-circle-item c-kata" title="Katakana: tanda panjang ãƒ¼" onclick="speakJapanese('ãƒ¼')">ãƒ¼</span>
-                  <span class="char-circle-item c-kata" title="Katakana: me" onclick="speakJapanese('ãƒ¡')">ãƒ¡</span>
-                  <span class="char-circle-item c-kata" title="Katakana: n" onclick="speakJapanese('ãƒ³')">ãƒ³</span>
-                  <span class="char-circle-item c-hira" title="Hiragana: o" onclick="speakJapanese('ã‚’')">ã‚’</span>
-                  <span class="char-circle-item c-kanji" title="Kanji: ta" onclick="speakJapanese('ãŸ')">é£Ÿ</span>
-                  <span class="char-circle-item c-hira" title="Hiragana: be" onclick="speakJapanese('ã¹')">ã¹</span>
-                  <span class="char-circle-item c-hira" title="Hiragana: ma" onclick="speakJapanese('ã¾')">ã¾</span>
-                  <span class="char-circle-item c-hira" title="Hiragana: su" onclick="speakJapanese('ã™')">ã™</span>
-                  <span class="char-circle-item c-punct">ã€‚</span>
+                  <span class="char-circle-item c-kanji" title="Kanji: Tou" onclick="speakJapanese('とう')">東</span>
+                  <span class="char-circle-item c-kanji" title="Kanji: Kyou" onclick="speakJapanese('きょう')">京</span>
+                  <span class="char-circle-item c-hira" title="Hiragana: de" onclick="speakJapanese('で')">で</span>
+                  <span class="char-circle-item c-kata" title="Katakana: ra" onclick="speakJapanese('ラ')">ラ</span>
+                  <span class="char-circle-item c-kata" title="Katakana: tanda panjang ー" onclick="speakJapanese('ー')">ー</span>
+                  <span class="char-circle-item c-kata" title="Katakana: me" onclick="speakJapanese('メ')">メ</span>
+                  <span class="char-circle-item c-kata" title="Katakana: n" onclick="speakJapanese('ン')">ン</span>
+                  <span class="char-circle-item c-hira" title="Hiragana: o" onclick="speakJapanese('を')">を</span>
+                  <span class="char-circle-item c-kanji" title="Kanji: ta" onclick="speakJapanese('た')">食</span>
+                  <span class="char-circle-item c-hira" title="Hiragana: be" onclick="speakJapanese('べ')">べ</span>
+                  <span class="char-circle-item c-hira" title="Hiragana: ma" onclick="speakJapanese('ま')">ま</span>
+                  <span class="char-circle-item c-hira" title="Hiragana: su" onclick="speakJapanese('す')">す</span>
+                  <span class="char-circle-item c-punct">。</span>
                 </div>
               </div>
             </div>
@@ -715,7 +798,7 @@
             <div class="huruf-chips-row">
               <div class="huruf-info-chip">
                 <span></span>
-                <span>Romaji â‰  huruf Jepang</span>
+                <span>Romaji ≠ huruf Jepang</span>
               </div>
               <div class="huruf-info-chip">
                 <span></span>
@@ -733,10 +816,10 @@
               <div class="huruf-row-card row-kanji">
                 <div class="huruf-row-header" onclick="toggleHurufExamples('kanji')">
                   <div class="huruf-row-left">
-                    <div class="huruf-circle-badge">å­—</div>
+                    <div class="huruf-circle-badge">字</div>
                     <div class="huruf-row-info">
                       <h4>Kanji</h4>
-                      <p>Menunjukkan arti â€¢ Rumit, mirip huruf Mandarin</p>
+                      <p>Menunjukkan arti • Rumit, mirip huruf Mandarin</p>
                     </div>
                   </div>
                   <button class="btn-toggle-examples" id="btn-toggle-kanji">
@@ -746,31 +829,31 @@
                 </div>
                 <div class="huruf-examples-panel" id="panel-examples-kanji">
                   <div class="huruf-examples-grid">
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã«ã»ã‚“')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('にほん')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">æ—¥æœ¬</span>
-                        <span class="ex-meaning">Nihon â€¢ Jepang</span>
+                        <span class="ex-japanese">日本</span>
+                        <span class="ex-meaning">Nihon • Jepang</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã‚„ã¾')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('やま')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">å±±</span>
-                        <span class="ex-meaning">Yama â€¢ Gunung</span>
+                        <span class="ex-japanese">山</span>
+                        <span class="ex-meaning">Yama • Gunung</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã‹ã‚')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('かわ')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">å·</span>
-                        <span class="ex-meaning">Kawa â€¢ Sungai</span>
+                        <span class="ex-japanese">川</span>
+                        <span class="ex-meaning">Kawa • Sungai</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã¿ãš')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('みず')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">æ°´</span>
-                        <span class="ex-meaning">Mizu â€¢ Air</span>
+                        <span class="ex-japanese">水</span>
+                        <span class="ex-meaning">Mizu • Air</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
@@ -782,10 +865,10 @@
               <div class="huruf-row-card row-hiragana">
                 <div class="huruf-row-header" onclick="toggleHurufExamples('hiragana')">
                   <div class="huruf-row-left">
-                    <div class="huruf-circle-badge">ã‚</div>
+                    <div class="huruf-circle-badge">あ</div>
                     <div class="huruf-row-info">
                       <h4>Hiragana</h4>
-                      <p>Menulis tata bahasa &amp; kata asli Jepang â€¢ Bulat dan melengkung</p>
+                      <p>Menulis tata bahasa &amp; kata asli Jepang • Bulat dan melengkung</p>
                     </div>
                   </div>
                   <button class="btn-toggle-examples" id="btn-toggle-hiragana">
@@ -795,31 +878,31 @@
                 </div>
                 <div class="huruf-examples-panel" id="panel-examples-hiragana">
                   <div class="huruf-examples-grid">
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã‚ã‚ŠãŒã¨ã†')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('ありがとう')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã‚ã‚ŠãŒã¨ã†</span>
-                        <span class="ex-meaning">Arigatou â€¢ Terima kasih</span>
+                        <span class="ex-japanese">ありがとう</span>
+                        <span class="ex-meaning">Arigatou • Terima kasih</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã“ã‚“ã«ã¡ã¯')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('こんにちは')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã“ã‚“ã«ã¡ã¯</span>
-                        <span class="ex-meaning">Konnichiwa â€¢ Halo</span>
+                        <span class="ex-japanese">こんにちは</span>
+                        <span class="ex-meaning">Konnichiwa • Halo</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã•ã‚ˆã†ãªã‚‰')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('さようなら')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã•ã‚ˆã†ãªã‚‰</span>
-                        <span class="ex-meaning">Sayounara â€¢ Selamat tinggal</span>
+                        <span class="ex-japanese">さようなら</span>
+                        <span class="ex-meaning">Sayounara • Selamat tinggal</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã­ã“')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('ねこ')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã­ã“</span>
-                        <span class="ex-meaning">Neko â€¢ Kucing</span>
+                        <span class="ex-japanese">ねこ</span>
+                        <span class="ex-meaning">Neko • Kucing</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
@@ -831,10 +914,10 @@
               <div class="huruf-row-card row-katakana">
                 <div class="huruf-row-header" onclick="toggleHurufExamples('katakana')">
                   <div class="huruf-row-left">
-                    <div class="huruf-circle-badge">ã‚¢</div>
+                    <div class="huruf-circle-badge">ア</div>
                     <div class="huruf-row-info">
                       <h4>Katakana</h4>
-                      <p>Menulis kata serapan asing â€¢ Kotak, runcing, garisnya lurus</p>
+                      <p>Menulis kata serapan asing • Kotak, runcing, garisnya lurus</p>
                     </div>
                   </div>
                   <button class="btn-toggle-examples" id="btn-toggle-katakana">
@@ -844,31 +927,31 @@
                 </div>
                 <div class="huruf-examples-panel" id="panel-examples-katakana">
                   <div class="huruf-examples-grid">
-                    <div class="huruf-example-chip" onclick="speakJapanese('ãƒ©ãƒ¼ãƒ¡ãƒ³')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('ラーメン')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ãƒ©ãƒ¼ãƒ¡ãƒ³</span>
-                        <span class="ex-meaning">Raamen â€¢ Ramen</span>
+                        <span class="ex-japanese">ラーメン</span>
+                        <span class="ex-meaning">Raamen • Ramen</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã‚³ãƒ¼ãƒ’ãƒ¼')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('コーヒー')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã‚³ãƒ¼ãƒ’ãƒ¼</span>
-                        <span class="ex-meaning">Koohii â€¢ Kopi</span>
+                        <span class="ex-japanese">コーヒー</span>
+                        <span class="ex-meaning">Koohii • Kopi</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ã‚¢ãƒ‹ãƒ¡')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('アニメ')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ã‚¢ãƒ‹ãƒ¡</span>
-                        <span class="ex-meaning">Anime â€¢ Animasi</span>
+                        <span class="ex-japanese">アニメ</span>
+                        <span class="ex-meaning">Anime • Animasi</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
-                    <div class="huruf-example-chip" onclick="speakJapanese('ãƒ†ãƒ¬ãƒ“')">
+                    <div class="huruf-example-chip" onclick="speakJapanese('テレビ')">
                       <div class="ex-text-wrap">
-                        <span class="ex-japanese">ãƒ†ãƒ¬ãƒ“</span>
-                        <span class="ex-meaning">Terebi â€¢ Televisi</span>
+                        <span class="ex-japanese">テレビ</span>
+                        <span class="ex-meaning">Terebi • Televisi</span>
                       </div>
                       <button class="ex-speaker-btn">Audio: </button>
                     </div>
@@ -881,7 +964,7 @@
           <!-- STEP 4: BEDAH KALIMAT (AESTHETIC ACCORDING TO SCREENSHOT 2 + INTERACTIVE FEATURES) -->
           <div class="lesson-step-content" id="step-content-kalimat">
             <div class="kalimat-step-header">
-              <span class="kalimat-step-tag">Langkah 4 â€¢ Kalimat</span>
+              <span class="kalimat-step-tag">Langkah 4 • Kalimat</span>
               <h2 class="kalimat-step-title">Tiga jenis huruf dalam satu kalimat</h2>
               <p class="kalimat-step-desc">Tekan tombol di bawah untuk menyorot satu jenis huruf saja, lalu lihat tugas masing-masing.</p>
             </div>
@@ -890,10 +973,10 @@
             <div class="kalimat-hero-box">
               <div class="kalimat-toolbar">
                 <button class="btn-tool-pill" id="furigana-toggle-btn" onclick="toggleFurigana()" title="Sembunyikan atau tampilkan cara baca kanji">
-                  <span>èª­</span>
+                  <span>読</span>
                   <span id="furigana-toggle-label">Furigana: ON</span>
                 </button>
-                <button class="btn-tool-pill" onclick="speakJapanese('ã¨ã†ãã‚‡ã†ã§ ãƒ©ãƒ¼ãƒ¡ãƒ³ã‚’ ãŸã¹ã¾ã™')" title="Dengarkan pelafalan penuh kalimat ini">
+                <button class="btn-tool-pill" onclick="speakJapanese('とうきょうで ラーメンを たべます')" title="Dengarkan pelafalan penuh kalimat ini">
                   <span>Audio: </span>
                   <span>Dengar Pelafalan Kalimat</span>
                 </button>
@@ -901,70 +984,70 @@
 
               <!-- Sentence Bubbles Row -->
               <div class="kalimat-chars-container">
-                <!-- Group 1: æ±äº¬ (Kanji) -->
-                <div class="kalimat-word-group" data-word="tokyo" onclick="highlightWordInSentence('tokyo'); speakJapanese('ã¨ã†ãã‚‡ã†');">
+                <!-- Group 1: 東京 (Kanji) -->
+                <div class="kalimat-word-group" data-word="tokyo" onclick="highlightWordInSentence('tokyo'); speakJapanese('とうきょう');">
                   <div class="kalimat-char-bubble k-kanji" data-type="kanji" title="Kanji: Tou">
-                    <span class="furigana-ruby">ã¨ã†</span>
-                    <span>æ±</span>
+                    <span class="furigana-ruby">とう</span>
+                    <span>東</span>
                   </div>
                   <div class="kalimat-char-bubble k-kanji" data-type="kanji" title="Kanji: Kyou">
-                    <span class="furigana-ruby">ãã‚‡ã†</span>
-                    <span>äº¬</span>
+                    <span class="furigana-ruby">きょう</span>
+                    <span>京</span>
                   </div>
                 </div>
 
-                <!-- Group 2: ã§ (Hiragana) -->
-                <div class="kalimat-word-group" data-word="de" onclick="highlightWordInSentence('de'); speakJapanese('ã§');">
+                <!-- Group 2: で (Hiragana) -->
+                <div class="kalimat-word-group" data-word="de" onclick="highlightWordInSentence('de'); speakJapanese('で');">
                   <div class="kalimat-char-bubble k-hira" data-type="hiragana" title="Hiragana: de">
-                    <span>ã§</span>
+                    <span>で</span>
                   </div>
                 </div>
 
-                <!-- Group 3: ãƒ©ãƒ¼ãƒ¡ãƒ³ (Katakana) -->
-                <div class="kalimat-word-group" data-word="ramen" onclick="highlightWordInSentence('ramen'); speakJapanese('ãƒ©ãƒ¼ãƒ¡ãƒ³');">
+                <!-- Group 3: ラーメン (Katakana) -->
+                <div class="kalimat-word-group" data-word="ramen" onclick="highlightWordInSentence('ramen'); speakJapanese('ラーメン');">
                   <div class="kalimat-char-bubble k-kata" data-type="katakana" title="Katakana: ra">
-                    <span>ãƒ©</span>
+                    <span>ラ</span>
                   </div>
-                  <div class="kalimat-char-bubble k-kata" data-type="katakana" title="Katakana: ãƒ¼">
-                    <span>ãƒ¼</span>
+                  <div class="kalimat-char-bubble k-kata" data-type="katakana" title="Katakana: ー">
+                    <span>ー</span>
                   </div>
                   <div class="kalimat-char-bubble k-kata" data-type="katakana" title="Katakana: me">
-                    <span>ãƒ¡</span>
+                    <span>メ</span>
                   </div>
                   <div class="kalimat-char-bubble k-kata" data-type="katakana" title="Katakana: n">
-                    <span>ãƒ³</span>
+                    <span>ン</span>
                   </div>
                 </div>
 
-                <!-- Group 4: ã‚’ (Hiragana) -->
-                <div class="kalimat-word-group" data-word="o" onclick="highlightWordInSentence('o'); speakJapanese('ã‚’');">
+                <!-- Group 4: を (Hiragana) -->
+                <div class="kalimat-word-group" data-word="o" onclick="highlightWordInSentence('o'); speakJapanese('を');">
                   <div class="kalimat-char-bubble k-hira" data-type="hiragana" title="Hiragana: o">
-                    <span>ã‚’</span>
+                    <span>を</span>
                   </div>
                 </div>
 
-                <!-- Group 5: é£Ÿ (Kanji) -->
-                <div class="kalimat-word-group" data-word="tabe" onclick="highlightWordInSentence('tabe'); speakJapanese('ãŸ');">
+                <!-- Group 5: 食 (Kanji) -->
+                <div class="kalimat-word-group" data-word="tabe" onclick="highlightWordInSentence('tabe'); speakJapanese('た');">
                   <div class="kalimat-char-bubble k-kanji" data-type="kanji" title="Kanji: ta">
-                    <span class="furigana-ruby">ãŸ</span>
-                    <span>é£Ÿ</span>
+                    <span class="furigana-ruby">た</span>
+                    <span>食</span>
                   </div>
                 </div>
 
-                <!-- Group 6: ã¹ã¾ã™ (Hiragana) -->
-                <div class="kalimat-word-group" data-word="masu" onclick="highlightWordInSentence('masu'); speakJapanese('ã¹ã¾ã™');">
+                <!-- Group 6: べます (Hiragana) -->
+                <div class="kalimat-word-group" data-word="masu" onclick="highlightWordInSentence('masu'); speakJapanese('べます');">
                   <div class="kalimat-char-bubble k-hira" data-type="hiragana" title="Hiragana: be">
-                    <span>ã¹</span>
+                    <span>べ</span>
                   </div>
                   <div class="kalimat-char-bubble k-hira" data-type="hiragana" title="Hiragana: ma">
-                    <span>ã¾</span>
+                    <span>ま</span>
                   </div>
                   <div class="kalimat-char-bubble k-hira" data-type="hiragana" title="Hiragana: su">
-                    <span>ã™</span>
+                    <span>す</span>
                   </div>
                 </div>
 
-                <div class="kalimat-char-bubble k-punct">ã€‚</div>
+                <div class="kalimat-char-bubble k-punct">。</div>
               </div>
 
               <!-- Sentence Romaji and Meaning -->
@@ -992,58 +1075,58 @@
 
             <!-- 6 Detailed Breakdown Cards (Matching Screenshot 2) -->
             <div class="kalimat-breakdown-list">
-              <!-- Item 1: æ±äº¬ -->
-              <div class="kalimat-breakdown-card" data-type="kanji" data-word="tokyo" onclick="highlightWordInSentence('tokyo'); speakJapanese('ã¨ã†ãã‚‡ã†');">
-                <div class="breakdown-badge-pill pill-kanji"><ruby>æ±äº¬<rt>ã¨ã†ãã‚‡ã†</rt></ruby></div>
+              <!-- Item 1: 東京 -->
+              <div class="kalimat-breakdown-card" data-type="kanji" data-word="tokyo" onclick="highlightWordInSentence('tokyo'); speakJapanese('とうきょう');">
+                <div class="breakdown-badge-pill pill-kanji"><ruby>東京<rt>とうきょう</rt></ruby></div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-kanji">kanji</span> â€¢ Nama tempat, ditulis dengan kanji. Setiap kanji punya arti: æ± = timur, äº¬ = ibu kota.
+                  <span class="breakdown-script-tag tag-kanji">kanji</span> • Nama tempat, ditulis dengan kanji. Setiap kanji punya arti: 東 = timur, 京 = ibu kota.
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ã¨ã†ãã‚‡ã†');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('とうきょう');" title="Dengar pelafalan">Audio: </button>
               </div>
 
-              <!-- Item 2: ã§ -->
-              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="de" onclick="highlightWordInSentence('de'); speakJapanese('ã§');">
-                <div class="breakdown-badge-pill pill-hiragana">ã§</div>
+              <!-- Item 2: で -->
+              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="de" onclick="highlightWordInSentence('de'); speakJapanese('で');">
+                <div class="breakdown-badge-pill pill-hiragana">で</div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> â€¢ Kata kecil yang berarti "di", tapi letaknya sesudah nama tempat (Tokyo de = di Tokyo). Unsur tata bahasa ditulis dengan hiragana.
+                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> • Kata kecil yang berarti "di", tapi letaknya sesudah nama tempat (Tokyo de = di Tokyo). Unsur tata bahasa ditulis dengan hiragana.
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ã§');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('で');" title="Dengar pelafalan">Audio: </button>
               </div>
 
-              <!-- Item 3: ãƒ©ãƒ¼ãƒ¡ãƒ³ -->
-              <div class="kalimat-breakdown-card" data-type="katakana" data-word="ramen" onclick="highlightWordInSentence('ramen'); speakJapanese('ãƒ©ãƒ¼ãƒ¡ãƒ³');">
-                <div class="breakdown-badge-pill pill-katakana">ãƒ©ãƒ¼ãƒ¡ãƒ³</div>
+              <!-- Item 3: ラーメン -->
+              <div class="kalimat-breakdown-card" data-type="katakana" data-word="ramen" onclick="highlightWordInSentence('ramen'); speakJapanese('ラーメン');">
+                <div class="breakdown-badge-pill pill-katakana">ラーメン</div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-katakana">katakana</span> â€¢ Ramen adalah kata dari luar negeri yang masuk ke Jepang, jadi ditulis dengan katakana. ãƒ¼ adalah tanda bunyi panjang (ra â†’ raa).
+                  <span class="breakdown-script-tag tag-katakana">katakana</span> • Ramen adalah kata dari luar negeri yang masuk ke Jepang, jadi ditulis dengan katakana. ー adalah tanda bunyi panjang (ra → raa).
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ãƒ©ãƒ¼ãƒ¡ãƒ³');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ラーメン');" title="Dengar pelafalan">Audio: </button>
               </div>
 
-              <!-- Item 4: ã‚’ -->
-              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="o" onclick="highlightWordInSentence('o'); speakJapanese('ã‚’');">
-                <div class="breakdown-badge-pill pill-hiragana">ã‚’</div>
+              <!-- Item 4: を -->
+              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="o" onclick="highlightWordInSentence('o'); speakJapanese('を');">
+                <div class="breakdown-badge-pill pill-hiragana">を</div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> â€¢ Kata kecil penanda "apa yang dimakan", ditulis dengan hiragana.
+                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> • Kata kecil penanda "apa yang dimakan", ditulis dengan hiragana.
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ã‚’');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('を');" title="Dengar pelafalan">Audio: </button>
               </div>
 
-              <!-- Item 5: é£Ÿ -->
-              <div class="kalimat-breakdown-card" data-type="kanji" data-word="tabe" onclick="highlightWordInSentence('tabe'); speakJapanese('ãŸ');">
-                <div class="breakdown-badge-pill pill-kanji"><ruby>é£Ÿ<rt>ãŸ</rt></ruby></div>
+              <!-- Item 5: 食 -->
+              <div class="kalimat-breakdown-card" data-type="kanji" data-word="tabe" onclick="highlightWordInSentence('tabe'); speakJapanese('た');">
+                <div class="breakdown-badge-pill pill-kanji"><ruby>食<rt>た</rt></ruby></div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-kanji">kanji</span> â€¢ Artinya "makan", ditulis dengan kanji.
+                  <span class="breakdown-script-tag tag-kanji">kanji</span> • Artinya "makan", ditulis dengan kanji.
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ãŸã¹ã‚‹');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('たべる');" title="Dengar pelafalan">Audio: </button>
               </div>
 
-              <!-- Item 6: ã¹ã¾ã™ -->
-              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="masu" onclick="highlightWordInSentence('masu'); speakJapanese('ã¹ã¾ã™');">
-                <div class="breakdown-badge-pill pill-hiragana">ã¹ã¾ã™</div>
+              <!-- Item 6: べます -->
+              <div class="kalimat-breakdown-card" data-type="hiragana" data-word="masu" onclick="highlightWordInSentence('masu'); speakJapanese('べます');">
+                <div class="breakdown-badge-pill pill-hiragana">べます</div>
                 <div class="breakdown-text-body">
-                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> â€¢ Bagian akhir kata kerja (menunjukkan bentuk sopan dan waktu), ditulis dengan hiragana.
+                  <span class="breakdown-script-tag tag-hiragana">hiragana</span> • Bagian akhir kata kerja (menunjukkan bentuk sopan dan waktu), ditulis dengan hiragana.
                 </div>
-                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('ã¹ã¾ã™');" title="Dengar pelafalan">Audio: </button>
+                <button class="btn-breakdown-speaker" onclick="event.stopPropagation(); speakJapanese('べます');" title="Dengar pelafalan">Audio: </button>
               </div>
             </div>
 
@@ -1054,7 +1137,7 @@
                 <span>Tantangan Cepat: Uji Pemahaman Aksara</span>
               </div>
               <div class="challenge-question">
-                Mengapa kata <strong>ã€Œãƒ©ãƒ¼ãƒ¡ãƒ³ã€ (Ramen)</strong> harus ditulis menggunakan huruf Katakana dan bukan Hiragana?
+                Mengapa kata <strong>「ラーメン」 (Ramen)</strong> harus ditulis menggunakan huruf Katakana dan bukan Hiragana?
               </div>
               <div class="challenge-options-grid">
                 <button class="btn-challenge-opt" onclick="checkMiniChallenge(this, false, 'Kurang tepat. Ramen bukan makanan tradisional kuno, melainkan adaptasi mie gandum dari luar negeri.')">
@@ -1063,7 +1146,7 @@
                 <button class="btn-challenge-opt" onclick="checkMiniChallenge(this, true, 'Tepat sekali! Katakana difungsikan khusus untuk menyerap kosakata luar negeri atau internasional.')">
                   B. Karena ramen adalah kata serapan dari luar negeri yang masuk dan populer di Jepang.
                 </button>
-                <button class="btn-challenge-opt" onclick="checkMiniChallenge(this, false, 'Bukan itu alasannya. Makanan asli Jepang seperti udon (ã†ã©ã‚“) tetap ditulis dengan Hiragana.')">
+                <button class="btn-challenge-opt" onclick="checkMiniChallenge(this, false, 'Bukan itu alasannya. Makanan asli Jepang seperti udon (うどん) tetap ditulis dengan Hiragana.')">
                   C. Karena semua menu mie wajib ditulis dengan huruf Katakana.
                 </button>
               </div>
@@ -1075,9 +1158,9 @@
           <!-- STEP 5: ROMAJI -->
           <div class="lesson-step-content" id="step-content-romaji">
             <div style="margin-bottom:1.5rem;">
-              <span class="badge-pill-sub">Langkah 5 â€¢ Alfabet Latin</span>
+              <span class="badge-pill-sub">Langkah 5 • Alfabet Latin</span>
               <h2 style="font-size:1.6rem; font-weight:700; color:var(--text); margin:0.4rem 0 0.2rem;">Kedudukan Romaji dalam Bahasa Jepang</h2>
-              <p style="color:var(--text-soft); font-size:0.92rem;">Romaji (ãƒ­ãƒ¼ãƒžå­—) adalah transkripsi bunyi aksara Jepang ke huruf latin (a, b, c...)</p>
+              <p style="color:var(--text-soft); font-size:0.92rem;">Romaji (ローマ字) adalah transkripsi bunyi aksara Jepang ke huruf latin (a, b, c...)</p>
             </div>
 
             <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:16px; padding:1.8rem; margin-bottom:1.5rem;">
@@ -1099,7 +1182,7 @@
           <!-- STEP 6: SOAL QUEST ORISINAL -->
           <div class="lesson-step-content" id="step-content-kuis">
             <div style="margin-bottom:1.5rem;">
-              <span class="badge-pill-brand">Langkah 6 â€¢ Tantangan Quest Kelas</span>
+              <span class="badge-pill-brand">Langkah 6 • Tantangan Quest Kelas</span>
               <h2 style="font-size:1.6rem; font-weight:700; color:var(--text); margin:0.4rem 0 0.2rem;">Quest Evaluasi: Uji Pemahamanmu!</h2>
               <p style="color:var(--text-soft); font-size:0.92rem;">Jawab 3 soal tantangan orisinal berikut untuk mengklaim reward poin pembelajaran.</p>
             </div>
@@ -1107,31 +1190,31 @@
                         <!-- Wadah Soal Dinamis dari Database Guru / SQLite -->
             <div id="dynamic-quests-container">
               <!-- Soal Quest Bersih Terpadu Scroll ke Bawah -->
-              <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Sensei Tanaka menjelaskan bahwa kata æ±äº¬ ditulis dengan Kanji, sedangkan ãƒ©ãƒ¼ãƒ¡ãƒ³ ditulis dengan Katakana." data-points="25">
+              <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Sensei Tanaka menjelaskan bahwa kata 東京 ditulis dengan Kanji, sedangkan ラーメン ditulis dengan Katakana." data-points="25">
                 <div class="quest-illustration-card">
                   <img src="img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" />
                 </div>
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 1</span>
                   <span class="quest-q-content" style="font-size:1.22rem; font-weight:700; line-height:1.5;">
-                    Dengarkan percakapan antara Rin dan Sensei Tanaka di depan stasiun. Berdasarkan penjelasan sensei, aksara apakah yang digunakan untuk menulis kata ã€Œæ±äº¬ã€(TÅkyÅ)?
+                    Dengarkan percakapan antara Rin dan Sensei Tanaka di depan stasiun. Berdasarkan penjelasan sensei, aksara apakah yang digunakan untuk menulis kata 「東京」(Tōkyō)?
                   </span>
                 </div>
                 <div class="chokai-audio-player">
-                  <button type="button" class="btn-chokai-play" onclick="playChokaiAudio(this, 'å…ˆç”Ÿã€é§…å‰ã®çœ‹æ¿ã«ã€Œæ±äº¬ãƒ©ãƒ¼ãƒ¡ãƒ³ã€ã¨æ›¸ã„ã¦ã‚ã‚Šã¾ã™ãŒã€ãœã‚“ã¶åŒã˜ç¨®é¡žã®æ–‡å­—ã§ã™ã‹ï¼Ÿâ€¦â€¦ã„ã„ãˆã€é•ã„ã¾ã™ã‚ˆã€‚ã€Œæ±äº¬ã€ã¯æ¼¢å­—ã§ã€ã€Œãƒ©ãƒ¼ãƒ¡ãƒ³ã€ã¯ã‚«ã‚¿ã‚«ãƒŠã§æ›¸ã‹ã‚Œã¦ã„ã¾ã™ã‚ˆã€‚â€¦â€¦ãªã‚‹ã»ã©ã€å¤–å›½ã‹ã‚‰æ¥ãŸè¨€è‘‰ã ã‹ã‚‰ã‚«ã‚¿ã‚«ãƒŠãªã‚“ã§ã™ã­ï¼')">
+                  <button type="button" class="btn-chokai-play" onclick="playChokaiAudio(this, '先生、駅前の看板に「東京ラーメン」と書いてありますが、ぜんぶ同じ種類の文字ですか？……いいえ、違いますよ。「東京」は漢字で、「ラーメン」はカタカナで書かれていますよ。……なるほど、外国から来た言葉だからカタカナなんですね！')">
                     <span class="chokai-play-label">Putar Audio Percakapan</span>
                   </button>
                   <div class="chokai-audio-hint">Dengarkan percakapan audio untuk menjawab pertanyaan di bawah.</div>
                 </div>
                 <div class="quest-pill-options">
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="1" onclick="handleQuestOptionClick(this, event)">
-                    <span>Kanji (æ¼¢å­—): Aksara lambang makna asal Tiongkok</span>
+                    <span>Kanji (漢字): Aksara lambang makna asal Tiongkok</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Katakana (ã‚«ã‚¿ã‚«ãƒŠ): Aksara serapan luar negeri</span>
+                    <span>Katakana (カタカナ): Aksara serapan luar negeri</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
-                    <span>Hiragana (ã²ã‚‰ãŒãª): Aksara tata bahasa asli Jepang</span>
+                    <span>Hiragana (ひらがな): Aksara tata bahasa asli Jepang</span>
                   </button>
                   <button type="button" class="quest-pill-btn quest-opt-btn" data-correct="0" onclick="handleQuestOptionClick(this, event)">
                     <span>Romaji: Aksara alfabet latin</span>
@@ -1140,15 +1223,15 @@
                 <div class="quest-feedback-box"></div>
               </div>
 
-              <div class="quest-card quest-box" data-quest-id="2" data-explanation="Rin dan gurunya membahas penulisan ã™ã— dengan aksara Hiragana yang berkarakter melengkung lentur khas Jepang." data-points="25">
+              <div class="quest-card quest-box" data-quest-id="2" data-explanation="Rin dan gurunya membahas penulisan すし dengan aksara Hiragana yang berkarakter melengkung lentur khas Jepang." data-points="25">
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 2</span>
                   <span class="quest-q-content" style="font-size:1.22rem; font-weight:700; line-height:1.5;">
-                    Dengarkan percakapan belajar menulis berikut. Ciri aksara apa yang sedang dibahas saat Rin menulis kata ã€Œã™ã—ã€ (Sushi)?
+                    Dengarkan percakapan belajar menulis berikut. Ciri aksara apa yang sedang dibahas saat Rin menulis kata 「すし」 (Sushi)?
                   </span>
                 </div>
                 <div class="chokai-audio-player">
-                  <button type="button" class="btn-chokai-play" onclick="playChokaiAudio(this, 'ã‚Šã‚“ã¯ä»Šã€ã²ã‚‰ãŒãªã‚’ç·´ç¿’ã—ã¦ã„ã‚‹ã®ï¼Ÿâ€¦â€¦ã¯ã„ï¼ã€Œã™ã—ã€ã®ã€Œã™ã€ã¨ã€Œã—ã€ã‚’æ›¸ã„ã¦ã„ã¾ã™ã€‚æ›²ãŒã‚Šè§’ãŒå¤šãã¦æŸ”ã‚‰ã‹ã„å½¢ã§ã™ã­ï¼â€¦â€¦ãã†ã§ã™ã­ã€ãã‚ŒãŒæ—¥æœ¬ã®ã²ã‚‰ãŒãªã®ç‰¹å¾´ã§ã™ã‚ˆã€‚')">
+                  <button type="button" class="btn-chokai-play" onclick="playChokaiAudio(this, 'りんは今、ひらがなを練習しているの？……はい！「すし」の「す」と「し」を書いています。曲がり角が多くて柔らかい形ですね！……そうですね、それが日本のひらがなの特徴ですよ。')">
                     <span class="chokai-play-label">Putar Audio Percakapan</span>
                   </button>
                   <div class="chokai-audio-hint">Dengarkan percakapan audio untuk menjawab pertanyaan di bawah.</div>
