@@ -522,8 +522,12 @@ function showPage(page, fromPopState = false) {
   }
 
   // Multi-page mode: redirect to dedicated URL when target page element not in DOM
+  const isMultiPageMode = !!(document.body && document.body.dataset && document.body.dataset.page);
   const targetCheck = document.getElementById('page-' + page);
   if (!targetCheck) {
+    if (isMultiPageMode && fromPopState) {
+      return;
+    }
     const pageUrls = {
       home: '/',
       materi: '/materi',
@@ -534,6 +538,9 @@ function showPage(page, fromPopState = false) {
       monster: '/games/sky-attack'
     };
     if (pageUrls[page]) {
+      if (isMultiPageMode && page === document.body.dataset.page) {
+        return;
+      }
       window.location.href = pageUrls[page];
       return;
     }
@@ -7736,6 +7743,20 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       sessionStorage.setItem('sijapanese_active_page', activePage);
     } catch (e) {}
+
+    // Multi-page mode: tangani event popstate agar tidak memaksa redirect ke home
+    window.addEventListener('popstate', (event) => {
+      if (event.state && event.state.page) {
+        const pageTarget = event.state.page;
+        if (pageTarget !== document.body.dataset.page) {
+          const targetCheck = document.getElementById('page-' + pageTarget);
+          if (targetCheck) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            targetCheck.classList.add('active');
+          }
+        }
+      }
+    });
   }
 
   // Bersihkan pre-active style setelah showPage aktif
@@ -7743,13 +7764,23 @@ document.addEventListener('DOMContentLoaded', () => {
   if (pre) pre.remove();
   loadState();
   updateScoreDisplay();
-  createSakura();
-  updateProgressBars();
-  initDailyWordCard();
-  initFloatingCards();
-  renderCharGrid('hiragana', 'Semua');
-  renderCharGrid('katakana', 'Semua');
-  initVocabularySystem();
+
+  // Jalankan inisialisasi visual & data sesuai konteks halaman (di multi-page hanya inisialisasi yang dibutuhkan)
+  if (!isMultiPage || document.body.dataset.page === 'home') {
+    createSakura();
+    updateProgressBars();
+    initDailyWordCard();
+    initFloatingCards();
+  }
+  if (!isMultiPage || document.body.dataset.page === 'hiragana') {
+    renderCharGrid('hiragana', 'Semua');
+  }
+  if (!isMultiPage || document.body.dataset.page === 'katakana') {
+    renderCharGrid('katakana', 'Semua');
+  }
+  if (!isMultiPage || document.body.dataset.page === 'vocabulary') {
+    initVocabularySystem();
+  }
 
   requestAnimationFrame(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });

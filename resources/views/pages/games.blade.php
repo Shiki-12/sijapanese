@@ -55,7 +55,7 @@
           </div>
         </div>
 
-        <div class="game-card game-card-defense" onclick="showPage('monster')" data-game-category="action">
+        <a href="{{ route('monster') }}" class="game-card game-card-defense" data-game-category="action">
           <span class="game-watermark-kanji" aria-hidden="true">é˜²</span>
           <div class="game-card-header-row">
             <div class="game-icon-wrap icon-indigo">

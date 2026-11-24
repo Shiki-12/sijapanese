@@ -25,12 +25,12 @@
                 <span class="mode-lbl-full">Modul Pembelajaran</span>
                 <span class="mode-lbl-short">Modul</span>
               </button>
-              <button class="mode-btn" onclick="showPage('hiragana')">
+              <a href="{{ route('hiragana') }}" class="mode-btn">
                 <span>Hiragana</span>
-              </button>
-              <button class="mode-btn" onclick="showPage('katakana')">
+              </a>
+              <a href="{{ route('katakana') }}" class="mode-btn">
                 <span>Katakana</span>
-              </button>
+              </a>
             </div>
           </div>
         </div>
