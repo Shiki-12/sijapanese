@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TtsController;
 
 /*
 |--------------------------------------------------------------------------
@@ -8,6 +9,4 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/ping', function () {
-    return response()->json(['status' => 'ok', 'app' => 'SIJapanese']);
-});
+Route::get('/ping', [TtsController::class, 'ping']);
