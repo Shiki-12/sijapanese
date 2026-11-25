@@ -6,11 +6,23 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="{{ asset('css/style.css') }}?v=18" />
+<link rel="stylesheet" href="{{ asset('css/shell.css') }}?v=1" />
 <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=18" />
 <link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=18" />
 <link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=18" />
 <link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=18" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
+<script type="speculationrules">
+{
+  "prefetch": [
+    {
+      "source": "list",
+      "urls": ["/", "/materi", "/hiragana", "/katakana", "/kosakata", "/games"],
+      "eagerness": "moderate"
+    }
+  ]
+}
+</script>
 <style>
   a, a:hover, a:focus, a:active, a:visited,
   .hero-act-card, .hero-act-card *,

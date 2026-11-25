@@ -5,32 +5,35 @@
 @section('content')
           <!-- MINI GAMES PAGE -->
     <div id="page-games" class="page active">
-      <div class="page-header coral-header">
-        <div class="page-header-content">
-          <button class="back-btn" id="games-back-btn" onclick="handleGamesBack()">
-            <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            <span>Kembali</span>
+      <div class="shell-container">
+        <header class="shell-page-header">
+          <div class="shell-page-header-row">
+            <div class="shell-page-header-main">
+              <button type="button" class="shell-back-btn" id="games-back-btn" onclick="handleGamesBack()" aria-label="Kembali ke Mini Games" title="Kembali ke Mini Games" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+              </button>
+              <div class="shell-page-title-block">
+                <div class="shell-page-title-line">
+                  <h1 class="shell-page-title" id="game-page-title">Mini Games</h1>
+                  <span class="shell-page-glyph" lang="ja" aria-hidden="true">遊</span>
+                </div>
+                <p class="shell-page-subtitle" id="game-page-subtitle">Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.</p>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <x-chip-row id="games-filter-bar" label="Filter kategori game">
+          <button type="button" class="shell-chip active" id="btn-game-filter-all" aria-pressed="true" onclick="filterGameCards('all')">
+            <span>Semua Game</span>
           </button>
-          <div class="page-title-wrap">
-            <h1 id="game-page-title">Mini Games <span class="sub-title">Bahasa Jepang</span></h1>
-            <p id="game-page-subtitle">Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.</p>
-          </div>
-          <div class="page-mode-toggle">
-            <button class="mode-btn active" id="btn-game-filter-all" onclick="filterGameCards('all')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
-              <span>Semua Game</span>
-            </button>
-            <button class="mode-btn" id="btn-game-filter-action" onclick="filterGameCards('action')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-              <span>Aksi &amp; Refleks</span>
-            </button>
-            <button class="mode-btn" id="btn-game-filter-quiz" onclick="filterGameCards('quiz')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-              <span>Kuis &amp; Kartu</span>
-            </button>
-          </div>
-        </div>
-      </div>
+          <button type="button" class="shell-chip" id="btn-game-filter-action" aria-pressed="false" onclick="filterGameCards('action')">
+            <span>Aksi &amp; Refleks</span>
+          </button>
+          <button type="button" class="shell-chip" id="btn-game-filter-quiz" aria-pressed="false" onclick="filterGameCards('quiz')">
+            <span>Kuis &amp; Kartu</span>
+          </button>
+        </x-chip-row>
 
       <div id="game-menu" class="game-menu">
         <div class="game-card game-card-blast" onclick="startGame('kana-blast')" data-game-category="action">
@@ -47,7 +50,7 @@
             </div>
             <span class="game-badge-tag tag-blue">Refleks Cepat</span>
           </div>
-          <h3>Kana Blast</h3>
+          <h2>Kana Blast</h2>
           <p>Tembak gelembung huruf sesuai bacaan romaji secara akurat dan tepat waktu.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -68,7 +71,7 @@
             </div>
             <span class="game-badge-tag tag-indigo">Pertahanan</span>
           </div>
-          <h3>Sky Atk Defense</h3>
+          <h2>Sky Atk Defense</h2>
           <p>Ketik bacaan aksara siluman untuk melindungi gerbang desa.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -84,7 +87,7 @@
             </div>
             <span class="game-badge-tag tag-cyan">Hafalan Visual</span>
           </div>
-          <h3>Flash Card</h3>
+          <h2>Flash Card</h2>
           <p>Latihan hafalan visual aksara bolak-balik interaktif dengan pelafalan audio.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -103,7 +106,7 @@
             </div>
             <span class="game-badge-tag tag-red">Lintasan Aksara</span>
           </div>
-          <h3>Karakuri Kotodama</h3>
+          <h2>Karakuri Kotodama</h2>
           <p>Tangkap tablet aksara yang sesuai pada lintasan mekanik bergerak.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -119,7 +122,7 @@
             </div>
             <span class="game-badge-tag tag-yellow">Tantangan Waktu</span>
           </div>
-          <h3>Speed Quiz</h3>
+          <h2>Speed Quiz</h2>
           <p>Kuis kilat berbatas waktu untuk menguji refleks dan kecepatan membaca.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -135,7 +138,7 @@
             </div>
             <span class="game-badge-tag tag-green">Susun Kata</span>
           </div>
-          <h3>Word Builder</h3>
+          <h2>Word Builder</h2>
           <p>Susun potongan suku kata menjadi kosakata yang utuh dan tepat.</p>
           <div class="game-card-action">
             <span>Mulai Main</span>
@@ -145,5 +148,6 @@
       </div>
 
       <div id="game-screen" class="game-screen hidden"></div>
+      </div>
     </div>
 @endsection

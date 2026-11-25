@@ -5,32 +5,26 @@
 @section('content')
     <!-- VOCABULARY PAGE -->
     <div id="page-vocabulary" class="page active">
-      <div class="page-header yellow-header">
-        <div class="page-header-content">
-          <button class="back-btn" onclick="handleVocabBack()">
-            <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-            <span>Kembali</span>
-          </button>
-          <div class="page-title-wrap">
-            <h1>Kosakata <span class="sub-title">Bahasa Jepang</span></h1>
-            <p>Kosakata esensial harian dengan audio, flashcard, dan kuis pemahaman.</p>
-          </div>
-          <div class="page-mode-toggle">
-            <button class="mode-btn active" id="btn-vocab-mode-explore" onclick="switchVocabMode('explore')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+      <div class="shell-container">
+        <x-page-header
+          title="Kosakata"
+          glyph="ことば"
+          subtitle="Kosakata esensial harian dengan audio, flashcard, dan kuis pemahaman."
+        />
+
+        <div class="vocab-mode-switch-wrap" style="margin-bottom: 1.25rem;">
+          <x-segmented label="Mode belajar kosakata" :full="true">
+            <button type="button" class="shell-segment-item active" id="btn-vocab-mode-explore" role="tab" aria-selected="true" onclick="switchVocabMode('explore')">
               <span>Kamus</span>
             </button>
-            <button class="mode-btn" id="btn-vocab-mode-flashcard" onclick="switchVocabMode('flashcard')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="m9 8 6 4-6 4Z"/></svg>
+            <button type="button" class="shell-segment-item" id="btn-vocab-mode-flashcard" role="tab" aria-selected="false" onclick="switchVocabMode('flashcard')">
               <span>Flashcard</span>
             </button>
-            <button class="mode-btn" id="btn-vocab-mode-quiz" onclick="switchVocabMode('quiz')">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+            <button type="button" class="shell-segment-item" id="btn-vocab-mode-quiz" role="tab" aria-selected="false" onclick="switchVocabMode('quiz')">
               <span>Kuis</span>
             </button>
-          </div>
+          </x-segmented>
         </div>
-      </div>
 
       <!-- VIEW 1: KAMUS & EKSPLORASI -->
       <div id="vocab-view-explore" class="vocab-mode-view">
@@ -411,4 +405,23 @@
         </div>
       </div>
     </div>
+  </div>
+@push('scripts')
+<script>
+  (function() {
+    function bootVocab() {
+      if (typeof initVocabularySystem === 'function') {
+        initVocabularySystem();
+      } else {
+        setTimeout(bootVocab, 20);
+      }
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bootVocab);
+    } else {
+      bootVocab();
+    }
+  })();
+</script>
+@endpush
 @endsection

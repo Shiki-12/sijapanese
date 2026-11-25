@@ -1,17 +1,26 @@
 {{-- CHARACTER DETAIL MODAL --}}
-<div class="char-modal-overlay hidden" id="char-modal" onclick="if(event.target===this)closeModal()">
-  <div class="char-modal-card" role="dialog" aria-labelledby="modal-char" aria-modal="true">
-    <button class="modal-close-btn" onclick="closeModal()" aria-label="Tutup">&times;</button>
-    <div class="modal-char-display" id="modal-char">あ</div>
-    <div class="modal-romaji-display" id="modal-romaji">a</div>
-    <div class="modal-example-text" id="modal-example"></div>
-    <div class="modal-mnemonic-text" id="modal-mnemonic"></div>
-    <div class="modal-action-buttons">
-      <button type="button" class="btn-modal-audio" id="modal-audio-btn" onclick="speakJapanese(document.getElementById('modal-char').textContent)">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-        <span>Dengar Pelafalan</span>
+<div id="char-modal" class="modal-overlay hidden" onclick="closeModal()">
+  <div class="modal-card" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()" title="Tutup Modal" aria-label="Tutup Modal">
+      <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+    </button>
+
+    <div class="modal-char" id="modal-char">あ</div>
+    <div class="modal-romaji" id="modal-romaji">a</div>
+
+    <div class="modal-audio-row">
+      <button class="modal-audio-btn" id="modal-audio-btn" title="Dengarkan pelafalan">
+        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+        <span>Dengarkan Pelafalan</span>
       </button>
-      <button type="button" class="btn-modal-mark" id="modal-mark-btn" onclick="markLearned()">
+    </div>
+
+    <div class="modal-example" id="modal-example"></div>
+    <div class="modal-mnemonic" id="modal-mnemonic"></div>
+
+    <div class="modal-actions">
+      <button class="modal-btn primary" id="modal-mark-btn" onclick="markLearned()">
+        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polyline points="20 6 9 17 4 12"/></svg>
         <span>Tandai Sudah Hafal</span>
       </button>
     </div>

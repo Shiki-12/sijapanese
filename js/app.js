@@ -684,7 +684,7 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
   }
 
   // Immediate UI feedback on navigation tabs (0ms latency visual cue)
-  const activeNavPage = (page === 'monster') ? 'games' : page;
+  const activeNavPage = (page === 'monster') ? 'games' : ((page === 'katakana') ? 'hiragana' : page);
   document.querySelectorAll('.nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.page === activeNavPage);
   });
@@ -1068,12 +1068,33 @@ function toggleRomajiVisibility(type) {
   if (container) {
     container.classList.toggle('hide-romaji', !romajiVisibility[type]);
   }
+  const toggleBtn = document.getElementById(type + '-romaji-toggle');
+  if (toggleBtn) {
+    toggleBtn.setAttribute('aria-checked', romajiVisibility[type] ? 'true' : 'false');
+  }
   const label = document.getElementById(type + '-romaji-label');
-  if (label) {
+  if (label && label.textContent.includes(':')) {
     label.textContent = romajiVisibility[type] ? 'Romaji: ON' : 'Romaji: OFF';
   }
   showToast(romajiVisibility[type] ? 'Romaji Ditampilkan' : 'Romaji Disembunyikan (Mode Hafalan Murni)', 'info');
 }
+
+function handleKanaCellClick(btn, char, type) {
+  if (typeof speakJapanese === 'function') {
+    speakJapanese(char);
+  }
+  if (btn) {
+    btn.classList.add('is-speaking');
+    clearTimeout(btn._speakTimer);
+    btn._speakTimer = setTimeout(() => {
+      btn.classList.remove('is-speaking');
+    }, 650);
+  }
+  if (typeof openModal === 'function') {
+    openModal(char, type);
+  }
+}
+window.handleKanaCellClick = handleKanaCellClick;
 
 function filterKanaCategory(type, category) {
   kanaFilterState[type].category = category;
@@ -1088,19 +1109,18 @@ function filterKanaGroup(type, groupKey) {
 
 function renderKanaCardHtml(c, type, learned) {
   if (!c) {
-    return `<div class="char-card char-card-empty"><span class="empty-dash">—</span></div>`;
+    return `<span class="char-card char-card-empty" aria-hidden="true"><span class="empty-dash">—</span></span>`;
   }
   const isLearned = learned.has(c.char);
   const isCombo = (c.char.length > 1);
   return `
-    <div class="char-card ${isLearned ? 'learned' : ''} ${isCombo ? 'card-combo' : ''}" onclick="openModal('${c.char}', '${type}')">
-      <button class="char-audio-btn" title="Dengarkan pelafalan" onclick="event.stopPropagation(); speakJapanese('${c.char}')">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
-      </button>
+    <button type="button"
+            class="char-card ${isLearned ? 'learned' : ''} ${isCombo ? 'card-combo' : ''}"
+            aria-label="${c.char}, ${c.romaji}"
+            onclick="handleKanaCellClick(this, '${c.char}', '${type}')">
       <span class="char-main ${isCombo ? 'char-combo' : ''}">${c.char}</span>
       <span class="char-romaji">${c.romaji}</span>
-      ${isLearned ? '<span class="char-check-badge">✓</span>' : ''}
-    </div>
+    </button>
   `;
 }
 
@@ -1115,13 +1135,13 @@ function renderCharGrid(type) {
   const currentCat = kanaFilterState[type].category;
   const currentGrp = kanaFilterState[type].group;
 
-  // Categories list
+  // Categories list with topic hues (NO green for active filter)
   const categories = [
-    { id: 'Semua', name: 'Semua', count: data.length },
-    { id: 'Dasar', name: 'Dasar', count: data.filter(c => c.category === 'Dasar').length },
-    { id: 'Tenten', name: 'Tenten', count: data.filter(c => c.category === 'Tenten').length },
-    { id: 'Maru', name: 'Maru', count: data.filter(c => c.category === 'Maru').length },
-    { id: 'Gabungan', name: 'Gabungan', count: data.filter(c => c.category === 'Gabungan').length }
+    { id: 'Semua', name: 'Semua', count: data.length, hue: 0 },
+    { id: 'Dasar', name: 'Dasar', count: data.filter(c => c.category === 'Dasar').length, hue: 0 },
+    { id: 'Tenten', name: 'Tenten', count: data.filter(c => c.category === 'Tenten').length, hue: 1 },
+    { id: 'Maru', name: 'Maru', count: data.filter(c => c.category === 'Maru').length, hue: 2 },
+    { id: 'Gabungan', name: 'Gabungan', count: data.filter(c => c.category === 'Gabungan').length, hue: 3 }
   ];
 
   // Build row pills based on category in strict Gojuon order
@@ -1136,56 +1156,71 @@ function renderCharGrid(type) {
     KANA_ROW_DEFS.Gabungan.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
   }
 
-  // HTML Generation
+  // HTML Generation using shared shell-chip-row
   let html = `
-    <div class="char-filter-wrapper">
-      <div class="char-filter-section">
-        <div class="char-filter-label">Kategori:</div>
-        <div class="char-filter-bar category-filter-bar">
-          ${categories.map(cat => `
-            <button class="filter-pill filter-cat-pill ${(currentCat === cat.id) ? 'active cat-active-' + cat.id.toLowerCase() : ''}"
-                    onclick="filterKanaCategory('${type}', '${cat.id}')">
-              <span>${cat.name}</span>
-              
-            </button>
-          `).join('')}
+    <div class="kana-filter-stack">
+      <div class="kana-filter-row">
+        <span class="kana-filter-caption">Kategori</span>
+        <div class="shell-chip-bar">
+          <div class="shell-chip-row" role="group" aria-label="Filter kategori ${type}">
+            ${categories.map(cat => {
+              const isAct = (currentCat === cat.id);
+              return `
+                <button type="button"
+                        class="shell-chip ${isAct ? 'active' : ''}"
+                        style="--chip-hue: var(--hue-${cat.hue}-solid);"
+                        aria-pressed="${isAct ? 'true' : 'false'}"
+                        onclick="filterKanaCategory('${type}', '${cat.id}')">
+                  <span>${cat.name}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
         </div>
       </div>
 
-      <div class="char-filter-section sub-filter-section">
-        <div class="char-filter-label">Baris:</div>
-        <div class="char-filter-bar group-filter-bar">
-          ${rowPillList.map(g => `
-            <button class="filter-pill filter-grp-pill ${(currentGrp === g.id) ? 'active' : ''}"
-                    onclick="filterKanaGroup('${type}', '${g.id}')">
-              ${g.label}
-            </button>
-          `).join('')}
+      <div class="kana-filter-row">
+        <span class="kana-filter-caption">Baris</span>
+        <div class="shell-chip-bar">
+          <div class="shell-chip-row" role="group" aria-label="Filter baris ${type}">
+            ${rowPillList.map(g => {
+              const isAct = (currentGrp === g.id);
+              return `
+                <button type="button"
+                        class="shell-chip ${isAct ? 'active' : ''}"
+                        style="--chip-hue: var(--hue-0-solid);"
+                        aria-pressed="${isAct ? 'true' : 'false'}"
+                        onclick="filterKanaGroup('${type}', '${g.id}')">
+                  <span>${g.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
         </div>
       </div>
     </div>
   `;
 
   // Determine which sections to render
+  const isH = (type === 'hiragana');
+  const secMeta = {
+    Dasar: { title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar, hue: 0, badge: isH ? 'あ' : 'ア' },
+    Tenten: { title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten, hue: 1, badge: isH ? 'が' : 'ガ' },
+    Maru: { title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru, hue: 2, badge: isH ? 'ぱ' : 'パ' },
+    Gabungan: { title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan, hue: 3, badge: isH ? 'きゃ' : 'キャ' }
+  };
+
   const sectionsToRender = [];
   if (currentCat === 'Semua') {
-    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar });
+    sectionsToRender.push(secMeta.Dasar);
     if (currentGrp === 'Semua') {
-      sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten });
-      sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru });
-      sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan });
+      sectionsToRender.push(secMeta.Tenten, secMeta.Maru, secMeta.Gabungan);
     }
-  } else if (currentCat === 'Dasar') {
-    sectionsToRender.push({ cat: 'Dasar', title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar });
-  } else if (currentCat === 'Tenten') {
-    sectionsToRender.push({ cat: 'Tenten', title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten });
-  } else if (currentCat === 'Maru') {
-    sectionsToRender.push({ cat: 'Maru', title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru });
-  } else if (currentCat === 'Gabungan') {
-    sectionsToRender.push({ cat: 'Gabungan', title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan });
+  } else if (secMeta[currentCat]) {
+    sectionsToRender.push(secMeta[currentCat]);
   }
 
-  // Render each section table
+  // Render each section table inside single flat panel + shared section-heading
   sectionsToRender.forEach(sec => {
     let rows = sec.rows;
     if (currentGrp !== 'Semua') {
@@ -1193,29 +1228,29 @@ function renderCharGrid(type) {
     }
     if (rows.length === 0) return;
 
-    const catClass = 'cat-tag-' + sec.cat.toLowerCase();
-    const isYoon = (sec.cat === 'Gabungan');
+    const isYoon = (sec.title === 'Huruf Gabungan');
 
     html += `
-      <div class="gojuon-section">
-        <div class="char-group-title">
-          <span class="group-name">${sec.title}</span>
+      <section class="kana-section-panel topic-hue-${sec.hue}">
+        <div class="shell-section-heading">
+          <span class="shell-section-badge" lang="ja" aria-hidden="true">${sec.badge}</span>
+          <h2 class="shell-section-title">${sec.title}</h2>
+          <span class="shell-section-count">${sec.count} huruf</span>
         </div>
 
         <div class="gojuon-table-wrap">
-          <!-- Column Headers -->
           <div class="gojuon-header-row ${isYoon ? 'header-combo' : ''}">
             <div class="gojuon-head-col label-head">Baris</div>
             ${isYoon ? `
-              <div class="gojuon-head-col">-ya (ゃ/ャ)</div>
-              <div class="gojuon-head-col">-yu (ゅ/ュ)</div>
-              <div class="gojuon-head-col">-yo (ょ/ョ)</div>
+              <div class="gojuon-head-col">-ya (${isH ? 'ゃ' : 'ャ'})</div>
+              <div class="gojuon-head-col">-yu (${isH ? 'ゅ' : 'ュ'})</div>
+              <div class="gojuon-head-col">-yo (${isH ? 'ょ' : 'ョ'})</div>
             ` : `
-              <div class="gojuon-head-col">A (あ)</div>
-              <div class="gojuon-head-col">I (い)</div>
-              <div class="gojuon-head-col">U (う)</div>
-              <div class="gojuon-head-col">E (え)</div>
-              <div class="gojuon-head-col">O (お)</div>
+              <div class="gojuon-head-col">A (${isH ? 'あ' : 'ア'})</div>
+              <div class="gojuon-head-col">I (${isH ? 'い' : 'イ'})</div>
+              <div class="gojuon-head-col">U (${isH ? 'う' : 'ウ'})</div>
+              <div class="gojuon-head-col">E (${isH ? 'え' : 'エ'})</div>
+              <div class="gojuon-head-col">O (${isH ? 'お' : 'オ'})</div>
             `}
           </div>
 
@@ -1239,7 +1274,7 @@ function renderCharGrid(type) {
             `).join('')}
           </div>
         </div>
-      </div>
+      </section>
     `;
   });
 
@@ -1430,8 +1465,14 @@ function setMode(type, mode) {
   const learnMode = document.getElementById(type + '-learn-mode');
   const quizMode = document.getElementById(type + '-quiz-mode');
 
-  if (learnBtn) learnBtn.classList.toggle('active', mode === 'learn');
-  if (quizBtn) quizBtn.classList.toggle('active', mode === 'quiz');
+  if (learnBtn) {
+    learnBtn.classList.toggle('active', mode === 'learn');
+    learnBtn.setAttribute('aria-selected', mode === 'learn' ? 'true' : 'false');
+  }
+  if (quizBtn) {
+    quizBtn.classList.toggle('active', mode === 'quiz');
+    quizBtn.setAttribute('aria-selected', mode === 'quiz' ? 'true' : 'false');
+  }
   if (learnMode) learnMode.classList.toggle('hidden', mode !== 'learn');
   if (quizMode) quizMode.classList.toggle('hidden', mode !== 'quiz');
 
@@ -1508,10 +1549,13 @@ function answerQuiz(type, chosen, correct, btnId) {
 
   document.querySelectorAll('.quiz-option-btn').forEach(btn => {
     btn.disabled = true;
-    if (btn.getAttribute('data-val') === correct) {
+    const val = btn.getAttribute('data-val');
+    if (val === correct) {
       btn.classList.add('correct');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${val} (Benar)</span>`;
     } else if (btn.id === btnId) {
       btn.classList.add('wrong');
+      btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>${val} (Salah)</span>`;
     }
   });
 
@@ -3813,10 +3857,16 @@ function showGameMenu() {
   clearInterval(gameTimer);
   stopBlastGame();
   if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
+  const pageGames = document.getElementById('page-games');
+  if (pageGames) pageGames.classList.remove('is-in-game');
+  document.body.classList.remove('game-active');
+
   const menu = document.getElementById('game-menu');
   const screen = document.getElementById('game-screen');
-  const pageHeader = document.querySelector('#page-games .page-header');
+  const pageHeader = document.querySelector('#page-games .shell-page-header');
+  const filterBar = document.getElementById('games-filter-bar');
   if (pageHeader) pageHeader.classList.remove('game-active-header');
+  if (filterBar) filterBar.classList.remove('game-active-header');
 
   if (menu) {
     menu.classList.remove('hidden');
@@ -3829,11 +3879,14 @@ function showGameMenu() {
   }
   const title = document.getElementById('game-page-title');
   const sub = document.getElementById('game-page-subtitle');
-  if (title) title.innerHTML = 'Mini Games <span class="sub-title">Bahasa Jepang</span>';
-  if (sub) sub.textContent = 'Uji pemahaman dan kecepatan refleks membaca aksara Jepang';
+  if (title) title.textContent = 'Mini Games';
+  if (sub) sub.textContent = 'Latihan interaktif kecepatan membaca dan mengingat aksara Jepang.';
 
   const backBtn = document.getElementById('games-back-btn');
-  if (backBtn) backBtn.onclick = () => handleGamesBack();
+  if (backBtn) {
+    backBtn.setAttribute('hidden', '');
+    backBtn.onclick = () => handleGamesBack();
+  }
 
   window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
   document.documentElement.scrollTop = 0;
@@ -3845,9 +3898,9 @@ function filterGameCards(category) {
   const actionBtn = document.getElementById('btn-game-filter-action');
   const quizBtn = document.getElementById('btn-game-filter-quiz');
   
-  if (allBtn) allBtn.classList.toggle('active', category === 'all');
-  if (actionBtn) actionBtn.classList.toggle('active', category === 'action');
-  if (quizBtn) quizBtn.classList.toggle('active', category === 'quiz');
+  if (allBtn) { allBtn.classList.toggle('active', category === 'all'); allBtn.setAttribute('aria-pressed', category === 'all' ? 'true' : 'false'); }
+  if (actionBtn) { actionBtn.classList.toggle('active', category === 'action'); actionBtn.setAttribute('aria-pressed', category === 'action' ? 'true' : 'false'); }
+  if (quizBtn) { quizBtn.classList.toggle('active', category === 'quiz'); quizBtn.setAttribute('aria-pressed', category === 'quiz' ? 'true' : 'false'); }
 
   const cards = document.querySelectorAll('#game-menu .game-card');
   let visibleIdx = 0;
@@ -3870,10 +3923,16 @@ function startGame(type) {
   clearInterval(gameTimer);
   stopBlastGame();
   if (typeof stopSushiConveyor === 'function') stopSushiConveyor();
+  const pageGames = document.getElementById('page-games');
+  if (pageGames) pageGames.classList.add('is-in-game');
+  document.body.classList.add('game-active');
+
   const menu = document.getElementById('game-menu');
   const screen = document.getElementById('game-screen');
-  const pageHeader = document.querySelector('#page-games .page-header');
+  const pageHeader = document.querySelector('#page-games .shell-page-header');
+  const filterBar = document.getElementById('games-filter-bar');
   if (pageHeader) pageHeader.classList.add('game-active-header');
+  if (filterBar) filterBar.classList.add('game-active-header');
 
   if (menu) {
     menu.classList.add('hidden');
@@ -3885,7 +3944,10 @@ function startGame(type) {
   }
 
   const backBtn = document.getElementById('games-back-btn');
-  if (backBtn) backBtn.onclick = () => handleGamesBack();
+  if (backBtn) {
+    backBtn.removeAttribute('hidden');
+    backBtn.onclick = () => handleGamesBack();
+  }
 
   currentGame = type;
 
@@ -4468,9 +4530,9 @@ function escapeSushiHtml(str) {
 }
 
 const SUSHI_CUSTOMERS = [
-  { name: 'Rin', role: 'Siswa Peneliti', avatarImg: 'img/avatar_default.svg', initial: 'R', phrase: 'Temukan tablet aksara:' },
-  { name: 'Kiko', role: 'Pemandu Arsip', avatarImg: 'img/avatar_aoi.svg', initial: 'K', phrase: 'Aktifkan sandi aksara:' },
-  { name: 'Sensei Tanaka', role: 'Sensei Pengajar', avatarImg: 'img/avatar_tanaka.svg', initial: 'T', phrase: 'Cocokkan aksara:' }
+  { name: 'Rin', role: 'Siswa Peneliti', avatarImg: '/img/avatar_default.svg', initial: 'R', phrase: 'Temukan tablet aksara:' },
+  { name: 'Kiko', role: 'Pemandu Arsip', avatarImg: '/img/avatar_aoi.svg', initial: 'K', phrase: 'Aktifkan sandi aksara:' },
+  { name: 'Sensei Tanaka', role: 'Sensei Pengajar', avatarImg: '/img/avatar_tanaka.svg', initial: 'T', phrase: 'Cocokkan aksara:' }
 ];
 
 const SUSHI_TYPES = [

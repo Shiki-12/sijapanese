@@ -2515,6 +2515,84 @@ function filterMateriCatalog(cat, btn) {
 }
 window.filterMateriCatalog = filterMateriCatalog;
 
+
+
+window.toggleTopicAccordion = function(topicNum) {
+  const grp = document.getElementById('topic-group-' + topicNum);
+  const btn = document.getElementById('topic-btn-' + topicNum);
+  if (!grp || !btn) return;
+  const isCollapsed = grp.classList.toggle('is-collapsed');
+  btn.setAttribute('aria-expanded', isCollapsed ? 'false' : 'true');
+};
+
+let currentTopicFilter = 'all';
+window.filterMateriByTopic = function(topicNum) {
+  currentTopicFilter = topicNum;
+
+  // 1. Update chip aria-pressed and active classes
+  const chips = document.querySelectorAll('.materi-filter-chips .materi-filter-chip');
+  chips.forEach(chip => {
+    const tNum = chip.getAttribute('data-topic-num') || 'all';
+    const isActive = (String(tNum) === String(topicNum));
+    chip.classList.toggle('active', isActive);
+    chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+  });
+
+  // 2. Announce filtered topic to screen reader via aria-live
+  const announcer = document.getElementById('materi-filter-announcer');
+
+  // 3. Filter display of topic groups
+  const topicGroups = document.querySelectorAll('.materi-topic-group');
+  let visibleTopics = 0;
+
+  topicGroups.forEach(grp => {
+    const gNum = grp.getAttribute('data-topic-num');
+    const btn = grp.querySelector('.materi-topic-accordion-btn');
+
+    if (topicNum === 'all') {
+      grp.style.display = '';
+      visibleTopics++;
+      // Topik dengan pelajaran berikutnya terbuka secara bawaan, yang lain terlipat
+      const containsNext = grp.querySelector('.status-is-next');
+      const shouldOpen = Boolean(containsNext);
+      grp.classList.toggle('is-collapsed', !shouldOpen);
+      if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
+    } else if (String(gNum) === String(topicNum)) {
+      grp.style.display = '';
+      visibleTopics++;
+      // Topik terpilih terbuka otomatis
+      grp.classList.remove('is-collapsed');
+      if (btn) btn.setAttribute('aria-expanded', 'true');
+    } else {
+      grp.style.display = 'none';
+    }
+  });
+
+  if (announcer) {
+    if (topicNum === 'all') {
+      announcer.textContent = 'Menampilkan semua topik pembelajaran';
+    } else {
+      const activeChip = document.getElementById('filter-chip-topic-' + topicNum);
+      const title = activeChip ? activeChip.textContent.trim() : `Topik ${topicNum}`;
+      announcer.textContent = `Menampilkan topik ${title}`;
+    }
+  }
+
+  const emptyEl = document.getElementById('materi-filter-empty');
+  if (emptyEl) {
+    emptyEl.style.display = (visibleTopics === 0) ? 'block' : 'none';
+  }
+};
+
+window.resetMateriFilter = function() {
+  filterMateriByTopic('all');
+};
+
+// Compatibility shim
+window.filterMateriByStatus = function() {
+  filterMateriByTopic('all');
+};
+
 function renderLessonCatalogList() {
   const container = document.getElementById('materi-lesson-items');
   if (!container) return;
@@ -2577,46 +2655,6 @@ function renderLessonCatalogList() {
   const currentNextLesson = filteredLessons.find(l => !completedLessons.includes(l.id));
   const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
 
-  // Cek apakah kontainer sudah terisi kartu SSR dengan ID yang sesuai (Anti-flicker / Instant hydrate)
-  const existingCards = container.querySelectorAll('.irodori-lesson-card');
-  if (existingCards.length > 0 && activeMateriLevel === 'n5') {
-    const progCountEl = document.getElementById('materi-progress-count');
-    const progPctEl = document.getElementById('materi-progress-pct');
-    const progBarEl = document.getElementById('materi-progress-bar');
-    if (progCountEl) progCountEl.textContent = completedCount;
-    if (progPctEl) progPctEl.textContent = progressPercent;
-    if (progBarEl) progBarEl.style.width = progressPercent + '%';
-
-    filteredLessons.forEach(les => {
-      const card = document.getElementById('lesson-card-' + les.id);
-      if (!card) return;
-      const isDone = completedLessons.includes(les.id);
-      const isCurrent = (les.id === currentLessonId);
-      card.classList.toggle('is-done', isDone);
-      card.classList.toggle('is-current', isCurrent);
-
-      const node = document.getElementById('lesson-node-' + les.id);
-      if (node) {
-        node.classList.toggle('node-done', isDone);
-        node.classList.toggle('node-current', isCurrent);
-        if (isDone) {
-          node.innerHTML = '<svg class="node-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>';
-        } else {
-          node.innerHTML = `<span class="node-num">${String(les.lesson_number || les.num || les.id).padStart(2, '0')}</span>`;
-        }
-      }
-
-      const statusWrap = document.getElementById('lesson-status-' + les.id);
-      if (statusWrap) {
-        statusWrap.innerHTML = isDone
-          ? '<span class="irodori-status-tag status-done">✓ Selesai Dipelajari</span>'
-          : (isCurrent ? '<span class="irodori-status-tag status-current">Target Berikutnya</span>' : '<span class="irodori-status-tag status-ready">Siap Dipelajari</span>');
-      }
-    });
-    return;
-  }
-
-  // Irodori Topic Milestones
   const TOPIC_CONFIG = [
     { num: 1, title: 'Fondasi Bahasa & Budaya Jepang', sub: 'Pelajaran 1 – 3', lessonIds: [1, 2, 3] },
     { num: 2, title: 'Perkenalan Diri & Lingkungan Belajar', sub: 'Pelajaran 4 – 6', lessonIds: [4, 5, 6] },
@@ -2624,93 +2662,245 @@ function renderLessonCatalogList() {
     { num: 4, title: 'Aktivitas Harian & Navigasi Praktis', sub: 'Pelajaran 10 – 12', lessonIds: [10, 11, 12] },
     { num: 5, title: 'Eksplorasi Kehidupan & Budaya Jepang', sub: 'Pelajaran 13 – 16', lessonIds: [13, 14, 15, 16] }
   ];
+  const KANJI_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
-  let html = `
-    <div class="irodori-curriculum-overview">
-      <div class="irodori-overview-top">
-        <div>
-          <h2 class="irodori-curriculum-heading">${escapeHtml(currentLevelObj.name)}</h2>
-          <p class="irodori-curriculum-desc">16 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
-        </div>
-        <div class="irodori-progress-stat">
-          <span>Progres: <strong>${completedCount}</strong> / ${filteredLessons.length} Selesai (${progressPercent}%)</span>
-        </div>
-      </div>
-      <div class="irodori-progress-track">
-        <div class="irodori-progress-fill" style="width: ${progressPercent}%;"></div>
-      </div>
-    </div>
-  `;
+  // 1. Update Progress Overview Hero Panel (Jalur Belajar Segmen)
+  const progHero = document.getElementById('materi-progress-hero');
+  const progHeadline = document.getElementById('materi-progress-headline');
+  const progSubline = document.getElementById('materi-progress-subline');
+  const progActionWrap = document.getElementById('materi-progress-action-wrap');
 
-  let seenTopics = new Set();
-
-  filteredLessons.forEach((les, idx) => {
-    const lesNum = les.lesson_number || les.num || les.id || (idx + 1);
-    const isDone = completedLessons.includes(les.id);
-    const isCurrent = (les.id === currentLessonId);
-    const timeText = les.time || '15 menit';
-
-    // Topic divider check
-    const matchedTopic = TOPIC_CONFIG.find(t => t.lessonIds.includes(les.id));
-    if (matchedTopic && !seenTopics.has(matchedTopic.num)) {
-      seenTopics.add(matchedTopic.num);
-      html += `
-        <div class="irodori-topic-milestone">
-          <span class="irodori-topic-badge">TOPIC 0${matchedTopic.num}</span>
-          <h3 class="irodori-topic-title">${escapeHtml(matchedTopic.title)}</h3>
-          <span class="irodori-topic-sub">${escapeHtml(matchedTopic.sub)}</span>
-        </div>
-      `;
+  const headlineText = `${completedCount} dari ${filteredLessons.length} pelajaran selesai`;
+  if (progHero) {
+    progHero.setAttribute('aria-label', headlineText);
+  }
+  if (progHeadline) {
+    progHeadline.textContent = headlineText;
+  }
+  if (progSubline) {
+    if (currentNextLesson) {
+      const nextNum = currentNextLesson.lesson_number || currentNextLesson.num || currentNextLesson.id;
+      progSubline.textContent = `Berikutnya: Pelajaran ${nextNum} · ${currentNextLesson.title}`;
+    } else {
+      progSubline.textContent = 'Semua pelajaran telah diselesaikan dengan baik!';
     }
+  }
 
-    html += `
-      <div class="irodori-lesson-card ${isDone ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}" onclick="openLesson(${les.id})">
-        <div class="irodori-card-spine">
-          <div class="irodori-step-node ${isDone ? 'node-done' : ''} ${isCurrent ? 'node-current' : ''}">
-            ${isDone
-        ? '<svg class="node-check-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" style="width:16px;height:16px;"><polyline points="20 6 9 17 4 12"/></svg>'
-        : `<span class="node-num">${String(lesNum).padStart(2, '0')}</span>`}
+  // Update status segmen jalur belajar
+  filteredLessons.forEach(les => {
+    const seg = document.getElementById('track-segment-' + les.id);
+    if (!seg) return;
+    const isDone = completedLessons.includes(les.id);
+    const isNext = (currentNextLesson && les.id === currentNextLesson.id);
+
+    seg.classList.remove('status-is-done', 'status-is-next', 'status-is-pending');
+    if (isDone) {
+      seg.classList.add('status-is-done');
+    } else if (isNext) {
+      seg.classList.add('status-is-next');
+    } else {
+      seg.classList.add('status-is-pending');
+    }
+  });
+
+  if (progActionWrap) {
+    if (currentNextLesson) {
+      const nextNum = currentNextLesson.lesson_number || currentNextLesson.num || currentNextLesson.id;
+      progActionWrap.innerHTML = `<button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson(${currentNextLesson.id})"><span>Lanjutkan Pelajaran ${nextNum}</span></button>`;
+    } else {
+      progActionWrap.innerHTML = `<span class="badge-all-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Semua pelajaran selesai</span>`;
+    }
+  }
+
+  // 2. Hydrate Existing SSR Topic Groups and Cards
+  const existingCards = container.querySelectorAll('.materi-lesson-card');
+  if (existingCards.length > 0 && activeMateriLevel === 'n5') {
+    TOPIC_CONFIG.forEach(topic => {
+      const tLessons = filteredLessons.filter(l => topic.lessonIds.includes(l.id));
+      const tDone = tLessons.filter(l => completedLessons.includes(l.id)).length;
+      const tStat = document.getElementById('topic-stat-' + topic.num);
+      const tFill = document.getElementById('topic-mini-fill-' + topic.num);
+      const grp = document.getElementById('topic-group-' + topic.num);
+      const btn = document.getElementById('topic-btn-' + topic.num);
+
+      if (tStat) tStat.textContent = `${tDone} dari ${tLessons.length} selesai`;
+      if (tFill && tLessons.length > 0) tFill.style.width = Math.round((tDone / tLessons.length) * 100) + '%';
+
+      if (grp && btn) {
+        const containsNext = currentNextLesson && topic.lessonIds.includes(currentNextLesson.id);
+        const shouldBeOpen = containsNext || !currentNextLesson;
+        grp.classList.toggle('is-collapsed', !shouldBeOpen);
+        btn.setAttribute('aria-expanded', shouldBeOpen ? 'true' : 'false');
+      }
+    });
+
+    filteredLessons.forEach(les => {
+      const card = document.getElementById('lesson-card-' + les.id);
+      if (!card) return;
+      const isDone = completedLessons.includes(les.id);
+      const isCurrent = (les.id === currentLessonId);
+      const lesNum = les.lesson_number || les.num || les.id;
+
+      card.classList.remove('status-is-done', 'status-is-next', 'status-is-pending');
+      if (isDone) {
+        card.classList.add('status-is-done');
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, selesai, ${les.est_minutes || 15} menit: ${les.title}`);
+      } else if (isCurrent) {
+        card.classList.add('status-is-next');
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, berikutnya, ${les.est_minutes || 15} menit: ${les.title}`);
+      } else {
+        card.classList.add('status-is-pending');
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, belum selesai, ${les.est_minutes || 15} menit: ${les.title}`);
+      }
+
+      const node = document.getElementById('lesson-node-' + les.id);
+      if (node) {
+        if (isDone) {
+          node.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+        } else {
+          node.textContent = String(lesNum).padStart(2, '0');
+        }
+      }
+
+      const metaStatus = document.getElementById('lesson-meta-status-' + les.id);
+      if (metaStatus) {
+        if (isDone) {
+          metaStatus.innerHTML = '<span class="meta-dot">·</span> <span class="materi-meta-status-done">Selesai</span>';
+        } else {
+          metaStatus.innerHTML = '';
+        }
+      }
+
+      const actionCol = document.getElementById('lesson-action-col-' + les.id);
+      if (actionCol) {
+        if (isCurrent) {
+          actionCol.innerHTML = '<span class="cta-next-btn-44"><span>Lanjutkan</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>';
+        } else {
+          actionCol.innerHTML = '<span class="card-chevron-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>';
+        }
+      }
+    });
+
+    if (currentTopicFilter !== 'all') {
+      filterMateriByTopic(currentTopicFilter);
+    }
+    return;
+  }
+
+  // 3. Dynamic Rendering via DocumentFragment (for non-n5 or dynamic reload)
+  const fragment = document.createDocumentFragment();
+
+  TOPIC_CONFIG.forEach((topic) => {
+    const tLessons = filteredLessons.filter(l => topic.lessonIds.includes(l.id));
+    if (tLessons.length === 0) return;
+
+    const hueIdx = (topic.num - 1) % 4;
+    const kanji = KANJI_NUMS[topic.num - 1] || topic.num;
+    const tDone = tLessons.filter(l => completedLessons.includes(l.id)).length;
+    const pct = Math.round((tDone / tLessons.length) * 100);
+    const containsNext = currentNextLesson && topic.lessonIds.includes(currentNextLesson.id);
+    const shouldBeOpen = containsNext || !currentNextLesson;
+
+    const groupDiv = document.createElement('div');
+    groupDiv.className = `materi-topic-group topic-hue-${hueIdx}` + (!shouldBeOpen ? ' is-collapsed' : '');
+    groupDiv.id = 'topic-group-' + topic.num;
+    groupDiv.setAttribute('data-topic-num', topic.num);
+
+    let cardsHtml = '';
+    tLessons.forEach(les => {
+      const lesNum = les.lesson_number || les.num || les.id;
+      const isDone = completedLessons.includes(les.id);
+      const isCurrent = (les.id === currentLessonId);
+      const statusClass = isDone ? 'status-is-done' : (isCurrent ? 'status-is-next' : 'status-is-pending');
+      const timeStr = escapeHtml(les.time || '15 menit');
+
+      cardsHtml += `
+        <a href="javascript:void(0)" class="materi-lesson-card ${statusClass}" id="lesson-card-${les.id}" onclick="openLesson(${les.id})" role="button" aria-label="Pelajaran ${lesNum}, ${isDone ? 'selesai' : (isCurrent ? 'berikutnya' : 'belum selesai')}, ${timeStr}: ${escapeHtml(les.title)}">
+          <div class="materi-card-badge-col">
+            <div class="materi-num-badge" id="lesson-node-${les.id}">
+              ${isDone
+                ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+                : String(lesNum).padStart(2, '0')
+              }
+            </div>
+          </div>
+
+          <div class="materi-card-body-col">
+            <div class="materi-card-meta-line" id="lesson-meta-${les.id}">
+              <span class="materi-kicker">Pelajaran ${lesNum}</span>
+              <span class="meta-dot">·</span>
+              <span class="materi-time-chip">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <span>${timeStr}</span>
+              </span>
+              <span class="materi-meta-status" id="lesson-meta-status-${les.id}">
+                ${isDone ? '<span class="meta-dot">·</span> <span class="materi-meta-status-done">Selesai</span>' : ''}
+              </span>
+            </div>
+
+            <h4 class="materi-lesson-title">${escapeHtml(les.title)}</h4>
+
+            <div class="materi-cando-row">
+              <span class="materi-cando-tag">Can-do</span>
+              <p class="materi-cando-desc">${escapeHtml(les.subtitle || '')}</p>
+            </div>
+          </div>
+
+          <div class="materi-card-action-col" id="lesson-action-col-${les.id}">
+            ${isCurrent
+              ? '<span class="cta-next-btn-44"><span>Lanjutkan</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>'
+              : '<span class="card-chevron-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>'
+            }
+          </div>
+        </a>
+      `;
+    });
+
+    groupDiv.innerHTML = `
+      <button type="button" class="materi-topic-accordion-btn" id="topic-btn-${topic.num}" aria-expanded="${shouldBeOpen ? 'true' : 'false'}" aria-controls="topic-content-${topic.num}" onclick="toggleTopicAccordion(${topic.num})">
+        <div class="topic-kanji-badge" aria-hidden="true">${kanji}</div>
+        <div class="topic-info-block">
+          <h3 class="topic-serif-title">${escapeHtml(topic.title)}</h3>
+          <div class="topic-sub-row">
+            <span class="topic-stat-text" id="topic-stat-${topic.num}">${tDone} dari ${tLessons.length} selesai</span>
+            <div class="topic-mini-progress">
+              <div class="topic-mini-fill" id="topic-mini-fill-${topic.num}" style="width: ${pct}%;"></div>
+            </div>
           </div>
         </div>
+        <div class="topic-accordion-arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
+      </button>
 
-        <div class="irodori-card-content">
-          <div class="irodori-card-topbar">
-            <span class="irodori-lesson-kicker">Pelajaran ${lesNum}</span>
-            <span class="irodori-time-badge">${escapeHtml(timeText)}</span>
-          </div>
-
-          <h4 class="irodori-lesson-title">${escapeHtml(les.title)}</h4>
-
-          <div class="irodori-cando-card">
-            <span class="irodori-cando-chip">Can-do</span>
-            <p class="irodori-cando-desc">${escapeHtml(les.subtitle)}</p>
-          </div>
-
-          <div class="irodori-card-bottom">
-            <div class="irodori-status-wrap">
-              ${isDone ? '<span class="irodori-status-tag status-done">✓ Selesai Dipelajari</span>' : (isCurrent ? '<span class="irodori-status-tag status-current">Target Berikutnya</span>' : '<span class="irodori-status-tag status-ready">Siap Dipelajari</span>')}
-            </div>
-            <div class="irodori-card-arrow">
-              <span>${isCurrent ? 'Mulai Belajar' : (isDone ? 'Review' : 'Buka')}</span>
-              <svg viewBox="0 0 24 24" class="irodori-arrow-svg"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-            </div>
-          </div>
+      <div class="materi-topic-drawer" id="topic-content-${topic.num}" role="region" aria-labelledby="topic-btn-${topic.num}">
+        <div class="materi-topic-grid">
+          ${cardsHtml}
         </div>
       </div>
     `;
+    fragment.appendChild(groupDiv);
   });
 
-  container.innerHTML = html;
+  const emptyFilterDiv = document.createElement('div');
+  emptyFilterDiv.className = 'materi-filter-empty';
+  emptyFilterDiv.id = 'materi-filter-empty';
+  emptyFilterDiv.style.display = 'none';
+  emptyFilterDiv.innerHTML = `
+    <p class="empty-title">Belum ada pelajaran yang cocok</p>
+    <button type="button" class="btn-reset-filter" onclick="resetMateriFilter()">Reset filter</button>
+  `;
+  fragment.appendChild(emptyFilterDiv);
+
+  container.innerHTML = '';
+  container.appendChild(fragment);
+
+  if (currentTopicFilter !== 'all') {
+    filterMateriByTopic(currentTopicFilter);
+  }
 }
 
-// ====================================================
-// 9 TAHAPAN BELAJAR TERSTRUKTUR (MULTI-STEP STEPPER)
-// Gaya Nihongo to Japan: Mulai -> Komik -> Materi 1 -> Materi 2 -> Kaidah -> Latihan -> Kuis -> Budaya -> Selesai
-// ====================================================
 
-// ====================================================
-// HELPER FURIGANA & FORMAT DESKRIPSI MATERI
-// ====================================================
 function renderRubyHtml(text) {
   if (text === null || text === undefined) return '';
   const str = String(text);
@@ -2825,6 +3015,8 @@ function getLessonSteps(lesson) {
 let currentLessonStepIndex = 0;
 
 // Buka Pelajaran Tertentu
+let savedCatalogScrollY = 0;
+
 function openLesson(lessonId) {
   const idNum = parseInt(lessonId, 10) || 1;
   const lesson = LESSON_DETAIL_DATA[idNum] || LESSON_DETAIL_DATA[1];
@@ -2837,11 +3029,29 @@ function openLesson(lessonId) {
     sessionStorage.setItem('sijapanese_active_lesson_id', String(lesson.id));
   } catch (e) { }
 
+  // Simpan posisi scroll katalog sebelum masuk modul
+  savedCatalogScrollY = window.scrollY || window.pageYOffset || 0;
+
   // Alihkan tampilan ke view detail pelajaran
   const catalogView = document.getElementById('materi-catalog-view');
   const lessonView = document.getElementById('materi-lesson-view');
-  if (catalogView) catalogView.classList.add('hidden');
-  if (lessonView) lessonView.classList.add('active');
+  if (catalogView) {
+    catalogView.classList.add('hidden');
+    catalogView.hidden = true;
+    catalogView.setAttribute('hidden', '');
+  }
+  if (lessonView) {
+    lessonView.hidden = false;
+    lessonView.removeAttribute('hidden');
+    lessonView.classList.add('active');
+  }
+
+  // Update URL history state untuk browser back
+  try {
+    if (!window.location.hash.includes('lesson-' + lesson.id)) {
+      history.pushState({ sijapanese_view: 'lesson', lessonId: lesson.id }, '', window.location.pathname + '#lesson-' + lesson.id);
+    }
+  } catch (e) { }
 
   // Update top title text
   const titleEl = document.getElementById('lesson-top-title-text');
@@ -2853,21 +3063,50 @@ function openLesson(lessonId) {
   // Render tab stepper navigation & buka langkah 1 (Mulai)
   renderLessonStepperTabs(lesson);
   goToLessonStep(0);
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
 // Tutup Pelajaran dan Kembali ke Katalog
-function closeLessonToCatalog() {
+function closeLessonToCatalog(pushHistory = true) {
   const catalogView = document.getElementById('materi-catalog-view');
   const lessonView = document.getElementById('materi-lesson-view');
-  if (catalogView) catalogView.classList.remove('hidden');
-  if (lessonView) lessonView.classList.remove('active');
+  if (lessonView) {
+    lessonView.classList.remove('active');
+    lessonView.hidden = true;
+    lessonView.setAttribute('hidden', '');
+  }
+  if (catalogView) {
+    catalogView.classList.remove('hidden');
+    catalogView.hidden = false;
+    catalogView.removeAttribute('hidden');
+  }
 
   try {
     sessionStorage.removeItem('sijapanese_active_lesson_id');
   } catch (e) { }
 
+  if (pushHistory && window.location.hash.includes('lesson-')) {
+    try {
+      history.pushState({ sijapanese_view: 'catalog' }, '', window.location.pathname);
+    } catch (e) { }
+  }
+
   renderLessonCatalogList();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  // Kembalikan posisi scroll pengguna ke titik sebelum membuka pelajaran
+  window.scrollTo({ top: savedCatalogScrollY, behavior: 'instant' });
+}
+
+// Popstate listener untuk navigasi browser back/forward
+if (typeof window !== 'undefined' && !window.__sijapanese_materi_popstate_attached) {
+  window.__sijapanese_materi_popstate_attached = true;
+  window.addEventListener('popstate', function() {
+    const lessonView = document.getElementById('materi-lesson-view');
+    if (lessonView && (lessonView.classList.contains('active') || !lessonView.hidden)) {
+      if (!window.location.hash.includes('lesson-')) {
+        closeLessonToCatalog(false);
+      }
+    }
+  });
 }
 
 // Render Bilah Tab Stepper Horizontal (Gaya Nihongo to Japan)

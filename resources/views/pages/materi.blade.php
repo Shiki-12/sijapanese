@@ -11,141 +11,190 @@
 
       <!-- 1. CATALOG / CURRICULUM VIEW -->
       <div id="materi-catalog-view" class="materi-catalog-view">
-        <!-- HEADER IDENTIK DENGAN HIRAGANA / KATAKANA / KOSAKATA (GAMBAR 2) -->
-        <div class="page-header red-header">
-          <div class="page-header-content">
-            <button class="back-btn" onclick="handleMateriBack()">
-              <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
-              <span>Kembali</span>
-            </button>
-            <div class="page-title-wrap">
-              <h1>Modul Pembelajaran <span class="sub-title">Bahasa Jepang</span></h1>
-              <p>Panduan bertahap tata bahasa, percakapan, dan budaya Jepang.</p>
-            </div>
-            <div class="page-mode-toggle">
-              <button class="mode-btn active" id="materi-mode-catalog" onclick="closeLessonToCatalog()">
-                <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-                <span class="mode-lbl-full">Modul Pembelajaran</span>
-                <span class="mode-lbl-short">Modul</span>
-              </button>
-              <button class="mode-btn" onclick="showPage('hiragana')">
+        <div class="shell-container">
+          <x-page-header
+            title="Modul Pembelajaran"
+            glyph="文法"
+            subtitle="Kurikulum bertahap tata bahasa, percakapan situasional, dan budaya praktis Jepang."
+          />
+
+          <div class="materi-nav-switch-wrap" style="margin-bottom: 1rem;">
+            <x-segmented label="Pilih modul atau aksara" :full="true" role="navigation">
+              <a href="{{ route('materi') }}"
+                 class="shell-segment-item active"
+                 aria-current="page">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
+                <span>Modul</span>
+              </a>
+              <a href="{{ route('hiragana') }}"
+                 class="shell-segment-item">
                 <span>Hiragana</span>
-              </button>
-              <button class="mode-btn" onclick="showPage('katakana')">
+              </a>
+              <a href="{{ route('katakana') }}"
+                 class="shell-segment-item">
                 <span>Katakana</span>
+              </a>
+            </x-segmented>
+          </div>
+
+          @php
+            $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五'];
+            $topicMilestones = [
+              1 => ['title' => 'Fondasi Bahasa & Budaya Jepang', 'sub' => 'Pelajaran 1 – 3', 'lessons' => [1, 2, 3]],
+              2 => ['title' => 'Perkenalan Diri & Lingkungan Belajar', 'sub' => 'Pelajaran 4 – 6', 'lessons' => [4, 5, 6]],
+              3 => ['title' => 'Karakter, Minat & Satuan Waktu', 'sub' => 'Pelajaran 7 – 9', 'lessons' => [7, 8, 9]],
+              4 => ['title' => 'Aktivitas Harian & Navigasi Praktis', 'sub' => 'Pelajaran 10 – 12', 'lessons' => [10, 11, 12]],
+              5 => ['title' => 'Eksplorasi Kehidupan & Budaya Jepang', 'sub' => 'Pelajaran 13 – 16', 'lessons' => [13, 14, 15, 16]],
+            ];
+          @endphp
+
+          <!-- STICKY FILTER TOPIK CHIPS (Scroll Snap, Tinggi 44px) -->
+          <div class="materi-sticky-filter-bar" id="materi-sticky-filter-bar">
+            <div class="materi-filter-chips" role="group" aria-label="Filter topik pembelajaran">
+              <button type="button" class="materi-filter-chip active" id="filter-chip-topic-all" data-topic-num="all" aria-pressed="true" onclick="filterMateriByTopic('all')">
+                <span>Semua</span>
               </button>
+              @foreach($topicMilestones as $tNum => $tData)
+                @php
+                  $kanji = $kanjiNums[$tNum] ?? $tNum;
+                  $shortName = trim(explode(' ', $tData['title'])[0], ",. &");
+                @endphp
+                <button type="button" class="materi-filter-chip" id="filter-chip-topic-{{ $tNum }}" data-topic-num="{{ $tNum }}" aria-pressed="false" onclick="filterMateriByTopic({{ $tNum }})">
+                  <span>{{ $kanji }} {{ $shortName }}</span>
+                </button>
+              @endforeach
+            </div>
+            <div id="materi-filter-announcer" class="sr-only" aria-live="polite">Menampilkan semua topik pembelajaran</div>
+          </div>
+
+          <!-- PROGRESS OVERVIEW HERO PANEL (Jalur Belajar Segmen Topik) -->
+          <div class="materi-progress-hero-panel" id="materi-progress-hero" role="group" aria-label="0 dari {{ $lessons->count() }} pelajaran selesai">
+            <div class="materi-progress-info">
+              <h3 class="materi-progress-headline" id="materi-progress-headline">0 dari {{ $lessons->count() }} pelajaran selesai</h3>
+              <p class="materi-progress-subline" id="materi-progress-subline">
+                @if($lessons->first())
+                  Berikutnya: Pelajaran {{ $lessons->first()->lesson_number ?? 1 }} · {{ $lessons->first()->title }}
+                @endif
+              </p>
+            </div>
+
+            <!-- JALUR BELAJAR (Segmen satu per pelajaran, dikelompokkan per topik) -->
+            <div class="materi-track-container" id="materi-learning-track" aria-hidden="true">
+              @foreach($topicMilestones as $tNum => $tData)
+                @php
+                  $hueIdx = ($tNum - 1) % 4;
+                  $tLessons = $lessons->filter(function($l) use ($tData) {
+                    return in_array($l->id, $tData['lessons']);
+                  });
+                @endphp
+                @if($tLessons->count() > 0)
+                  <div class="materi-track-topic-group topic-hue-{{ $hueIdx }}">
+                    @foreach($tLessons as $les)
+                      <div class="materi-track-segment status-is-pending" id="track-segment-{{ $les->id }}"></div>
+                    @endforeach
+                  </div>
+                @endif
+              @endforeach
+            </div>
+
+            <div class="materi-progress-action-row" id="materi-progress-action-wrap">
+              <button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="continueNextLesson()">
+                <span>Lanjutkan Pelajaran 1</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Lessons List Berurutan dengan Accordion SSR -->
+          <div class="materi-lesson-list" id="materi-lesson-items">
+
+            @foreach($topicMilestones as $tNum => $tData)
+              @php
+                $hueIdx = ($tNum - 1) % 4;
+                $kanji = $kanjiNums[$tNum] ?? $tNum;
+                $topicLessons = $lessons->filter(function($l) use ($tData) {
+                  return in_array($l->id, $tData['lessons']);
+                });
+                $isDefaultOpen = ($tNum === 1);
+              @endphp
+
+              @if($topicLessons->count() > 0)
+                <div class="materi-topic-group topic-hue-{{ $hueIdx }} {{ $isDefaultOpen ? '' : 'is-collapsed' }}" id="topic-group-{{ $tNum }}" data-topic-num="{{ $tNum }}">
+                  <button type="button" class="materi-topic-accordion-btn" id="topic-btn-{{ $tNum }}" aria-expanded="{{ $isDefaultOpen ? 'true' : 'false' }}" aria-controls="topic-content-{{ $tNum }}" onclick="toggleTopicAccordion({{ $tNum }})">
+                    <div class="topic-kanji-badge" aria-hidden="true">{{ $kanji }}</div>
+                    <div class="topic-info-block">
+                      <h3 class="topic-serif-title">{{ $tData['title'] }}</h3>
+                      <div class="topic-sub-row">
+                        <span class="topic-stat-text" id="topic-stat-{{ $tNum }}">0 dari {{ $topicLessons->count() }} selesai</span>
+                        <div class="topic-mini-progress">
+                          <div class="topic-mini-fill" id="topic-mini-fill-{{ $tNum }}" style="width: 0%;"></div>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="topic-accordion-arrow" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                    </div>
+                  </button>
+
+                  <div class="materi-topic-drawer" id="topic-content-{{ $tNum }}" role="region" aria-labelledby="topic-btn-{{ $tNum }}">
+                    <div class="materi-topic-grid">
+                      @foreach($topicLessons as $les)
+                        @php
+                          $lesId = $les->id;
+                          $lesNum = $les->lesson_number ?? $les->id;
+                        @endphp
+
+                        <a href="javascript:void(0)" class="materi-lesson-card status-is-pending" id="lesson-card-{{ $lesId }}" onclick="openLesson({{ $lesId }})" role="button" aria-label="Pelajaran {{ $lesNum }}, {{ $les->title }}">
+                          <div class="materi-card-badge-col">
+                            <div class="materi-num-badge" id="lesson-node-{{ $lesId }}">{{ sprintf('%02d', $lesNum) }}</div>
+                          </div>
+
+                          <div class="materi-card-body-col">
+                            <div class="materi-card-meta-line" id="lesson-meta-{{ $lesId }}">
+                              <span class="materi-kicker">Pelajaran {{ $lesNum }}</span>
+                              <span class="meta-dot">·</span>
+                              <span class="materi-time-chip">
+                                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span>{{ $les->est_minutes ?? 15 }} menit</span>
+                              </span>
+                              <span class="materi-meta-status" id="lesson-meta-status-{{ $lesId }}"></span>
+                            </div>
+
+                            <h4 class="materi-lesson-title">{{ $les->title }}</h4>
+
+                            <div class="materi-cando-row">
+                              <span class="materi-cando-tag">Can-do</span>
+                              <p class="materi-cando-desc">{{ $les->subtitle }}</p>
+                            </div>
+                          </div>
+
+                          <div class="materi-card-action-col" id="lesson-action-col-{{ $lesId }}">
+                            <span class="card-chevron-btn" aria-hidden="true">
+                              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                            </span>
+                          </div>
+                        </a>
+                      @endforeach
+                    </div>
+                  </div>
+                </div>
+              @endif
+            @endforeach
+
+            <!-- Empty Filter Result State -->
+            <div class="materi-filter-empty" id="materi-filter-empty" style="display: none;">
+              <p class="empty-title">Belum ada pelajaran yang cocok</p>
+              <button type="button" class="btn-reset-filter" onclick="resetMateriFilter()">Reset filter</button>
             </div>
           </div>
         </div>
-
-        <div class="materi-page-container">
-          <!-- Filter Tingkatan Level (JLPT / Kurikulum SMK: N5, N4, N3, dll.) -->
-          <div class="char-filter-section materi-level-filter-section" style="display:none;">
-            <div class="char-filter-label">Tingkatan:</div>
-            <div class="char-filter-bar category-filter-bar" id="materi-level-pills-bar">
-              <!-- Rendered dynamically by js/materi.js -->
-            </div>
-          </div>
-
-          <!-- Section Title Identik dengan Hiragana (Gaya Gambar 2) -->
-          <div class="char-group-title" style="margin-top: 14px; margin-bottom: 18px;">
-            <span class="group-name" id="materi-group-name">Pengetahuan Umum Jepang</span>
-          </div>
-
-          <!-- Lessons List Berurutan (1..16) dengan Server-Side Rendering (SSR Anti-Blank / Instant Load) -->
-          <div class="materi-lesson-list" id="materi-lesson-items">
-            @php
-              $activeLevelName = $levels->first()->name ?? 'Pengetahuan Umum Jepang';
-              $topicMilestones = [
-                1 => ['title' => 'Fondasi Bahasa & Budaya Jepang', 'sub' => 'Pelajaran 1 – 3', 'lessons' => [1, 2, 3]],
-                2 => ['title' => 'Perkenalan Diri & Lingkungan Belajar', 'sub' => 'Pelajaran 4 – 6', 'lessons' => [4, 5, 6]],
-                3 => ['title' => 'Karakter, Minat & Satuan Waktu', 'sub' => 'Pelajaran 7 – 9', 'lessons' => [7, 8, 9]],
-                4 => ['title' => 'Aktivitas Harian & Navigasi Praktis', 'sub' => 'Pelajaran 10 – 12', 'lessons' => [10, 11, 12]],
-                5 => ['title' => 'Eksplorasi Kehidupan & Budaya Jepang', 'sub' => 'Pelajaran 13 – 16', 'lessons' => [13, 14, 15, 16]],
-              ];
-              $renderedTopics = [];
-            @endphp
-
-            <div class="irodori-curriculum-overview">
-              <div class="irodori-overview-top">
-                <div>
-                  <h2 class="irodori-curriculum-heading" id="materi-group-name">{{ $activeLevelName }}</h2>
-                  <p class="irodori-curriculum-desc">16 modul tematik terstruktur berorientasi kemampuan komunikasi praktis (Can-do) di Jepang.</p>
-                </div>
-                <div class="irodori-progress-stat">
-                  <span>Progres: <strong id="materi-progress-count">0</strong> / {{ $lessons->count() }} Selesai (<span id="materi-progress-pct">0</span>%)</span>
-                </div>
-              </div>
-              <div class="irodori-progress-track">
-                <div class="irodori-progress-fill" id="materi-progress-bar" style="width: 0%;"></div>
-              </div>
-            </div>
-
-            @foreach($lessons as $idx => $les)
-              @php
-                $lesId = $les->id;
-                $lesNum = $les->lesson_number ?? $les->id;
-                $topicFound = null;
-                foreach ($topicMilestones as $tNum => $tData) {
-                  if (in_array($lesId, $tData['lessons'])) {
-                    $topicFound = ['num' => $tNum] + $tData;
-                    break;
-                  }
-                }
-              @endphp
-
-              @if($topicFound && !in_array($topicFound['num'], $renderedTopics))
-                @php $renderedTopics[] = $topicFound['num']; @endphp
-                <div class="irodori-topic-milestone">
-                  <span class="irodori-topic-badge">TOPIC 0{{ $topicFound['num'] }}</span>
-                  <h3 class="irodori-topic-title">{{ $topicFound['title'] }}</h3>
-                  <span class="irodori-topic-sub">{{ $topicFound['sub'] }}</span>
-                </div>
-              @endif
-
-              <div class="irodori-lesson-card" id="lesson-card-{{ $lesId }}" onclick="openLesson({{ $lesId }})">
-                <div class="irodori-card-spine">
-                  <div class="irodori-step-node" id="lesson-node-{{ $lesId }}">
-                    <span class="node-num">{{ sprintf('%02d', $lesNum) }}</span>
-                  </div>
-                </div>
-
-                <div class="irodori-card-content">
-                  <div class="irodori-card-topbar">
-                    <span class="irodori-lesson-kicker">Pelajaran {{ $lesNum }}</span>
-                    <span class="irodori-time-badge">{{ $les->est_minutes ?? 15 }} menit</span>
-                  </div>
-
-                  <h4 class="irodori-lesson-title">{{ $les->title }}</h4>
-
-                  <div class="irodori-cando-card">
-                    <span class="irodori-cando-chip">Can-do</span>
-                    <p class="irodori-cando-desc">{{ $les->subtitle }}</p>
-                  </div>
-
-                  <div class="irodori-card-bottom">
-                    <div class="irodori-status-wrap" id="lesson-status-{{ $lesId }}">
-                      <span class="irodori-status-tag status-ready">Siap Dipelajari</span>
-                    </div>
-                    <div class="irodori-card-arrow">
-                      <span>Buka</span>
-                      <svg viewBox="0 0 24 24" class="irodori-arrow-svg"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            @endforeach
-          </div>
-
-          </div>
       </div>
 
       <!-- 2. DETAIL LESSON VIEW (9-STEP STEPPER NIHONGOTOJAPAN) -->
-      <div id="materi-lesson-view" class="materi-lesson-view">
+      <div id="materi-lesson-view" class="materi-lesson-view" hidden>
         <div class="materi-page-container">
           <!-- Top Navigation Header -->
           <div class="lesson-nav-top">
-            <button class="btn-back-catalog" onclick="closeLessonToCatalog()" title="Kembali ke Daftar Modul">
+            <button type="button" class="btn-back-catalog" onclick="closeLessonToCatalog()" aria-label="Kembali ke Daftar Modul" title="Kembali ke Daftar Modul">
               <svg viewBox="0 0 24 24" class="svg-icon-mini"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
               <span>Daftar Modul</span>
             </button>
@@ -667,7 +716,7 @@
                             <!-- Catatan Penjelasan Sensei Tanaka (Matching Screenshot 2) -->
               <div class="manga-teacher-note">
                 <div class="manga-teacher-avatar">
-                  <img src="img/avatar_tanaka.svg" alt="Sensei Tanaka" />
+                  <img src="/img/avatar_tanaka.svg" alt="Sensei Tanaka" />
                 </div>
                 <div class="manga-teacher-body">
                   <div class="manga-teacher-title">Catatan Sensei Tanaka</div>
@@ -1192,7 +1241,7 @@
               <!-- Soal Quest Bersih Terpadu Scroll ke Bawah -->
               <div class="quest-card quest-box" data-quest-id="1" data-explanation="Dalam percakapan, Sensei Tanaka menjelaskan bahwa kata 東京 ditulis dengan Kanji, sedangkan ラーメン ditulis dengan Katakana." data-points="25">
                 <div class="quest-illustration-card">
-                  <img src="img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" />
+                  <img src="/img/comic_station.svg" class="quest-illustration-img" alt="Papan Stasiun Tokyo" draggable="false" />
                 </div>
                 <div class="quest-card-header">
                   <span class="quest-q-num">Soal 1</span>

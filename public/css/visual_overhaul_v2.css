@@ -679,12 +679,15 @@ html, body {
     box-sizing: border-box !important;
   }
 
-  .char-grid-container {
+  .char-grid-container:not(.hidden) {
     display: block !important;
     width: 100% !important;
     max-width: 100% !important;
     padding: 12px 14px 40px !important;
     box-sizing: border-box !important;
+  }
+  .char-grid-container.hidden {
+    display: none !important;
   }
 
   .char-card {
