@@ -3062,7 +3062,7 @@ let currentLessonId = 1;
 let currentLessonQuizAnswers = {}; // { qIndex: { isCorrect, selectedOptIndex } }
 let currentLessonQuizScore = 0;
 
-let activeMateriLevel = 'n5';
+let activeMateriLevel = 'all';
 let materiLevelsData = [
   { code: 'pengantar', name: 'Pengantar', sub: '15 Modul Dasar Persiapan Bahasa Jepang', accent_color: '#B33E2B' },
   { code: 'n5', name: 'Pengetahuan Umum Jepang', sub: 'Fondasi, Aksara & Budaya', accent_color: '#BA5444' }
@@ -3208,9 +3208,16 @@ const LESSON_CATALOG_DATA = [
 
 // Inisialisasi Halaman Materi
 function initMateriPage() {
+  // Bersihkan state filter lama jika pernah tersimpan di browser
+  try {
+    localStorage.removeItem('sijapanese_active_materi_level');
+    localStorage.removeItem('sijapanese_topic_filter');
+    sessionStorage.removeItem('sijapanese_active_materi_level');
+    sessionStorage.removeItem('sijapanese_topic_filter');
+  } catch (e) { }
+
   syncLevelsFromDatabase();
   syncLessonsFromDatabase();
-  renderMateriLevelPills();
   renderLessonCatalogList();
 
   // Kembalikan lesson aktif jika sebelumnya user sedang membuka modul
@@ -3272,45 +3279,32 @@ function getLevelLessonCount(code) {
 }
 
 function renderMateriLevelPills() {
+  // Deprecated/removed: baris filter level telah dihapus dari antarmuka materi
   const container = document.getElementById('materi-level-pills-bar');
-  const section = document.querySelector('.materi-level-filter-section');
-  if (!container) return;
-
-  // Jika level hanya 1 (misal N5 saja), sembunyikan section filter agar tidak dobel dengan judul materi di bawahnya
-  if (materiLevelsData.length <= 1) {
-    if (section) section.style.display = 'none';
+  if (container) {
     container.innerHTML = '';
-    return;
   }
-
-  if (section) section.style.display = '';
-  // Jika tingkatan hanya 1 (misal N5 saja), sembunyikan filter pill agar tidak redundan dengan judul di bawahnya
-  if (materiLevelsData.length <= 1) {
-    if (section) section.style.display = 'none';
-    container.innerHTML = '';
-    return;
-  }
-
-  if (section) section.style.display = '';
-  container.innerHTML = materiLevelsData.map(lvl => {
-    const isActive = (activeMateriLevel === lvl.code);
-    const count = getLevelLessonCount(lvl.code);
-    return `
-      <button type="button" class="filter-pill filter-cat-pill ${isActive ? 'active' : ''}" onclick="selectLevelTab('${lvl.code}')">
-        <span>${escapeHtml(lvl.name)}</span>
-        <span class="pill-count">${count} Modul</span>
-      </button>
-    `;
-  }).join('');
 }
 
 function selectLevelTab(code) {
-  activeMateriLevel = (code || 'n5').toLowerCase();
-  renderMateriLevelPills();
-  renderLessonCatalogList();
+  // Safe no-op agar kompatibel jika ada pemanggilan kode/route lama
+  activeMateriLevel = 'all';
 }
 window.selectLevelTab = selectLevelTab;
 window.renderMateriLevelPills = renderMateriLevelPills;
+
+function continueNextLesson() {
+  const nextCard = document.querySelector('.materi-lesson-card.status-is-next');
+  if (nextCard && nextCard.id) {
+    const id = parseInt(nextCard.id.replace('lesson-card-', ''), 10);
+    if (id) {
+      openLesson(id);
+      return;
+    }
+  }
+  openLesson(17);
+}
+window.continueNextLesson = continueNextLesson;
 
 function syncLessonsFromDatabase() {
   if (window.LARAVEL_LESSONS) {
@@ -3386,70 +3380,17 @@ window.toggleTopicAccordion = function(topicNum) {
 
 let currentTopicFilter = 'all';
 window.filterMateriByTopic = function(topicNum) {
-  currentTopicFilter = topicNum;
-
-  // 1. Update chip aria-pressed and active classes
-  const chips = document.querySelectorAll('.materi-filter-chips .materi-filter-chip');
-  chips.forEach(chip => {
-    const tNum = chip.getAttribute('data-topic-num') || 'all';
-    const isActive = (String(tNum) === String(topicNum));
-    chip.classList.toggle('active', isActive);
-    chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-  });
-
-  // 2. Announce filtered topic to screen reader via aria-live
-  const announcer = document.getElementById('materi-filter-announcer');
-
-  // 3. Filter display of topic groups
-  const topicGroups = document.querySelectorAll('.materi-topic-group');
-  let visibleTopics = 0;
-
-  topicGroups.forEach(grp => {
-    const gNum = grp.getAttribute('data-topic-num');
-    const btn = grp.querySelector('.materi-topic-accordion-btn');
-
-    if (topicNum === 'all') {
-      grp.style.display = '';
-      visibleTopics++;
-      // Topik dengan pelajaran berikutnya terbuka secara bawaan, yang lain terlipat
-      const containsNext = grp.querySelector('.status-is-next');
-      const shouldOpen = Boolean(containsNext);
-      grp.classList.toggle('is-collapsed', !shouldOpen);
-      if (btn) btn.setAttribute('aria-expanded', shouldOpen ? 'true' : 'false');
-    } else if (String(gNum) === String(topicNum)) {
-      grp.style.display = '';
-      visibleTopics++;
-      // Topik terpilih terbuka otomatis
-      grp.classList.remove('is-collapsed');
-      if (btn) btn.setAttribute('aria-expanded', 'true');
-    } else {
-      grp.style.display = 'none';
-    }
-  });
-
-  if (announcer) {
-    if (topicNum === 'all') {
-      announcer.textContent = 'Menampilkan semua topik pembelajaran';
-    } else {
-      const activeChip = document.getElementById('filter-chip-topic-' + topicNum);
-      const title = activeChip ? activeChip.textContent.trim() : `Topik ${topicNum}`;
-      announcer.textContent = `Menampilkan topik ${title}`;
-    }
-  }
-
-  const emptyEl = document.getElementById('materi-filter-empty');
-  if (emptyEl) {
-    emptyEl.style.display = (visibleTopics === 0) ? 'block' : 'none';
-  }
+  // Deprecated: seluruh topik kini selalu tampil dalam satu daftar kontinu
+  currentTopicFilter = 'all';
 };
 
 window.resetMateriFilter = function() {
-  filterMateriByTopic('all');
+  currentTopicFilter = 'all';
 };
 
 // Compatibility shim
 window.filterMateriByStatus = function() {
-  filterMateriByTopic('all');
+  currentTopicFilter = 'all';
 };
 
 function renderLessonCatalogList() {
@@ -3467,86 +3408,52 @@ function renderLessonCatalogList() {
     completedLessons = [];
   }
 
-  let filteredLessons = (activeMateriLevel === 'all')
-    ? LESSON_CATALOG_DATA
-    : LESSON_CATALOG_DATA.filter(l => (l.level || 'n5').toLowerCase() === activeMateriLevel.toLowerCase());
-
-  if (filteredLessons.length === 0 && LESSON_CATALOG_DATA.length > 0 && activeMateriLevel !== 'all') {
-    activeMateriLevel = 'all';
-    filteredLessons = LESSON_CATALOG_DATA;
-  }
-
-  const currentLevelObj = materiLevelsData.find(l => l.code === activeMateriLevel) || { name: 'Pengetahuan Umum Jepang', sub: 'Seluruh Kurikulum' };
-  const groupNameEl = document.getElementById('materi-group-name');
-  const groupBadgeEl = document.getElementById('materi-group-badge');
-  const countEl = document.getElementById('materi-section-count');
-  const groupDotEl = document.getElementById('materi-group-dot');
-
-  if (groupNameEl) groupNameEl.textContent = currentLevelObj.name;
-  if (groupBadgeEl) groupBadgeEl.textContent = activeMateriLevel === 'all' ? 'SEMUA' : activeMateriLevel.toUpperCase();
-  if (countEl) countEl.textContent = `(${filteredLessons.length} Pelajaran)`;
-  if (groupDotEl && currentLevelObj.accent_color) groupDotEl.style.background = currentLevelObj.accent_color;
-
-  renderMateriLevelPills();
-
-  if (filteredLessons.length === 0) {
-    container.innerHTML = `
-      <div class="materi-empty-level-card">
-        <div class="empty-icon-wrap">
-          <svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="#C6533E" stroke-width="1.8">
-            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/>
-            <path d="M6 6h10"/>
-            <path d="M6 10h7"/>
-          </svg>
-        </div>
-        <h3 class="empty-level-title">Modul ${escapeHtml(currentLevelObj.name)} Sedang Disiapkan</h3>
-        <p class="empty-level-desc">Sensei/Guru sedang menyusun silabus dan materi untuk tingkatan ini di Panel Guru. Setiap modul baru yang dibuat di Panel Guru akan langsung muncul di tab ini.</p>
-        <button type="button" class="btn-empty-return-n5" onclick="selectLevelTab('n5')">
-          <span>Pelajari Modul N5 Dasar Dulu (16 Pelajaran)</span>
-        </button>
-      </div>
-    `;
-    return;
-  }
-
-  const completedCount = filteredLessons.filter(l => completedLessons.includes(l.id)).length;
-  const progressPercent = filteredLessons.length > 0 ? Math.round((completedCount / filteredLessons.length) * 100) : 0;
-  const currentNextLesson = filteredLessons.find(l => !completedLessons.includes(l.id));
-  const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
-
-  const defaultTopicConfig = [
+  const TOPIC_CONFIG = [
+    { num: 6, title: 'Tingkat Pengantar: Geografi & Etika Budaya', sub: 'Pelajaran 17 – 19', lessonIds: [17, 18, 19] },
     { num: 1, title: 'Fondasi Bahasa & Budaya Jepang', sub: 'Pelajaran 1 – 3', lessonIds: [1, 2, 3] },
     { num: 2, title: 'Perkenalan Diri & Lingkungan Belajar', sub: 'Pelajaran 4 – 6', lessonIds: [4, 5, 6] },
     { num: 3, title: 'Karakter, Minat & Satuan Waktu', sub: 'Pelajaran 7 – 9', lessonIds: [7, 8, 9] },
     { num: 4, title: 'Aktivitas Harian & Navigasi Praktis', sub: 'Pelajaran 10 – 12', lessonIds: [10, 11, 12] },
     { num: 5, title: 'Eksplorasi Kehidupan & Budaya Jepang', sub: 'Pelajaran 13 – 16', lessonIds: [13, 14, 15, 16] }
   ];
+  const KANJI_MAP = { 1: '一', 2: '二', 3: '三', 4: '四', 5: '五', 6: '序' };
 
-  let TOPIC_CONFIG = defaultTopicConfig;
-  if (activeMateriLevel === 'pengantar') {
-    TOPIC_CONFIG = [
-      { num: 1, title: 'Pengantar Modul 1 – 3', sub: 'Pelajaran 1 – 3', lessonIds: [17, 18, 19] }
-    ];
-  } else if (activeMateriLevel === 'all') {
-    TOPIC_CONFIG = [
-      ...defaultTopicConfig,
-      { num: 6, title: 'Tingkat Pengantar: Budaya & Etika', sub: 'Pelajaran 17 – 19', lessonIds: [17, 18, 19] }
-    ];
-  }
-  const KANJI_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
+  // Susun seluruh pelajaran terurut sesuai urutan topik (Topik 6: 17-19, Topik 1-5: 1-16)
+  const orderedLessons = [];
+  TOPIC_CONFIG.forEach(topic => {
+    topic.lessonIds.forEach(id => {
+      const found = LESSON_CATALOG_DATA.find(l => l.id === id);
+      if (found) orderedLessons.push(found);
+    });
+  });
+  // Pastikan tidak ada pelajaran yatim jika ada modul tambahan dari backend
+  LESSON_CATALOG_DATA.forEach(l => {
+    if (!orderedLessons.some(ol => ol.id === l.id)) {
+      orderedLessons.push(l);
+    }
+  });
 
-  // 1. Update Progress Overview Hero Panel (Jalur Belajar Segmen)
+  const totalLessonsCount = orderedLessons.length;
+  const completedCount = orderedLessons.filter(l => completedLessons.includes(l.id)).length;
+  const currentNextLesson = orderedLessons.find(l => !completedLessons.includes(l.id));
+  const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
+
+  // 1. Update Progress Overview Hero Panel
   const progHero = document.getElementById('materi-progress-hero');
   const progHeadline = document.getElementById('materi-progress-headline');
   const progSubline = document.getElementById('materi-progress-subline');
   const progActionWrap = document.getElementById('materi-progress-action-wrap');
+  const progScope = document.getElementById('materi-progress-scope');
 
-  const headlineText = `${completedCount} dari ${filteredLessons.length} pelajaran selesai`;
+  const headlineText = `${completedCount} dari ${totalLessonsCount} pelajaran selesai`;
   if (progHero) {
     progHero.setAttribute('aria-label', headlineText);
   }
   if (progHeadline) {
     progHeadline.textContent = headlineText;
+  }
+  if (progScope) {
+    progScope.textContent = `${TOPIC_CONFIG.length} topik · ${totalLessonsCount} pelajaran`;
   }
   if (progSubline) {
     if (currentNextLesson) {
@@ -3558,7 +3465,7 @@ function renderLessonCatalogList() {
   }
 
   // Update status segmen jalur belajar
-  filteredLessons.forEach(les => {
+  orderedLessons.forEach(les => {
     const seg = document.getElementById('track-segment-' + les.id);
     if (!seg) return;
     const isDone = completedLessons.includes(les.id);
@@ -3585,9 +3492,9 @@ function renderLessonCatalogList() {
 
   // 2. Hydrate Existing SSR Topic Groups and Cards
   const existingCards = container.querySelectorAll('.materi-lesson-card');
-  if (existingCards.length > 0 && activeMateriLevel === 'n5') {
-    TOPIC_CONFIG.forEach(topic => {
-      const tLessons = filteredLessons.filter(l => topic.lessonIds.includes(l.id));
+  if (existingCards.length > 0) {
+    TOPIC_CONFIG.forEach((topic, idx) => {
+      const tLessons = orderedLessons.filter(l => topic.lessonIds.includes(l.id));
       const tDone = tLessons.filter(l => completedLessons.includes(l.id)).length;
       const tStat = document.getElementById('topic-stat-' + topic.num);
       const tFill = document.getElementById('topic-mini-fill-' + topic.num);
@@ -3598,30 +3505,32 @@ function renderLessonCatalogList() {
       if (tFill && tLessons.length > 0) tFill.style.width = Math.round((tDone / tLessons.length) * 100) + '%';
 
       if (grp && btn) {
+        grp.style.display = '';
         const containsNext = currentNextLesson && topic.lessonIds.includes(currentNextLesson.id);
-        const shouldBeOpen = containsNext || !currentNextLesson;
+        const shouldBeOpen = Boolean(containsNext || (!currentNextLesson && idx === 0));
         grp.classList.toggle('is-collapsed', !shouldBeOpen);
         btn.setAttribute('aria-expanded', shouldBeOpen ? 'true' : 'false');
       }
     });
 
-    filteredLessons.forEach(les => {
+    orderedLessons.forEach(les => {
       const card = document.getElementById('lesson-card-' + les.id);
       if (!card) return;
       const isDone = completedLessons.includes(les.id);
       const isCurrent = (les.id === currentLessonId);
       const lesNum = les.lesson_number || les.num || les.id;
+      const timeStr = escapeHtml(les.time || '15 menit');
 
       card.classList.remove('status-is-done', 'status-is-next', 'status-is-pending');
       if (isDone) {
         card.classList.add('status-is-done');
-        card.setAttribute('aria-label', `Pelajaran ${lesNum}, selesai, ${les.est_minutes || 15} menit: ${les.title}`);
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, selesai, ${timeStr}: ${escapeHtml(les.title)}`);
       } else if (isCurrent) {
         card.classList.add('status-is-next');
-        card.setAttribute('aria-label', `Pelajaran ${lesNum}, berikutnya, ${les.est_minutes || 15} menit: ${les.title}`);
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, berikutnya, ${timeStr}: ${escapeHtml(les.title)}`);
       } else {
         card.classList.add('status-is-pending');
-        card.setAttribute('aria-label', `Pelajaran ${lesNum}, belum selesai, ${les.est_minutes || 15} menit: ${les.title}`);
+        card.setAttribute('aria-label', `Pelajaran ${lesNum}, belum selesai, ${timeStr}: ${escapeHtml(les.title)}`);
       }
 
       const node = document.getElementById('lesson-node-' + les.id);
@@ -3652,25 +3561,22 @@ function renderLessonCatalogList() {
       }
     });
 
-    if (currentTopicFilter !== 'all') {
-      filterMateriByTopic(currentTopicFilter);
-    }
     return;
   }
 
-  // 3. Dynamic Rendering via DocumentFragment (for non-n5 or dynamic reload)
+  // 3. Fallback Dynamic Rendering jika SSR tidak ada
   const fragment = document.createDocumentFragment();
 
-  TOPIC_CONFIG.forEach((topic) => {
-    const tLessons = filteredLessons.filter(l => topic.lessonIds.includes(l.id));
+  TOPIC_CONFIG.forEach((topic, idx) => {
+    const tLessons = orderedLessons.filter(l => topic.lessonIds.includes(l.id));
     if (tLessons.length === 0) return;
 
     const hueIdx = (topic.num - 1) % 4;
-    const kanji = KANJI_NUMS[topic.num - 1] || topic.num;
+    const kanji = KANJI_MAP[topic.num] || topic.num;
     const tDone = tLessons.filter(l => completedLessons.includes(l.id)).length;
     const pct = Math.round((tDone / tLessons.length) * 100);
     const containsNext = currentNextLesson && topic.lessonIds.includes(currentNextLesson.id);
-    const shouldBeOpen = containsNext || !currentNextLesson;
+    const shouldBeOpen = Boolean(containsNext || (!currentNextLesson && idx === 0));
 
     const groupDiv = document.createElement('div');
     groupDiv.className = `materi-topic-group topic-hue-${hueIdx}` + (!shouldBeOpen ? ' is-collapsed' : '');
@@ -3753,22 +3659,8 @@ function renderLessonCatalogList() {
     fragment.appendChild(groupDiv);
   });
 
-  const emptyFilterDiv = document.createElement('div');
-  emptyFilterDiv.className = 'materi-filter-empty';
-  emptyFilterDiv.id = 'materi-filter-empty';
-  emptyFilterDiv.style.display = 'none';
-  emptyFilterDiv.innerHTML = `
-    <p class="empty-title">Belum ada pelajaran yang cocok</p>
-    <button type="button" class="btn-reset-filter" onclick="resetMateriFilter()">Reset filter</button>
-  `;
-  fragment.appendChild(emptyFilterDiv);
-
   container.innerHTML = '';
   container.appendChild(fragment);
-
-  if (currentTopicFilter !== 'all') {
-    filterMateriByTopic(currentTopicFilter);
-  }
 }
 
 

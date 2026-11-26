@@ -18,40 +18,6 @@
             subtitle="Kurikulum bertahap tata bahasa, percakapan situasional, dan budaya praktis Jepang."
           />
 
-          <div class="materi-nav-switch-wrap" style="margin-bottom: 1rem;">
-            <x-segmented label="Pilih modul atau aksara" :full="true" role="navigation">
-              <a href="{{ route('materi') }}"
-                 class="shell-segment-item active"
-                 aria-current="page">
-                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" style="margin-right:6px;" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
-                <span>Modul</span>
-              </a>
-              <a href="{{ route('hiragana') }}"
-                 class="shell-segment-item">
-                <span>Hiragana</span>
-              </a>
-              <a href="{{ route('katakana') }}"
-                 class="shell-segment-item">
-                <span>Katakana</span>
-              </a>
-            </x-segmented>
-          </div>
-
-          <!-- FILTER LEVEL SELEKSI (Pengantar vs Pengetahuan Umum N5) -->
-          <div class="materi-level-filter-section" style="margin-bottom: 1.25rem;">
-            <div class="materi-level-pills-bar" id="materi-level-pills-bar" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
-              <button type="button" class="filter-pill filter-cat-pill active" id="level-pill-all" onclick="selectLevelTab('all')">
-                <span>Semua Level</span>
-              </button>
-              <button type="button" class="filter-pill filter-cat-pill" id="level-pill-pengantar" onclick="selectLevelTab('pengantar')">
-                <span>Tingkat Pengantar (3 Modul)</span>
-              </button>
-              <button type="button" class="filter-pill filter-cat-pill" id="level-pill-n5" onclick="selectLevelTab('n5')">
-                <span>Pengetahuan Umum N5 (16 Modul)</span>
-              </button>
-            </div>
-          </div>
-
           @php
             $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五', 6 => '序'];
             $topicMilestones = [
@@ -62,34 +28,20 @@
               4 => ['title' => 'Aktivitas Harian & Navigasi Praktis', 'sub' => 'Pelajaran 10 – 12', 'lessons' => [10, 11, 12]],
               5 => ['title' => 'Eksplorasi Kehidupan & Budaya Jepang', 'sub' => 'Pelajaran 13 – 16', 'lessons' => [13, 14, 15, 16]],
             ];
-          @endphp
 
-          <!-- STICKY FILTER TOPIK CHIPS (Scroll Snap, Tinggi 44px) -->
-          <div class="materi-sticky-filter-bar" id="materi-sticky-filter-bar">
-            <div class="materi-filter-chips" role="group" aria-label="Filter topik pembelajaran">
-              <button type="button" class="materi-filter-chip active" id="filter-chip-topic-all" data-topic-num="all" aria-pressed="true" onclick="filterMateriByTopic('all')">
-                <span>Semua</span>
-              </button>
-              @foreach($topicMilestones as $tNum => $tData)
-                @php
-                  $kanji = $kanjiNums[$tNum] ?? $tNum;
-                  $shortName = trim(explode(' ', $tData['title'])[0], ",. &");
-                @endphp
-                <button type="button" class="materi-filter-chip" id="filter-chip-topic-{{ $tNum }}" data-topic-num="{{ $tNum }}" aria-pressed="false" onclick="filterMateriByTopic({{ $tNum }})">
-                  <span>{{ $kanji }} {{ $shortName }}</span>
-                </button>
-              @endforeach
-            </div>
-            <div id="materi-filter-announcer" class="sr-only" aria-live="polite">Menampilkan semua topik pembelajaran</div>
-          </div>
+            $firstMilestoneLessons = reset($topicMilestones)['lessons'] ?? [17];
+            $firstLessonId = $firstMilestoneLessons[0] ?? 17;
+            $firstLesson = $lessons->get($firstLessonId) ?? $lessons->first();
+          @endphp
 
           <!-- PROGRESS OVERVIEW HERO PANEL (Jalur Belajar Segmen Topik) -->
           <div class="materi-progress-hero-panel" id="materi-progress-hero" role="group" aria-label="0 dari {{ $lessons->count() }} pelajaran selesai">
             <div class="materi-progress-info">
+              <span class="materi-progress-scope" id="materi-progress-scope">{{ count($topicMilestones) }} topik · {{ $lessons->count() }} pelajaran</span>
               <h3 class="materi-progress-headline" id="materi-progress-headline">0 dari {{ $lessons->count() }} pelajaran selesai</h3>
               <p class="materi-progress-subline" id="materi-progress-subline">
-                @if($lessons->first())
-                  Berikutnya: Pelajaran {{ $lessons->first()->lesson_number ?? 1 }} · {{ $lessons->first()->title }}
+                @if($firstLesson)
+                  Berikutnya: Pelajaran {{ $firstLesson->lesson_number ?? $firstLesson->id }} · {{ $firstLesson->title }}
                 @endif
               </p>
             </div>
@@ -114,8 +66,8 @@
             </div>
 
             <div class="materi-progress-action-row" id="materi-progress-action-wrap">
-              <button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="continueNextLesson()">
-                <span>Lanjutkan Pelajaran 1</span>
+              <button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson({{ $firstLesson->id ?? 17 }})">
+                <span>Lanjutkan Pelajaran {{ $firstLesson->lesson_number ?? $firstLesson->id ?? 17 }}</span>
               </button>
             </div>
           </div>
@@ -130,7 +82,7 @@
                 $topicLessons = $lessons->filter(function($l) use ($tData) {
                   return in_array($l->id, $tData['lessons']);
                 });
-                $isDefaultOpen = ($tNum === 1);
+                $isDefaultOpen = ($loop->first);
               @endphp
 
               @if($topicLessons->count() > 0)
@@ -195,12 +147,6 @@
                 </div>
               @endif
             @endforeach
-
-            <!-- Empty Filter Result State -->
-            <div class="materi-filter-empty" id="materi-filter-empty" style="display: none;">
-              <p class="empty-title">Belum ada pelajaran yang cocok</p>
-              <button type="button" class="btn-reset-filter" onclick="resetMateriFilter()">Reset filter</button>
-            </div>
           </div>
         </div>
       </div>
