@@ -21,12 +21,11 @@
       </div>
 
       <div class="footer-col">
-        <h4 class="footer-col-title">Kurikulum Materi</h4>
+        <h4 class="footer-col-title">Navigasi Utama</h4>
         <ul class="footer-nav-list">
-          <li><a href="{{ route('materi') }}">16 Modul Terstruktur</a></li>
-          <li><a href="{{ route('hiragana') }}">104 Aksara Hiragana</a></li>
-          <li><a href="{{ route('katakana') }}">104 Aksara Katakana</a></li>
-          <li><a href="{{ route('vocabulary') }}">Bank Kosakata Tematik</a></li>
+          @foreach(config('navigation') as $navItem)
+            <li><a href="{{ route($navItem['route']) }}">{{ $navItem['label'] }}</a></li>
+          @endforeach
         </ul>
       </div>
 
