@@ -679,6 +679,8 @@
     min-height: 44px !important;
     min-width: 44px !important;
     display: inline-flex !important;
+  min-height: 44px !important;
+  min-width: 44px !important;
     align-items: center !important;
     gap: 8px !important;
     text-decoration: none !important;

@@ -11,7 +11,7 @@ const DEMO_ACCOUNTS = {
     email: 'guru@sijapanese.sch.id',
     password: 'password',
     role: 'guru',
-    avatar: 'img/avatar_default.svg',
+    avatar: '/img/avatar_default.svg',
     reg_no: 'SIJ-2026-GURU01',
     gender: 'Laki-laki (MALE)',
     birthdate: '1988/04/12',
@@ -92,7 +92,7 @@ function getSavedUser() {
       const parsed = JSON.parse(saved);
       if (parsed && parsed.email) {
         if (!parsed.avatar || parsed.avatar.length <= 4) {
-          parsed.avatar = 'img/avatar_default.svg';
+          parsed.avatar = '/img/avatar_default.svg';
         }
         return parsed;
       }
@@ -123,7 +123,7 @@ function initAuthSystem() {
 // Helper untuk render elemen avatar (Mendukung SVG / PNG / JPG / WebP gambar, Base64 maupun teks)
 function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
   if (!avatar) {
-    return `<img src="img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" />`;
+    return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" />`;
   }
   const isImage = avatar.startsWith('img/') || 
                   avatar.startsWith('uploads/') || 
@@ -134,7 +134,7 @@ function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
                   /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(avatar);
 
   if (isImage) {
-    return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" onerror="this.onerror=null;this.src='img/avatar_default.svg';" />`;
+    return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
   }
   return `<span class="${extraClass}">${escapeHtml(avatar)}</span>`;
 }
@@ -182,7 +182,7 @@ function renderUserWidget() {
 
   const isGuru = currentUser.role === 'guru';
   const firstName = currentUser.name ? currentUser.name.split(' ')[0] : 'User';
-  const avatarPath = currentUser.avatar || 'img/avatar_default.svg';
+  const avatarPath = currentUser.avatar || '/img/avatar_default.svg';
   const avgScore = getStudentAverageScore();
   const guruUrl = resolveAuthUrl('guru');
   const roleLabel = isGuru ? 'Guru Pengajar' : 'Siswa';
@@ -428,7 +428,7 @@ function injectAuthModals() {
 // LOGIKA MODAL PROFIL (PAS MENCET BUBBLE)
 // ====================================================
 const AVATAR_PRESETS = [
-  'img/avatar_default.svg',
+  '/img/avatar_default.svg',
   'img/avatar_anggata.svg',
   'img/avatar_aoi.svg',
   'img/avatar_tanaka.svg'
@@ -563,7 +563,7 @@ function pickNextAvatar() {
 }
 
 function setAnonymousAvatar() {
-  const defaultAvatar = 'img/avatar_default.svg';
+  const defaultAvatar = '/img/avatar_default.svg';
   if (currentUser) {
     currentUser.avatar = defaultAvatar;
   }
