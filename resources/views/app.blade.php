@@ -57,7 +57,7 @@
   <div id="app">
     <!-- TOP NAVIGATION -->
     <nav class="navbar" id="navbar">
-      <a href="javascript:void(0)" class="nav-logo" onclick="showPage('home')" title="Beranda SIJapanese" aria-label="Beranda SIJapanese">
+      <a href="javascript:void(0)" class="nav-logo" onclick="showPage('home')" title="Ke beranda" aria-label="Ke beranda">
         <span class="logo-crest" aria-hidden="true">
           <svg viewBox="0 0 32 32" class="svg-crest">
             <circle cx="16" cy="16" r="14" fill="#C6533E"/>
@@ -67,30 +67,21 @@
         <span class="logo-text">SI<span class="logo-accent">Japanese</span></span>
       </a>
 
-      <div class="nav-links">
-        <button class="nav-btn active" data-page="home" onclick="showPage('home')">
-          <svg viewBox="0 0 24 24" class="svg-icon"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-          <span>Beranda</span>
-        </button>
+            <div class="nav-links">
         <button class="nav-btn" data-page="materi" onclick="showPage('materi')">
-          <svg viewBox="0 0 24 24" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
           <span>Materi</span>
         </button>
         <button class="nav-btn" data-page="hiragana" onclick="showPage('hiragana')">
-          <span class="kana-badge">あ</span>
           <span>Hiragana</span>
         </button>
         <button class="nav-btn" data-page="katakana" onclick="showPage('katakana')">
-          <span class="kana-badge">ア</span>
           <span>Katakana</span>
         </button>
         <button class="nav-btn" data-page="vocabulary" onclick="showPage('vocabulary')">
-          <svg viewBox="0 0 24 24" class="svg-icon"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
           <span>Kosakata</span>
         </button>
         <button class="nav-btn" data-page="games" onclick="showPage('games')">
-          <svg viewBox="0 0 24 24" class="svg-icon"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
-          <span>Mini Games</span>
+          <span>Game</span>
         </button>
       </div>
 
@@ -2906,26 +2897,26 @@
   </div>
 
   <!-- MOBILE BOTTOM NAVIGATION BAR (MAX 5 TABS PER GUIDELINES) -->
-  <nav class="mobile-bottom-nav" aria-label="Navigasi Utama Mobile">
-    <button class="mob-nav-btn active" data-page="home" onclick="showPage('home')" aria-label="Beranda">
-      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-      <span class="mob-label">Beranda</span>
-    </button>
+    <nav class="mobile-bottom-nav" id="bottom-nav" aria-label="Navigasi Utama">
     <button class="mob-nav-btn" data-page="materi" onclick="showPage('materi')" aria-label="Materi">
-      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
       <span class="mob-label">Materi</span>
     </button>
     <button class="mob-nav-btn" data-page="hiragana" onclick="showPage('hiragana')" aria-label="Hiragana">
-      <span class="mob-kana-badge" lang="ja">あ</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-family="'Shippori Mincho', 'Klee One', serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">あ</text></svg>
       <span class="mob-label">Hiragana</span>
     </button>
     <button class="mob-nav-btn" data-page="katakana" onclick="showPage('katakana')" aria-label="Katakana">
-      <span class="mob-kana-badge" lang="ja">ア</span>
+      <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-family="'Shippori Mincho', 'Klee One', serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">ア</text></svg>
       <span class="mob-label">Katakana</span>
     </button>
     <button class="mob-nav-btn" data-page="vocabulary" onclick="showPage('vocabulary')" aria-label="Kosakata">
-      <svg viewBox="0 0 24 24" class="svg-icon" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M6 6h10M6 10h10"/></svg>
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
       <span class="mob-label">Kosakata</span>
+    </button>
+    <button class="mob-nav-btn" data-page="games" onclick="showPage('games')" aria-label="Game">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="12" x="2" y="6" rx="6"/><path d="M6 12h4m-2-2v4m10-2h.01m-4 0h.01"/></svg>
+      <span class="mob-label">Game</span>
     </button>
   </nav>
 

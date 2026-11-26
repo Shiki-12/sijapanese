@@ -5564,55 +5564,7 @@ body {
 .green-pill { background: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
 .red-pill { background: #FEF2F2; color: #B91C1C; border: 1px solid #FECACA; }
 
-/* ===== MOBILE BOTTOM NAVIGATION BAR ===== */
-.mobile-bottom-nav {
-  display: none;
-  position: fixed;
-  bottom: 0; left: 0; right: 0;
-  background: rgba(250, 246, 240, 0.96);
-  height: 60px;
-  box-shadow: 0 -2px 14px rgba(60, 45, 30, 0.06);
-  z-index: 1500;
-  justify-content: space-around;
-  align-items: center;
-  padding: 0 6px;
-  border-top: 1px solid var(--border);
-}
-
-.mob-nav-btn {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: none;
-  border: none;
-  color: var(--text-soft);
-  font-size: 0.72rem;
-  font-weight: 700;
-  font-family: var(--font-base);
-  cursor: pointer;
-  padding: 4px 6px;
-  border-radius: 8px;
-  transition: all 0.2s;
-  flex: 1;
-  gap: 3px;
-}
-.mob-nav-btn.active {
-  color: var(--red);
-}
-.mob-nav-btn.active .svg-icon {
-  stroke: var(--red);
-}
-.mob-nav-btn.active .mob-kana-badge {
-  background: var(--red);
-  color: white;
-}
-.mob-nav-btn.mob-special {
-  color: #6366F1;
-}
-.mob-nav-btn.mob-special.active {
-  color: #4338CA;
-}
+/* Bottom nav migrated to shell.css */
 
 /* ===== FOOTER COPYRIGHT ===== */
 

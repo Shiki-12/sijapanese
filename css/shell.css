@@ -498,133 +498,229 @@
 }
 
 /* ====================================================
-   6. UNIFIED MOBILE BOTTOM NAV (48px touch target, safe area)
+   6. UNIFIED NAVIGATION (FASE 2 & FASE 3)
    ==================================================== */
+/* Mobile Bottom Nav (< 768px) */
+.mobile-bottom-nav,
 #bottom-nav.mobile-bottom-nav {
-  padding-bottom: calc(6px + env(safe-area-inset-bottom, 0px)) !important;
-  background: rgba(255, 255, 255, 0.98) !important;
+  position: fixed !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100% !important;
+  height: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  padding: 0 !important;
+  padding-bottom: env(safe-area-inset-bottom, 0px) !important;
+  background: #FFFDF9 !important;
+  border-top: 1px solid #E6DACB !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
   backdrop-filter: none !important;
   -webkit-backdrop-filter: none !important;
-  border-top: 1px solid var(--surface-border) !important;
   display: flex !important;
+  flex-direction: row !important;
   align-items: stretch !important;
+  justify-content: space-around !important;
+  z-index: 2000 !important;
+  box-sizing: border-box !important;
 }
 
+/* Page bottom padding on mobile (< 768px) */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 0 !important;
+  }
+  .page,
+  main,
+  #app,
+  .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #page-home .site-footer {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  .toast {
+    bottom: calc(88px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+
+/* Bottom Nav Button (5 equal width tabs, touch area >= 44px) */
+.mobile-bottom-nav .mob-nav-btn,
 #bottom-nav .mob-nav-btn {
-  min-height: 48px !important;
-  min-width: 48px !important;
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  width: auto !important;
+  height: 100% !important;
+  min-height: 76px !important;
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
   justify-content: center !important;
-  gap: 3px !important;
-  padding: 4px 6px !important;
-  color: var(--ink-muted);
-  text-decoration: none !important;
-  border-radius: 10px;
+  gap: 2px !important;
+  padding: 0 1px !important;
+  margin: 0 !important;
   background: transparent !important;
-  transition: color 140ms ease, background 140ms ease;
-  position: relative;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  position: relative !important;
+  text-decoration: none !important;
+  color: #6B5E55 !important;
+  transition: opacity 120ms ease;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 
-#bottom-nav .mob-nav-btn::before,
+.mobile-bottom-nav .mob-nav-btn:active,
+#bottom-nav .mob-nav-btn:active {
+  opacity: 0.7 !important;
+  transform: none !important;
+}
+
+.mobile-bottom-nav .mob-nav-btn:focus-visible,
+#bottom-nav .mob-nav-btn:focus-visible {
+  outline: 2px solid #B33E2B !important;
+  outline-offset: -2px !important;
+}
+
+/* Uniform SVG Icons 24px */
+.mobile-bottom-nav .mob-nav-btn svg,
+#bottom-nav .mob-nav-btn svg {
+  width: 24px !important;
+  height: 24px !important;
+  flex-shrink: 0 !important;
+  display: block !important;
+}
+
+/* Labels 11px, weight 500, muted #6B5E55, no wrapping at 320px */
+.mobile-bottom-nav .mob-nav-btn .mob-label,
+#bottom-nav .mob-nav-btn .mob-label {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 500 !important;
+  color: #6B5E55 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+  overflow: visible !important;
+  margin-top: 3px !important;
+}
+
+/* Top Active Bar: 3px height x 32px width at TOP edge (::before), rounded bottom corners */
+.mobile-bottom-nav .mob-nav-btn::before,
+#bottom-nav .mob-nav-btn::before {
+  content: '' !important;
+  position: absolute !important;
+  top: 0 !important;
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: 32px !important;
+  height: 3px !important;
+  background-color: transparent !important;
+  border-bottom-left-radius: 3px !important;
+  border-bottom-right-radius: 3px !important;
+  transition: background-color 120ms ease !important;
+  display: block !important;
+}
+
+.mobile-bottom-nav .mob-nav-btn[aria-current="page"]::before,
+.mobile-bottom-nav .mob-nav-btn.active::before,
+#bottom-nav .mob-nav-btn[aria-current="page"]::before,
+#bottom-nav .mob-nav-btn.active::before {
+  background-color: #B33E2B !important;
+}
+
+.mobile-bottom-nav .mob-nav-btn::after,
 #bottom-nav .mob-nav-btn::after {
   display: none !important;
 }
 
-#bottom-nav .mob-nav-btn svg.svg-icon {
-  width: 24px !important;
-  height: 24px !important;
-  stroke: currentColor;
-  stroke-width: 1.9;
-  fill: none;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  flex-shrink: 0;
-}
-
-#bottom-nav .mob-nav-btn .kana-badge {
-  width: 22px !important;
-  height: 22px !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  font-family: 'Shippori Mincho', 'Klee One', serif !important;
-  font-weight: 700 !important;
-  font-size: 14px !important;
-  line-height: 1 !important;
-  border-radius: 6px !important;
-  background: var(--surface-subtle) !important;
-  color: var(--ink-muted) !important;
-  border: 1px solid var(--surface-border) !important;
-  flex-shrink: 0;
-}
-
-#bottom-nav .mob-nav-btn .mob-label {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px !important;
-  font-weight: 600;
-  line-height: 1.1;
-}
-
+/* Active State: Cinnabar #B33E2B, weight 700 */
+.mobile-bottom-nav .mob-nav-btn[aria-current="page"],
+.mobile-bottom-nav .mob-nav-btn.active,
+#bottom-nav .mob-nav-btn[aria-current="page"],
 #bottom-nav .mob-nav-btn.active {
-  color: var(--hue-0-solid) !important;
+  color: #B33E2B !important;
   background: transparent !important;
 }
 
-#bottom-nav .mob-nav-btn[data-page="materi"].active {
-  color: var(--hue-matcha-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="materi"].active .svg-icon {
-  stroke: var(--hue-matcha-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="materi"].active .mob-label {
-  color: var(--hue-matcha-solid) !important;
-}
-
-#bottom-nav .mob-nav-btn[data-page="hiragana"].active {
-  color: var(--hue-indigo-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="hiragana"].active .kana-badge {
-  background: var(--hue-indigo-tint) !important;
-  color: var(--hue-indigo-solid) !important;
-  border-color: var(--hue-indigo-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="hiragana"].active .mob-label {
-  color: var(--hue-indigo-solid) !important;
-}
-
-#bottom-nav .mob-nav-btn[data-page="katakana"].active {
-  color: var(--hue-teal-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="katakana"].active .kana-badge {
-  background: var(--hue-teal-tint) !important;
-  color: var(--hue-teal-solid) !important;
-  border-color: var(--hue-teal-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="katakana"].active .mob-label {
-  color: var(--hue-teal-solid) !important;
-}
-
-#bottom-nav .mob-nav-btn[data-page="games"].active {
-  color: var(--hue-gold-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="games"].active .svg-icon {
-  stroke: var(--hue-gold-solid) !important;
-}
-#bottom-nav .mob-nav-btn[data-page="games"].active .mob-label {
-  color: var(--hue-gold-solid) !important;
-}
-
-#bottom-nav .mob-nav-btn.active .kana-badge {
-  background: var(--hue-0-tint) !important;
-  color: var(--hue-0-solid) !important;
-  border-color: var(--hue-0-solid) !important;
-}
-
+.mobile-bottom-nav .mob-nav-btn[aria-current="page"] .mob-label,
+.mobile-bottom-nav .mob-nav-btn.active .mob-label,
+#bottom-nav .mob-nav-btn[aria-current="page"] .mob-label,
 #bottom-nav .mob-nav-btn.active .mob-label {
-  color: var(--hue-0-solid) !important;
+  color: #B33E2B !important;
   font-weight: 700 !important;
+}
+
+/* Desktop Header Navigation (>= 768px) */
+@media (min-width: 768px) {
+  .mobile-bottom-nav,
+  #bottom-nav,
+  #bottom-nav.mobile-bottom-nav {
+    display: none !important;
+  }
+
+  body,
+  .page,
+  main,
+  #app,
+  .site-footer {
+    padding-bottom: 0 !important;
+  }
+
+  .navbar {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 24px !important;
+  }
+
+  .nav-logo {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    text-decoration: none !important;
+  }
+
+  .nav-links {
+    display: flex !important;
+    align-items: center !important;
+    gap: 12px !important;
+  }
+
+  .nav-btn {
+    font-size: 15px !important;
+    font-weight: 500 !important;
+    color: #6B5E55 !important;
+    background: transparent !important;
+    border: none !important;
+    border-bottom: 2px solid transparent !important;
+    border-radius: 0 !important;
+    padding: 8px 12px !important;
+    min-height: 44px !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: color 120ms ease, border-color 120ms ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+
+  .nav-btn:hover {
+    color: #B33E2B !important;
+    background: transparent !important;
+  }
+
+  .nav-btn[aria-current="page"],
+  .nav-btn.active {
+    color: #B33E2B !important;
+    font-weight: 700 !important;
+    border-bottom: 2px solid #B33E2B !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -633,7 +729,11 @@
   .shell-segment-item,
   .shell-switch-track,
   .shell-switch-thumb,
+  .mobile-bottom-nav .mob-nav-btn,
+  .mobile-bottom-nav .mob-nav-btn::before,
   #bottom-nav .mob-nav-btn,
+  #bottom-nav .mob-nav-btn::before,
+  .nav-btn,
   .kana-section-panel .char-card {
     transition: none !important;
   }

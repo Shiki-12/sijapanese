@@ -686,16 +686,21 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
   // Immediate UI feedback on navigation tabs (0ms latency visual cue)
   const activeNavPage = (page === 'monster') ? 'games' : page;
   document.querySelectorAll('.nav-btn').forEach(b => {
-    b.classList.toggle('active', b.dataset.page === activeNavPage);
+    const isTarget = (b.dataset.page === activeNavPage);
+    b.classList.toggle('active', isTarget);
+    if (isTarget) {
+      b.setAttribute('aria-current', 'page');
+    } else {
+      b.removeAttribute('aria-current');
+    }
   });
   document.querySelectorAll('.mob-nav-btn').forEach(b => {
     const isTarget = (b.dataset.page === activeNavPage);
     b.classList.toggle('active', isTarget);
     if (isTarget) {
-      b.classList.add('is-animating');
-      setTimeout(() => b.classList.remove('is-animating'), 450);
+      b.setAttribute('aria-current', 'page');
     } else {
-      b.classList.remove('is-animating');
+      b.removeAttribute('aria-current');
     }
   });
 
