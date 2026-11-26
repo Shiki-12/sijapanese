@@ -3894,27 +3894,9 @@ function showGameMenu() {
 }
 
 function filterGameCards(category) {
-  const allBtn = document.getElementById('btn-game-filter-all');
-  const actionBtn = document.getElementById('btn-game-filter-action');
-  const quizBtn = document.getElementById('btn-game-filter-quiz');
-  
-  if (allBtn) { allBtn.classList.toggle('active', category === 'all'); allBtn.setAttribute('aria-pressed', category === 'all' ? 'true' : 'false'); }
-  if (actionBtn) { actionBtn.classList.toggle('active', category === 'action'); actionBtn.setAttribute('aria-pressed', category === 'action' ? 'true' : 'false'); }
-  if (quizBtn) { quizBtn.classList.toggle('active', category === 'quiz'); quizBtn.setAttribute('aria-pressed', category === 'quiz' ? 'true' : 'false'); }
-
   const cards = document.querySelectorAll('#game-menu .game-card');
-  let visibleIdx = 0;
   cards.forEach(card => {
-    const cardCat = card.getAttribute('data-game-category');
-    if (category === 'all' || cardCat === category) {
-      card.style.display = '';
-      card.style.animation = 'none';
-      void card.offsetHeight;
-      card.style.animation = `gameCardEntrance 0.38s cubic-bezier(0.16, 1, 0.3, 1) ${visibleIdx * 0.05}s both`;
-      visibleIdx++;
-    } else {
-      card.style.display = 'none';
-    }
+    card.style.display = '';
   });
 }
 window.filterGameCards = filterGameCards;

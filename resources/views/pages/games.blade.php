@@ -23,18 +23,6 @@
           </div>
         </header>
 
-        <x-chip-row id="games-filter-bar" label="Filter kategori game">
-          <button type="button" class="shell-chip active" id="btn-game-filter-all" aria-pressed="true" onclick="filterGameCards('all')">
-            <span>Semua Game</span>
-          </button>
-          <button type="button" class="shell-chip" id="btn-game-filter-action" aria-pressed="false" onclick="filterGameCards('action')">
-            <span>Aksi &amp; Refleks</span>
-          </button>
-          <button type="button" class="shell-chip" id="btn-game-filter-quiz" aria-pressed="false" onclick="filterGameCards('quiz')">
-            <span>Kuis &amp; Kartu</span>
-          </button>
-        </x-chip-row>
-
       <div id="game-menu" class="game-menu">
         <div class="game-card game-card-blast" onclick="startGame('kana-blast')" data-game-category="action">
           <span class="game-watermark-kanji" aria-hidden="true">撃</span>
