@@ -327,13 +327,23 @@ body {
     transform: scale(1);
   }
 
-  .mob-nav-btn[data-page="home"].active::before,
-  .mob-nav-btn[data-page="materi"].active::before,
-  .mob-nav-btn[data-page="hiragana"].active::before,
-  .mob-nav-btn[data-page="katakana"].active::before,
-  .mob-nav-btn[data-page="vocabulary"].active::before,
+  .mob-nav-btn[data-page="home"].active::before {
+    background: rgba(179, 62, 43, 0.12) !important;
+  }
+  .mob-nav-btn[data-page="materi"].active::before {
+    background: rgba(52, 104, 72, 0.12) !important;
+  }
+  .mob-nav-btn[data-page="hiragana"].active::before {
+    background: rgba(43, 87, 122, 0.12) !important;
+  }
+  .mob-nav-btn[data-page="katakana"].active::before {
+    background: rgba(46, 114, 120, 0.12) !important;
+  }
+  .mob-nav-btn[data-page="vocabulary"].active::before {
+    background: rgba(138, 76, 104, 0.12) !important;
+  }
   .mob-nav-btn[data-page="games"].active::before {
-    background: rgba(198, 83, 62, 0.10) !important;
+    background: rgba(181, 132, 40, 0.14) !important;
   }
 
   /* SVG Icons in Bottom Nav */
@@ -468,16 +478,64 @@ body {
     }
   }
 
-  /* Tab-specific vibrant colors diselaraskan dengan tema hangat Akane-iro / Terracotta */
+  /* Tab-specific vibrant colors diselaraskan dengan tema warna tradisional Jepang */
   .mob-nav-btn.active {
-    color: var(--red, #C6533E) !important;
+    color: var(--hue-0-solid, #B33E2B) !important;
   }
   .mob-nav-btn.active .svg-icon {
-    stroke: var(--red, #C6533E) !important;
+    stroke: var(--hue-0-solid, #B33E2B) !important;
   }
-  .mob-nav-btn.active .mob-kana-badge {
-    background: var(--red, #C6533E) !important;
-    color: #FFFFFF !important;
+  .mob-nav-btn.active .mob-kana-badge,
+  .mob-nav-btn.active .kana-badge {
+    background: var(--hue-0-tint, #F9EFEA) !important;
+    color: var(--hue-0-solid, #B33E2B) !important;
+    border-color: var(--hue-0-solid, #B33E2B) !important;
+  }
+
+  .mob-nav-btn[data-page="materi"].active {
+    color: var(--hue-matcha-solid, #346848) !important;
+  }
+  .mob-nav-btn[data-page="materi"].active .svg-icon {
+    stroke: var(--hue-matcha-solid, #346848) !important;
+  }
+  .mob-nav-btn[data-page="materi"].active .mob-label {
+    color: var(--hue-matcha-solid, #346848) !important;
+  }
+
+  .mob-nav-btn[data-page="hiragana"].active {
+    color: var(--hue-indigo-solid, #2B577A) !important;
+  }
+  .mob-nav-btn[data-page="hiragana"].active .mob-kana-badge,
+  .mob-nav-btn[data-page="hiragana"].active .kana-badge {
+    background: var(--hue-indigo-tint, #EEF4F8) !important;
+    color: var(--hue-indigo-solid, #2B577A) !important;
+    border-color: var(--hue-indigo-solid, #2B577A) !important;
+  }
+  .mob-nav-btn[data-page="hiragana"].active .mob-label {
+    color: var(--hue-indigo-solid, #2B577A) !important;
+  }
+
+  .mob-nav-btn[data-page="katakana"].active {
+    color: var(--hue-teal-solid, #2E7278) !important;
+  }
+  .mob-nav-btn[data-page="katakana"].active .mob-kana-badge,
+  .mob-nav-btn[data-page="katakana"].active .kana-badge {
+    background: var(--hue-teal-tint, #EDF6F6) !important;
+    color: var(--hue-teal-solid, #2E7278) !important;
+    border-color: var(--hue-teal-solid, #2E7278) !important;
+  }
+  .mob-nav-btn[data-page="katakana"].active .mob-label {
+    color: var(--hue-teal-solid, #2E7278) !important;
+  }
+
+  .mob-nav-btn[data-page="games"].active {
+    color: var(--hue-gold-solid, #B58428) !important;
+  }
+  .mob-nav-btn[data-page="games"].active .svg-icon {
+    stroke: var(--hue-gold-solid, #B58428) !important;
+  }
+  .mob-nav-btn[data-page="games"].active .mob-label {
+    color: var(--hue-gold-solid, #B58428) !important;
   }
 
   /* ===== HERO & BERANDA ON MOBILE ===== */

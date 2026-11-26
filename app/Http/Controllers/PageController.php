@@ -11,15 +11,7 @@ class PageController extends Controller
 {
     public function home(): View
     {
-        $levels = MateriLevel::where('is_active', true)
-            ->withCount(['lessons' => function ($q) {
-                $q->where('is_published', true);
-            }])
-            ->orderBy('order', 'asc')
-            ->get();
-        $lessons = MateriLesson::where('is_published', true)->with('level')->get()->keyBy('id');
-
-        return view('pages.home', compact('lessons', 'levels') + ['currentPage' => 'home']);
+        return view('pages.home', ['currentPage' => 'home']);
     }
 
     public function hiragana(): View

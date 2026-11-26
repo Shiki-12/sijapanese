@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+        <linearGradient id="bgM01K1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF4EB"/>
+      <stop offset="100%" stop-color="#E7D8C5"/>
+    </linearGradient>
+  </defs>
+    <rect width="800" height="600" fill="url(#bgM01K1)"/>
+  <rect x="0" y="490" width="800" height="110" fill="#D2C3B0"/>
+
+  <ellipse cx="400" cy="525" rx="70" ry="15" fill="#2B211E" opacity="0.15"/>
+
+  <!-- RIN: Memegang Globe Bola Dunia di Depan Dadanya -->
+  <g transform="translate(400, 250)">
+    <rect x="-24" y="180" width="16" height="85" fill="#2B577A" rx="4"/>
+    <rect x="10" y="180" width="16" height="85" fill="#2B577A" rx="4"/>
+    <ellipse cx="-16" cy="265" rx="15" ry="8" fill="#2B211E"/>
+    <ellipse cx="18" cy="265" rx="15" ry="8" fill="#2B211E"/>
+    <path d="M-38,125 L38,125 L48,180 L-48,180 Z" fill="#2B577A"/>
+    <path d="M-40,45 L40,45 L36,128 L-36,128 Z" fill="#3E76A3" rx="6"/>
+    <path d="M-22,45 L0,88 L22,45 Z" fill="#FFFFFF"/>
+    <polygon points="0,60 -6,100 0,110 6,100" fill="#BA3D27"/>
+
+    <!-- Globe Bola Dunia Cantik di Depan Badan -->
+    <g transform="translate(0, 115)">
+      <!-- Dudukan Busur Globe Keemasan -->
+      <path d="M-40,0 A40,40 0 1,0 40,0" stroke="#B58428" stroke-width="5" fill="none"/>
+      <path d="M0,40 L0,55 M-20,55 L20,55" stroke="#B58428" stroke-width="5" stroke-linecap="round"/>
+      <!-- Bola Biru Laut -->
+      <circle cx="0" cy="0" r="34" fill="#D5E5F2" stroke="#2B577A" stroke-width="2.5"/>
+      <!-- Benua Asia & Kepulauan Hijau -->
+      <path d="M-20,-15 Q-5,-25 15,-10 Q10,10 -10,15 Z" fill="#3D6B4F" opacity="0.85"/>
+      <circle cx="15" cy="-5" r="4" fill="#BA3D27"/>
+      <!-- Tangan Rin Memegang Kiri & Kanan Globe -->
+      <ellipse cx="-35" cy="5" rx="9" ry="7" fill="#FDEFE5"/>
+      <ellipse cx="35" cy="5" rx="9" ry="7" fill="#FDEFE5"/>
+    </g>
+
+    <!-- Kepala Rin Ekspresi Penasaran Berbinar -->
+    <g transform="translate(0, -10)">
+      <circle cx="0" cy="0" r="50" fill="#543325"/>
+      <path d="M-46,15 C-52,75 -24,95 -12,90" stroke="#543325" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M46,15 C52,75 24,95 12,90" stroke="#543325" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <circle cx="0" cy="5" r="42" fill="#FDEFE5"/>
+      <ellipse cx="-18" cy="18" rx="8" ry="5" fill="#F2A8A8" opacity="0.7"/>
+      <ellipse cx="18" cy="18" rx="8" ry="5" fill="#F2A8A8" opacity="0.7"/>
+      <!-- Mata Bulat Berbinar Cerah -->
+      <circle cx="-16" cy="6" r="9" fill="#2B211E"/>
+      <circle cx="-13" cy="3" r="3.5" fill="#FFFFFF"/>
+      <circle cx="16" cy="6" r="9" fill="#2B211E"/>
+      <circle cx="19" cy="3" r="3.5" fill="#FFFFFF"/>
+      <path d="M-22,-4 Q-15,-8 -8,-3" stroke="#543325" stroke-width="3.5" fill="none"/>
+      <path d="M8,-3 Q15,-8 22,-4" stroke="#543325" stroke-width="3.5" fill="none"/>
+      <ellipse cx="0" cy="24" rx="5" ry="6" fill="#BA3D27"/>
+      <path d="M-42,-12 Q-18,-30 0,-18 Q18,-30 42,-12 Q30,10 12,0 Q-12,0 -30,10 Z" fill="#543325"/>
+      <polygon points="-32,-32 -14,-22 -24,-10" fill="#BA3D27"/>
+      <circle cx="-20" cy="-22" r="6" fill="#D84931"/>
+    </g>
+  </g>
+</svg>

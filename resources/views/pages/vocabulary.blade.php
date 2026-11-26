@@ -96,7 +96,7 @@
                   <span class="vocab-level-chip" id="flash-front-level">N5</span>
                   <span class="vocab-tap-hint">Klik untuk Membalik</span>
                 </div>
-                <div class="vocab-flashcard-main-jp" id="flash-front-jp">ã‚ãŸã—</div>
+                <div class="vocab-flashcard-main-jp" id="flash-front-jp">わたし</div>
                 <div class="vocab-flashcard-sub-kana" id="flash-front-kana"></div>
                 <div class="vocab-flashcard-romaji" id="flash-front-romaji">watashi</div>
                 <button type="button" class="btn-flashcard-audio" onclick="event.stopPropagation(); playFlashcardAudio()">
@@ -112,7 +112,7 @@
                 </div>
                 <div class="vocab-flashcard-meaning" id="flash-back-meaning">Saya / Aku</div>
                 <div class="vocab-flashcard-example-box">
-                  <div class="vocab-example-jp" id="flash-back-example-jp">ã‚ãŸã— ã¯ ãŒãã›ã„ ã§ã™ã€‚</div>
+                  <div class="vocab-example-jp" id="flash-back-example-jp">わたし は がくせい です。</div>
                   <div class="vocab-example-id" id="flash-back-example-id">Saya adalah murid.</div>
                 </div>
                 <button type="button" class="btn-flashcard-audio" onclick="event.stopPropagation(); playFlashcardAudio()">
@@ -344,7 +344,7 @@
             <div class="vocab-quiz-prompt" id="vocab-q-prompt">Apa arti dari kosakata bahasa Jepang berikut?</div>
             
             <div class="vocab-quiz-target-word-wrap">
-              <div class="vocab-quiz-main-jp" id="vocab-q-main-jp">ã›ã‚“ã›ã„</div>
+              <div class="vocab-quiz-main-jp" id="vocab-q-main-jp">せんせい</div>
               <div class="vocab-quiz-sub-reading" id="vocab-q-sub-reading">sensei</div>
               <button type="button" class="btn-quiz-audio-play" id="btn-quiz-audio" onclick="playQuizTargetAudio()">
                 <span>Dengar Audio Pelafalan</span>

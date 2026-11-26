@@ -37,9 +37,25 @@
             </x-segmented>
           </div>
 
+          <!-- FILTER LEVEL SELEKSI (Pengantar vs Pengetahuan Umum N5) -->
+          <div class="materi-level-filter-section" style="margin-bottom: 1.25rem;">
+            <div class="materi-level-pills-bar" id="materi-level-pills-bar" style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+              <button type="button" class="filter-pill filter-cat-pill active" id="level-pill-all" onclick="selectLevelTab('all')">
+                <span>Semua Level</span>
+              </button>
+              <button type="button" class="filter-pill filter-cat-pill" id="level-pill-pengantar" onclick="selectLevelTab('pengantar')">
+                <span>Tingkat Pengantar (3 Modul)</span>
+              </button>
+              <button type="button" class="filter-pill filter-cat-pill" id="level-pill-n5" onclick="selectLevelTab('n5')">
+                <span>Pengetahuan Umum N5 (16 Modul)</span>
+              </button>
+            </div>
+          </div>
+
           @php
-            $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五'];
+            $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五', 6 => '序'];
             $topicMilestones = [
+              6 => ['title' => 'Tingkat Pengantar: Geografi & Etika Budaya', 'sub' => 'Pelajaran 17 – 19', 'lessons' => [17, 18, 19]],
               1 => ['title' => 'Fondasi Bahasa & Budaya Jepang', 'sub' => 'Pelajaran 1 – 3', 'lessons' => [1, 2, 3]],
               2 => ['title' => 'Perkenalan Diri & Lingkungan Belajar', 'sub' => 'Pelajaran 4 – 6', 'lessons' => [4, 5, 6]],
               3 => ['title' => 'Karakter, Minat & Satuan Waktu', 'sub' => 'Pelajaran 7 – 9', 'lessons' => [7, 8, 9]],
@@ -1212,18 +1228,18 @@
               <p style="color:var(--text-soft); font-size:0.92rem;">Romaji (ローマ字) adalah transkripsi bunyi aksara Jepang ke huruf latin (a, b, c...)</p>
             </div>
 
-            <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:16px; padding:1.8rem; margin-bottom:1.5rem;">
-              <h3 style="font-size:1.15rem; color:#92400E; margin-bottom:0.8rem;"> Catatan Penting untuk Siswa di Kelas:</h3>
-              <p style="color:#78350F; line-height:1.6; margin-bottom:1rem;">
+            <div style="background:var(--surface-subtle, #FAF7F2); border:1px solid var(--surface-border, #E8DEC8); border-radius:14px; padding:1.4rem 1.6rem; margin-bottom:1.5rem;">
+              <h3 style="font-family:'Shippori Mincho', serif; font-size:1.15rem; font-weight:700; color:var(--ink, #1F2421); margin:0 0 0.8rem 0;">Catatan Penting untuk Siswa di Kelas:</h3>
+              <p style="color:var(--ink-soft, #5C554E); line-height:1.6; margin-bottom:1rem;">
                 Meskipun Romaji mudah dibaca, masyarakat Jepang <strong>tidak pernah menggunakan Romaji</strong> untuk komunikasi resmi atau buku bacaan. Romaji hanya berfungsi sebagai:
               </p>
-              <ul style="margin-left:1.5rem; color:#78350F; line-height:1.7; margin-bottom:1.2rem;">
+              <ul style="margin-left:1.5rem; color:var(--ink-soft, #5C554E); line-height:1.7; margin-bottom:1.2rem;">
                 <li>Alat bantu input keyboard saat mengetik di smartphone dan laptop.</li>
                 <li>Rambu petunjuk jalur kereta cepat bagi turis mancanegara.</li>
                 <li>Jembatan fonetik di pertemuan awal sebelum siswa menghafal aksara sejati.</li>
               </ul>
-              <div style="background:var(--card); border:1px solid #FDE68A; border-radius:12px; padding:1rem; color:#B45309; font-size:0.9rem; line-height:1.5;">
-                <strong> Kunci Sukses:</strong> Untuk fasih membaca teks bahasa Jepang asli, jangan terlalu lama bergantung pada Romaji. Di Pelajaran 2, kita akan langsung menaklukkan <strong>Hiragana</strong> bersama-sama!
+              <div style="background:#FFFFFF; border:1px solid var(--surface-border, #E8DEC8); border-radius:10px; padding:0.9rem 1.1rem; color:var(--ink, #1F2421); font-size:0.88rem; line-height:1.5;">
+                <strong style="color:var(--hue-0-solid, #B33E2B);">Kunci Sukses:</strong> Untuk fasih membaca teks bahasa Jepang asli, jangan terlalu lama bergantung pada Romaji. Di Pelajaran 2, kita akan langsung menaklukkan <strong>Hiragana</strong> bersama-sama!
               </div>
             </div>
           </div>

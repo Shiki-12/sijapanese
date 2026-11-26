@@ -684,7 +684,7 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
   }
 
   // Immediate UI feedback on navigation tabs (0ms latency visual cue)
-  const activeNavPage = (page === 'monster') ? 'games' : ((page === 'katakana') ? 'hiragana' : page);
+  const activeNavPage = (page === 'monster') ? 'games' : page;
   document.querySelectorAll('.nav-btn').forEach(b => {
     b.classList.toggle('active', b.dataset.page === activeNavPage);
   });

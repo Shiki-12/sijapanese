@@ -1,0 +1,169 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FDF7ED"/>
+      <stop offset="50%" stop-color="#F7EBDA"/>
+      <stop offset="100%" stop-color="#EEDAC3"/>
+    </linearGradient>
+    <linearGradient id="sunGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E56D58" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#BA3D27" stop-opacity="0.95"/>
+    </linearGradient>
+    <linearGradient id="roofGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3A302C"/>
+      <stop offset="100%" stop-color="#241B18"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#2B211E" flood-opacity="0.12"/>
+    </filter>
+  </defs>
+    <!-- Background Langit Tenang Washi -->
+  <rect width="1200" height="675" fill="url(#skyGrad)"/>
+
+  <!-- Matahari Terbit Khas Jepang (Hinomaru Suasana) -->
+  <circle cx="600" cy="270" r="190" fill="url(#sunGrad)"/>
+  <circle cx="600" cy="270" r="230" fill="#BA3D27" opacity="0.08"/>
+
+  <!-- Siluet Pegunungan Jauh & Kabut Pagi -->
+  <path d="M0,450 Q280,380 600,420 T1200,390 L1200,675 L0,675 Z" fill="#D9C9B4" opacity="0.6"/>
+  <path d="M0,490 Q380,440 760,470 T1200,450 L1200,675 L0,675 Z" fill="#CBB79F" opacity="0.8"/>
+
+  <!-- Gerbang Tradisional (Torii / Mon Sekolah Jepang) -->
+  <g id="school-gate" fill="#3A302C">
+    <!-- Tiang Kiri & Kanan -->
+    <rect x="180" y="240" width="36" height="360" rx="4"/>
+    <rect x="984" y="240" width="36" height="360" rx="4"/>
+    <!-- Palang Balok Kasagi -->
+    <path d="M140,230 Q600,200 1060,230 L1070,265 Q600,240 130,265 Z" fill="url(#roofGrad)" filter="url(#shadow)"/>
+    <!-- Balok Penyangga Nuki -->
+    <rect x="160" y="290" width="880" height="22" rx="3"/>
+  </g>
+
+  <!-- Pohon Sakura Mekar Bersemi (Kiri & Kanan) -->
+  <g id="sakura-branches">
+    <!-- Ranting Kiri -->
+    <path d="M0,120 Q120,150 220,100 T340,160" stroke="#3A302C" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <path d="M160,125 Q220,80 280,70" stroke="#3A302C" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <!-- Kelopak Bunga Kiri -->
+    <circle cx="210" cy="95" r="22" fill="#F2AEC1" opacity="0.9"/>
+    <circle cx="240" cy="115" r="18" fill="#F8C8D5"/>
+    <circle cx="180" cy="120" r="16" fill="#F2AEC1"/>
+    <circle cx="280" cy="65" r="24" fill="#F8C8D5" opacity="0.95"/>
+    <circle cx="320" cy="85" r="20" fill="#F2AEC1"/>
+    <circle cx="340" cy="155" r="26" fill="#F8C8D5"/>
+
+    <!-- Ranting Kanan -->
+    <path d="M1200,100 Q1060,140 960,110 T840,170" stroke="#3A302C" stroke-width="12" fill="none" stroke-linecap="round"/>
+    <circle cx="980" cy="105" r="24" fill="#F8C8D5"/>
+    <circle cx="940" cy="125" r="18" fill="#F2AEC1"/>
+    <circle cx="860" cy="165" r="25" fill="#F8C8D5"/>
+    <circle cx="890" cy="180" r="16" fill="#F2AEC1"/>
+  </g>
+
+  <!-- Lantai Paving Gerbang Sekolah -->
+  <rect x="0" y="560" width="1200" height="115" fill="#C2B29D"/>
+  <path d="M0,560 L1200,560" stroke="#FAF6F0" stroke-width="6" stroke-dasharray="16,16" opacity="0.4"/>
+  <ellipse cx="600" cy="610" rx="360" ry="24" fill="#2B211E" opacity="0.08"/>
+
+  <!-- KARAKTER: RIN (Kiri, Membungkuk Sopan Keirei 30°) -->
+  <g id="rin-character" transform="translate(420, 320)">
+    <!-- Bayangan Kaki -->
+    <ellipse cx="0" cy="275" rx="55" ry="12" fill="#2B211E" opacity="0.18"/>
+    <!-- Kaki & Sepatu Pelajar -->
+    <rect x="-24" y="210" width="14" height="60" fill="#2B577A" rx="4"/>
+    <rect x="10" y="210" width="14" height="60" fill="#2B577A" rx="4"/>
+    <ellipse cx="-17" cy="270" rx="14" ry="7" fill="#2B211E"/>
+    <ellipse cx="17" cy="270" rx="14" ry="7" fill="#2B211E"/>
+
+    <!-- Badan Miring Membungkuk 25-30 Derajat Ke Arah Kanan -->
+    <g transform="rotate(22, 0, 190)">
+      <!-- Rok Lipit Biru Navy -->
+      <path d="M-36,140 L36,140 L45,195 L-45,195 Z" fill="#2B577A"/>
+      <!-- Blazer Sekolah Atas -->
+      <path d="M-38,60 L38,60 L34,142 L-34,142 Z" fill="#3E76A3" rx="6"/>
+      <!-- Kerah Pelaut Putih & Dasi Merah -->
+      <path d="M-22,60 L0,105 L22,60 Z" fill="#FFFFFF"/>
+      <polygon points="0,75 -7,115 0,125 7,115" fill="#BA3D27"/>
+      <!-- Tangan Merapat di Paha Depan (Sopan Wanita) -->
+      <path d="M-36,70 Q-15,115 10,135 Q15,140 5,145 Q-15,135 -42,85 Z" fill="#3E76A3"/>
+      <ellipse cx="12" cy="140" rx="9" ry="7" fill="#FDEFE5"/>
+
+      <!-- Kepala Menunduk dengan Garis Punggung Lurus -->
+      <g transform="translate(0, 10)">
+        <!-- Rambut Belakang Chibi -->
+        <circle cx="0" cy="0" r="44" fill="#543325"/>
+        <path d="M-40,10 C-46,65 -20,80 -10,75" stroke="#543325" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <path d="M40,10 C46,65 20,80 10,75" stroke="#543325" stroke-width="12" fill="none" stroke-linecap="round"/>
+        <!-- Wajah Kulit Lembut -->
+        <circle cx="0" cy="5" r="36" fill="#FDEFE5"/>
+        <!-- Pipi Merona Halus -->
+        <circle cx="-16" cy="15" r="7" fill="#F2A8A8" opacity="0.6"/>
+        <circle cx="16" cy="15" r="7" fill="#F2A8A8" opacity="0.6"/>
+        <!-- Mata Tertunduk Wajar Tersenyum (Bukan Mendongak) -->
+        <path d="M-18,6 Q-12,0 -6,6" stroke="#2B211E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M6,6 Q12,0 18,6" stroke="#2B211E" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <!-- Senyum Tenang -->
+        <path d="M-5,22 Q0,26 5,22" stroke="#BA3D27" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <!-- Poni Rambut Chibi Khas -->
+        <path d="M-36,-10 Q-15,-25 0,-15 Q15,-25 36,-10 Q25,8 10,0 Q-10,0 -25,8 Z" fill="#543325"/>
+        <!-- Pita Merah Khas Rin -->
+        <polygon points="-28,-28 -12,-20 -20,-10" fill="#BA3D27"/>
+        <circle cx="-18" cy="-20" r="5" fill="#D84931"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- KARAKTER: SENSEI (Kanan, Membungkuk Hormat Balasan Keirei) -->
+  <g id="sensei-character" transform="translate(780, 300)">
+    <!-- Bayangan Kaki -->
+    <ellipse cx="0" cy="295" rx="65" ry="14" fill="#2B211E" opacity="0.18"/>
+    <!-- Celana Panjang Abu-abu Gelap -->
+    <rect x="-26" y="210" width="18" height="85" fill="#3B312B" rx="5"/>
+    <rect x="10" y="210" width="18" height="85" fill="#3B312B" rx="5"/>
+    <ellipse cx="-17" cy="292" rx="16" ry="8" fill="#2B211E"/>
+    <ellipse cx="19" cy="292" rx="16" ry="8" fill="#2B211E"/>
+
+    <!-- Badan Miring Membungkuk 25 Derajat Ke Arah Kiri -->
+    <g transform="rotate(-20, 0, 190)">
+      <!-- Rompi / Kemeja Pengajar Elegan -->
+      <path d="M-44,50 L44,50 L38,195 L-38,195 Z" fill="#3D6B4F" rx="7"/>
+      <path d="M-15,50 L0,110 L15,50 Z" fill="#FFFFFF"/>
+      <polygon points="0,65 -5,135 0,145 5,135" fill="#B58428"/>
+      <!-- Lengan Pria Lurus Rapat di Samping Paha -->
+      <path d="M-42,65 L-48,165" stroke="#3D6B4F" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="-48" cy="172" rx="9" ry="8" fill="#FDEFE5"/>
+      <path d="M42,65 L48,165" stroke="#3D6B4F" stroke-width="18" stroke-linecap="round"/>
+      <ellipse cx="48" cy="172" rx="9" ry="8" fill="#FDEFE5"/>
+
+      <!-- Kepala Sensei Menunduk Hormat Wajar -->
+      <g transform="translate(0, 0)">
+        <circle cx="0" cy="0" r="46" fill="#2B2523"/>
+        <circle cx="0" cy="5" r="38" fill="#FDEFE5"/>
+        <!-- Kacamata Elegan Tipis Sensei -->
+        <rect x="-24" y="0" width="18" height="12" rx="3" stroke="#2B211E" stroke-width="2.5" fill="none"/>
+        <rect x="6" y="0" width="18" height="12" rx="3" stroke="#2B211E" stroke-width="2.5" fill="none"/>
+        <line x1="-6" y1="6" x2="6" y2="6" stroke="#2B211E" stroke-width="2"/>
+        <!-- Mata Tersenyum di Balik Kacamata -->
+        <path d="M-18,6 Q-15,1 -12,6" stroke="#2B211E" stroke-width="3" fill="none"/>
+        <path d="M12,6 Q15,1 18,6" stroke="#2B211E" stroke-width="3" fill="none"/>
+        <!-- Senyum Ramah Sensei -->
+        <path d="M-8,24 Q0,29 8,24" stroke="#BA3D27" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+        <!-- Sisiran Rambut Rapi -->
+        <path d="M-42,-15 Q-10,-35 25,-25 Q45,-15 42,-5" fill="#2B2523"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- Kelopak Bunga Sakura Berguguran Anggun di Udara -->
+  <g fill="#F2AEC1" opacity="0.85">
+    <ellipse cx="380" cy="240" rx="8" ry="5" transform="rotate(25, 380, 240)"/>
+    <ellipse cx="530" cy="180" rx="7" ry="4" transform="rotate(-35, 530, 180)"/>
+    <ellipse cx="680" cy="220" rx="9" ry="5" transform="rotate(15, 680, 220)"/>
+    <ellipse cx="480" cy="460" rx="8" ry="4" transform="rotate(45, 480, 460)"/>
+    <ellipse cx="720" cy="490" rx="7" ry="5" transform="rotate(-20, 720, 490)"/>
+  </g>
+
+  <!-- Teks Judul Elegan Modul di Atas (Gaya Poster Washi) -->
+  <rect x="420" y="32" width="360" height="48" rx="24" fill="#FAF6F0" opacity="0.95" filter="url(#shadow)"/>
+  <text x="600" y="62" font-family="'Shippori Mincho', serif, sans-serif" font-size="20" font-weight="bold" fill="#2B211E" text-anchor="middle" letter-spacing="2">お辞儀の礼儀 • TATA KRAMA OJIGI</text>
+</svg>

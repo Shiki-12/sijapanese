@@ -98,6 +98,68 @@ function getActiveJapanCities() {
   return DEFAULT_JAPAN_CITIES;
 }
 
+let activeJapanCityId = 'tokyo';
+
+function selectJapanCity(cityId) {
+  const cities = getActiveJapanCities();
+  const found = cities.find(c => c.id === cityId) || cities[0];
+  if (!found) return;
+
+  activeJapanCityId = found.id;
+
+  // Update pin active state
+  cities.forEach(c => {
+    const pinEl = document.getElementById(`japan-pin-${c.id}`);
+    const tabEl = document.getElementById(`japan-city-btn-${c.id}`);
+    if (pinEl) {
+      if (c.id === found.id) pinEl.classList.add('active');
+      else pinEl.classList.remove('active');
+    }
+    if (tabEl) {
+      if (c.id === found.id) tabEl.classList.add('active');
+      else tabEl.classList.remove('active');
+    }
+  });
+
+  // Update active city detail card
+  const detailEl = document.getElementById('japan-city-detail-card');
+  if (detailEl) {
+    detailEl.innerHTML = `
+      <div class="city-detail-header">
+        <div class="city-detail-title-col">
+          <div class="city-detail-kanji-wrap">
+            <span class="city-kanji-large">${escapeHtml(found.kanji)}</span>
+            <span class="city-kana-sub">${escapeHtml(found.kana)} (${escapeHtml(found.romaji)})</span>
+          </div>
+          <h4 class="city-name-latin">${escapeHtml(found.name)}</h4>
+          <span class="city-region-badge">${escapeHtml(found.region)}</span>
+        </div>
+        <button type="button" class="btn-city-audio" onclick="speakJapanese('${escapeHtml(found.kana || found.name)}')">
+          <span>Dengar Pelafalan</span>
+        </button>
+      </div>
+
+      <p class="city-detail-desc">${escapeHtml(found.desc)}</p>
+
+      <div class="city-highlights-grid">
+        <div class="city-highlight-box">
+          <span class="highlight-label">Objek & Ciri Khas:</span>
+          <span class="highlight-val">${escapeHtml(found.highlights)}</span>
+        </div>
+        <div class="city-highlight-box">
+          <span class="highlight-label">Kuliner Khas:</span>
+          <span class="highlight-val">${escapeHtml(found.food)}</span>
+        </div>
+      </div>
+    `;
+  }
+
+  // Play audio
+  if (typeof speakJapanese === 'function') {
+    speakJapanese(found.kana || found.name);
+  }
+}
+
 const LESSON_DETAIL_DATA = {
   "1": {
     "id": 1,
@@ -2216,7 +2278,781 @@ const LESSON_DETAIL_DATA = {
         "audio": "温泉に入る前に、体をしっかり洗ってからお湯に入りましょう。"
       }
     ]
-  }
+  },
+  "17": {
+    "id": 17,
+    "num": 1,
+    "lesson_number": 1,
+    "level": "PENGANTAR",
+    "title": "Jepang Sekilas: Letak Geografis, Empat Pulau & Kota Utama",
+    "subtitle": "Mengenal letak kepulauan Jepang, empat pulau utama, bendera, mata uang, dan kota-kota besar.",
+    "estMinutes": 15,
+    "rewardPoints": 50,
+    "nextLessonId": 18,
+    "badge": "Wawasan Budaya",
+    "badge_class": "badge-matcha",
+    "accent_color": "#346848",
+    "overview": [
+        "Menyebutkan posisi kepulauan Jepang dan empat pulau besarnya (Honshu, Hokkaido, Kyushu, Shikoku).",
+        "Mengenal lambang negara: bendera Hinomaru, mata uang Yen (¥), dan bahasa resmi Nihongo.",
+        "Mengetahui Tokyo sebagai ibu kota modern serta kota-kota bersejarah penting lainnya."
+    ],
+    "comicPanels": [
+        {
+            "panel": 1,
+            "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-1.svg",
+            "alt": "Rin memegang globe dengan wajah penasaran",
+            "speaker": "Rin",
+            "jp": "<ruby>日本<rt>にほん</rt></ruby>って どんな <ruby>国<rt>くに</rt></ruby>？",
+            "romaji": "Nihon tte donna kuni?",
+            "meaning": "Jepang itu negara seperti apa?",
+            "audio": "にほんって どんな くに？"
+        },
+        {
+            "panel": 2,
+            "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-2.svg",
+            "alt": "Sensei menunjuk Jepang di peta",
+            "speaker": "Sensei",
+            "jp": "ここは <ruby>日本<rt>にほん</rt></ruby> です",
+            "romaji": "Koko wa Nihon desu",
+            "meaning": "Ini Jepang",
+            "audio": "ここは にほん です"
+        },
+        {
+            "panel": 3,
+            "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-3.svg",
+            "alt": "Sensei menggambar empat pulau besar di papan tulis",
+            "speaker": "Sensei",
+            "jp": "<ruby>大<rt>おお</rt></ruby>きい <ruby>島<rt>しま</rt></ruby> が <ruby>四<rt>よっ</rt></ruby>つ あります",
+            "romaji": "Ookii shima ga yottsu arimasu",
+            "meaning": "Ada empat pulau besar",
+            "audio": "おおきい しま が よっつ あります"
+        },
+        {
+            "panel": 4,
+            "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-4.svg",
+            "alt": "Rin senang memegang bendera kecil Jepang",
+            "speaker": "Rin",
+            "jp": "すごい！",
+            "romaji": "Sugoi!",
+            "meaning": "Hebat!",
+            "audio": "すごい！"
+        }
+    ],
+    "sections": [
+        {
+            "num": 1,
+            "title": "Letak Geografis & Empat Pulau Besar",
+            "desc": "Jepang adalah negara kepulauan yang terletak di kawasan Asia Timur, membentang di Samudra Pasifik di sebelah timur benua Asia. Dalam bahasa Jepang, negara ini disebut Nihon atau Nippon, yang secara puitis sering dijuluki 'Negeri Matahari Terbit'.\n\nMeskipun terdiri dari ribuan pulau kecil, daratan utama Jepang ditopang oleh empat pulau besar. Dari utara ke selatan, keempat pulau tersebut adalah Hokkaido di ujung utara yang bersalju, Honshu sebagai pulau terbesar dan pusat peradaban, Shikoku yang tenang, dan Kyushu di selatan yang hangat.\n\nMemahami posisi keempat pulau ini sangat membantu siswa kejuruan dalam memetakan kawasan industri manufaktur, pelabuhan logistik, dan sebaran budaya kerja di berbagai prefektur Jepang.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>日本<rt>にほん</rt></ruby>",
+                    "romaji": "Nihon",
+                    "meaning": "Jepang (Negara Matahari Terbit)",
+                    "audio": "にほん"
+                },
+                {
+                    "jp": "<ruby>本州<rt>ほんしゅう</rt></ruby>",
+                    "romaji": "Honshuu",
+                    "meaning": "Pulau Honshu (Pulau terbesar)",
+                    "audio": "ほんしゅう"
+                },
+                {
+                    "jp": "<ruby>北海道<rt>ほっかいどう</rt></ruby>",
+                    "romaji": "Hokkaidou",
+                    "meaning": "Pulau Hokkaido (Utara)",
+                    "audio": "ほっかいどう"
+                },
+                {
+                    "jp": "<ruby>九州<rt>きゅうしゅう</rt></ruby>",
+                    "romaji": "Kyuushuu",
+                    "meaning": "Pulau Kyushu (Barat daya)",
+                    "audio": "きゅうしゅう"
+                },
+                {
+                    "jp": "<ruby>四国<rt>しこく</rt></ruby>",
+                    "romaji": "Shikoku",
+                    "meaning": "Pulau Shikoku (Selatan Honshu)",
+                    "audio": "しこく"
+                }
+            ]
+        },
+        {
+            "num": 2,
+            "title": "Bendera, Mata Uang & Bahasa Nasional",
+            "desc": "Bendera nasional resmi Jepang bernama Nisshoki, namun lebih akrab disebut Hinomaru yang bermakna 'lingkaran matahari'. Desainnya terdiri atas piringan merah tua berlatar putih bersih, melambangkan matahari yang memancarkan energi terbit di ufuk timur.\n\nMata uang resmi yang digunakan dalam seluruh aktivitas transaksi perniagaan adalah Yen (ditulis dengan kanji 円 atau lambang internasional ¥). Nilai pecahan uang terdiri atas uang logam koin (1, 5, 10, 50, 100, 500 yen) dan uang kertas (1.000, 2.000, 5.000, hingga 10.000 yen).\n\nBahasa resmi yang digunakan adalah Nihongo. Keunikan bahasa ini terletak pada pemakaian tiga rumpun aksara sekaligus: Hiragana untuk kosakata asli dan partikel, Katakana untuk kata serapan asing, serta Kanji untuk mewakili substansi ide dan benda.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>日<rt>ひ</rt></ruby>の<ruby>丸<rt>まる</rt></ruby>",
+                    "romaji": "Hinomaru",
+                    "meaning": "Bendera Lingkaran Matahari Jepang",
+                    "audio": "ひのまる"
+                },
+                {
+                    "jp": "<ruby>円<rt>えん</rt></ruby>",
+                    "romaji": "En (Yen)",
+                    "meaning": "Mata Uang Yen Jepang (¥)",
+                    "audio": "えん"
+                },
+                {
+                    "jp": "<ruby>日本語<rt>にほんご</rt></ruby>",
+                    "romaji": "Nihongo",
+                    "meaning": "Bahasa Jepang",
+                    "audio": "にほんご"
+                }
+            ]
+        },
+        {
+            "num": 3,
+            "title": "Ibu Kota & Kota-Kota Utama Jepang",
+            "desc": "Ibu kota modern Jepang adalah Tokyo (東京), berlokasi di dataran Kanto, Pulau Honshu. Tokyo merupakan salah satu kota metropolitan termaju di dunia, tempat berpusatnya gedung parlemen nasional, teknologi transportasi canggih, dan pusat industri komersial global.\n\nSebelum era Meiji, ibu kota kekaisaran Jepang berada di Kyoto (京都) selama lebih dari satu milenium. Hingga hari ini, Kyoto tetap dirawat dengan bangga sebagai ibu kota kebudayaan, menyimpan ribuan kuil bersejarah, istana kekaisaran, dan distrik geisha tradisional.\n\nSelain Tokyo dan Kyoto, terdapat kota Osaka sebagai jantung perdagangan dan kuliner, Yokohama sebagai kota pelabuhan modern terpadat kedua, Nagoya sebagai sentra industri manufaktur otomotif, serta Sapporo di utara yang tersohor dengan festival saljunya.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>東京<rt>とうきょう</rt></ruby>",
+                    "romaji": "Toukyou",
+                    "meaning": "Tokyo (Ibu kota modern Jepang)",
+                    "audio": "とうきょう"
+                },
+                {
+                    "jp": "<ruby>京都<rt>きょうと</rt></ruby>",
+                    "romaji": "Kyouto",
+                    "meaning": "Kyoto (Kota bersejarah & budaya)",
+                    "audio": "きょうと"
+                },
+                {
+                    "jp": "<ruby>大阪<rt>おおさか</rt></ruby>",
+                    "romaji": "Oosaka",
+                    "meaning": "Osaka (Sentra kuliner & niaga)",
+                    "audio": "おおさか"
+                }
+            ]
+        }
+    ],
+    "vocabList": [
+        {
+            "jp": "<ruby>日本<rt>にほん</rt></ruby>",
+            "romaji": "Nihon",
+            "meaning": "Jepang (Negara)",
+            "audio": "にほん"
+        },
+        {
+            "jp": "<ruby>島<rt>しま</rt></ruby>",
+            "romaji": "Shima",
+            "meaning": "Pulau",
+            "audio": "しま"
+        },
+        {
+            "jp": "<ruby>国<rt>くに</rt></ruby>",
+            "romaji": "Kuni",
+            "meaning": "Negara",
+            "audio": "くに"
+        },
+        {
+            "jp": "<ruby>首都<rt>しゅと</rt></ruby>",
+            "romaji": "Shuto",
+            "meaning": "Ibu Kota",
+            "audio": "しゅと"
+        },
+        {
+            "jp": "<ruby>円<rt>えん</rt></ruby>",
+            "romaji": "En",
+            "meaning": "Yen (Mata Uang)",
+            "audio": "えん"
+        },
+        {
+            "jp": "<ruby>日本語<rt>にほんご</rt></ruby>",
+            "romaji": "Nihongo",
+            "meaning": "Bahasa Jepang",
+            "audio": "にほんご"
+        },
+        {
+            "jp": "<ruby>地図<rt>ちず</rt></ruby>",
+            "romaji": "Chizu",
+            "meaning": "Peta",
+            "audio": "ちず"
+        },
+        {
+            "jp": "<ruby>旗<rt>はた</rt></ruby>",
+            "romaji": "Hata",
+            "meaning": "Bendera",
+            "audio": "はた"
+        }
+    ],
+    "quiz": [
+        {
+            "q": "Pulau terbesar dan memiliki populasi terbanyak dari empat pulau utama di Jepang adalah...",
+            "options": [
+                "A. Hokkaido",
+                "B. Honshu",
+                "C. Kyushu",
+                "D. Shikoku"
+            ],
+            "answer": 1,
+            "explanation": "Honshu adalah pulau terbesar di Jepang tempat beradanya kota-kota utama seperti Tokyo, Osaka, Kyoto, dan Nagoya.",
+            "audio": "ほんしゅう"
+        },
+        {
+            "q": "Apa nama populer bendera kebangsaan Jepang yang bercirikan bulatan merah di atas dasar putih?",
+            "options": [
+                "A. Hinomaru",
+                "B. Kimigayo",
+                "C. Sakura",
+                "D. Torii"
+            ],
+            "answer": 0,
+            "explanation": "Hinomaru (lingkaran matahari) adalah sebutan populer untuk bendera nasional resmi Jepang (Nisshoki).",
+            "audio": "ひのまる"
+        },
+        {
+            "q": "Mata uang resmi yang digunakan dalam transaksi sehari-hari di Jepang adalah...",
+            "options": [
+                "A. Won",
+                "B. Yuan",
+                "C. Yen (En)",
+                "D. Dollar"
+            ],
+            "answer": 2,
+            "explanation": "Yen (simbol 円 atau ¥) adalah mata uang tunggal resmi negara Jepang.",
+            "audio": "えん"
+        },
+        {
+            "q": "Sebelum ibu kota dipindahkan ke Tokyo pada era modern, kota manakah yang menjadi ibu kota kekaisaran Jepang selama lebih dari 1000 tahun?",
+            "options": [
+                "A. Kyoto",
+                "B. Osaka",
+                "C. Hiroshima",
+                "D. Fukuoka"
+            ],
+            "answer": 0,
+            "explanation": "Kyoto adalah ibu kota kekaisaran Jepang selama lebih dari seribu tahun sebelum dipindahkan ke Tokyo.",
+            "audio": "きょうと"
+        },
+        {
+            "q": "Berapakah jumlah pulau besar utama yang membentuk wilayah daratan utama negara Jepang?",
+            "options": [
+                "A. Dua pulau",
+                "B. Tiga pulau",
+                "C. Empat pulau",
+                "D. Lima pulau"
+            ],
+            "answer": 2,
+            "explanation": "Empat pulau utama Jepang adalah Honshu, Hokkaido, Kyushu, dan Shikoku.",
+            "audio": "よっつのしま"
+        }
+    ]
+},
+  "18": {
+    "id": 18,
+    "num": 2,
+    "lesson_number": 2,
+    "level": "PENGANTAR",
+    "title": "Empat Musim di Jepang (Shiki): Ciri, Tradisi & Kehidupan Harian",
+    "subtitle": "Menjelajahi musim semi, panas, gugur, dan dingin beserta tradisi unik masyarakat Jepang.",
+    "estMinutes": 15,
+    "rewardPoints": 50,
+    "nextLessonId": 19,
+    "badge": "Wawasan Budaya",
+    "badge_class": "badge-matcha",
+    "accent_color": "#B58428",
+    "overview": [
+        "Menyebutkan nama empat musim di Jepang (Haru, Natsu, Aki, Fuyu) dan karakteristik iklimnya.",
+        "Menjelaskan tradisi kegiatan musiman seperti Hanami, festival Hanabi, Momijigari, dan Festival Salju.",
+        "Mengenali variasi busana dan hidangan musiman yang dinikmati masyarakat Jepang."
+    ],
+    "comicPanels": [
+        {
+            "panel": 1,
+            "img": "images/modul/m02-empat-musim/modul-02-empat-musim-komik-1.svg",
+            "alt": "Rin dan Kenji piknik di bawah bunga sakura",
+            "speaker": "Rin",
+            "jp": "<ruby>春<rt>はる</rt></ruby> です。<ruby>桜<rt>さくら</rt></ruby> が きれい！",
+            "romaji": "Haru desu. Sakura ga kirei!",
+            "meaning": "Musim semi. Sakura-nya indah!",
+            "audio": "はる です。さくら が きれい！"
+        },
+        {
+            "panel": 2,
+            "img": "images/modul/m02-empat-musim/modul-02-empat-musim-komik-2.svg",
+            "alt": "Rin dan Kenji beryukata menonton kembang api",
+            "speaker": "Kenji",
+            "jp": "<ruby>夏<rt>なつ</rt></ruby> です。<ruby>花火<rt>はなび</rt></ruby>！",
+            "romaji": "Natsu desu. Hanabi!",
+            "meaning": "Musim panas. Kembang api!",
+            "audio": "なつ です。はなび！"
+        },
+        {
+            "panel": 3,
+            "img": "images/modul/m02-empat-musim/modul-02-empat-musim-komik-3.svg",
+            "alt": "Rin dan Kenji bermain dengan daun maple merah",
+            "speaker": "Rin",
+            "jp": "<ruby>秋<rt>あき</rt></ruby> です。<ruby>紅葉<rt>もみじ</rt></ruby> が <ruby>赤<rt>あか</rt></ruby>い",
+            "romaji": "Aki desu. Momiji ga akai",
+            "meaning": "Musim gugur. Daun maple merah",
+            "audio": "あき です。もみじ が あかい"
+        },
+        {
+            "panel": 4,
+            "img": "images/modul/m02-empat-musim/modul-02-empat-musim-komik-4.svg",
+            "alt": "Rin dan Kenji berselimut syal di dekat boneka salju",
+            "speaker": "Kenji",
+            "jp": "<ruby>冬<rt>ふゆ</rt></ruby> です。<ruby>寒<rt>さむ</rt></ruby>い！",
+            "romaji": "Fuyu desu. Samui!",
+            "meaning": "Musim dingin. Dingin!",
+            "audio": "ふゆ です。さむい！"
+        }
+    ],
+    "sections": [
+        {
+            "num": 1,
+            "title": "Empat Musim dan Cirinya (Shiki)",
+            "desc": "Jepang memiliki siklus empat musim yang sangat tegas dan teratur, yang dikenal sebagai Shiki (四季). Peralihan musim ini sangat berpengaruh terhadap kebiasaan makan, cara berpakaian, hingga kalender kegiatan sekolah dan industri di Jepang.\n\nMusim semi (Haru) berlangsung sekitar Maret hingga Mei dengan suhu hangat dan mekarnya bunga sakura. Musim panas (Natsu) berlangsung Juni hingga Agustus dengan cuaca panas, kelembapan tinggi, dan suara serangga semi di pepohonan.\n\nMusim gugur (Aki) tiba pada September hingga November membawa udara sejuk dan pemandangan daun maple memerah (koyo). Terakhir, musim dingin (Fuyu) berlangsung Desember hingga Februari dengan udara dingin beku dan curahan salju lebat di kawasan utara dan pegunungan.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>春<rt>はる</rt></ruby>",
+                    "romaji": "Haru",
+                    "meaning": "Musim Semi (Maret – Mei)",
+                    "audio": "はる"
+                },
+                {
+                    "jp": "<ruby>夏<rt>なつ</rt></ruby>",
+                    "romaji": "Natsu",
+                    "meaning": "Musim Panas (Juni – Agustus)",
+                    "audio": "なつ"
+                },
+                {
+                    "jp": "<ruby>秋<rt>あき</rt></ruby>",
+                    "romaji": "Aki",
+                    "meaning": "Musim Gugur (September – November)",
+                    "audio": "あき"
+                },
+                {
+                    "jp": "<ruby>冬<rt>ふゆ</rt></ruby>",
+                    "romaji": "Fuyu",
+                    "meaning": "Musim Dingin (Desember – Februari)",
+                    "audio": "ふゆ"
+                }
+            ]
+        },
+        {
+            "num": 2,
+            "title": "Kegiatan Tiap Musim (Hanami, Hanabi, Momijigari, Yuki Matsuri)",
+            "desc": "Setiap musim memiliki tradisi perayaan yang sangat kental. Di musim semi, tradisi Hanami (花見) menjadi ajang piknik berkumpul di bawah pepohonan sakura yang sedang mekar penuh sambil menyantap bekal bento bersama sahabat dan keluarga.\n\nPada musim panas, festival kembang api megah Hanabi (花火) digelar di berbagai tepian sungai. Warga mengenakan pakaian katun santai yukata sambil menikmati suasana matsuri dan aneka jajanan gerobak yatai.\n\nMemasuki musim gugur, masyarakat pergi bertamasya ke bukit atau taman untuk Momijigari (紅葉狩り) menikmati gradasi warna daun maple yang spektakuler. Di musim dingin, kota Sapporo di Hokkaido menggelar Yuki Matsuri (Festival Salju) kelas dunia yang memamerkan pahatan es raksasa.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>花見<rt>はなみ</rt></ruby>",
+                    "romaji": "Hanami",
+                    "meaning": "Piknik Menikmati Bunga Sakura",
+                    "audio": "はなみ"
+                },
+                {
+                    "jp": "<ruby>花火<rt>はなび</rt></ruby>",
+                    "romaji": "Hanabi",
+                    "meaning": "Kembang Api Festival Musim Panas",
+                    "audio": "はなび"
+                },
+                {
+                    "jp": "<ruby>紅葉狩り<rt>もみじがり</rt></ruby>",
+                    "romaji": "Momijigari",
+                    "meaning": "Wisata Menikmati Daun Musim Gugur",
+                    "audio": "もみじがり"
+                },
+                {
+                    "jp": "<ruby>雪祭り<rt>ゆきまつり</rt></ruby>",
+                    "romaji": "Yuki Matsuri",
+                    "meaning": "Festival Salju Musim Dingin",
+                    "audio": "ゆきまつり"
+                }
+            ]
+        },
+        {
+            "num": 3,
+            "title": "Pakaian & Kuliner Musiman (Shun)",
+            "desc": "Masyarakat Jepang sangat mengagungkan konsep Shun (旬), yaitu mengonsumsi hasil bumi yang sedang berada pada masa panen terbaiknya. Di musim semi, hidangan seperti kue beras sakura mochi dan rebung bambu muda selalu tersaji hangat.\n\nDi musim panas yang terik, orang Jepang menikmati mi dingin zaru soba, semangka segar, dan hidangan belut panggang (unagi) untuk memulihkan kebugaran tubuh. Busana santai yukata dan kaos tipis berpori menjadi pakaian andalan.\n\nPada musim gugur, hidangan ikan sanma panggang, ubi madu yakiimo, dan jamur matsutake menjadi sajian favorit. Saat musim dingin tiba, keluarga Jepang berkumpul di sekitar meja berpemanas (kotatsu) untuk menyantap hidangan sup panci panas Nabe atau oden hangat.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>浴衣<rt>ゆかた</rt></ruby>",
+                    "romaji": "Yukata",
+                    "meaning": "Kimono Katun Musim Panas",
+                    "audio": "ゆかた"
+                },
+                {
+                    "jp": "<ruby>鍋料理<rt>なべりょうり</rt></ruby>",
+                    "romaji": "Nabe Ryouri",
+                    "meaning": "Masakan Sup Panci Rebusan Hangat",
+                    "audio": "なべりょうり"
+                },
+                {
+                    "jp": "<ruby>炬燵<rt>こたつ</rt></ruby>",
+                    "romaji": "Kotatsu",
+                    "meaning": "Meja Rendah Berpemanas Selimut",
+                    "audio": "こたつ"
+                }
+            ]
+        }
+    ],
+    "vocabList": [
+        {
+            "jp": "<ruby>季節<rt>きせつ</rt></ruby>",
+            "romaji": "Kisetsu",
+            "meaning": "Musim",
+            "audio": "きせつ"
+        },
+        {
+            "jp": "<ruby>春<rt>はる</rt></ruby>",
+            "romaji": "Haru",
+            "meaning": "Musim Semi",
+            "audio": "はる"
+        },
+        {
+            "jp": "<ruby>夏<rt>なつ</rt></ruby>",
+            "romaji": "Natsu",
+            "meaning": "Musim Panas",
+            "audio": "なつ"
+        },
+        {
+            "jp": "<ruby>秋<rt>あき</rt></ruby>",
+            "romaji": "Aki",
+            "meaning": "Musim Gugur",
+            "audio": "あき"
+        },
+        {
+            "jp": "<ruby>冬<rt>ふゆ</rt></ruby>",
+            "romaji": "Fuyu",
+            "meaning": "Musim Dingin",
+            "audio": "ふゆ"
+        },
+        {
+            "jp": "<ruby>桜<rt>さくら</rt></ruby>",
+            "romaji": "Sakura",
+            "meaning": "Bunga Sakura",
+            "audio": "さくら"
+        },
+        {
+            "jp": "<ruby>雪<rt>ゆき</rt></ruby>",
+            "romaji": "Yuki",
+            "meaning": "Salju",
+            "audio": "ゆき"
+        },
+        {
+            "jp": "<ruby>暑い<rt>あつい</rt></ruby>",
+            "romaji": "Atsui",
+            "meaning": "Panas (Cuaca)",
+            "audio": "あつい"
+        },
+        {
+            "jp": "<ruby>寒い<rt>さむい</rt></ruby>",
+            "romaji": "Samui",
+            "meaning": "Dingin (Cuaca)",
+            "audio": "さむい"
+        }
+    ],
+    "quiz": [
+        {
+            "q": "Kegiatan piknik berkumpul di bawah pepohonan bunga sakura pada musim semi disebut...",
+            "options": [
+                "A. Hanabi",
+                "B. Hanami",
+                "C. Momijigari",
+                "D. Matsuri"
+            ],
+            "answer": 1,
+            "explanation": "Hanami (melihat bunga) adalah tradisi musim semi menikmati keindahan bunga sakura sambil piknik bersama.",
+            "audio": "はなみ"
+        },
+        {
+            "q": "Pakaian tradisional santai dari bahan katun tipis yang sering dipakai saat festival kembang api musim panas adalah...",
+            "options": [
+                "A. Yukata",
+                "B. Haori",
+                "C. Hakama",
+                "D. Montsuki"
+            ],
+            "answer": 0,
+            "explanation": "Yukata adalah kimono katun santai yang ringan dan sejuk, lazim dipakai saat festival kembang api (hanabi taikai) musim panas.",
+            "audio": "ゆかた"
+        },
+        {
+            "q": "Fenomena empat musim yang teratur dan tegas di Jepang dikenal dengan istilah...",
+            "options": [
+                "A. Tenki",
+                "B. Kisetsu",
+                "C. Shiki",
+                "D. Shun"
+            ],
+            "answer": 2,
+            "explanation": "Shiki (四季) berarti empat musim: Haru (semi), Natsu (panas), Aki (gugur), dan Fuyu (dingin).",
+            "audio": "しき"
+        },
+        {
+            "q": "Tradisi menikmati perubahan warna daun maple menjadi merah dan keemasan di musim gugur disebut...",
+            "options": [
+                "A. Momijigari",
+                "B. Tsukimi",
+                "C. Setsubun",
+                "D. Tanabata"
+            ],
+            "answer": 0,
+            "explanation": "Momijigari adalah tradisi bertamasya menikmati daun maple (momiji) yang berubah warna di musim gugur.",
+            "audio": "もみじがり"
+        },
+        {
+            "q": "Hidangan hangat berupa sup panci rebusan aneka bahan yang dinikmati bersama di musim dingin adalah...",
+            "options": [
+                "A. Zaru Soba",
+                "B. Kakigori",
+                "C. Somen",
+                "D. Nabe"
+            ],
+            "answer": 3,
+            "explanation": "Nabe (masakan panci panas) sangat populer di musim dingin untuk menghangatkan badan dan mempererat kebersamaan.",
+            "audio": "なべ"
+        }
+    ]
+},
+  "19": {
+    "id": 19,
+    "num": 5,
+    "lesson_number": 5,
+    "level": "PENGANTAR",
+    "title": "Etika Membungkuk (Ojigi): Tingkatan, Tata Krama & Praktik Sopan",
+    "subtitle": "Menguasai tata cara membungkuk yang benar dalam budaya pergaulan dan dunia kerja Jepang.",
+    "estMinutes": 15,
+    "rewardPoints": 50,
+    "nextLessonId": null,
+    "badge": "Budaya & Etika",
+    "badge_class": "badge-red",
+    "accent_color": "#B33E2B",
+    "overview": [
+        "Memahami makna membungkuk (Ojigi) sebagai wujud rasa hormat mendalam tanpa kontak fisik.",
+        "Menguasai tiga tingkatan sudut Ojigi: Eshaku (15°), Keirei (30°), dan Saikeirei (45°).",
+        "Menerapkan postur tubuh yang benar serta menghindari kekeliruan umum saat membungkuk."
+    ],
+    "comicPanels": [
+        {
+            "panel": 1,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-1.svg",
+            "alt": "Rin gugup di depan gerbang sekolah",
+            "speaker": "Rin",
+            "jp": "どきどき…",
+            "romaji": "Dokidoki…",
+            "meaning": "Deg-degan…",
+            "audio": "どきどき"
+        },
+        {
+            "panel": 2,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-2.svg",
+            "alt": "Sensei membungkuk menyapa di gerbang sekolah",
+            "speaker": "Sensei",
+            "jp": "おはようございます",
+            "romaji": "Ohayou gozaimasu",
+            "meaning": "Selamat pagi",
+            "audio": "おはようございます"
+        },
+        {
+            "panel": 3,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-3.svg",
+            "alt": "Rin menyodorkan tangan saat Sensei membungkuk",
+            "speaker": "Rin",
+            "jp": "あれ？",
+            "romaji": "Are?",
+            "meaning": "Eh?",
+            "audio": "あれ？"
+        },
+        {
+            "panel": 4,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-4.svg",
+            "alt": "Rin dan Sensei sama-sama membungkuk",
+            "speaker": "Rin",
+            "jp": "おはようございます",
+            "romaji": "Ohayou gozaimasu",
+            "meaning": "Selamat pagi",
+            "audio": "おはようございます"
+        }
+    ],
+    "sections": [
+        {
+            "num": 1,
+            "title": "Apa Itu Ojigi dan Kapan Dipakai",
+            "desc": "Ojigi (お辞儀) adalah gestur membungkukkan badan dari pinggang yang menjadi inti kesopanan dan etika pergaulan masyarakat Jepang. Berbeda dengan tradisi barat yang biasa berjabat tangan, orang Jepang mengekspresikan rasa hormat dan ketulusan tanpa melakukan kontak fisik langsung.\n\nOjigi digunakan dalam hampir seluruh situasi interaksi sosial: saat menyapa di pagi hari (aisatsu), mengucapkan terima kasih mendalam (arigatou gozaimasu), memohon bantuan (onegaishimasu), hingga meminta maaf atas kesalahan (gomen nasai atau sumimasen).\n\nBagi siswa SMK dan calon tenaga kerja magang (kenshuusei), penguasaan ojigi yang luwes dan benar akan langsung mencerminkan etos kerja profesional serta disiplin tata krama industri Jepang.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>お辞儀<rt>おじぎ</rt></ruby>",
+                    "romaji": "Ojigi",
+                    "meaning": "Gestur Membungkuk Sopan",
+                    "audio": "おじぎ"
+                },
+                {
+                    "jp": "<ruby>挨拶<rt>あいさつ</rt></ruby>",
+                    "romaji": "Aisatsu",
+                    "meaning": "Salam & Sapaan Sopan",
+                    "audio": "あいさつ"
+                },
+                {
+                    "jp": "<ruby>礼儀<rt>れいぎ</rt></ruby>",
+                    "romaji": "Reigi",
+                    "meaning": "Tata Krama & Etika Sopan Santun",
+                    "audio": "れいぎ"
+                }
+            ]
+        },
+        {
+            "num": 2,
+            "title": "Tiga Tingkat Ojigi (Eshaku, Keirei, Saikeirei)",
+            "desc": "Dalam etika resmi Jepang, terdapat tiga tingkatan kemiringan bungkukan badan berdasarkan kedudukan sosial dan situasi komunikasi.\n\n1. Eshaku (会釈 - 15°): Bungkukan ringan sekitar 15 derajat. Digunakan saat berpapasan santai dengan teman sebaya di koridor sekolah, menyapa tetangga di jalan, atau memberi jalan kepada orang lain.\n\n2. Keirei (敬礼 - 30°): Bungkukan hormat formal sekitar 30 derajat. Ini adalah bentuk ojigi paling umum dalam dunia pendidikan dan bisnis: menyapa guru di kelas, menyambut tamu perusahaan, atau melayani pelanggan di kasir.\n\n3. Saikeirei (最敬礼 - 45°): Bungkukan sangat hormat sedalam 45 derajat (bahkan hingga 90 derajat). Digunakan saat menyampaikan permohonan maaf yang sangat mendalam atas kesalahan fatal, rasa terima kasih yang luar biasa, atau saat berdoa di depan kuil suci.",
+            "dialogues": [
+                {
+                    "jp": "<ruby>会釈<rt>えしゃく</rt></ruby> (15°)",
+                    "romaji": "Eshaku (15 derajat)",
+                    "meaning": "Bungkukan Ringan (Teman / Berpapasan)",
+                    "audio": "えしゃく"
+                },
+                {
+                    "jp": "<ruby>敬礼<rt>けいれい</rt></ruby> (30°)",
+                    "romaji": "Keirei (30 derajat)",
+                    "meaning": "Bungkukan Formal (Guru / Atasan / Pelanggan)",
+                    "audio": "けいれい"
+                },
+                {
+                    "jp": "<ruby>最敬礼<rt>さいけいれい</rt></ruby> (45°)",
+                    "romaji": "Saikeirei (45 derajat)",
+                    "meaning": "Bungkukan Dalam (Permintaan Maaf Berat / Kuil)",
+                    "audio": "さいけいれい"
+                }
+            ]
+        },
+        {
+            "num": 3,
+            "title": "Tips Praktis & Kesalahan Umum Membungkuk",
+            "desc": "Cara membungkuk yang benar diawali dengan berdiri tegak, kaki merapat, dan menarik nafas ringan. Tekuk tubuh dari persendian pinggang, bukan dari leher atau bahu atas. Pastikan garis tulang belakang dan leher tetap lurus sempurna. Tahan bungkukan sekitar 1 hingga 2 detik sebelum bangkit tegak kembali secara anggun.\n\nPosisi tangan: Bagi pria, kedua lengan lurus di sisi samping paha dengan jari merapat. Bagi wanita, kedua tangan ditumpangkan secara anggun di bagian depan bawah pusar (tangan kanan di bawah ditutup tangan kiri di atas).\n\nKesalahan umum yang wajib dihindari: (1) Kubiorigi, yaitu hanya menekuk kepala/leher seperti mengangguk; (2) Mokurei, yaitu membungkuk sambil mendongakkan leher menatap mata lawan bicara (dianggap curiga atau menantang); dan (3) Berbicara sambil membungkuk sekaligus (aturan yang santun: ucapkan salam terlebih dahulu, baru bungkukkan badan).",
+            "dialogues": [
+                {
+                    "jp": "<ruby>姿勢<rt>しせい</rt></ruby>",
+                    "romaji": "Shisei",
+                    "meaning": "Postur Tubuh Tegak",
+                    "audio": "しせい"
+                },
+                {
+                    "jp": "<ruby>腰<rt>こし</rt></ruby>",
+                    "romaji": "Koshi",
+                    "meaning": "Pinggang (Titik Tumpu Tekukan)",
+                    "audio": "こし"
+                }
+            ]
+        }
+    ],
+    "vocabList": [
+        {
+            "jp": "<ruby>お辞儀<rt>おじぎ</rt></ruby>",
+            "romaji": "Ojigi",
+            "meaning": "Membungkuk",
+            "audio": "おじぎ"
+        },
+        {
+            "jp": "<ruby>会釈<rt>えしゃく</rt></ruby>",
+            "romaji": "Eshaku",
+            "meaning": "Bungkukan 15 Derajat",
+            "audio": "えしゃく"
+        },
+        {
+            "jp": "<ruby>敬礼<rt>けいれい</rt></ruby>",
+            "romaji": "Keirei",
+            "meaning": "Bungkukan Hormat 30 Derajat",
+            "audio": "けいれい"
+        },
+        {
+            "jp": "<ruby>最敬礼<rt>さいけいれい</rt></ruby>",
+            "romaji": "Saikeirei",
+            "meaning": "Bungkukan Dalam 45 Derajat",
+            "audio": "さいけいれい"
+        },
+        {
+            "jp": "<ruby>先生<rt>せんせい</rt></ruby>",
+            "romaji": "Sensei",
+            "meaning": "Guru / Pengajar",
+            "audio": "せんせい"
+        },
+        {
+            "jp": "<ruby>先輩<rt>せんぱい</rt></ruby>",
+            "romaji": "Senpai",
+            "meaning": "Senior / Kakak Kelas",
+            "audio": "せんぱい"
+        },
+        {
+            "jp": "<ruby>後輩<rt>こうはい</rt></ruby>",
+            "romaji": "Kouhai",
+            "meaning": "Junior / Adik Kelas",
+            "audio": "こうはい"
+        },
+        {
+            "jp": "<ruby>丁寧<rt>ていねい</rt></ruby>",
+            "romaji": "Teinei",
+            "meaning": "Sopan Santun",
+            "audio": "ていねい"
+        }
+    ],
+    "quiz": [
+        {
+            "q": "Bungkukan badan ringan bersudut 15 derajat (Eshaku) paling tepat digunakan dalam situasi apa?",
+            "options": [
+                "A. Meminta maaf atas kesalahan berat",
+                "B. Menyapa teman sebaya atau berpapasan di koridor",
+                "C. Wawancara kerja resmi di hadapan direktur",
+                "D. Ibadah khusyuk di hadapan altar kuil"
+            ],
+            "answer": 1,
+            "explanation": "Eshaku (15 derajat) adalah bungkukan ringan untuk sapaan kasual kepada teman atau orang yang sudah akrab.",
+            "audio": "えしゃく"
+        },
+        {
+            "q": "Ketika menyapa guru di sekolah atau atasan di tempat kerja (Keirei), sudut kemiringan badan yang ideal adalah...",
+            "options": [
+                "A. Sekitar 5 derajat",
+                "B. Sekitar 15 derajat",
+                "C. Sekitar 30 derajat",
+                "D. Sekitar 90 derajat"
+            ],
+            "answer": 2,
+            "explanation": "Keirei (30 derajat) adalah bungkukan formal standar untuk menghormati guru, atasan, atau mitra kerja.",
+            "audio": "けいれい"
+        },
+        {
+            "q": "Bagian tubuh manakah yang menjadi poros tekukan saat melakukan gerakan membungkuk (ojigi) yang benar?",
+            "options": [
+                "A. Pinggang, dengan punggung dan leher tetap lurus",
+                "B. Hanya leher dan kepala saja",
+                "C. Lutut yang ditekuk ke bawah",
+                "D. Punggung atas yang dibungkukkan melengkung"
+            ],
+            "answer": 0,
+            "explanation": "Ojigi yang benar ditekuk dari persendian pinggang, menjaga tulang punggung dan leher tetap dalam satu garis lurus.",
+            "audio": "こし"
+        },
+        {
+            "q": "Mengapa membungkuk sambil tetap mendongakkan leher dan menatap tajam mata lawan bicara (Mokurei) dianggap tidak sopan di Jepang?",
+            "options": [
+                "A. Karena membuat leher menjadi cepat lelah",
+                "B. Karena terkesan mengintimidasi dan tidak ikhlas menghormati",
+                "C. Karena dilarang oleh aturan lalu lintas",
+                "D. Karena bisa menjatuhkan kacamata"
+            ],
+            "answer": 1,
+            "explanation": "Mendongak saat membungkuk (mokurei) memberi kesan curiga atau menantang. Pandangan mata seharusnya ikut tertunduk wajar.",
+            "audio": "もくれい"
+        },
+        {
+            "q": "Bungkukan badan sedalam 45 derajat (Saikeirei) umumnya ditujukan untuk situasi apa?",
+            "options": [
+                "A. Menyapa kasir minimarket saat membayar",
+                "B. Permintaan maaf yang sangat mendalam atau penghormatan khusyuk",
+                "C. Bertegur sapa saat berpapasan di jalan",
+                "D. Memanggil pelayan di restoran"
+            ],
+            "answer": 1,
+            "explanation": "Saikeirei (45 derajat) adalah tingkatan penghormatan tertinggi, dipakai untuk permohonan maaf besar atau ibadah di kuil.",
+            "audio": "さいけいれい"
+        }
+    ]
+}
 };
 
 // ====================================================
@@ -2228,6 +3064,7 @@ let currentLessonQuizScore = 0;
 
 let activeMateriLevel = 'n5';
 let materiLevelsData = [
+  { code: 'pengantar', name: 'Pengantar', sub: '15 Modul Dasar Persiapan Bahasa Jepang', accent_color: '#B33E2B' },
   { code: 'n5', name: 'Pengetahuan Umum Jepang', sub: 'Fondasi, Aksara & Budaya', accent_color: '#BA5444' }
 ];
 
@@ -2344,6 +3181,28 @@ const LESSON_CATALOG_DATA = [
     "subtitle": "Karakteristik empat musim, tradisi khas, dan budaya kehidupan harian.",
     "time": "20 menit",
     "level": "N5"
+  }
+,
+  {
+    "id": 17,
+    "title": "Jepang Sekilas: Letak Geografis, Empat Pulau & Kota Utama",
+    "subtitle": "Mengenal letak kepulauan Jepang, empat pulau utama, bendera, mata uang, dan kota-kota besar.",
+    "time": "15 menit",
+    "level": "PENGANTAR"
+  },
+  {
+    "id": 18,
+    "title": "Empat Musim di Jepang (Shiki): Ciri, Tradisi & Kehidupan Harian",
+    "subtitle": "Mengenal musim semi, panas, gugur, dingin serta tradisi hanami, hanabi, dan kuliner musiman.",
+    "time": "15 menit",
+    "level": "PENGANTAR"
+  },
+  {
+    "id": 19,
+    "title": "Etika Membungkuk (Ojigi): Tingkatan, Tata Krama & Praktik Sopan",
+    "subtitle": "Mengenal eshaku, keirei, saikeirei, tata krama membungkuk, dan etika komunikasi santun di Jepang.",
+    "time": "15 menit",
+    "level": "PENGANTAR"
   }
 ];
 
@@ -2655,13 +3514,25 @@ function renderLessonCatalogList() {
   const currentNextLesson = filteredLessons.find(l => !completedLessons.includes(l.id));
   const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
 
-  const TOPIC_CONFIG = [
+  const defaultTopicConfig = [
     { num: 1, title: 'Fondasi Bahasa & Budaya Jepang', sub: 'Pelajaran 1 – 3', lessonIds: [1, 2, 3] },
     { num: 2, title: 'Perkenalan Diri & Lingkungan Belajar', sub: 'Pelajaran 4 – 6', lessonIds: [4, 5, 6] },
     { num: 3, title: 'Karakter, Minat & Satuan Waktu', sub: 'Pelajaran 7 – 9', lessonIds: [7, 8, 9] },
     { num: 4, title: 'Aktivitas Harian & Navigasi Praktis', sub: 'Pelajaran 10 – 12', lessonIds: [10, 11, 12] },
     { num: 5, title: 'Eksplorasi Kehidupan & Budaya Jepang', sub: 'Pelajaran 13 – 16', lessonIds: [13, 14, 15, 16] }
   ];
+
+  let TOPIC_CONFIG = defaultTopicConfig;
+  if (activeMateriLevel === 'pengantar') {
+    TOPIC_CONFIG = [
+      { num: 1, title: 'Pengantar Modul 1 – 3', sub: 'Pelajaran 1 – 3', lessonIds: [17, 18, 19] }
+    ];
+  } else if (activeMateriLevel === 'all') {
+    TOPIC_CONFIG = [
+      ...defaultTopicConfig,
+      { num: 6, title: 'Tingkat Pengantar: Budaya & Etika', sub: 'Pelajaran 17 – 19', lessonIds: [17, 18, 19] }
+    ];
+  }
   const KANJI_NUMS = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十'];
 
   // 1. Update Progress Overview Hero Panel (Jalur Belajar Segmen)
@@ -3001,13 +3872,16 @@ function getLessonSteps(lesson) {
   });
 
   const nextStepNum1 = steps.length + 1;
-  steps.push({ id: 'latihan', name: 'Latihan', label: `Langkah ${nextStepNum1} • Latihan Kosakata` });
+  steps.push({ id: 'latihan', name: 'Kosakata', label: `Langkah ${nextStepNum1} • Latihan Kosakata` });
 
   const nextStepNum2 = steps.length + 1;
   steps.push({ id: 'kuis', name: 'Kuis', label: `Langkah ${nextStepNum2} • Kuis Evaluasi` });
 
   const nextStepNum3 = steps.length + 1;
-  steps.push({ id: 'selesai', name: 'Selesai', label: `Langkah ${nextStepNum3} • Selesai` });
+  steps.push({ id: 'tambahan', name: 'Budaya', label: `Langkah ${nextStepNum3} • Wawasan Budaya` });
+
+  const nextStepNum4 = steps.length + 1;
+  steps.push({ id: 'selesai', name: 'Selesai', label: `Langkah ${nextStepNum4} • Selesai` });
 
   return steps;
 }
@@ -3168,6 +4042,9 @@ function goToLessonStep(stepIndex) {
     case 'kuis':
       stepContentHtml = renderStepKuis(lesson);
       break;
+    case 'tambahan':
+      stepContentHtml = renderStepTambahan(lesson);
+      break;
     case 'selesai':
       stepContentHtml = renderStepSelesai(lesson);
       break;
@@ -3248,29 +4125,52 @@ function renderStepMulai(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div class="study-goals-box">
-        <div class="study-goals-title">Tujuan Pembelajaran:</div>
-        <ul class="study-goals-list">
-          ${overviewHtml}
-        </ul>
+      ${(function() {
+        const coverSrc = lesson.cover_image || (
+          lesson.id === 17 ? 'images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-cover.svg' :
+          lesson.id === 18 ? 'images/modul/m02-empat-musim/modul-02-empat-musim-cover.svg' :
+          lesson.id === 19 ? 'images/modul/m05-ojigi/modul-05-ojigi-cover.svg' : ''
+        );
+        return coverSrc ? `
+          <div class="step-cover-banner-wrap" style="margin-bottom:1.4rem; border-radius:14px; overflow:hidden; border:1px solid var(--surface-border, #E8DEC8); background:var(--surface-subtle, #FAF7F2); box-shadow:0 3px 12px rgba(45,37,32,0.05); aspect-ratio:16/9; max-height:360px;">
+            <img src="${escapeHtml(coverSrc)}" alt="${escapeHtml(lesson.title)}" style="width:100%; height:100%; object-fit:cover; display:block;" onerror="this.parentElement.style.display='none';" />
+          </div>
+        ` : '';
+      })()}
+      <div class="study-goals-box" style="margin-bottom:1.4rem;">
+        <div class="study-goals-title" style="font-size:0.88rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#2B211E; margin-bottom:0.75rem;">
+          Target Capaian Pembelajaran:
+        </div>
+        <div class="study-goals-cards-grid">
+          ${(lesson.overview || []).map((targetText, tIdx) => `
+            <div class="goal-target-card">
+              <div class="goal-check-icon">&#10003;</div>
+              <div class="goal-text-content">
+                <strong>Target 0${tIdx + 1}:</strong> ${enhanceTextWithAudioChips(targetText)}
+              </div>
+            </div>
+          `).join('')}
+        </div>
       </div>
 
       <!-- Tokoh Cerita Pembelajaran -->
       <div class="study-characters-box">
-        <div class="study-characters-title">Tokoh Cerita:</div>
+        <div class="study-characters-title" style="font-size:0.88rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#2B211E; margin-bottom:0.75rem;">
+          Karakter Pembelajaran:
+        </div>
         <div class="study-characters-grid">
           <div class="character-card">
-            <div class="character-avatar avatar-rin">R</div>
+            <div class="character-avatar avatar-rin" style="background:#FCE6EB; color:#A03E57; font-weight:800; border:1px solid #F5D8DE;">R</div>
             <div class="character-info">
-              <div class="character-name">Rin</div>
-              <div class="character-role">Pelajar pemula bahasa Jepang</div>
+              <div class="character-name" style="font-weight:700; color:#2B211E;">Rin</div>
+              <div class="character-role" style="font-size:0.82rem; color:#5C554E;">Siswa SMK pemula belajar bahasa Jepang</div>
             </div>
           </div>
           <div class="character-card">
-            <div class="character-avatar avatar-sensei">Sensei</div>
+            <div class="character-avatar avatar-sensei" style="background:#E3ECF5; color:#204E72; font-weight:800; border:1px solid #D3E0EA;">Sensei</div>
             <div class="character-info">
-              <div class="character-name">Sensei Tanaka</div>
-              <div class="character-role">Pemandu bahasa &amp; budaya Jepang</div>
+              <div class="character-name" style="font-weight:700; color:#2B211E;">Sensei Tanaka</div>
+              <div class="character-role" style="font-size:0.82rem; color:#5C554E;">Instruktur bahasa &amp; budaya industri Jepang</div>
             </div>
           </div>
         </div>
@@ -3283,11 +4183,70 @@ function renderStepMulai(lesson) {
 // STEP 2: KOMIK / KASUS DIALOG (MULTI-PANEL COMIC STRIP)
 // ----------------------------------------------------
 function renderStepKomik(lesson) {
-  // Ambil data database terbaru jika tersedia
   const dbLesson = (window.LARAVEL_LESSONS && (window.LARAVEL_LESSONS[lesson.id] || window.LARAVEL_LESSONS[String(lesson.id)])) || lesson;
-  const comicImage = dbLesson.comic_image || lesson.comic_image;
   const audioText = dbLesson.audio_text || lesson.audio_text;
   const audioLabel = dbLesson.audio_label || lesson.audio_label || 'Dengarkan Pelafalan Komik';
+
+  // Dukungan Komik 4-Panel Khusus Batch Pengantar
+  if (lesson.comicPanels && Array.isArray(lesson.comicPanels) && lesson.comicPanels.length > 0) {
+    const panelsHtml = lesson.comicPanels.map((p, pIdx) => {
+      const panelNum = p.panel || (pIdx + 1);
+      const imgSrc = p.img || 'images/placeholder.webp';
+      return `
+        <div class="manga-panel-card-item">
+          <div class="manga-panel-topbar">
+            <span class="manga-panel-tag">Panel ${panelNum}</span>
+            <span style="font-weight:700; color:var(--ink-soft, #5C554E); font-size:0.8rem;">${escapeHtml(p.speaker || '')}</span>
+          </div>
+          <div class="manga-panel-art-wrap">
+            <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(p.alt || 'Panel ' + panelNum)}" class="manga-panel-img" onerror="this.onerror=null; this.src='images/placeholder.webp';" />
+            <div class="manga-panel-num-tag">${panelNum}</div>
+          </div>
+          <div class="manga-panel-dialog-box">
+            <div class="manga-dialog-jp">${renderRubyHtml(p.jp || '')}</div>
+            <div class="manga-dialog-romaji">${escapeHtml(p.romaji || '')}</div>
+            <div class="manga-dialog-meaning">${escapeHtml(p.meaning || '')}</div>
+            <div style="margin-top:0.4rem;">
+              <button type="button" class="btn-latihan-speaker" onclick="speakJapanese('${escapeHtml(p.audio || stripRubyForAudio(p.jp || '')).replace(/'/g, "\\'")}')">
+                <svg viewBox="0 0 24 24" style="width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px; margin-right:4px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                <span>Putar Audio</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="step-header-banner">
+        <span class="step-label-pill">Langkah 2 • Komik 4 Panel</span>
+        <h2 class="step-main-title">${escapeHtml(dbLesson.title || lesson.title)}</h2>
+        <p class="step-desc-text">${escapeHtml(dbLesson.subtitle || lesson.subtitle || 'Simak percakapan komik 4 panel pengantar materi:')}</p>
+      </div>
+
+      <div class="nihongo-study-card">
+        <div class="manga-4panel-grid">
+          ${panelsHtml}
+        </div>
+        ${audioText ? `
+          <div style="background:var(--surface-subtle, #FAF7F2); border:1px solid var(--surface-border, #E8DEC8); border-radius:14px; padding:0.9rem 1.1rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-top:1.4rem; text-align:left;">
+            <div>
+              <div style="font-size:0.75rem; font-weight:700; color:var(--hue-0-solid, #B33E2B); text-transform:uppercase; letter-spacing:0.5px;">Audio Dialog Komik Lengkap</div>
+              <div style="font-size:0.88rem; font-weight:700; color:var(--ink, #2B211E);">${escapeHtml(audioLabel)}</div>
+            </div>
+            <button type="button" class="btn-audio-listen" onclick="speakJapanese('${escapeHtml(audioText).replace(/'/g, "\\'")}')" style="background:var(--hue-0-solid, #B33E2B); color:#FFFFFF; border:none; border-radius:10px; padding:0.55rem 1rem; font-size:0.82rem; font-weight:700; cursor:pointer; display:inline-flex; align-items:center; gap:0.4rem; flex-shrink:0;">
+              <svg viewBox="0 0 24 24" style="width:16px; height:16px; fill:none; stroke:#FFFFFF; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+              <span>Dengar Seluruh Dialog</span>
+            </button>
+          </div>
+        ` : ''}
+      </div>
+    `;
+  }
+  // Fallback parsing jika bukan comicPanels array
+  const comicImage = dbLesson.comic_image || lesson.comic_image;
+  const comicFallbackAudioText = dbLesson.audio_text || lesson.audio_text;
+  const comicFallbackAudioLabel = dbLesson.audio_label || lesson.audio_label || 'Dengarkan Pelafalan Komik';
 
   // Parse panel data (jika berupa JSON multi-panel atau string tunggal)
   let panel1 = null, panel2 = null, panel3 = null, panel4 = null;
@@ -3677,13 +4636,13 @@ function renderStepRomaji(lesson) {
       </div>
 
       <div class="nihongo-study-card">
-        <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:12px; padding:1.6rem; margin-bottom:1.8rem;">
-          <h4 style="font-size:1.1rem; color:#92400E; margin:0 0 0.6rem 0;">Catatan Penting untuk Siswa di Kelas:</h4>
-          <p style="color:#78350F; line-height:1.6; margin:0 0 0.8rem 0;">
+        <div style="background:var(--surface-subtle, #FAF7F2); border:1px solid var(--surface-border, #E8DEC8); border-radius:12px; padding:1.25rem 1.4rem; margin-bottom:1.8rem;">
+          <h4 style="font-family:'Shippori Mincho', serif; font-size:1.1rem; font-weight:700; color:var(--ink, #1F2421); margin:0 0 0.6rem 0;">Catatan Penting untuk Siswa di Kelas:</h4>
+          <p style="color:var(--ink-soft, #5C554E); line-height:1.6; margin:0 0 0.8rem 0;">
             Masyarakat Jepang <strong>tidak pernah menggunakan Romaji</strong> untuk komunikasi resmi, papan nama, atau buku bacaan. Romaji hanya berfungsi sebagai alat bantu fonetik di awal belajar atau saat mengetik di keyboard smartphone.
           </p>
-          <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
-            Kunci Sukses: Jangan terlalu lama bergantung pada Romaji. Di Pelajaran 2, kita akan langsung menaklukkan Hiragana bersama-sama!
+          <div style="background:#FFFFFF; border:1px solid var(--surface-border, #E8DEC8); border-radius:10px; padding:0.8rem 1rem; color:var(--ink, #1F2421); font-size:0.88rem; font-weight:700;">
+            <strong style="color:var(--hue-0-solid, #B33E2B);">Kunci Sukses:</strong> Jangan terlalu lama bergantung pada Romaji. Di Pelajaran 2, kita akan langsung menaklukkan Hiragana bersama-sama!
           </div>
         </div>
 
@@ -3755,12 +4714,12 @@ function renderStepRomaji(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:12px; padding:1.6rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:1.1rem; color:#92400E; margin:0 0 0.6rem 0;">Tips Guru:</h4>
-        <p style="color:#78350F; line-height:1.6; margin:0 0 0.8rem 0;">
+      <div style="background:var(--surface-subtle, #FAF7F2); border:1px solid var(--surface-border, #E8DEC8); border-radius:12px; padding:1.25rem 1.4rem; margin-bottom:1.5rem;">
+        <h4 style="font-family:'Shippori Mincho', serif; font-size:1.1rem; font-weight:700; color:var(--ink, #1F2421); margin:0 0 0.6rem 0;">Tips Guru:</h4>
+        <p style="color:var(--ink-soft, #5C554E); line-height:1.6; margin:0 0 0.8rem 0;">
           ${escapeHtml(lesson.cultureTip || 'Pahami pola kalimat dengan baik dan lafalkan dialog dengan suara lantang agar kebiasaan berbicara terasah secara alami.')}
         </p>
-        <div style="background:var(--card-warm, #FAF6F0); border:1px solid var(--border-light, #EBE4D8); border-radius:10px; padding:0.8rem 1rem; color:var(--text, #2D2520); font-size:0.88rem; font-weight:700;">
+        <div style="background:#FFFFFF; border:1px solid var(--surface-border, #E8DEC8); border-radius:10px; padding:0.8rem 1rem; color:var(--ink, #1F2421); font-size:0.88rem; font-weight:700;">
           Latih pendengaranmu dengan menekan tombol audio pada setiap kalimat sebelum melanjutkan ke kuis evaluasi pemahaman.
         </div>
       </div>
@@ -3868,9 +4827,9 @@ function renderTentenMaruStep(lesson) {
     </div>
 
     <div class="nihongo-study-card">
-      <div class="grammar-formula-box" style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:14px; padding:1.2rem; margin-bottom:1.5rem;">
-        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Aturan Sederhana:</div>
-        <div style="font-size:1.15rem; font-weight:700; color:#78350F; font-family:'Noto Sans JP', sans-serif;">Tenten (゛): K &rarr; G, S &rarr; Z, T &rarr; D, H &rarr; B | Maru (゜): H &rarr; P</div>
+      <div class="grammar-formula-box" style="background:var(--surface-subtle, #FAF7F2); border:1px solid var(--surface-border, #E8DEC8); border-radius:12px; padding:1.2rem; margin-bottom:1.5rem;">
+        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:var(--hue-0-solid, #B33E2B); margin-bottom:0.3rem;">Aturan Sederhana:</div>
+        <div style="font-size:1.1rem; font-weight:700; color:var(--ink, #1F2421); font-family:'Shippori Mincho', sans-serif;">Tenten (゛): K &rarr; G, S &rarr; Z, T &rarr; D, H &rarr; B | Maru (゜): H &rarr; P</div>
       </div>
 
       <h4 style="font-size:1.1rem; font-weight:700; color:#0F172A; margin:1.5rem 0 0.8rem 0;">1. Deret Tenten (Dakuon - 20 Huruf):</h4>
@@ -4202,7 +5161,284 @@ function renderKoreQuizPreviewStep(lesson) {
   `;
 }
 
-// Helper Render Section Standar Pelajaran
+// Traditional Japanese Color Palettes (Cycle across cards)
+const JAPAN_THEMES = ['theme-aizome', 'theme-matcha', 'theme-shu', 'theme-yamabuki', 'theme-fuji', 'theme-sakura'];
+
+// Helper to convert Japanese words in text to audio chips
+function enhanceTextWithAudioChips(text) {
+  if (!text) return '';
+  let processed = escapeHtml(text);
+
+  // 1. Match terms in parentheses like (お辞儀 / Ojigi) or (Haru - 春)
+  processed = processed.replace(/\(([\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff\w\s°–—\/\-\.\:]+)\)/g, (match, inner) => {
+    const hasJp = /[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(inner);
+    const hasRomajiKey = /\b(Eshaku|Keirei|Saikeirei|Shiki|Haru|Natsu|Aki|Fuyu|Honshu|Hokkaido|Kyushu|Shikoku|Tokyo|Kyoto|Osaka|Genkan|Tatami|Surippa|Itadakimasu|Gochisousama|Hanami|Hanabi|Yukata|Momiji|Sanma|Ojigi|Nisshoki|Hinomaru|Nihongo|Yen|Yokohama|Nagoya|Sapporo|Matsuri|Onsen|Fujisan|Kimono)\b/i.test(inner);
+    if (hasJp || hasRomajiKey) {
+      const cleanVoice = inner.split(/[:\/\-–—]/)[0].trim();
+      return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(cleanVoice)}')">
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <span>${inner}</span>
+      </button>`;
+    }
+    return `(${inner})`;
+  });
+
+  // 2. Match standalone Japanese terms or keywords
+  const keywordsRegex = /\b(Nihon|Nippon|Hokkaido|Honshu|Shikoku|Kyushu|Tokyo|Kyoto|Osaka|Yokohama|Nagoya|Sapporo|Eshaku|Keirei|Saikeirei|Shiki|Hanami|Hanabi|Momijigari|Yuki Matsuri|Shun|Tatami|Genkan|Surippa|Itadakimasu|Gochisousama|Tatebashi|Ojigi|Hinomaru|Nisshoki|Nihongo)\b(?![^<]*>)/g;
+  processed = processed.replace(keywordsRegex, (match) => {
+    return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(match)}')">
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <span>${match}</span>
+    </button>`;
+  });
+
+  return processed;
+}
+
+function extractSmartParagraphTitle(text, idx) {
+  const t = text.trim();
+  if (/empat pulau besar|hokkaido.*honshu/i.test(t)) return 'Empat Pulau Utama Jepang';
+  if (/siswa kejuruan|siswa smk|kawasan industri/i.test(t)) return 'Relevansi Industri & Budaya Kerja';
+  if (/bendera nasional|nisshoki|hinomaru/i.test(t)) return 'Bendera Nasional (Hinomaru)';
+  if (/mata uang|yen|pecahan uang/i.test(t)) return 'Mata Uang Yen (円)';
+  if (/bahasa resmi|nihongo|tiga rumpun aksara/i.test(t)) return 'Tiga Aksara Bahasa Jepang';
+  if (/ibu kota modern|tokyo/i.test(t)) return 'Tokyo: Ibu Kota Modern & Metropolitan';
+  if (/kyoto/i.test(t)) return 'Kyoto: Ibu Kota Kebudayaan & Tradisi';
+  if (/osaka|yokohama|nagoya|sapporo/i.test(t)) return 'Kota-Kota Penting Lainnya di Jepang';
+  if (/shiki|siklus empat musim/i.test(t)) return 'Konsep Siklus Empat Musim (Shiki)';
+  if (/musim semi.*haru/i.test(t)) return 'Musim Semi (Haru) & Musim Panas (Natsu)';
+  if (/musim gugur.*aki/i.test(t)) return 'Musim Gugur (Aki) & Musim Dingin (Fuyu)';
+  if (/hanami/i.test(t)) return 'Tradisi Hanami di Musim Semi';
+  if (/hanabi|yukata/i.test(t)) return 'Festival Hanabi & Busana Yukata';
+  if (/momijigari|yuki matsuri/i.test(t)) return 'Momijigari & Festival Salju Musim Dingin';
+  if (/shun|hasil bumi/i.test(t)) return 'Filosofi Kuliner Musiman (Shun)';
+  if (/zaru soba|unagi|musim panas yang terik/i.test(t)) return 'Kuliner & Busana Musim Panas';
+  if (/sanma|yakiimo|matsutake|musim gugur/i.test(t)) return 'Kuliner Musim Gugur & Musim Dingin';
+  if (/hakikat|gestur membungkukkan badan|inti kesopanan/i.test(t)) return 'Hakikat Kesopanan Membungkuk (Ojigi)';
+  if (/situasi interaksi sosial|kapan dipakai/i.test(t)) return 'Situasi Kapan Ojigi Digunakan';
+  if (/siswa smk.*magang|kenshuusei/i.test(t)) return 'Pentingnya Ojigi bagi Siswa SMK & Magang';
+  if (/cara membungkuk yang benar|berdiri tegak/i.test(t)) return 'Postur & Sudut Membungkuk yang Benar';
+  if (/posisi tangan/i.test(t)) return 'Posisi Tangan Pria & Wanita';
+  if (/kesalahan umum|kubiorigi|mokurei/i.test(t)) return '3 Kesalahan Fatal yang Wajib Dihindari';
+
+  const defaultTitles = [
+    'Pengantar & Konsep Dasar',
+    'Karakteristik & Pembahasan Inti',
+    'Penerapan Praktis & Konteks Lapangan',
+    'Wawasan Tambahan'
+  ];
+  return defaultTitles[idx] || `Poin ${idx + 1}`;
+}
+
+function parseSectionIntoCards(sec) {
+  const desc = (sec.desc || '').trim();
+  if (!desc) return [];
+
+  const lines = desc.split('\n');
+  const items = [];
+  let introLines = [];
+  let currentItem = null;
+
+  lines.forEach(line => {
+    const trimmed = line.trim();
+    if (!trimmed) return;
+    const numMatch = trimmed.match(/^(\d+)[\.\)]\s*(.+)$/);
+    if (numMatch) {
+      if (currentItem) items.push(currentItem);
+      currentItem = {
+        type: 'numbered',
+        num: numMatch[1],
+        title: numMatch[2],
+        body: []
+      };
+    } else if (currentItem) {
+      currentItem.body.push(trimmed);
+    } else {
+      introLines.push(trimmed);
+    }
+  });
+  if (currentItem) items.push(currentItem);
+
+  const cards = [];
+
+  if (items.length > 0) {
+    if (introLines.length > 0) {
+      cards.push({
+        type: 'overview',
+        pill: 'Konsep Dasar',
+        title: sec.title ? sec.title.replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim() : 'Pemahaman Utama',
+        body: introLines.join('\n\n')
+      });
+    }
+
+    items.forEach(it => {
+      let cardTitle = it.title;
+      let cardBody = it.body.join('\n\n');
+
+      let colonIdx = -1;
+      let inParen = 0;
+      for (let i = 0; i < it.title.length; i++) {
+        if (it.title[i] === '(') inParen++;
+        else if (it.title[i] === ')') inParen--;
+        else if (it.title[i] === ':' && inParen === 0) {
+          colonIdx = i;
+          break;
+        }
+      }
+
+      if (colonIdx !== -1) {
+        cardTitle = it.title.substring(0, colonIdx).trim();
+        const remainder = it.title.substring(colonIdx + 1).trim();
+        cardBody = remainder + (cardBody ? '\n\n' + cardBody : '');
+      }
+
+      cards.push({
+        type: 'item',
+        pill: `Poin ${it.num}`,
+        title: cardTitle,
+        body: cardBody
+      });
+    });
+  } else {
+    const paragraphs = desc.split(/\n\s*\n/).filter(p => p.trim().length > 0);
+    paragraphs.forEach((p, idx) => {
+      cards.push({
+        type: 'paragraph',
+        pill: `Poin ${idx + 1}`,
+        title: extractSmartParagraphTitle(p, idx),
+        body: p.trim()
+      });
+    });
+  }
+
+  return cards;
+}
+
+function getSectionMiniChallenge(sec) {
+  const text = ((sec.title || '') + ' ' + (sec.desc || '')).toLowerCase();
+
+  if (text.includes('eshaku') || text.includes('keirei') || text.includes('saikeirei') || text.includes('tiga tingkat ojigi')) {
+    return {
+      prompt: 'Berapa derajat sudut bungkukan Keirei yang tepat saat menyapa guru di sekolah atau atasan di tempat kerja?',
+      options: [
+        { text: '15 derajat (Eshaku)', isCorrect: false, feedback: '15° adalah Eshaku untuk sapaan kasual kepada rekan sebaya.' },
+        { text: '30 derajat (Keirei)', isCorrect: true, feedback: 'Tepat sekali! 30° adalah bungkukan Keirei penuh hormat untuk guru, atasan, dan tamu.' },
+        { text: '45 derajat (Saikeirei)', isCorrect: false, feedback: '45° adalah Saikeirei untuk permohonan maaf fatal atau rasa syukur mendalam.' }
+      ]
+    };
+  }
+
+  if (text.includes('apa itu ojigi') || text.includes('kapan dipakai')) {
+    return {
+      prompt: 'Mengapa masyarakat Jepang lebih memilih tradisi membungkuk (Ojigi) daripada berjabat tangan?',
+      options: [
+        { text: 'Menghormati ruang pribadi (Ma) & ketulusan tanpa kontak fisik', isCorrect: true, feedback: 'Benar! Ojigi menunjukkan rasa hormat dan ketulusan tanpa melanggar batas ruang pribadi lawan bicara.' },
+        { text: 'Karena tangan harus selalu memegang tas kerja', isCorrect: false, feedback: 'Kurang tepat. Ojigi adalah filosofi ketulusan batin dan penghormatan ruang pribadi.' }
+      ]
+    };
+  }
+
+  if (text.includes('tips praktis') || text.includes('kesalahan umum membungkuk') || text.includes('posisi tangan')) {
+    return {
+      prompt: 'Saat membungkuk, kesalahan umum "Mokurei" adalah ketika seseorang...',
+      options: [
+        { text: 'Membungkuk sambil mendongakkan leher menatap mata lawan bicara', isCorrect: true, feedback: 'Tepat! Menatap mata saat membungkuk (Mokurei) dianggap curiga atau menantang. Leher harus lurus seirama punggung.' },
+        { text: 'Membungkuk terlalu dalam hingga 90 derajat', isCorrect: false, feedback: 'Kurang tepat. Mokurei adalah kesalahan mendongakkan leher menatap mata lawan bicara.' }
+      ]
+    };
+  }
+
+  if (text.includes('empat pulau') || text.includes('letak geografis')) {
+    return {
+      prompt: 'Pulau manakah di Jepang yang terbentang paling utara dan terkenal dengan musim dingin bersalju lebat?',
+      options: [
+        { text: 'Honshu', isCorrect: false, feedback: 'Honshu adalah pulau terbesar di bagian tengah peradaban Jepang.' },
+        { text: 'Hokkaido', isCorrect: true, feedback: 'Tepat sekali! Hokkaido adalah pulau terbesar kedua yang berada di ujung utara Jepang.' },
+        { text: 'Kyushu', isCorrect: false, feedback: 'Kyushu adalah pulau di bagian selatan yang relatif hangat.' }
+      ]
+    };
+  }
+
+  if (text.includes('bendera') || text.includes('mata uang') || text.includes('nisshoki')) {
+    return {
+      prompt: 'Apa sebutan akrab bagi bendera nasional Jepang yang memiliki piringan lingkaran merah matahari?',
+      options: [
+        { text: 'Hinomaru', isCorrect: true, feedback: 'Tepat! Hinomaru bermakna "lingkaran matahari", melambangkan matahari yang memancarkan energi terbit.' },
+        { text: 'Kimigayo', isCorrect: false, feedback: 'Kimigayo adalah lagu kebangsaan resmi Jepang, bukan bendera.' }
+      ]
+    };
+  }
+
+  if (text.includes('ibu kota') || text.includes('tokyo') || text.includes('kyoto')) {
+    return {
+      prompt: 'Sebelum dipindahkan ke Tokyo pada era Meiji, kota manakah yang menjadi ibu kota kekaisaran Jepang selama lebih dari 1.000 tahun?',
+      options: [
+        { text: 'Osaka', isCorrect: false, feedback: 'Osaka adalah pusat perdagangan dan kuliner, bukan ibu kota kekaisaran.' },
+        { text: 'Kyoto', isCorrect: true, feedback: 'Benar sekali! Kyoto adalah ibu kota kekaisaran dan pusat tradisi Jepang selama lebih dari satu milenium.' }
+      ]
+    };
+  }
+
+  if (text.includes('ciri') || text.includes('shiki') || text.includes('siklus empat musim')) {
+    return {
+      prompt: 'Istilah bahasa Jepang untuk "Empat Musim" yang mengatur ritme kehidupan masyarakat adalah...',
+      options: [
+        { text: 'Shiki (四季)', isCorrect: true, feedback: 'Tepat sekali! Shiki (四季) berarti empat musim: Haru, Natsu, Aki, dan Fuyu.' },
+        { text: 'Matsuri (祭り)', isCorrect: false, feedback: 'Matsuri berarti festival atau perayaan rakyat.' }
+      ]
+    };
+  }
+
+  if (text.includes('hanami') || text.includes('hanabi') || text.includes('kegiatan tiap musim')) {
+    return {
+      prompt: 'Tradisi piknik berkumpul di bawah pepohonan sakura mekar saat musim semi disebut...',
+      options: [
+        { text: 'Hanami (花見)', isCorrect: true, feedback: 'Tepat! Hanami secara harfiah bermakna "melihat bunga" (sakura).' },
+        { text: 'Hanabi (花火)', isCorrect: false, feedback: 'Hanabi bermakna kembang api, yang merupakan festival musim panas.' }
+      ]
+    };
+  }
+
+  if (text.includes('shun') || text.includes('kuliner musiman') || text.includes('pakaian')) {
+    return {
+      prompt: 'Konsep filosofi masyarakat Jepang dalam mengonsumsi hasil bumi pada masa panen terbaiknya disebut...',
+      options: [
+        { text: 'Shun (旬)', isCorrect: true, feedback: 'Tepat! Konsep Shun mengagungkan kesegaran makanan yang dipanen tepat pada musim terbaiknya.' },
+        { text: 'Bento (弁当)', isCorrect: false, feedback: 'Bento adalah kotak bekal makanan siap santap.' }
+      ]
+    };
+  }
+
+  if (text.includes('genkan') || text.includes('tatami') || text.includes('surippa')) {
+    return {
+      prompt: 'Aturan etika penting saat melangkah di atas tikar Tatami (畳) adalah...',
+      options: [
+        { text: 'Melepas sandal ruangan (hanya kaus kaki atau kaki telanjang)', isCorrect: true, feedback: 'Tepat! Tikar tatami sangat alami dan rentan rusak, sehingga sandal ruangan (surippa) wajib dilepas.' },
+        { text: 'Memakai sepatu luar agar tidak dingin', isCorrect: false, feedback: 'Salah besar! Sepatu luar dilarang keras melampaui batas area Genkan.' }
+      ]
+    };
+  }
+
+  if (text.includes('sumpit') || text.includes('hashi') || text.includes('tatebashi')) {
+    return {
+      prompt: 'Mengapa pantangan "Tatebashi" (menancapkan sumpit tegak di nasi) dilarang keras di meja makan Jepang?',
+      options: [
+        { text: 'Karena menyerupai dupa pada upacara kematian / pemakaman', isCorrect: true, feedback: 'Tepat sekali! Menancapkan sumpit tegak lurus menyerupai ritual dupa persemayaman jenazah dalam tradisi Buddha.' },
+        { text: 'Karena membuat mangkuk mudah pecah', isCorrect: false, feedback: 'Kurang tepat. Alasan utamanya adalah tabu budaya yang menyerupai dupa pemakaman.' }
+      ]
+    };
+  }
+
+  return {
+    prompt: 'Apakah kamu sudah memahami poin-poin utama pada bahasan materi ini?',
+    options: [
+      { text: 'Sudah mengerti dengan baik', isCorrect: true, feedback: 'Hebat! Teruskan ke materi atau latihan berikutnya.' },
+      { text: 'Perlu membaca sekali lagi', isCorrect: false, feedback: 'Bagus! Ulas kembali kartu materi di atas dengan tenang sebelum lanjut.' }
+    ]
+  };
+}
+
+// Helper Render Section Standar Pelajaran (Card-Based & Interaktif)
 function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
   if (!sec) {
     return `
@@ -4216,13 +5452,49 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
     `;
   }
 
+  const cleanSecTitle = (sec.title || fallbackTitle).replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim();
+  const cards = parseSectionIntoCards(sec);
+
+  const tabFilterHtml = cards.length > 1 ? `
+    <div class="section-card-tabs-bar">
+      <button type="button" class="btn-card-tab active" id="btn-tab-card-all" onclick="filterSectionCards('all', ${cards.length})">
+        <span>Semua Poin (${cards.length})</span>
+      </button>
+      ${cards.map((c, cIdx) => `
+        <button type="button" class="btn-card-tab" id="btn-tab-card-${cIdx}" onclick="filterSectionCards(${cIdx}, ${cards.length})">
+          <span>${escapeHtml(c.pill)}: ${escapeHtml(c.title.split(/[:(]/)[0].trim())}</span>
+        </button>
+      `).join('')}
+    </div>
+  ` : '';
+
+  const cardsHtml = cards.map((c, cIdx) => {
+    const themeClass = JAPAN_THEMES[cIdx % JAPAN_THEMES.length];
+    const paragraphs = (c.body || '').split(/\n\s*\n/).filter(p => p.trim().length > 0);
+    const bodyHtml = paragraphs.map(p => `<p>${enhanceTextWithAudioChips(p.trim())}</p>`).join('');
+
+    return `
+      <div class="study-content-card ${themeClass}" id="study-card-item-${cIdx}">
+        <div class="study-card-header">
+          <div class="study-card-badge-group">
+            <span class="study-card-point-pill">${escapeHtml(c.pill)}</span>
+            <h3 class="study-card-title">${renderRubyHtml(c.title)}</h3>
+          </div>
+        </div>
+        <div class="study-card-body-text">
+          ${bodyHtml}
+        </div>
+      </div>
+    `;
+  }).join('');
+
   let formulaHtml = '';
   if (sec.formula) {
     formulaHtml = `
-      <div class="grammar-formula-box" style="background:#FFFBEB; border:1px solid #FCD34D; border-radius:14px; padding:1.2rem 1.4rem; margin:1.2rem 0;">
-        <div style="font-size:0.8rem; font-weight:700; text-transform:uppercase; color:#92400E; margin-bottom:0.3rem;">Rumus Pola Kalimat:</div>
-        <div style="font-size:1.25rem; font-weight:700; color:#78350F; font-family:'Noto Sans JP', sans-serif; margin-bottom:0.4rem;">${renderRubyHtml(sec.formula)}</div>
-        ${sec.formulaDesc ? `<div style="font-size:0.88rem; color:#92400E; line-height:1.5;">${escapeHtml(sec.formulaDesc)}</div>` : ''}
+      <div class="grammar-formula-box" style="background:#FAF7F2; border:1px solid #E2D7CC; border-radius:14px; padding:1.2rem 1.4rem; margin:1.2rem 0;">
+        <div style="font-size:0.75rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#BA3D27; margin-bottom:0.35rem;">Konsep / Pola Struktur:</div>
+        <div style="font-size:1.22rem; font-weight:700; color:#2B211E; font-family:'Shippori Mincho','Noto Sans JP',sans-serif; margin-bottom:0.4rem;">${renderRubyHtml(sec.formula)}</div>
+        ${sec.formulaDesc ? `<div style="font-size:0.88rem; color:#5C554E; line-height:1.5;">${escapeHtml(sec.formulaDesc)}</div>` : ''}
       </div>
     `;
   }
@@ -4231,38 +5503,63 @@ function renderLessonSectionStep(lesson, sec, stepNum, fallbackTitle) {
   if (sec.dialogues && sec.dialogues.length > 0) {
     dialoguesHtml = `
       <div class="section-dialogue-list" style="margin-top:1.5rem; display:flex; flex-direction:column; gap:0.9rem;">
+        <div style="font-size:0.8rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#5C554E; margin-bottom:0.2rem;">Contoh Frasa &amp; Percakapan Terapan:</div>
         ${sec.dialogues.map(d => `
-          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E2E8F0; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
+          <div class="study-dialogue-card" onclick="speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')" style="cursor:pointer; background:#FFFFFF; border:1px solid #E8DEC8; border-radius:14px; padding:1.1rem 1.3rem; display:flex; align-items:center; justify-content:space-between; gap:1rem; transition:all 0.2s;">
             <div style="flex:1;">
-              <div style="font-family:'Noto Sans JP', sans-serif; font-size:1.35rem; font-weight:700; color:#0F172A; margin-bottom:0.25rem;">${renderRubyHtml(d.jp)}</div>
-              <div style="font-size:0.86rem; font-weight:700; color:#475569; font-weight:600; margin-bottom:0.3rem;">${escapeHtml(d.romaji)}</div>
-              <div style="font-size:0.92rem; color:#475569;">${escapeHtml(d.meaning)}</div>
+              <div style="font-family:'Shippori Mincho','Noto Sans JP',serif; font-size:1.28rem; font-weight:700; color:#2B211E; margin-bottom:0.25rem;">${renderRubyHtml(d.jp)}</div>
+              <div style="font-size:0.88rem; font-weight:600; color:#2B577A; margin-bottom:0.3rem;">${escapeHtml(d.romaji)}</div>
+              <div style="font-size:0.92rem; color:#5C554E;">${escapeHtml(d.meaning)}</div>
             </div>
-            <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')">Audio</button>
+            <button type="button" class="btn-latihan-speaker" onclick="event.stopPropagation(); speakJapanese('${escapeHtml(d.audio || stripRubyForAudio(d.jp))}')">
+              <svg viewBox="0 0 24 24" style="width:14px; height:14px; fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; stroke-linejoin:round; vertical-align:-2px; margin-right:4px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+              <span>Audio</span>
+            </button>
           </div>
         `).join('')}
       </div>
     `;
   }
 
-  const cleanSecTitle = (sec.title || fallbackTitle).replace(/^Sub\s+[\d\.\s&]+:\s*/i, '').trim();
+  const challenge = getSectionMiniChallenge(sec);
+  const challengeHtml = challenge ? `
+    <div class="section-mini-challenge-box">
+      <div class="mini-challenge-topbar">
+        <span class="mini-challenge-pill">Uji Ingatan Cepat • Interaktif</span>
+      </div>
+      <div class="mini-challenge-prompt">${escapeHtml(challenge.prompt)}</div>
+      <div class="mini-challenge-options-row">
+        ${challenge.options.map(opt => `
+          <button type="button" class="btn-mini-opt" onclick="handleMiniChallengeOption(this, ${opt.isCorrect}, '${escapeHtml(opt.feedback)}')">
+            <span>${escapeHtml(opt.text)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="mini-challenge-feedback"></div>
+    </div>
+  ` : '';
 
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Langkah ${stepNum} • ${escapeHtml(cleanSecTitle)}</span>
+      <span class="step-label-pill">Langkah ${stepNum} • Materi Inti</span>
       <h2 class="step-main-title">${escapeHtml(cleanSecTitle)}</h2>
-      ${formatSectionDesc(sec.desc || '')}
+      <p class="step-desc-text">Pelajari konsep dan pemahaman materi inti secara terstruktur di bawah ini:</p>
     </div>
 
     <div class="nihongo-study-card">
+      ${tabFilterHtml}
+      <div class="study-cards-wrapper" id="section-cards-wrapper">
+        ${cardsHtml}
+      </div>
       ${formulaHtml}
       ${dialoguesHtml}
+      ${challengeHtml}
     </div>
   `;
 }
 
 // ----------------------------------------------------
-// STEP 6: LATIHAN (LATIHAN KOSAKATA INTERAKTIF)
+// STEP 6: LATIHAN
 // ----------------------------------------------------
 function renderStepLatihan(lesson) {
   const vocabList = lesson.vocabList || [];
@@ -4306,6 +5603,11 @@ window.getSavedLessonQuiz = getSavedLessonQuiz;
 // ----------------------------------------------------
 // STEP 7: KUIS (KUIS PEMAHAMAN BERHADIAH POIN)
 // ----------------------------------------------------
+let currentActiveQuizIndex = 0;
+
+// ----------------------------------------------------
+// STEP 7: KUIS EVALUASI (CARD-BY-CARD INTERACTIVE FLOW)
+// ----------------------------------------------------
 function renderStepKuis(lesson) {
   const quizList = lesson.quiz || [];
   const savedQuiz = getSavedLessonQuiz(lesson.id);
@@ -4313,106 +5615,146 @@ function renderStepKuis(lesson) {
 
   if (isAlreadyDone && savedQuiz.answers) {
     currentLessonQuizAnswers = { ...savedQuiz.answers };
-  } else if (!isAlreadyDone) {
+  } else {
     currentLessonQuizAnswers = {};
+    currentActiveQuizIndex = 0;
   }
 
   const answeredCount = Object.keys(currentLessonQuizAnswers).length;
-
-  const questionsHtml = quizList.map((item, qIdx) => {
-    const ans = currentLessonQuizAnswers[qIdx];
-    const hasAnswered = ans !== undefined;
-    const isCorrect = hasAnswered && ans.isCorrect;
-    const selectedIdx = hasAnswered ? ans.selectedOptIdx : null;
-
-    let cardExtraClass = '';
-    if (hasAnswered) {
-      cardExtraClass = isCorrect ? 'answered-correct' : 'answered-wrong';
-    }
-
-    return `
-      <div class="lesson-quiz-item-card ${cardExtraClass}" id="lesson-quiz-card-${qIdx}">
-        <div class="quiz-item-header">
-          <span class="quiz-q-badge">Soal ${qIdx + 1} dari ${quizList.length}</span>
-          ${hasAnswered ? (isCorrect ? '<span style="font-size:0.82rem; font-weight:700; color:#059669;">✓ Benar</span>' : '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Salah</span>') : ''}
-        </div>
-        <div class="quiz-q-prompt">${renderRubyHtml(item.q)}</div>
-
-        ${item.audio ? `
-          <button type="button" class="btn-quiz-chokai-audio" onclick="speakJapanese('${escapeHtml(stripRubyForAudio(item.audio))}')">
-            <span>Dengar Audio Pelafalan</span>
-          </button>
-        ` : ''}
-
-        <div class="quiz-options-list">
-          ${item.options.map((optText, optIdx) => {
-      let optClass = '';
-      if (hasAnswered) {
-        if (optIdx === item.correctIndex) optClass = 'correct';
-        else if (optIdx === selectedIdx) optClass = 'wrong';
-      }
-      const disabledAttr = (hasAnswered || isAlreadyDone) ? 'disabled' : '';
-      return `
-              <button type="button" class="btn-quiz-option ${optClass}" id="btn-quiz-opt-${qIdx}-${optIdx}" ${disabledAttr} onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
-                <span>${renderRubyHtml(optText)}</span>
-              </button>
-            `;
-    }).join('')}
-        </div>
-
-        <div class="quiz-item-feedback ${hasAnswered ? 'show ' + (isCorrect ? 'correct' : 'wrong') : ''}" id="quiz-feedback-${qIdx}">
-          ${hasAnswered ? (
-        isCorrect
-          ? `<strong>Jawaban Benar!</strong> ${escapeHtml(item.explanation || '')}`
-          : `<strong>Jawaban Salah.</strong> Jawaban yang tepat: "<strong>${escapeHtml(item.options[item.correctIndex])}</strong>". ${escapeHtml(item.explanation || '')}`
-      ) : ''}
-        </div>
-      </div>
-    `;
-  }).join('');
+  const totalQuestions = quizList.length || 1;
 
   const displayScore = isAlreadyDone ? savedQuiz.score : 0;
   const displayGrade = isAlreadyDone ? savedQuiz.grade : 'Grade -';
   const displayCorrect = isAlreadyDone ? savedQuiz.correctCount : 0;
   const displayWrong = isAlreadyDone ? savedQuiz.wrongCount : 0;
 
+  const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+  const questionsHtml = quizList.map((item, qIdx) => {
+    const ans = currentLessonQuizAnswers[qIdx];
+    const hasAnswered = ans !== undefined;
+    const isCorrect = hasAnswered && ans.isCorrect;
+    const selectedIdx = hasAnswered ? ans.selectedOptIdx : null;
+    const isVisible = isAlreadyDone || (qIdx === currentActiveQuizIndex);
+
+    let cardExtraClass = '';
+    if (hasAnswered) {
+      cardExtraClass = isCorrect ? 'answered-correct' : 'answered-wrong';
+    }
+
+    const cleanQuestionText = (item.q || '').replace(/^Soal\s+\d+\s*:\s*/i, '');
+
+    return `
+      <div class="lesson-quiz-item-card ${cardExtraClass}" id="lesson-quiz-card-${qIdx}" style="display: ${isVisible && !isAlreadyDone ? 'block' : 'none'};">
+        <div class="quiz-item-header">
+          <span class="quiz-q-badge">Soal ${qIdx + 1} dari ${totalQuestions}</span>
+          <div id="quiz-status-badge-${qIdx}">
+            ${hasAnswered ? (isCorrect ? '<span style="font-size:0.82rem; font-weight:700; color:#16A34A;">✓ Jawaban Tepat</span>' : '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Belum Tepat</span>') : ''}
+          </div>
+        </div>
+
+        <div class="quiz-q-prompt">${renderRubyHtml(cleanQuestionText)}</div>
+
+        ${item.audio ? `
+          <button type="button" class="btn-quiz-audio-mini" onclick="speakJapanese('${escapeHtml(stripRubyForAudio(item.audio))}')">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-2px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+            <span>Dengarkan Soal (Audio)</span>
+          </button>
+        ` : ''}
+
+        <div class="quiz-options-list">
+          ${item.options.map((optText, optIdx) => {
+            const letter = OPTION_LETTERS[optIdx] || String(optIdx + 1);
+            // Bersihkan prefix seperti "A. " atau "A: " dari teks opsi agar rapi
+            const cleanOptText = optText.replace(/^[A-D][\.\:\)]\s*/i, '');
+            const correctIdx = item.correctIndex !== undefined ? item.correctIndex : item.answer;
+
+            let optClass = '';
+            if (hasAnswered) {
+              if (optIdx === correctIdx) optClass = 'correct';
+              else if (optIdx === selectedIdx) optClass = 'wrong';
+            }
+            const disabledAttr = (hasAnswered || isAlreadyDone) ? 'disabled' : '';
+
+            return `
+              <button type="button" class="btn-quiz-option ${optClass}" id="btn-quiz-opt-${qIdx}-${optIdx}" ${disabledAttr} onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
+                <span class="opt-letter-badge">${letter}</span>
+                <span class="opt-text-content">${renderRubyHtml(cleanOptText)}</span>
+              </button>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="quiz-item-feedback ${hasAnswered ? 'show ' + (isCorrect ? 'correct' : 'wrong') : ''}" id="quiz-feedback-${qIdx}">
+          ${hasAnswered ? (
+            isCorrect
+              ? `<strong>Tepat Sekali!</strong> ${escapeHtml(item.explanation || 'Pemahaman kamu mengenai konsep ini sudah tepat.')}`
+              : `<strong>Kurang Tepat.</strong> Jawaban yang benar adalah: "<strong>${escapeHtml(item.options[item.correctIndex !== undefined ? item.correctIndex : item.answer].replace(/^[A-D][\.\:\)]\s*/i, ''))}</strong>". ${escapeHtml(item.explanation || '')}`
+          ) : ''}
+        </div>
+
+        <div class="quiz-action-bar" id="quiz-action-bar-${qIdx}" style="display: ${hasAnswered && !isAlreadyDone ? 'flex' : 'none'};">
+          ${qIdx < totalQuestions - 1 ? `
+            <button type="button" class="btn-quiz-next-question" onclick="goToNextQuizQuestion(${qIdx + 1})">
+              <span>Lanjut ke Soal Berikutnya (${qIdx + 2}/${totalQuestions}) &rarr;</span>
+            </button>
+          ` : `
+            <button type="button" class="btn-quiz-next-question" onclick="showQuizSummaryCard(${lesson.id})">
+              <span>Lihat Hasil Evaluasi Kuis &rarr;</span>
+            </button>
+          `}
+        </div>
+      </div>
+    `;
+  }).join('');
+
   return `
     <div class="step-header-banner">
-      <span class="step-label-pill">Evaluasi Akademik</span>
+      <span class="step-label-pill">Langkah 7 • Kuis Evaluasi</span>
       <h2 class="step-main-title">Kuis Pemahaman Modul</h2>
-      <p class="step-desc-text">Evaluasi pemahaman modul sebanyak ${quizList.length} soal. Nilai tercatat otomatis ke buku nilai Guru.</p>
+      <p class="step-desc-text">Uji pemahamanmu dengan menjawab pertanyaan evaluasi di bawah ini secara mandiri.</p>
     </div>
 
     <div class="nihongo-quiz-wrapper">
-      <div class="nihongo-quiz-header" style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:0.9rem 1.25rem; margin-bottom:1.25rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:0.75rem;">
-        <div style="display:flex; align-items:center; gap:0.6rem;">
-          <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#BA5444;"></span>
-          <span style="font-size:0.92rem; font-weight:700; color:#1E293B;">Soal Evaluasi Pilihan Ganda</span>
+      <!-- Bilah Progres Kuis Atas -->
+      <div class="quiz-top-progress-card" id="quiz-top-progress-card" style="display: ${isAlreadyDone ? 'none' : 'block'};">
+        <div class="quiz-progress-meta-row">
+          <div class="quiz-step-indicator">
+            <span id="quiz-progress-step-text">Soal 1 dari ${totalQuestions}</span>
+          </div>
+          <div class="quiz-score-pill" id="quiz-progress-kkm-pill">KKM Lulus: 70%</div>
         </div>
-        <div id="quiz-progress-indicator" style="font-size:0.84rem; font-weight:700; background:${isAlreadyDone ? '#ECFDF5' : '#FAF1EE'}; color:${isAlreadyDone ? '#065F46' : '#BA5444'}; border:1px solid ${isAlreadyDone ? '#A7F3D0' : '#F1D6CF'}; padding:0.3rem 0.8rem; border-radius:50px;">
-          ${isAlreadyDone ? `Nilai Resmi: ${displayScore} / 100 (${displayGrade})` : `Progress: ${answeredCount} / ${quizList.length} Soal`}
+        <div class="quiz-progress-track">
+          <div class="quiz-progress-fill" id="quiz-progress-fill-bar" style="width: ${Math.round((1 / totalQuestions) * 100)}%;"></div>
         </div>
       </div>
 
-      <div class="lesson-quiz-questions-wrap">
+      <!-- Container Soal-Soal Kuis -->
+      <div class="lesson-quiz-questions-wrap" id="lesson-quiz-questions-wrap">
         ${questionsHtml}
       </div>
 
-      <div class="quiz-final-actions-card ${isAlreadyDone ? 'show' : ''}" id="quiz-final-actions-card" style="${isAlreadyDone ? 'display:block;' : ''}">
-        <div class="study-cta-title">${isAlreadyDone ? 'Evaluasi Telah Selesai' : 'Kuis Selesai!'}</div>
+      <!-- Layar Rangkuman Hasil Kuis (HANYA MUNCUL DI AKHIR / JIKA SUDAH SELESAI) -->
+      <div class="quiz-final-actions-card ${isAlreadyDone ? 'show' : ''}" id="quiz-final-actions-card" style="display: ${isAlreadyDone ? 'block' : 'none'};">
+        <div class="quiz-score-badge-circle">
+          <span class="quiz-score-big-num" id="final-stat-score-circle">${displayScore}</span>
+          <span class="quiz-score-sub-label">Nilai</span>
+        </div>
+
+        <div class="study-cta-title" id="quiz-final-title-text">${isAlreadyDone ? 'Evaluasi Telah Tuntas' : 'Kuis Berhasil Diselesaikan!'}</div>
         <div class="study-cta-desc" id="quiz-final-summary-desc">
           ${isAlreadyDone
-      ? `Nilai resmi kamu: <strong>${displayScore} / 100 (${displayGrade})</strong> telah tercatat secara permanen di Rapor Guru.`
-      : `Seluruh soal kuis telah selesai dikerjakan. Nilai resmi kamu otomatis tersimpan di Rapor Guru.`}
+            ? `Nilai resmi kamu: <strong>${displayScore} / 100 (${displayGrade})</strong> telah tercatat di Rapor Guru.`
+            : `Kerja bagus! Kamu telah menyelesaikan seluruh soal evaluasi modul ini.`}
         </div>
-        
+
         <div class="quiz-final-stats-row">
           <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-green" id="final-stat-correct">${displayCorrect} Soal</span>
+            <span class="quiz-final-stat-val text-green" id="final-stat-correct">${displayCorrect}</span>
             <span class="quiz-final-stat-label">Jawaban Benar</span>
           </div>
           <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-red" id="final-stat-wrong">${displayWrong} Soal</span>
+            <span class="quiz-final-stat-val text-red" id="final-stat-wrong">${displayWrong}</span>
             <span class="quiz-final-stat-label">Jawaban Salah</span>
           </div>
           <div class="quiz-final-stat-col">
@@ -4421,9 +5763,12 @@ function renderStepKuis(lesson) {
           </div>
         </div>
 
-        <div class="quiz-final-btns" style="justify-content:center;">
-          <button type="button" class="btn-step-nav-next" onclick="goToLessonStep(currentLessonStepIndex + 1)">
-            <span>Lanjut ke Penutup &rarr;</span>
+        <div class="quiz-final-btn-group">
+          <button type="button" class="btn-quiz-action-back" onclick="retakeLessonQuiz(${lesson.id})">
+            <span>Ulangi Kuis ↺</span>
+          </button>
+          <button type="button" class="btn-quiz-next-question" onclick="goToLessonStep(currentLessonStepIndex + 1)">
+            <span>Lanjut: Wawasan Budaya &rarr;</span>
           </button>
         </div>
       </div>
@@ -4431,619 +5776,87 @@ function renderStepKuis(lesson) {
   `;
 }
 
-// ----------------------------------------------------
-// STEP 8: LATIHAN TAMBAHAN & BUDAYA (PETA KOTA / WAWASAN BUDAYA)
-// ----------------------------------------------------
-function renderStepTambahan(lesson) {
-  // Hanya gunakan modul peta jika Pelajaran 1
-  if (lesson.id === 1) {
-    const cities = getActiveJapanCities();
-    const cityPills = cities.map(c => `
-      <button type="button" id="japan-city-btn-${c.id}" class="japan-city-tab-btn ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')">
-        <span>${escapeHtml(c.name)} (${escapeHtml(c.kanji)})</span>
-      </button>
-    `).join('');
-
-    const mapPins = cities.map(c => `
-      <g id="japan-pin-${c.id}" class="japan-map-pin ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')" style="cursor:pointer">
-        <circle cx="${c.pinX}" cy="${c.pinY}" r="11" class="pin-circle-halo"></circle>
-        <circle cx="${c.pinX}" cy="${c.pinY}" r="6.5" class="pin-circle-outer"></circle>
-        <circle cx="${c.pinX}" cy="${c.pinY}" r="3" class="pin-circle-inner"></circle>
-        <text x="${c.pinX}" y="${c.pinY - 10}" class="pin-text-label" text-anchor="middle">${escapeHtml(c.name)}</text>
-      </g>
-    `).join('');
-
-    return `
-      <div class="step-header-banner">
-        <span class="step-label-pill">Langkah 8 • Peta Kota &amp; Budaya</span>
-        <h2 class="step-main-title">Eksplorasi Peta Kota Jepang &amp; Wawasan Budaya</h2>
-        <p class="step-desc-text">Peta interaktif kota dan destinasi populer Jepang:</p>
-      </div>
-
-      <div class="nihongo-study-card">
-        <div class="japan-map-interactive-module">
-          <div class="japan-map-top-bar">
-            <span class="japan-map-hint">Pilih kota pada tombol tab atau klik pin di peta:</span>
-            <div class="japan-cities-tabs-bar">
-              ${cityPills}
-            </div>
-          </div>
-
-          <div class="japan-map-display-layout">
-            <div class="japan-map-svg-wrap">
-              <svg viewBox="140 10 460 410" class="japan-map-svg" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <linearGradient id="islandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#CBD5E1"/>
-                  </linearGradient>
-                </defs>
-
-                <!-- Pulau Hokkaido (Utara) -->
-                <path class="japan-island-path island-hokkaido" d="M 460 70 Q 485 30 540 45 Q 590 60 575 105 Q 545 135 500 115 Q 460 110 455 90 Z" />
-                <text x="515" y="60" class="island-watermark-text" text-anchor="middle">HOKKAIDO</text>
-
-                <!-- Pulau Honshu (Utama) -->
-                <path class="japan-island-path island-honshu" d="M 480 140 Q 495 190 475 240 Q 455 270 410 270 Q 360 270 310 290 Q 255 305 245 285 Q 285 260 340 250 Q 390 240 420 210 Q 450 170 470 140 Z" />
-                <text x="405" y="235" class="island-watermark-text" text-anchor="middle">HONSHU</text>
-
-                <!-- Pulau Shikoku -->
-                <path class="japan-island-path island-shikoku" d="M 315 305 Q 355 295 370 325 Q 345 345 310 330 Z" />
-                <text x="340" y="322" class="island-watermark-text-small" text-anchor="middle">SHIKOKU</text>
-
-                <!-- Pulau Kyushu -->
-                <path class="japan-island-path island-kyushu" d="M 235 300 Q 255 315 245 365 Q 215 390 195 360 Q 185 315 220 295 Z" />
-                <text x="220" y="348" class="island-watermark-text-small" text-anchor="middle">KYUSHU</text>
-
-                <!-- Pin Kota -->
-                ${mapPins}
-              </svg>
-            </div>
-
-            <!-- Panel Detail Kota Terpilih -->
-            <div class="japan-city-detail-panel" id="japan-city-detail-card"></div>
-          </div>
-        </div>
-
-        <!-- Wawasan Budaya: Etika Ojigi -->
-        <div class="study-culture-box" style="margin-top:2rem;">
-          <div class="study-culture-title">Etika Budaya Membungkuk (Ojigi) di Jepang:</div>
-          <p class="study-culture-desc" style="margin-bottom:0.8rem;">
-            Membungkuk (Ojigi) adalah gestur kesopanan fundamental di Jepang. Sudut bungkukan memiliki makna berbeda:
-          </p>
-          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:0.8rem; margin-top:0.8rem;">
-            <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Eshaku (15°)</div>
-              <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan ringan saat berpapasan dengan rekan atau tetangga.</div>
-            </div>
-            <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Keirei (30°)</div>
-              <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan hormat kepada guru, atasan, atau pelanggan.</div>
-            </div>
-            <div style="background:#FFFFFF; border:1px solid #E2D7CC; border-radius:10px; padding:0.8rem;">
-              <div style="font-weight:700; color:#BA3D27; font-size:0.9rem;">Saikeirei (45°)</div>
-              <div style="font-size:0.8rem; color:#4A3B32;">Bungkukan sangat mendalam untuk permintaan maaf atau rasa terima kasih tulus.</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    `;
-  }
-
-  // Untuk Pelajaran 2 dan seterusnya: Wawasan Budaya & Tips Praktis yang Relevan
-  return `
-    <div class="step-header-banner">
-      <span class="step-label-pill">Langkah 8 • Wawasan Budaya</span>
-      <h2 class="step-main-title">Wawasan Budaya &amp; Tips Praktis</h2>
-      <p class="step-desc-text">Wawasan etika dan budaya terkait topik modul:</p>
-    </div>
-
-    <div class="nihongo-study-card">
-      <div style="background:#FAF6F0; border:1px solid #E2D7CC; border-radius:12px; padding:1.8rem; margin-bottom:1.5rem;">
-        <h4 style="font-size:1.15rem; font-weight:700; color:#64554B; margin:0 0 0.8rem 0;">Wawasan Budaya Jepang:</h4>
-        <p style="font-size:0.98rem; line-height:1.7; color:#4A3B32; margin:0;">
-          ${escapeHtml(lesson.cultureTip || 'Di Jepang, kesopanan dan tata krama dalam berkomunikasi sangat dihargai. Mengucapkan salam dengan jelas dan nada santun akan membuka pintu pertemanan yang hangat.')}
-        </p>
-      </div>
-
-      <div style="background:#FFFFFF; border:1px solid #E2E8F0; border-radius:12px; padding:1.4rem;">
-        <h4 style="font-size:1.05rem; font-weight:700; color:#0F172A; margin:0 0 0.6rem 0;">Tips Praktis Penggunaan:</h4>
-        <ul style="margin:0 0 0 1.2rem; color:#475569; font-size:0.92rem; line-height:1.7;">
-          <li>Lafalkan setiap kata dengan tenang dan tidak perlu terburu-buru.</li>
-          <li>Gunakan bentuk sopan "desu" dan "masu" kepada orang yang baru pertama kali kamu temui.</li>
-          <li>Ucapkan "Sumimasen" terlebih dahulu sebelum meminta bantuan atau menanyakan lokasi di tempat umum.</li>
-        </ul>
-      </div>
-    </div>
-  `;
-}
-
-// ----------------------------------------------------
-// STEP 9: SELESAI (PENCAPAIAN TUNTAS & KLAIM POIN)
-// ----------------------------------------------------
-function renderStepSelesai(lesson) {
-  return `
-    <div class="step-header-banner">
-      <span class="step-label-pill">Langkah 9 • Selesai</span>
-      <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
-      <p class="step-desc-text">Seluruh tahapan modul ini telah tuntas dipelajari.</p>
-    </div>
-
-    <div class="celebrate-card">
-      <div class="celebrate-badge-tag">Pencapaian Modul</div>
-      <h2 class="celebrate-title">Modul Selesai Dikuasai</h2>
-      <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
-      <p class="celebrate-desc">
-        Kamu telah menuntaskan seluruh tahapan pembelajaran, latihan interaktif, dan evaluasi kuis pada modul ini.
-      </p>
-
-      <div class="celebrate-reward-pill">
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Status</span>
-          <span class="celebrate-reward-val">Tuntas 100%</span>
-        </div>
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Evaluasi</span>
-          <span class="celebrate-reward-val highlight">KKM 70</span>
-        </div>
-        <div class="celebrate-reward-item">
-          <span class="celebrate-reward-label">Tingkat</span>
-          <span class="celebrate-reward-val">${escapeHtml(lesson.level)} Dasar</span>
-        </div>
-      </div>
-
-      <div class="celebrate-actions">
-        <button type="button" class="btn-celebrate-primary" onclick="openLesson(${lesson.nextLessonId || 2})">
-          <span>Lanjut ke Pelajaran ${lesson.nextLessonId || 2} &rarr;</span>
-        </button>
-
-        <div class="celebrate-sub-actions">
-          <button type="button" class="btn-celebrate-secondary" onclick="goToLessonStep(6)">
-            <span>Review Kuis</span>
-          </button>
-          <button type="button" class="btn-celebrate-secondary" onclick="closeLessonToCatalog()">
-            <span>Daftar Modul Kurikulum</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
-}
-
-// ====================================================
-// STATE & HELPER PETA KOTA JEPANG INTERAKTIF
-// ====================================================
-let activeJapanCityId = 'tokyo';
-
-function selectJapanCity(cityId) {
-  const cities = getActiveJapanCities();
-  const found = cities.find(c => c.id === cityId) || cities[0];
-  if (!found) return;
-
-  activeJapanCityId = found.id;
-
-  // Update pin active state
-  cities.forEach(c => {
-    const pinEl = document.getElementById(`japan-pin-${c.id}`);
-    const tabEl = document.getElementById(`japan-city-btn-${c.id}`);
-    if (pinEl) {
-      if (c.id === found.id) pinEl.classList.add('active');
-      else pinEl.classList.remove('active');
-    }
-    if (tabEl) {
-      if (c.id === found.id) tabEl.classList.add('active');
-      else tabEl.classList.remove('active');
-    }
-  });
-
-  // Update active city detail card
-  const detailEl = document.getElementById('japan-city-detail-card');
-  if (detailEl) {
-    detailEl.innerHTML = `
-      <div class="city-detail-header">
-        <div class="city-detail-title-col">
-          <div class="city-detail-kanji-wrap">
-            <span class="city-kanji-large">${escapeHtml(found.kanji)}</span>
-            <span class="city-kana-sub">${escapeHtml(found.kana)} (${escapeHtml(found.romaji)})</span>
-          </div>
-          <h4 class="city-name-latin">${escapeHtml(found.name)}</h4>
-          <span class="city-region-badge">${escapeHtml(found.region)}</span>
-        </div>
-        <button type="button" class="btn-city-audio" onclick="speakJapanese('${escapeHtml(found.kana || found.name)}')">
-          <span>Dengar Pelafalan</span>
-        </button>
-      </div>
-
-      <p class="city-detail-desc">${escapeHtml(found.desc)}</p>
-
-      <div class="city-highlights-grid">
-        <div class="city-highlight-box">
-          <span class="highlight-label">Objek & Ciri Khas:</span>
-          <span class="highlight-val">${escapeHtml(found.highlights)}</span>
-        </div>
-        <div class="city-highlight-box">
-          <span class="highlight-label">Kuliner Khas:</span>
-          <span class="highlight-val">${escapeHtml(found.food)}</span>
-        </div>
-      </div>
-    `;
-  }
-
-  // Play audio
-  speakJapanese(found.kana || found.name);
-}
-
-// ====================================================
-// RENDER KONTEN MATERI (STUDY) GAYA NIHONGOTOJAPAN
-// ====================================================
-function renderLessonStudyContent(lesson) {
-  const container = document.getElementById('lesson-study-content');
-  if (!container) return;
-
-  // 1. Overview List
-  const overviewHtml = (lesson.overview || []).map(item => `<li>${escapeHtml(item)}</li>`).join('');
-
-  // 2. Sections
-  const sectionsHtml = (lesson.sections || []).map(sec => {
-    let dialoguesHtml = '';
-    if (sec.dialogues && sec.dialogues.length > 0) {
-      dialoguesHtml = `
-        <div class="example-cards-grid">
-          ${sec.dialogues.map(d => `
-            <div class="example-dialogue-card">
-              <div class="example-text-col">
-                <div class="example-jp-phrase">${escapeHtml(d.jp)}</div>
-                <div class="example-romaji-phrase">${escapeHtml(d.romaji)}</div>
-                <div class="example-id-meaning">${escapeHtml(d.meaning)}</div>
-              </div>
-              <button type="button" class="btn-phrase-audio" onclick="speakJapanese('${escapeHtml(d.audio || d.jp)}')">
-                <span>Dengar Audio</span>
-              </button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    let formulaHtml = '';
-    if (sec.formula) {
-      formulaHtml = `
-        <div class="grammar-formula-box">
-          <div class="grammar-formula-title">Pola Rumus Kalimat:</div>
-          <div class="grammar-formula-code">${escapeHtml(sec.formula)}</div>
-          ${sec.formulaDesc ? `<div class="grammar-formula-desc">${escapeHtml(sec.formulaDesc)}</div>` : ''}
-        </div>
-      `;
-    }
-
-    // 2a. Modul Visual 3 Aksara (Hiragana, Katakana, Kanji)
-    let writingIntroHtml = '';
-    if (sec.writingIntro) {
-      writingIntroHtml = `
-        <div class="writing-intro-grid">
-          <div class="writing-intro-card card-hiragana">
-            <div class="writing-card-badge">Aksara 1</div>
-            <div class="writing-card-main-jp">ひらがな</div>
-            <div class="writing-card-title">Hiragana (Asli)</div>
-            <p class="writing-card-desc">Bentuk melengkung lentur dan halus. Digunakan untuk menulis kosakata asli Jepang dan partikel tata bahasa.</p>
-            <div class="writing-card-example">
-              <span class="ex-label">Contoh:</span>
-              <span class="ex-val">ありがとう (Arigatou), ねこ (Neko)</span>
-            </div>
-            <button type="button" class="btn-writing-audio" onclick="speakJapanese('ひらがな')">
-              <span>Pelafalan Audio</span>
-            </button>
-          </div>
-
-          <div class="writing-intro-card card-katakana">
-            <div class="writing-card-badge">Aksara 2</div>
-            <div class="writing-card-main-jp">カタカナ</div>
-            <div class="writing-card-title">Katakana (Serapan)</div>
-            <p class="writing-card-desc">Bentuk bersudut tegas, lurus, dan kaku. Digunakan untuk menyerap kata bahasa asing dan nama orang/negara luar.</p>
-            <div class="writing-card-example">
-              <span class="ex-label">Contoh:</span>
-              <span class="ex-val">パン (Pan), コーヒー (Kōhī), インドネシア</span>
-            </div>
-            <button type="button" class="btn-writing-audio" onclick="speakJapanese('カタカナ')">
-              <span>Pelafalan Audio</span>
-            </button>
-          </div>
-
-          <div class="writing-intro-card card-kanji">
-            <div class="writing-card-badge">Aksara 3</div>
-            <div class="writing-card-main-jp">漢字</div>
-            <div class="writing-card-title">Kanji (Simbol Makna)</div>
-            <p class="writing-card-desc">Berasal dari lukisan piktogram alam kuno. Satu huruf melambangkan makna utuh, bukan hanya bunyi huruf.</p>
-            <div class="writing-card-example">
-              <span class="ex-label">Contoh:</span>
-              <span class="ex-val">山 (Gunung), 川 (Sungai), 日本 (Jepang)</span>
-            </div>
-            <button type="button" class="btn-writing-audio" onclick="speakJapanese('かんじ')">
-              <span>Pelafalan Audio</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    // 2b. Modul Simbol Kanji Alam Dasar
-    let kanjiSymbolsHtml = '';
-    if (sec.kanjiSymbols && sec.kanjiSymbols.length > 0) {
-      kanjiSymbolsHtml = `
-        <div class="kanji-nature-grid">
-          ${sec.kanjiSymbols.map(k => `
-            <div class="kanji-nature-card">
-              <div class="kanji-symbol-large">${escapeHtml(k.kanji)}</div>
-              <div class="kanji-reading-romaji">${escapeHtml(k.romaji)}</div>
-              <div class="kanji-nature-meaning">${escapeHtml(k.meaning)}</div>
-              <button type="button" class="btn-kanji-audio" onclick="speakJapanese('${escapeHtml(k.audio || k.kanji)}')">
-                <span>Audio</span>
-              </button>
-            </div>
-          `).join('')}
-        </div>
-      `;
-    }
-
-    // 2c. Modul Peta Interaktif Kepulauan Jepang & Kota Terkenal
-    let japanMapHtml = '';
-    if (sec.japanMapModule) {
-      const cities = getActiveJapanCities();
-      const cityPills = cities.map(c => `
-        <button type="button" id="japan-city-btn-${c.id}" class="japan-city-tab-btn ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')">
-          <span>${escapeHtml(c.name)} (${escapeHtml(c.kanji)})</span>
-        </button>
-      `).join('');
-
-      const mapPins = cities.map(c => `
-        <g id="japan-pin-${c.id}" class="japan-map-pin ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')" style="cursor:pointer">
-          <circle cx="${c.pinX}" cy="${c.pinY}" r="11" class="pin-circle-halo"></circle>
-          <circle cx="${c.pinX}" cy="${c.pinY}" r="6.5" class="pin-circle-outer"></circle>
-          <circle cx="${c.pinX}" cy="${c.pinY}" r="3" class="pin-circle-inner"></circle>
-          <text x="${c.pinX}" y="${c.pinY - 10}" class="pin-text-label" text-anchor="middle">${escapeHtml(c.name)}</text>
-        </g>
-      `).join('');
-
-      japanMapHtml = `
-        <div class="japan-map-interactive-module">
-          <div class="japan-map-top-bar">
-            <span class="japan-map-hint">Pilih atau klik salah satu kota pada peta untuk melihat profil dan mendengar pelafalannya:</span>
-            <div class="japan-cities-tabs-bar">
-              ${cityPills}
-            </div>
-          </div>
-
-          <div class="japan-map-display-layout">
-            <div class="japan-map-svg-wrap">
-              <svg viewBox="140 10 460 410" class="japan-map-svg" preserveAspectRatio="xMidYMid meet">
-                <defs>
-                  <linearGradient id="islandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stop-color="#E2E8F0"/>
-                    <stop offset="100%" stop-color="#CBD5E1"/>
-                  </linearGradient>
-                </defs>
-
-                <!-- Pulau Hokkaido (Utara) -->
-                <path class="japan-island-path island-hokkaido" d="M 460 70 Q 485 30 540 45 Q 590 60 575 105 Q 545 135 500 115 Q 460 110 455 90 Z" />
-                <text x="515" y="60" class="island-watermark-text" text-anchor="middle">HOKKAIDO</text>
-
-                <!-- Pulau Honshu (Utama - Melengkung Tengah) -->
-                <path class="japan-island-path island-honshu" d="M 480 140 Q 495 190 475 240 Q 455 270 410 270 Q 360 270 310 290 Q 255 305 245 285 Q 285 260 340 250 Q 390 240 420 210 Q 450 170 470 140 Z" />
-                <text x="405" y="235" class="island-watermark-text" text-anchor="middle">HONSHU</text>
-
-                <!-- Pulau Shikoku (Selatan Tengah) -->
-                <path class="japan-island-path island-shikoku" d="M 315 305 Q 355 295 370 325 Q 345 345 310 330 Z" />
-                <text x="340" y="322" class="island-watermark-text-small" text-anchor="middle">SHIKOKU</text>
-
-                <!-- Pulau Kyushu (Barat Daya) -->
-                <path class="japan-island-path island-kyushu" d="M 235 300 Q 255 315 245 365 Q 215 390 195 360 Q 185 315 220 295 Z" />
-                <text x="220" y="348" class="island-watermark-text-small" text-anchor="middle">KYUSHU</text>
-
-                <!-- Pin Kota Interaktif -->
-                ${mapPins}
-              </svg>
-            </div>
-
-            <!-- Panel Detail Kota Terpilih -->
-            <div class="japan-city-detail-panel" id="japan-city-detail-card">
-              <!-- Terisi otomatis oleh selectJapanCity -->
-            </div>
-          </div>
-        </div>
-      `;
-    }
-
-    return `
-      <div class="nihongo-section-block">
-        <h3 class="nihongo-section-title">
-          <span class="nihongo-section-num">${sec.num}</span>
-          <span>${escapeHtml(sec.title)}</span>
-        </h3>
-        <div class="nihongo-prose-text">
-          <p>${escapeHtml(sec.desc)}</p>
-        </div>
-        ${writingIntroHtml}
-        ${kanjiSymbolsHtml}
-        ${japanMapHtml}
-        ${formulaHtml}
-        ${dialoguesHtml}
-      </div>
-    `;
-  }).join('');
-
-  // 3. Vocab Grid
-  const vocabHtml = (lesson.vocabList || []).map(v => `
-    <div class="study-vocab-item">
-      <div>
-        <div class="vocab-item-jp">${escapeHtml(v.jp)}</div>
-        <div class="vocab-item-romaji">${escapeHtml(v.romaji)}</div>
-        <div class="vocab-item-meaning">${escapeHtml(v.meaning)}</div>
-      </div>
-      <button type="button" class="btn-vocab-item-audio" onclick="speakJapanese('${escapeHtml(v.audio || v.jp)}')">
-        <span>Audio</span>
-      </button>
-    </div>
-  `).join('');
-
-  container.innerHTML = `
-    <div class="nihongo-study-card">
-      <div class="nihongo-hero-header">
-        <div class="nihongo-meta-row">
-          <span class="nihongo-tag-chip">${escapeHtml(lesson.level)} Dasar</span>
-          <span class="nihongo-time-chip">${lesson.estMinutes} Menit Pelajaran</span>
-          
-        </div>
-        <h1 class="nihongo-lesson-h1">${escapeHtml(lesson.title)}</h1>
-        <p class="nihongo-lesson-sub">${escapeHtml(lesson.subtitle)}</p>
-      </div>
-
-      <div class="study-culture-box" style="margin-bottom:1.8rem; background:#FAF6F0; border-color:#E2D7CC;">
-        <div class="study-culture-title" style="color:#64554B;">Tujuan Pembelajaran Modul Ini:</div>
-        <ul style="margin:0 0 0 1.2rem; color:#4A3B32; font-size:0.92rem; line-height:1.6;">
-          ${overviewHtml}
-        </ul>
-      </div>
-
-      ${sectionsHtml}
-
-      <div class="nihongo-section-block">
-        <h3 class="nihongo-section-title">
-          <span>Daftar Kosakata Penting Pelajaran Ini</span>
-        </h3>
-        <div class="study-vocab-grid">
-          ${vocabHtml}
-        </div>
-      </div>
-
-      ${lesson.cultureTip ? `
-        <div class="study-culture-box">
-          <div class="study-culture-title">Tips Praktis & Wawasan Budaya:</div>
-          <div class="study-culture-desc">${escapeHtml(lesson.cultureTip)}</div>
-        </div>
-      ` : ''}
-
-      <div class="study-cta-box">
-        <div class="study-cta-title">Sudah Siap Menguji Pemahaman?</div>
-        <div class="study-cta-desc">Kerjakan latihan pilihan ganda singkat untuk memastikan kamu telah menguasai materi ini dan klaim bonus poinnya.</div>
-        <button type="button" class="btn-start-lesson-quiz" onclick="switchLessonViewTab('quiz')">
-          <span>Mulai Latihan &amp; Kuis Pemahaman</span>
-        </button>
-      </div>
-    </div>
-  `;
-
-  // Auto-init kota pertama jika modul peta ada di dalam halaman
-  setTimeout(() => {
-    if (document.getElementById('japan-city-detail-card')) {
-      selectJapanCity(activeJapanCityId);
-    }
-  }, 60);
-}
-
-// ====================================================
-// RENDER KONTEN KUIS PEMAHAMAN (QUIZ)
-// ====================================================
-function renderLessonQuizContent(lesson) {
-  const container = document.getElementById('lesson-quiz-content');
-  if (!container) return;
-
+// Navigasi Pindah Soal Kuis (Step-by-step)
+function goToNextQuizQuestion(nextIdx) {
+  const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
   const quizList = lesson.quiz || [];
+  if (nextIdx >= quizList.length) {
+    showQuizSummaryCard(lesson.id);
+    return;
+  }
 
-  const questionsHtml = quizList.map((item, qIdx) => {
-    return `
-      <div class="lesson-quiz-item-card" id="lesson-quiz-card-${qIdx}">
-        <div class="quiz-item-header">
-          <span class="quiz-q-badge">Soal ${qIdx + 1} dari ${quizList.length}</span>
-        </div>
-        <div class="quiz-q-prompt">${escapeHtml(item.q)}</div>
+  // Sembunyikan soal lama
+  const prevCard = document.getElementById(`lesson-quiz-card-${currentActiveQuizIndex}`);
+  if (prevCard) prevCard.style.display = 'none';
 
-        ${item.audio ? `
-          <button type="button" class="btn-quiz-chokai-audio" onclick="speakJapanese('${escapeHtml(item.audio)}')">
-            <span>Dengar Audio Pelafalan</span>
-          </button>
-        ` : ''}
+  currentActiveQuizIndex = nextIdx;
 
-        <div class="quiz-options-list">
-          ${item.options.map((optText, optIdx) => `
-            <button type="button" class="btn-quiz-option" id="btn-quiz-opt-${qIdx}-${optIdx}" onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
-              <span>${escapeHtml(optText)}</span>
-            </button>
-          `).join('')}
-        </div>
+  // Tampilkan soal baru
+  const nextCard = document.getElementById(`lesson-quiz-card-${nextIdx}`);
+  if (nextCard) {
+    nextCard.style.display = 'block';
+    nextCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
 
-        <div class="quiz-item-feedback" id="quiz-feedback-${qIdx}"></div>
-      </div>
-    `;
-  }).join('');
-
-  container.innerHTML = `
-    <div class="nihongo-quiz-wrapper">
-      <div class="nihongo-quiz-header">
-        <div class="nihongo-quiz-title-wrap">
-          <h2>Latihan &amp; Kuis Cek Pemahaman</h2>
-          <p>Pilihlah salah satu jawaban yang paling tepat. Hasil penilaian akan otomatis tercatat ke laporan evaluasi guru.</p>
-        </div>
-        <div class="quiz-score-live-badge">
-          <span>Nilai: </span>
-          <strong id="lesson-quiz-live-score">0</strong> / 100
-        </div>
-      </div>
-
-      <div class="lesson-quiz-questions-wrap">
-        ${questionsHtml}
-      </div>
-
-      <div class="quiz-final-actions-card" id="quiz-final-actions-card">
-        <div class="study-cta-title">Latihan Selesai!</div>
-        <div class="study-cta-desc" id="quiz-final-summary-desc">Kerja bagus! Seluruh soal pemahaman telah selesai kamu kerjakan.</div>
-        
-        <div class="quiz-final-stats-row">
-          <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-green" id="final-stat-correct">0</span>
-            <span class="quiz-final-stat-label">Jawaban Benar</span>
-          </div>
-          <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-red" id="final-stat-wrong">0</span>
-            <span class="quiz-final-stat-label">Jawaban Salah</span>
-          </div>
-          <div class="quiz-final-stat-col">
-            <span class="quiz-final-stat-val text-amber" id="final-stat-points">Grade -</span>
-            <span class="quiz-final-stat-label">Predikat Nilai</span>
-          </div>
-        </div>
-
-        <div class="quiz-final-btns">
-          
-          <button type="button" class="btn-quiz-action-back" onclick="switchLessonViewTab('study')">
-            <span>Baca Ulang Materi</span>
-          </button>
-          <button type="button" class="btn-quiz-action-next" onclick="openNextLesson()">
-            <span>Lanjut ke Pelajaran Berikutnya</span>
-          </button>
-        </div>
-      </div>
-    </div>
-  `;
+  // Update progress bar
+  const stepText = document.getElementById('quiz-progress-step-text');
+  const fillBar = document.getElementById('quiz-progress-fill-bar');
+  if (stepText) stepText.textContent = `Soal ${nextIdx + 1} dari ${quizList.length}`;
+  if (fillBar) fillBar.style.width = `${Math.round(((nextIdx + 1) / quizList.length) * 100)}%`;
 }
+window.goToNextQuizQuestion = goToNextQuizQuestion;
 
-// Menjawab Soal Kuis Interaktif
+// Tampilkan Layar Rangkuman Nilai
+function showQuizSummaryCard(lessonId) {
+  // Sembunyikan semua kartu soal
+  const cardsWrap = document.getElementById('lesson-quiz-questions-wrap');
+  if (cardsWrap) cardsWrap.style.display = 'none';
+
+  const progTop = document.getElementById('quiz-top-progress-card');
+  if (progTop) progTop.style.display = 'none';
+
+  // Tampilkan final summary card
+  const finalCard = document.getElementById('quiz-final-actions-card');
+  if (finalCard) {
+    finalCard.style.display = 'block';
+    finalCard.classList.add('show');
+    finalCard.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+window.showQuizSummaryCard = showQuizSummaryCard;
+
+// Ulangi Mengerjakan Kuis
+function retakeLessonQuiz(lessonId) {
+  try {
+    localStorage.removeItem('sijapanese_lesson_quiz_' + lessonId);
+  } catch (e) { }
+  currentLessonQuizAnswers = {};
+  currentActiveQuizIndex = 0;
+  goToLessonStep(currentLessonStepIndex);
+}
+window.retakeLessonQuiz = retakeLessonQuiz;
+
+// Menjawab Opsi Kuis Interaktif
 function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
   const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
   const qItem = (lesson.quiz || [])[qIdx];
   if (!qItem) return;
 
-  // Cek jika sudah pernah dijawab atau kuis sudah tuntas dikerjakan
+  // Cek jika sudah pernah dijawab
   if (currentLessonQuizAnswers[qIdx] !== undefined) return;
   const saved = getSavedLessonQuiz(lesson.id);
   if (saved) return;
 
-  const isCorrect = selectedOptIdx === qItem.correctIndex;
+  const correctIdx = qItem.correctIndex !== undefined ? qItem.correctIndex : qItem.answer;
+  const isCorrect = selectedOptIdx === correctIdx;
   currentLessonQuizAnswers[qIdx] = { isCorrect, selectedOptIdx };
 
   const card = document.getElementById(`lesson-quiz-card-${qIdx}`);
   const feedbackEl = document.getElementById(`quiz-feedback-${qIdx}`);
   const clickedBtn = document.getElementById(`btn-quiz-opt-${qIdx}-${selectedOptIdx}`);
-  const correctBtn = document.getElementById(`btn-quiz-opt-${qIdx}-${qItem.correctIndex}`);
+  const correctBtn = document.getElementById(`btn-quiz-opt-${qIdx}-${correctIdx}`);
+  const actionBar = document.getElementById(`quiz-action-bar-${qIdx}`);
+  const statusBadge = document.getElementById(`quiz-status-badge-${qIdx}`);
 
   // Disable all options in this question
   qItem.options.forEach((_, optIdx) => {
@@ -5055,39 +5868,41 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     if (typeof playPositiveChime === 'function') playPositiveChime();
     if (card) card.classList.add('answered-correct');
     if (clickedBtn) clickedBtn.classList.add('correct');
+    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#16A34A;">✓ Jawaban Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show correct';
-      feedbackEl.innerHTML = `<strong>Jawaban Benar!</strong> ${escapeHtml(qItem.explanation || '')}`;
+      feedbackEl.innerHTML = `<strong>Tepat Sekali!</strong> ${escapeHtml(qItem.explanation || 'Pemahaman konsep kamu sudah tepat.')}`;
     }
   } else {
     if (typeof playNegativeTone === 'function') playNegativeTone();
     if (card) card.classList.add('answered-wrong');
     if (clickedBtn) clickedBtn.classList.add('wrong');
     if (correctBtn) correctBtn.classList.add('correct');
+    if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Belum Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show wrong';
-      feedbackEl.innerHTML = `<strong>Jawaban Salah.</strong> Jawaban yang benar adalah: "${escapeHtml(qItem.options[qItem.correctIndex])}". ${escapeHtml(qItem.explanation || '')}`;
+      const cleanCorrectAnswerText = (qItem.options[correctIdx] || '').replace(/^[A-D][\.\:\)]\s*/i, '');
+      feedbackEl.innerHTML = `<strong>Kurang Tepat.</strong> Jawaban yang benar: "<strong>${escapeHtml(cleanCorrectAnswerText)}</strong>". ${escapeHtml(qItem.explanation || '')}`;
     }
   }
 
-  // Update progress indicator
+  // Tampilkan tombol navigasi lanjut
+  if (actionBar) {
+    actionBar.style.display = 'flex';
+  }
+
+  // Update skor kuis
   const totalQuestions = (lesson.quiz || []).length || 1;
   const answeredCount = Object.keys(currentLessonQuizAnswers).length;
   const correctCount = Object.values(currentLessonQuizAnswers).filter(a => a.isCorrect).length;
   const currentScore = Math.round((correctCount / totalQuestions) * 100);
 
-  const progEl = document.getElementById('quiz-progress-indicator');
-  if (progEl) {
-    progEl.textContent = `Progress: ${answeredCount} / ${totalQuestions} Soal Terjawab`;
-  }
-
-  // Jika semua soal sudah dijawab -> Selesaikan kuis dan simpan penilaian secara permanen
+  // Jika seluruh soal selesai dijawab, rekam penilaian
   if (answeredCount >= totalQuestions) {
     finishLessonQuiz(lesson, correctCount, totalQuestions, currentScore);
   }
 }
 
-// Selesaikan Kuis & Simpan Hasil Evaluasi Permanen
 function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
   const wrongCount = Math.max(0, totalQuestions - correctCount);
   const isPassed = score >= 70;
@@ -5182,26 +5997,26 @@ function finishLessonQuiz(lesson, correctCount, totalQuestions, score) {
     progEl.style.borderColor = isPassed ? '#A7F3D0' : '#FECACA';
   }
 
-  // Tampilkan card ringkasan hasil
+  // Siapkan data di card ringkasan hasil
   const finalCard = document.getElementById('quiz-final-actions-card');
   if (finalCard) {
+    const scoreCircleEl = document.getElementById('final-stat-score-circle');
     const correctEl = document.getElementById('final-stat-correct');
     const wrongEl = document.getElementById('final-stat-wrong');
     const pointsEl = document.getElementById('final-stat-points');
     const descEl = document.getElementById('quiz-final-summary-desc');
+    const titleEl = document.getElementById('quiz-final-title-text');
 
+    if (scoreCircleEl) scoreCircleEl.textContent = score;
     if (correctEl) correctEl.textContent = `${correctCount} Soal`;
     if (wrongEl) wrongEl.textContent = `${wrongCount} Soal`;
     if (pointsEl) pointsEl.textContent = grade;
+    if (titleEl) titleEl.textContent = isPassed ? 'Kuis Berhasil Diselesaikan!' : 'Evaluasi Memerlukan Remedial';
     if (descEl) {
       descEl.innerHTML = isPassed
         ? `Evaluasi tuntas dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai telah tercatat di Rapor Guru.`
-        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong>. Nilai tercatat di Rapor Guru. Silakan ulas kembali materi pada langkah sebelumnya.`;
+        : `Evaluasi selesai dengan nilai <strong>${score} / 100 (${grade})</strong> (KKM: 70). Nilai tercatat di Rapor Guru. Silakan ulas kembali materi pada langkah sebelumnya atau ulangi kuis.`;
     }
-
-    finalCard.classList.add('show');
-    finalCard.style.display = 'block';
-    finalCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 }
 
@@ -5224,6 +6039,284 @@ function switchLessonViewTab(tab) {
     goToLessonStep(2);
   }
 }
+
+// ----------------------------------------------------
+// STEP 8: WAWASAN BUDAYA & INTERAKTIF (TAMBAHAN)
+// ----------------------------------------------------
+function renderStepTambahan(lesson) {
+  // Hanya gunakan modul peta jika Pelajaran 1
+  if (lesson.id === 1) {
+    const cities = getActiveJapanCities();
+    const cityPills = cities.map(c => `
+      <button type="button" id="japan-city-btn-${c.id}" class="japan-city-tab-btn ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')">
+        <span>${escapeHtml(c.name)} (${escapeHtml(c.kanji)})</span>
+      </button>
+    `).join('');
+
+    const mapPins = cities.map(c => `
+      <g id="japan-pin-${c.id}" class="japan-map-pin ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')" style="cursor:pointer">
+        <circle cx="${c.pinX}" cy="${c.pinY}" r="11" class="pin-circle-halo"></circle>
+        <circle cx="${c.pinX}" cy="${c.pinY}" r="6.5" class="pin-circle-outer"></circle>
+        <circle cx="${c.pinX}" cy="${c.pinY}" r="3" class="pin-circle-inner"></circle>
+        <text x="${c.pinX}" y="${c.pinY - 10}" class="pin-text-label" text-anchor="middle">${escapeHtml(c.name)}</text>
+      </g>
+    `).join('');
+
+    return `
+      <div class="step-header-banner">
+        <span class="step-label-pill">Langkah 8 • Peta Kota &amp; Budaya</span>
+        <h2 class="step-main-title">Eksplorasi Peta Kota Jepang &amp; Wawasan Budaya</h2>
+        <p class="step-desc-text">Klik titik nama kota pada peta untuk melihat profil kuliner dan mendengar pelafalan aslinya:</p>
+      </div>
+
+      <div class="nihongo-study-card">
+        <div class="japan-map-interactive-module">
+          <div class="japan-map-top-bar">
+            <span class="japan-map-hint">Pilih kota pada tombol tab atau klik pin di peta:</span>
+            <div class="japan-cities-tabs-bar">
+              ${cityPills}
+            </div>
+          </div>
+
+          <div class="japan-map-display-layout">
+            <div class="japan-map-svg-wrap">
+              <svg viewBox="140 10 460 410" class="japan-map-svg" preserveAspectRatio="xMidYMid meet">
+                <defs>
+                  <linearGradient id="islandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#E2D7CC"/>
+                    <stop offset="100%" stop-color="#CBD5E1"/>
+                  </linearGradient>
+                </defs>
+                <path class="japan-island-path island-hokkaido" d="M 460 70 Q 485 30 540 45 Q 590 60 575 105 Q 545 135 500 115 Q 460 110 455 90 Z" />
+                <text x="515" y="60" class="island-watermark-text" text-anchor="middle">HOKKAIDO</text>
+                <path class="japan-island-path island-honshu" d="M 480 140 Q 495 190 475 240 Q 455 270 410 270 Q 360 270 310 290 Q 255 305 245 285 Q 285 260 340 250 Q 390 240 420 210 Q 450 170 470 140 Z" />
+                <text x="405" y="235" class="island-watermark-text" text-anchor="middle">HONSHU</text>
+                <path class="japan-island-path island-shikoku" d="M 315 305 Q 355 295 370 325 Q 345 345 310 330 Z" />
+                <text x="340" y="322" class="island-watermark-text-small" text-anchor="middle">SHIKOKU</text>
+                <path class="japan-island-path island-kyushu" d="M 235 300 Q 255 315 245 365 Q 215 390 195 360 Q 185 315 220 295 Z" />
+                <text x="220" y="348" class="island-watermark-text-small" text-anchor="middle">KYUSHU</text>
+                ${mapPins}
+              </svg>
+            </div>
+            <div class="japan-city-detail-panel" id="japan-city-detail-card"></div>
+          </div>
+        </div>
+      </div>
+    `;
+  }
+
+  // Wawasan Budaya Tematik untuk Pelajaran 2 dan seterusnya (termasuk 17, 18, 19)
+  let cultureFacts = [];
+  if (lesson.id === 17) {
+    cultureFacts = [
+      {
+        theme: 'theme-aizome',
+        title: 'Filosofi Hinomaru & Samudra Pasifik',
+        desc: 'Matahari terbit (Hi no Maru) melambangkan awal baru, harapan hidup cerah, dan energi batin yang tulus. Posisi Jepang di timur Pasifik menjadikannya jembatan penting perdagangan Asia-Pasifik.'
+      },
+      {
+        theme: 'theme-yamabuki',
+        title: 'Jalur Cincin Api & Ribuan Onsen Alami',
+        desc: 'Jepang berada di perjumpaan empat lempeng tektonik utama dunia. Meskipun sering mengalami getaran gempa, fenomena ini menganugerahi Jepang lebih dari 27.000 mata air panas alami (Onsen) dan tanah vulkanik yang sangat subur.'
+      }
+    ];
+  } else if (lesson.id === 18) {
+    cultureFacts = [
+      {
+        theme: 'theme-matcha',
+        title: 'Kearifan 72 Musim Mikro (Sekki)',
+        desc: 'Masyarakat Jepang kuno tidak hanya membagi tahun menjadi 4 musim, tetapi membaginya lebih halus menjadi 24 fase (Sekki) dan 72 musim mikro berdurasi 5 hari. Tiap musim mikro dinamai puitis mengikuti tanda alam, seperti "Burung Walet Tiba" atau "Kodok Mulai Bernyanyi".'
+      },
+      {
+        theme: 'theme-sakura',
+        title: 'Tradisi Matsuri: Simbol Syukur kepada Alam',
+        desc: 'Setiap pergantian musim diiringi perayaan rakyat (Matsuri). Mulai dari Hanami di musim semi, pesta kembang api Hanabi di tepi sungai saat musim panas, hingga festival salju es Yuki Matsuri di musim dingin.'
+      }
+    ];
+  } else if (lesson.id === 19) {
+    cultureFacts = [
+      {
+        theme: 'theme-fuji',
+        title: 'Konsep Ruang Pribadi (Ma) & Menjaga Jarak',
+        desc: 'Orang Jepang jarang berjabat tangan atau berpelukan saat berkenalan. Gestur membungkuk (Ojigi) lahir untuk menjaga konsep "Ma" (jarak fisik aman dan nyaman) tanpa mengurangi rasa hormat terdalam.'
+      },
+      {
+        theme: 'theme-shu',
+        title: 'Sejarah Ojigi dari Zaman Samurai',
+        desc: 'Pada era feodal Jepang, memperlihatkan tengkuk leher saat membungkuk adalah bukti nyata bahwa seorang samurai tidak memiliki niat bermusuhan atau menyembunyikan pedang di balik jubahnya.'
+      }
+    ];
+  } else {
+    cultureFacts = [
+      {
+        theme: 'theme-aizome',
+        title: 'Harmoni Sosial & Konsep Meiwaku (迷惑)',
+        desc: 'Prinsip nomor satu dalam interaksi warga Jepang adalah menghindari Meiwaku (merepotkan atau mengganggu ketenangan orang lain), baik di kereta komuter, ruang publik, maupun lingkungan kerja.'
+      },
+      {
+        theme: 'theme-matcha',
+        title: 'Omotenashi: Pelayanan dengan Sepenuh Jiwa',
+        desc: 'Omotenashi adalah filosofi keramahtamahan tertinggi di Jepang, di mana kebutuhan tamu dilayani dengan penuh ketulusan, perhatian pada detail kecil, dan tanpa mengharapkan uang tip.'
+      }
+    ];
+  }
+
+  return `
+    <div class="step-header-banner">
+      <span class="step-label-pill">Langkah 8 • Wawasan Budaya</span>
+      <h2 class="step-main-title">Wawasan Budaya &amp; Fakta Unik Jepang</h2>
+      <p class="step-desc-text">Perluas cakrawala budaya dan kebiasaan unik masyarakat Jepang yang berkaitan dengan modul ini:</p>
+    </div>
+
+    <div class="nihongo-study-card">
+      <div class="culture-cards-grid">
+        ${cultureFacts.map((cf, cfIdx) => `
+          <div class="culture-fact-card ${cf.theme}">
+            <div class="study-card-badge-group" style="margin-bottom:0.6rem;">
+              <span class="study-card-point-pill">Wawasan 0${cfIdx + 1}</span>
+            </div>
+            <h4 class="culture-card-title">${escapeHtml(cf.title)}</h4>
+            <p class="culture-card-desc">${enhanceTextWithAudioChips(cf.desc)}</p>
+          </div>
+        `).join('')}
+      </div>
+
+      <!-- Interactive Insight Accordion Card -->
+      <div class="interactive-insight-card">
+        <button type="button" class="insight-toggle-btn" onclick="toggleInsightAccordion(this)">
+          <span>Tahukah Kamu? Catatan Budaya untuk Siswa SMK</span>
+          <svg class="insight-arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </button>
+        <div class="insight-content-panel">
+          Pemahaman budaya (*Nihon Jijou*) merupakan modal berharga bagi calon lulusan SMK yang ingin mengikuti program magang kerja (*Kenshuusei*) atau studi ke Jepang. Kebiasaan menjaga kebersihan, ketepatan waktu, dan kepekaan sosial seringkali menjadi pertimbangan utama evaluasi industri Jepang.
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ----------------------------------------------------
+// STEP 9: SELESAI (CELEBRATION & POIN)
+// ----------------------------------------------------
+function renderStepSelesai(lesson) {
+  const nextId = lesson.nextLessonId || (lesson.id + 1);
+
+  return `
+    <div class="step-header-banner">
+      <span class="step-label-pill">Langkah 9 • Selesai</span>
+      <h2 class="step-main-title">Pelajaran Telah Selesai Dikuasai!</h2>
+      <p class="step-desc-text">Kerja luar biasa! Kamu telah menuntaskan seluruh 9 langkah pembelajaran pada modul ini.</p>
+    </div>
+
+    <div class="celebrate-card">
+      <div class="celebrate-badge-tag">Pencapaian Modul</div>
+      <h2 class="celebrate-title">Modul Berhasil Dituntaskan</h2>
+      <div class="celebrate-module-name">${escapeHtml(lesson.title)}</div>
+      <p class="celebrate-desc">
+        Kamu telah menyelesaikan seluruh tahapan: membaca komik interaktif, mempelajari materi inti berbasis kartu, menguasai kosakata terapan, menuntaskan kuis evaluasi pemahaman, serta mengeksplorasi wawasan budaya Jepang.
+      </p>
+
+      <div class="celebrate-reward-pill">
+        <div class="celebrate-reward-item">
+          <span class="celebrate-reward-label">Status</span>
+          <span class="celebrate-reward-val">Tuntas 100%</span>
+        </div>
+        <div class="celebrate-reward-item">
+          <span class="celebrate-reward-label">Bonus Poin</span>
+          <span class="celebrate-reward-val highlight">+${lesson.rewardPoints || 50} Poin</span>
+        </div>
+        <div class="celebrate-reward-item">
+          <span class="celebrate-reward-label">Tingkat</span>
+          <span class="celebrate-reward-val">${escapeHtml(lesson.level || 'Dasar')}</span>
+        </div>
+      </div>
+
+      <div class="celebrate-actions">
+        <button type="button" class="btn-celebrate-primary" onclick="openLesson(${nextId})">
+          <span>Lanjut ke Pelajaran ${nextId} &rarr;</span>
+        </button>
+
+        <div class="celebrate-sub-actions">
+          <button type="button" class="btn-celebrate-secondary" onclick="goToLessonStep(currentLessonStepIndex - 2)">
+            <span>Review Kuis</span>
+          </button>
+          <button type="button" class="btn-celebrate-secondary" onclick="closeLessonToCatalog()">
+            <span>Kembali ke Katalog Modul</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ====================================================
+// INTERAKSI FITUR CARD FILTER & MINI CHALLENGE
+// ====================================================
+function filterSectionCards(targetIdx, totalCards) {
+  const allBtn = document.getElementById('btn-tab-card-all');
+  if (allBtn) {
+    if (targetIdx === 'all') allBtn.classList.add('active');
+    else allBtn.classList.remove('active');
+  }
+  for (let i = 0; i < totalCards; i++) {
+    const tabBtn = document.getElementById(`btn-tab-card-${i}`);
+    if (tabBtn) {
+      if (targetIdx === i) tabBtn.classList.add('active');
+      else tabBtn.classList.remove('active');
+    }
+    const cardEl = document.getElementById(`study-card-item-${i}`);
+    if (cardEl) {
+      if (targetIdx === 'all' || targetIdx === i) {
+        cardEl.style.display = 'block';
+      } else {
+        cardEl.style.display = 'none';
+      }
+    }
+  }
+}
+window.filterSectionCards = filterSectionCards;
+
+function handleMiniChallengeOption(buttonEl, isCorrect, feedbackMsg) {
+  if (!buttonEl) return;
+  const card = buttonEl.closest('.section-mini-challenge-box');
+  if (!card) return;
+
+  const allBtns = card.querySelectorAll('.btn-mini-opt');
+  allBtns.forEach(btn => btn.disabled = true);
+
+  buttonEl.classList.add(isCorrect ? 'correct' : 'wrong');
+
+  if (isCorrect && typeof playPositiveChime === 'function') {
+    playPositiveChime();
+  } else if (!isCorrect && typeof playNegativeTone === 'function') {
+    playNegativeTone();
+  }
+
+  let feedbackEl = card.querySelector('.mini-challenge-feedback');
+  if (feedbackEl) {
+    feedbackEl.className = `mini-challenge-feedback show ${isCorrect ? 'correct' : 'wrong'}`;
+    feedbackEl.innerHTML = `<strong>${isCorrect ? 'Tepat Sekali!' : 'Kurang Tepat.'}</strong> ${escapeHtml(feedbackMsg)}`;
+  }
+}
+window.handleMiniChallengeOption = handleMiniChallengeOption;
+
+function toggleInsightAccordion(buttonEl) {
+  if (!buttonEl) return;
+  const parent = buttonEl.closest('.interactive-insight-card');
+  if (!parent) return;
+  const panel = parent.querySelector('.insight-content-panel');
+  if (!panel) return;
+
+  const isOpen = panel.classList.contains('open');
+  if (isOpen) {
+    panel.classList.remove('open');
+    buttonEl.classList.remove('open');
+  } else {
+    panel.classList.add('open');
+    buttonEl.classList.add('open');
+  }
+}
+window.toggleInsightAccordion = toggleInsightAccordion;
 
 // ====================================================
 // INTERAKSI FITUR BEDAH KALIMAT & HURUF (GAYA NIHONGOTOJAPAN)
@@ -5442,6 +6535,11 @@ window.filterSentenceScript = filterSentenceScript;
 window.highlightWordInSentence = highlightWordInSentence;
 window.toggleHurufExamples = toggleHurufExamples;
 window.checkMiniChallenge = checkMiniChallenge;
+window.filterSectionCards = filterSectionCards;
+window.handleMiniChallengeOption = handleMiniChallengeOption;
+window.toggleInsightAccordion = toggleInsightAccordion;
+window.renderStepTambahan = renderStepTambahan;
+window.renderStepSelesai = renderStepSelesai;
 window.speakJapanese = speakJapanese;
 window.LESSON_DETAIL_DATA = LESSON_DETAIL_DATA;
 window.LESSON_CATALOG_DATA = LESSON_CATALOG_DATA;

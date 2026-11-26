@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675">
+  <defs>
+        <linearGradient id="bgSpring" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF0F5"/>
+      <stop offset="100%" stop-color="#FCE4EC"/>
+    </linearGradient>
+    <linearGradient id="bgSummer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E1F5FE"/>
+      <stop offset="100%" stop-color="#B3E5FC"/>
+    </linearGradient>
+    <linearGradient id="bgAutumn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF3E0"/>
+      <stop offset="100%" stop-color="#FFE0B2"/>
+    </linearGradient>
+    <linearGradient id="bgWinter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ECEFF1"/>
+      <stop offset="100%" stop-color="#CFD8DC"/>
+    </linearGradient>
+  </defs>
+    <!-- 4 Kuadran Musim Indah -->
+  <!-- Kuadran 1: Semi (Kiri Atas) -->
+  <rect x="0" y="0" width="600" height="337" fill="url(#bgSpring)"/>
+  <circle cx="150" cy="120" r="45" fill="#F8C8D5" opacity="0.8"/>
+  <text x="150" y="128" font-family="'Shippori Mincho', serif" font-size="28" font-weight="bold" fill="#BA3D27" text-anchor="middle">春 HARU</text>
+
+  <!-- Kuadran 2: Panas (Kanan Atas) -->
+  <rect x="600" y="0" width="600" height="337" fill="url(#bgSummer)"/>
+  <circle cx="1050" cy="120" r="45" fill="#B3E5FC" opacity="0.8"/>
+  <text x="1050" y="128" font-family="'Shippori Mincho', serif" font-size="28" font-weight="bold" fill="#2B577A" text-anchor="middle">夏 NATSU</text>
+
+  <!-- Kuadran 3: Gugur (Kiri Bawah) -->
+  <rect x="0" y="337" width="600" height="338" fill="url(#bgAutumn)"/>
+  <circle cx="150" cy="520" r="45" fill="#FFE0B2" opacity="0.8"/>
+  <text x="150" y="528" font-family="'Shippori Mincho', serif" font-size="28" font-weight="bold" fill="#B58428" text-anchor="middle">秋 AKI</text>
+
+  <!-- Kuadran 4: Dingin (Kanan Bawah) -->
+  <rect x="600" y="337" width="600" height="338" fill="url(#bgWinter)"/>
+  <circle cx="1050" cy="520" r="45" fill="#CFD8DC" opacity="0.8"/>
+  <text x="1050" y="528" font-family="'Shippori Mincho', serif" font-size="28" font-weight="bold" fill="#4B6B88" text-anchor="middle">冬 FUYU</text>
+
+  <!-- Garis Pemisah Salib Halus -->
+  <line x1="600" y1="0" x2="600" y2="675" stroke="#FAF6F0" stroke-width="6"/>
+  <line x1="0" y1="337" x2="1200" y2="337" stroke="#FAF6F0" stroke-width="6"/>
+
+  <!-- Lingkaran Tengah Harmoni -->
+  <circle cx="600" cy="337" r="180" fill="#FAF6F0" stroke="#E8DEC8" stroke-width="4"/>
+
+  <!-- RIN (Tengah Kiri) & SENSEI (Tengah Kanan) di Dalam Lingkaran Harmoni -->
+  <!-- RIN -->
+  <g transform="translate(530, 260)">
+    <rect x="-18" y="90" width="12" height="50" fill="#2B577A" rx="3"/>
+    <rect x="6" y="90" width="12" height="50" fill="#2B577A" rx="3"/>
+    <path d="M-28,60 L28,60 L34,95 L-34,95 Z" fill="#2B577A"/>
+    <path d="M-30,10 L30,10 L26,62 L-26,62 Z" fill="#3E76A3" rx="4"/>
+    <path d="M-15,10 L0,40 L15,10 Z" fill="#FFFFFF"/>
+    <polygon points="0,22 -5,48 0,55 5,48" fill="#BA3D27"/>
+
+    <g transform="translate(0, -25)">
+      <circle cx="0" cy="0" r="36" fill="#543325"/>
+      <circle cx="0" cy="4" r="30" fill="#FDEFE5"/>
+      <circle cx="-12" cy="12" r="5" fill="#F2A8A8" opacity="0.6"/>
+      <circle cx="12" cy="12" r="5" fill="#F2A8A8" opacity="0.6"/>
+      <circle cx="-10" cy="4" r="6" fill="#2B211E"/>
+      <circle cx="10" cy="4" r="6" fill="#2B211E"/>
+      <path d="M-4,18 Q0,21 4,18" stroke="#BA3D27" stroke-width="2" fill="none"/>
+      <path d="M-30,-8 Q-12,-20 0,-12 Q12,-20 30,-8 Z" fill="#543325"/>
+      <polygon points="-24,-24 -10,-16 -18,-8" fill="#BA3D27"/>
+    </g>
+  </g>
+
+  <!-- SENSEI -->
+  <g transform="translate(670, 245)">
+    <rect x="-20" y="105" width="14" height="55" fill="#3B312B" rx="4"/>
+    <rect x="6" y="105" width="14" height="55" fill="#3B312B" rx="4"/>
+    <path d="M-34,25 L34,25 L30,108 L-30,108 Z" fill="#3D6B4F" rx="5"/>
+    <path d="M-12,25 L0,60 L12,25 Z" fill="#FFFFFF"/>
+    <polygon points="0,35 -4,80 0,86 4,80" fill="#B58428"/>
+
+    <g transform="translate(0, -15)">
+      <circle cx="0" cy="0" r="38" fill="#2B2523"/>
+      <circle cx="0" cy="4" r="32" fill="#FDEFE5"/>
+      <rect x="-20" y="0" width="15" height="10" rx="2" stroke="#2B211E" stroke-width="2" fill="none"/>
+      <rect x="5" y="0" width="15" height="10" rx="2" stroke="#2B211E" stroke-width="2" fill="none"/>
+      <circle cx="-12" cy="5" r="5" fill="#2B211E"/>
+      <circle cx="12" cy="5" r="5" fill="#2B211E"/>
+      <path d="M-6,20 Q0,24 6,20" stroke="#BA3D27" stroke-width="2.2" fill="none"/>
+      <path d="M-35,-12 Q-8,-28 20,-20 Z" fill="#2B2523"/>
+    </g>
+  </g>
+
+  <!-- Ornamen 4 Musim di Luar Lingkaran -->
+  <!-- Kelopak Sakura (Semi) -->
+  <circle cx="280" cy="180" r="14" fill="#F2AEC1"/>
+  <!-- Kembang Api Mini (Panas) -->
+  <g stroke="#BA3D27" stroke-width="3" stroke-linecap="round">
+    <line x1="920" y1="160" x2="940" y2="140"/>
+    <line x1="930" y1="180" x2="950" y2="180"/>
+    <line x1="910" y1="190" x2="925" y2="205"/>
+  </g>
+  <!-- Daun Maple Momiji (Gugur) -->
+  <polygon points="280,460 290,440 305,455 315,435 320,460 300,475" fill="#BA3D27"/>
+  <!-- Kristal Salju (Dingin) -->
+  <g stroke="#4B6B88" stroke-width="2.5" stroke-linecap="round">
+    <line x1="920" y1="460" x2="920" y2="490"/>
+    <line x1="905" y1="475" x2="935" y2="475"/>
+    <line x1="910" y1="465" x2="930" y2="485"/>
+  </g>
+
+  <rect x="420" y="570" width="360" height="46" rx="23" fill="#FAF6F0" opacity="0.95"/>
+  <text x="600" y="600" font-family="'Shippori Mincho', serif" font-size="19" font-weight="bold" fill="#2B211E" text-anchor="middle" letter-spacing="2">四季の巡り • EMPAT MUSIM JEPANG</text>
+</svg>

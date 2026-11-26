@@ -599,7 +599,7 @@ html, body {
     backdrop-filter: blur(16px) !important;
     -webkit-backdrop-filter: blur(16px) !important;
     border-top: 1px solid #E2D7CC !important;
-    z-index: 99999 !important;
+    z-index: 1500 !important;
     box-shadow: 0 -2px 10px rgba(45, 37, 32, 0.05) !important;
   }
 
@@ -630,23 +630,59 @@ html, body {
   }
 
   .mob-nav-btn.active .mob-label {
-    color: #B33E2B !important;
+    color: var(--hue-0-solid, #B33E2B) !important;
     font-weight: 700 !important;
   }
 
   .mob-nav-btn.active .svg-icon {
-    stroke: #B33E2B !important;
+    stroke: var(--hue-0-solid, #B33E2B) !important;
   }
 
-  .mob-kana-badge {
-    font-size: 1.05rem !important;
+  .mob-kana-badge,
+  .mob-nav-btn .kana-badge {
+    font-size: 0.95rem !important;
     font-weight: 700 !important;
     color: #6B5F56 !important;
     line-height: 1 !important;
   }
 
-  .mob-nav-btn.active .mob-kana-badge {
-    color: #B33E2B !important;
+  .mob-nav-btn.active .mob-kana-badge,
+  .mob-nav-btn.active .kana-badge {
+    color: var(--hue-0-solid, #B33E2B) !important;
+  }
+
+  .mob-nav-btn[data-page="materi"].active .mob-label {
+    color: var(--hue-matcha-solid, #346848) !important;
+  }
+  .mob-nav-btn[data-page="materi"].active .svg-icon {
+    stroke: var(--hue-matcha-solid, #346848) !important;
+  }
+
+  .mob-nav-btn[data-page="hiragana"].active .mob-label {
+    color: var(--hue-indigo-solid, #2B577A) !important;
+  }
+  .mob-nav-btn[data-page="hiragana"].active .mob-kana-badge,
+  .mob-nav-btn[data-page="hiragana"].active .kana-badge {
+    color: var(--hue-indigo-solid, #2B577A) !important;
+    background: var(--hue-indigo-tint, #EEF4F8) !important;
+    border-color: var(--hue-indigo-solid, #2B577A) !important;
+  }
+
+  .mob-nav-btn[data-page="katakana"].active .mob-label {
+    color: var(--hue-teal-solid, #2E7278) !important;
+  }
+  .mob-nav-btn[data-page="katakana"].active .mob-kana-badge,
+  .mob-nav-btn[data-page="katakana"].active .kana-badge {
+    color: var(--hue-teal-solid, #2E7278) !important;
+    background: var(--hue-teal-tint, #EDF6F6) !important;
+    border-color: var(--hue-teal-solid, #2E7278) !important;
+  }
+
+  .mob-nav-btn[data-page="games"].active .mob-label {
+    color: var(--hue-gold-solid, #B58428) !important;
+  }
+  .mob-nav-btn[data-page="games"].active .svg-icon {
+    stroke: var(--hue-gold-solid, #B58428) !important;
   }
 }
 

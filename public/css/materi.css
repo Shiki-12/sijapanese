@@ -941,3 +941,1972 @@ button, input, select, textarea {
     animation: none !important;
   }
 }
+
+/* ====================================================
+   WASHI & INK: LESSON DETAIL & STEPPER SYSTEM
+   Unified, Clean, Anti-AI Slop, Accessible
+   ==================================================== */
+
+.nihongo-step-body {
+  animation: stepFadeIn 220ms ease-out;
+}
+
+@keyframes stepFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.nihongo-study-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 28px 24px;
+  box-shadow: 0 2px 10px rgba(45, 37, 32, 0.04);
+  box-sizing: border-box;
+}
+
+/* Step Header Banner */
+.step-header-banner {
+  margin-bottom: 24px;
+}
+
+.step-meta-tag-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+
+.step-label-pill,
+.kalimat-step-tag,
+.badge-pill-brand,
+.badge-pill-sub {
+  display: inline-flex;
+  align-items: center;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--hue-0-solid, #B33E2B);
+  background: var(--hue-0-tint, #FAF0ED);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  padding: 3px 10px;
+  border-radius: 9999px;
+  line-height: 1.25;
+}
+
+.step-est-time {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-muted, #8A8177);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.step-main-title,
+.kalimat-step-title {
+  font-family: 'Shippori Mincho', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin: 6px 0 6px 0;
+  line-height: 1.3;
+}
+
+.step-desc-text,
+.kalimat-step-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  color: var(--ink-soft, #5C554E);
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Step 1: Mulai (Overview, Targets & Characters) */
+.study-goals-box {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+}
+
+.study-goals-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin-bottom: 8px;
+}
+
+.study-goals-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-soft, #5C554E);
+  font-size: 13.5px;
+  line-height: 1.7;
+}
+
+.study-characters-box {
+  margin-top: 20px;
+}
+
+.study-characters-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin-bottom: 12px;
+}
+
+.study-characters-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+
+.character-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 12px 16px;
+  transition: border-color 140ms ease;
+}
+
+.character-card:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+}
+
+.character-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13.5px;
+  flex-shrink: 0;
+}
+
+.character-avatar.avatar-rin {
+  background: #FAF0ED;
+  color: #B33E2B;
+  border: 1px solid #E8DEC8;
+}
+
+.character-avatar.avatar-sensei {
+  background: #EEF4EF;
+  color: #346848;
+  border: 1px solid #D1E0D5;
+}
+
+.character-info .character-name {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  line-height: 1.3;
+}
+
+.character-info .character-role {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  color: var(--ink-muted, #8A8177);
+  line-height: 1.3;
+  margin-top: 2px;
+}
+
+/* Step 2: 4-Panel Manga Strip List */
+.manga-book-container {
+  width: 100%;
+  max-width: 820px;
+  margin: 0 auto;
+}
+
+.manga-panel-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.manga-panel-item {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.04);
+}
+
+.manga-panel-topbar {
+  padding: 8px 14px;
+  background: var(--surface-subtle, #FAF7F2);
+  border-bottom: 1px solid var(--surface-border, #E8DEC8);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-soft, #5C554E);
+}
+
+.manga-panel-tag {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  color: var(--hue-0-solid, #B33E2B);
+}
+
+.manga-panel-art-wrap {
+  position: relative;
+  width: 100%;
+  background: #FAF7F2;
+  overflow: hidden;
+}
+
+.manga-panel-svg,
+.manga-panel-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.manga-panel-num-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgba(31, 36, 33, 0.78);
+  color: #FFFFFF;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Teacher Note Card */
+.manga-teacher-note {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 16px 18px;
+  margin-top: 24px;
+}
+
+.manga-teacher-avatar img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  object-fit: cover;
+}
+
+.manga-teacher-title {
+  font-family: 'Shippori Mincho', Georgia, serif;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin-bottom: 6px;
+}
+
+.manga-teacher-text {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--ink-soft, #5C554E);
+  line-height: 1.6;
+}
+
+/* Step 3: Huruf Showcase & 3 Cards */
+.huruf-header-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.huruf-header-text h2 {
+  font-family: 'Shippori Mincho', Georgia, serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin: 0 0 4px 0;
+}
+
+.huruf-subtitle {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  color: var(--ink-soft, #5C554E);
+}
+
+.hl-kanji { color: #B58428; font-weight: 700; }
+.hl-hira { color: #B33E2B; font-weight: 700; }
+.hl-kata { color: #2B577A; font-weight: 700; }
+
+.huruf-mascot-wrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.mascot-speech-bubble {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 10px;
+  padding: 6px 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink, #1F2421);
+  box-shadow: 0 1px 3px rgba(45, 37, 32, 0.04);
+}
+
+.mascot-cat-svg {
+  width: 54px;
+  height: 54px;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.mascot-cat-svg:hover {
+  transform: scale(1.08);
+}
+
+.huruf-showcase-box {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.huruf-3cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+@media (max-width: 600px) {
+  .huruf-3cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.huruf-main-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 16px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.huruf-main-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(45, 37, 32, 0.08);
+  border-color: var(--hue-0-solid, #B33E2B);
+}
+
+.huruf-big-char {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 6px;
+}
+
+.card-kanji .huruf-big-char { color: #B58428; }
+.card-hiragana .huruf-big-char { color: #B33E2B; }
+.card-katakana .huruf-big-char { color: #2B577A; }
+
+.huruf-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin-bottom: 4px;
+}
+
+.huruf-role-pill {
+  font-size: 11.5px;
+  color: var(--ink-muted, #8A8177);
+  line-height: 1.35;
+}
+
+.huruf-combined-box {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.huruf-combined-label {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-muted, #8A8177);
+  margin-bottom: 12px;
+}
+
+.huruf-chars-flex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+}
+
+.char-circle-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms ease;
+}
+
+.char-circle-item:hover {
+  transform: scale(1.12);
+}
+
+.char-circle-item.c-kanji {
+  background: #FBF6EC;
+  border: 1px solid #E8DEC8;
+  color: #B58428;
+}
+
+.char-circle-item.c-hira {
+  background: #FAF0ED;
+  border: 1px solid #E8DEC8;
+  color: #B33E2B;
+}
+
+.char-circle-item.c-kata {
+  background: #EEF4F7;
+  border: 1px solid #D1E0E8;
+  color: #2B577A;
+}
+
+.char-circle-item.c-punct {
+  background: transparent;
+  color: var(--ink-muted, #8A8177);
+}
+
+/* Expandable Huruf Rows List */
+.huruf-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.huruf-row-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: border-color 140ms ease;
+}
+
+.huruf-row-card:hover {
+  border-color: #D6CABA;
+}
+
+.huruf-row-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  cursor: pointer;
+  gap: 12px;
+}
+
+.huruf-row-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.huruf-circle-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 17px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.row-kanji .huruf-circle-badge { background: #FBF6EC; color: #B58428; border: 1px solid #E8DEC8; }
+.row-hiragana .huruf-circle-badge { background: #FAF0ED; color: #B33E2B; border: 1px solid #E8DEC8; }
+.row-katakana .huruf-circle-badge { background: #EEF4F7; color: #2B577A; border: 1px solid #D1E0E8; }
+
+.huruf-row-info h4 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin: 0 0 2px 0;
+}
+
+.huruf-row-info p {
+  font-size: 12px;
+  color: var(--ink-muted, #8A8177);
+  margin: 0;
+  line-height: 1.35;
+}
+
+.btn-toggle-examples {
+  background: transparent;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-soft, #5C554E);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: all 140ms ease;
+  white-space: nowrap;
+}
+
+.btn-toggle-examples:hover {
+  background: var(--surface-subtle, #FAF7F2);
+  border-color: var(--hue-0-solid, #B33E2B);
+  color: var(--hue-0-solid, #B33E2B);
+}
+
+.huruf-examples-panel {
+  padding: 0 18px 16px 18px;
+  border-top: 1px solid var(--surface-border-subtle, #F1EBE3);
+  background: var(--surface-subtle, #FAF7F2);
+}
+
+.huruf-examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.huruf-example-chip {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 8px;
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: border-color 140ms ease, transform 120ms ease;
+}
+
+.huruf-example-chip:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  transform: translateY(-1px);
+}
+
+.ex-japanese {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  display: block;
+  line-height: 1.25;
+}
+
+.ex-meaning {
+  font-size: 11.5px;
+  color: var(--ink-muted, #8A8177);
+  display: block;
+  line-height: 1.3;
+}
+
+.ex-speaker-btn {
+  background: transparent;
+  border: none;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hue-0-solid, #B33E2B);
+  cursor: pointer;
+}
+
+/* Step 4: Bedah Kalimat */
+.kalimat-hero-box {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 22px;
+  margin-bottom: 20px;
+}
+
+.kalimat-toolbar {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.btn-tool-pill {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  background: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink, #1F2421);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.btn-tool-pill:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  background: #FAF4EE;
+}
+
+.kalimat-chars-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 18px 0;
+  margin-bottom: 14px;
+}
+
+.kalimat-word-group {
+  display: inline-flex;
+  gap: 4px;
+  cursor: pointer;
+  padding: 4px 6px;
+  border-radius: 10px;
+  transition: background 140ms ease;
+}
+
+.kalimat-word-group:hover,
+.kalimat-word-group.active {
+  background: rgba(179, 62, 43, 0.08);
+}
+
+.kalimat-char-bubble {
+  min-width: 40px;
+  height: 52px;
+  border-radius: 10px;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 8px;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 700;
+  transition: all 140ms ease;
+  box-sizing: border-box;
+}
+
+.kalimat-char-bubble.k-kanji {
+  background: #FBF6EC;
+  border: 1.5px solid #D6C29E;
+  color: #B58428;
+}
+
+.kalimat-char-bubble.k-hira {
+  background: #FAF0ED;
+  border: 1.5px solid #E8C4BC;
+  color: #B33E2B;
+}
+
+.kalimat-char-bubble.k-kata {
+  background: #EEF4F7;
+  border: 1.5px solid #BACED8;
+  color: #2B577A;
+}
+
+.kalimat-char-bubble.k-punct {
+  background: transparent;
+  color: var(--ink-muted, #8A8177);
+  font-size: 22px;
+  width: 24px;
+  min-width: 24px;
+}
+
+.furigana-ruby {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-muted, #8A8177);
+  line-height: 1;
+  margin-bottom: 2px;
+}
+
+.kalimat-meta-wrap {
+  text-align: center;
+  border-top: 1px solid var(--surface-border, #E8DEC8);
+  padding-top: 14px;
+}
+
+.kalimat-romaji-text {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ink-muted, #8A8177);
+  margin-bottom: 4px;
+}
+
+.kalimat-arti-text {
+  font-family: 'Shippori Mincho', Georgia, serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin: 0;
+}
+
+.kalimat-filter-pills {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+
+.btn-filter-tag {
+  min-height: 36px;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  background: #FFFFFF;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-soft, #5C554E);
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.btn-filter-tag.active {
+  background: var(--hue-0-solid, #B33E2B);
+  color: #FFFFFF;
+  border-color: var(--hue-0-solid, #B33E2B);
+  box-shadow: 0 1px 4px rgba(179, 62, 43, 0.2);
+}
+
+.kalimat-breakdown-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.kalimat-breakdown-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.kalimat-breakdown-card:hover,
+.kalimat-breakdown-card.active {
+  border-color: var(--hue-0-solid, #B33E2B);
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.06);
+}
+
+.breakdown-badge-pill {
+  min-width: 60px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  text-align: center;
+  font-family: 'Shippori Mincho', serif;
+  font-size: 16px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.pill-kanji { background: #FBF6EC; color: #B58428; border: 1px solid #E8DEC8; }
+.pill-hiragana { background: #FAF0ED; color: #B33E2B; border: 1px solid #E8DEC8; }
+.pill-katakana { background: #EEF4F7; color: #2B577A; border: 1px solid #D1E0E8; }
+
+.breakdown-text-body {
+  font-size: 13.5px;
+  color: var(--ink-soft, #5C554E);
+  line-height: 1.5;
+  flex: 1;
+}
+
+.breakdown-script-tag {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 4px;
+  margin-right: 4px;
+}
+
+.tag-kanji { background: #FBF6EC; color: #B58428; }
+.tag-hiragana { background: #FAF0ED; color: #B33E2B; }
+.tag-katakana { background: #EEF4F7; color: #2B577A; }
+
+.btn-breakdown-speaker {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  background: #FFFFFF;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--hue-0-solid, #B33E2B);
+  font-weight: 600;
+}
+
+/* Mini Challenge & Quests */
+.kalimat-challenge-card,
+.quest-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 20px;
+  margin-bottom: 16px;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.03);
+}
+
+.challenge-header {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--hue-0-solid, #B33E2B);
+  letter-spacing: 0.04em;
+  margin-bottom: 10px;
+}
+
+.challenge-question {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--ink, #1F2421);
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.challenge-options-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.btn-challenge-opt {
+  min-height: 44px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  background: var(--surface-subtle, #FAF7F2);
+  color: var(--ink, #1F2421);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 13.5px;
+  text-align: left;
+  cursor: pointer;
+  transition: all 140ms ease;
+  line-height: 1.4;
+}
+
+.btn-challenge-opt:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  background: #FFFFFF;
+}
+
+.challenge-feedback-box {
+  margin-top: 12px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  font-size: 13.5px;
+  line-height: 1.5;
+  display: none;
+}
+
+/* Step 5: Romaji & 5 Vowels */
+.romaji-vowels-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+  margin-top: 14px;
+}
+
+@media (max-width: 600px) {
+  .romaji-vowels-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.romaji-vowel-card {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 16px 10px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 140ms ease;
+}
+
+.romaji-vowel-card:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(45, 37, 32, 0.06);
+}
+
+.romaji-vowel-kana {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--hue-0-solid, #B33E2B);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.romaji-vowel-latin {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin-bottom: 6px;
+}
+
+.romaji-vowel-tip {
+  font-size: 11px;
+  color: var(--ink-muted, #8A8177);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+/* Kana Tables (46 Hiragana / Katakana) */
+.nihongo-kana-chart-wrap {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 16px;
+  overflow-x: auto;
+}
+
+.nihongo-kana-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  min-width: 280px;
+}
+
+.nihongo-kana-cell {
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 8px;
+  padding: 10px 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 120ms ease;
+}
+
+.nihongo-kana-cell:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  background: #FAF4EE;
+  transform: translateY(-1px);
+}
+
+.nihongo-kana-cell.empty {
+  background: transparent;
+  border: none;
+  cursor: default;
+}
+
+.nihongo-kana-char {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  display: block;
+}
+
+.nihongo-kana-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 11px;
+  color: var(--ink-muted, #8A8177);
+  display: block;
+}
+
+/* Step 9: Celebrate Card */
+.celebrate-card {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 32px 24px;
+  text-align: center;
+  margin: 0 auto;
+  max-width: 600px;
+}
+
+.celebrate-badge-tag {
+  display: inline-block;
+  font-size: 11.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--hue-0-solid, #B33E2B);
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  padding: 4px 12px;
+  border-radius: 9999px;
+  margin-bottom: 14px;
+}
+
+.celebrate-title {
+  font-family: 'Shippori Mincho', Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink, #1F2421);
+  margin: 0 0 6px 0;
+}
+
+.celebrate-module-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--hue-0-solid, #B33E2B);
+  margin-bottom: 12px;
+}
+
+.celebrate-desc {
+  font-size: 14px;
+  color: var(--ink-soft, #5C554E);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+/* Grid Komik 4-Panel (2x2 di Desktop, 1 Kolom di HP) */
+.manga-4panel-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+@media (max-width: 768px) {
+  .manga-4panel-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+.manga-panel-card-item {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.04);
+}
+.manga-panel-card-item .manga-panel-art-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--surface-subtle, #FAF7F2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.manga-panel-card-item .manga-panel-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.manga-panel-dialog-box {
+  padding: 0.85rem 1rem;
+  border-top: 1px solid var(--surface-border-subtle, #F0EAE0);
+  background: var(--surface, #FFFFFF);
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.manga-dialog-jp {
+  font-family: 'Shippori Mincho', 'Klee One', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink, #2B211E);
+  line-height: 1.5;
+  margin-bottom: 0.35rem;
+}
+.manga-dialog-romaji {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--hue-indigo-solid, #2B577A);
+  margin-bottom: 0.25rem;
+}
+.manga-dialog-meaning {
+  font-size: 0.88rem;
+  color: var(--ink-soft, #5C554E);
+  line-height: 1.45;
+  margin-bottom: 0.5rem;
+}
+/* ====================================================
+   INTERACTIVE QUIZ MODULE - WASHI & INK SYSTEM
+   Card-by-Card Flow, High Contrast, Accessible, Touch-first
+   ==================================================== */
+
+.nihongo-quiz-wrapper {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* Header Kuis & Progress Bar */
+.quiz-top-progress-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 8px rgba(45, 37, 32, 0.04);
+}
+
+.quiz-progress-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.quiz-step-indicator {
+  color: var(--ink, #2B211E);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.quiz-score-pill {
+  background: var(--surface-subtle, #FAF7F2);
+  color: var(--hue-0-solid, #B33E2B);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+.quiz-progress-track {
+  width: 100%;
+  height: 6px;
+  background: var(--surface-subtle, #F0EAE0);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.quiz-progress-fill {
+  height: 100%;
+  background: var(--hue-0-solid, #B33E2B);
+  border-radius: 999px;
+  transition: width 240ms ease-out;
+}
+
+/* Kartu Soal Kuis Utama */
+.lesson-quiz-item-card {
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 1.5rem 1.6rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 3px 12px rgba(45, 37, 32, 0.05);
+  animation: quizCardFadeIn 200ms ease-out;
+}
+
+@keyframes quizCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quiz-item-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+}
+
+.quiz-q-badge {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--hue-0-solid, #B33E2B);
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.quiz-q-prompt {
+  font-family: 'Shippori Mincho', 'Plus Jakarta Sans', 'Noto Sans JP', serif, sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink, #2B211E);
+  line-height: 1.65;
+  margin-bottom: 1.1rem;
+}
+
+/* Audio Button Mini di Bawah Pertanyaan */
+.btn-quiz-audio-mini {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5C554E);
+  cursor: pointer;
+  margin-bottom: 1.2rem;
+  transition: all 140ms ease;
+}
+.btn-quiz-audio-mini:hover {
+  background: #FFFFFF;
+  border-color: var(--hue-0-solid, #B33E2B);
+  color: var(--hue-0-solid, #B33E2B);
+}
+
+/* List Opsi Pilihan Ganda (A, B, C, D) */
+.quiz-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.btn-quiz-option {
+  width: 100%;
+  min-height: 52px;
+  background: #FFFFFF;
+  border: 1.5px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  text-align: left;
+  cursor: pointer;
+  transition: all 140ms ease;
+  box-sizing: border-box;
+  -webkit-appearance: none;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Noto Sans JP', 'Yu Gothic', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink, #2B211E);
+  line-height: 1.45;
+}
+
+.btn-quiz-option:hover:not(:disabled) {
+  background: var(--surface-subtle, #FAF7F2);
+  border-color: var(--hue-0-solid, #B33E2B);
+  transform: translateY(-1px);
+}
+
+.btn-quiz-option:disabled {
+  cursor: default;
+}
+
+/* Badge Huruf Opsi (A, B, C, D) */
+.opt-letter-badge {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  color: var(--ink, #2B211E);
+  font-weight: 700;
+  font-size: 0.88rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 140ms ease;
+}
+
+.opt-text-content {
+  flex: 1;
+}
+
+/* Status Jawaban: Benar / Salah */
+.btn-quiz-option.correct {
+  background: #F0FDF4 !important;
+  border-color: #16A34A !important;
+  color: #14532D !important;
+}
+.btn-quiz-option.correct .opt-letter-badge {
+  background: #16A34A !important;
+  border-color: #16A34A !important;
+  color: #FFFFFF !important;
+}
+
+.btn-quiz-option.wrong {
+  background: #FEF2F2 !important;
+  border-color: #DC2626 !important;
+  color: #7F1D1D !important;
+}
+.btn-quiz-option.wrong .opt-letter-badge {
+  background: #DC2626 !important;
+  border-color: #DC2626 !important;
+  color: #FFFFFF !important;
+}
+
+/* Kotak Feedback Penjelasan Jawaban */
+.quiz-item-feedback {
+  display: none;
+  margin-top: 1rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  animation: feedbackSlideDown 180ms ease-out;
+}
+.quiz-item-feedback.show {
+  display: block;
+}
+.quiz-item-feedback.correct {
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  color: #166534;
+}
+.quiz-item-feedback.wrong {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+@keyframes feedbackSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tombol Lanjut Soal Berikutnya */
+.quiz-action-bar {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.btn-quiz-next-question {
+  background: var(--hue-0-solid, #B33E2B);
+  color: #FFFFFF;
+  border: none;
+  border-radius: 10px;
+  padding: 0.75rem 1.4rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 2px 8px rgba(179, 62, 43, 0.25);
+  transition: all 140ms ease;
+}
+.btn-quiz-next-question:hover {
+  background: #9E3321;
+  transform: translateY(-1px);
+}
+
+/* Layar Rangkuman Hasil Kuis (HANYA DITAMPILKAN DI AKHIR) */
+.quiz-final-actions-card {
+  display: none;
+  background: var(--surface, #FFFFFF);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 16px;
+  padding: 2.2rem 1.8rem;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(45, 37, 32, 0.06);
+  animation: quizCardFadeIn 240ms ease-out;
+}
+.quiz-final-actions-card.show {
+  display: block !important;
+}
+
+.quiz-score-badge-circle {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: var(--surface-subtle, #FAF7F2);
+  border: 3px solid var(--hue-0-solid, #B33E2B);
+  margin: 0 auto 1.2rem auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.quiz-score-big-num {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--hue-0-solid, #B33E2B);
+  line-height: 1;
+}
+.quiz-score-sub-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-soft, #5C554E);
+  margin-top: 2px;
+}
+
+.study-cta-title {
+  font-family: 'Shippori Mincho', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink, #2B211E);
+  margin-bottom: 0.4rem;
+}
+.study-cta-desc {
+  font-size: 0.95rem;
+  color: var(--ink-soft, #5C554E);
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.quiz-final-stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-bottom: 1.75rem;
+}
+.quiz-final-stat-col {
+  background: var(--surface-subtle, #FAF7F2);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 12px;
+  padding: 0.85rem 0.5rem;
+}
+.quiz-final-stat-val {
+  display: block;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin-bottom: 0.2rem;
+}
+.quiz-final-stat-val.text-green { color: #16A34A; }
+.quiz-final-stat-val.text-red { color: #DC2626; }
+.quiz-final-stat-val.text-amber { color: #B58428; }
+.quiz-final-stat-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--ink-soft, #5C554E);
+  text-transform: uppercase;
+}
+
+.quiz-final-btn-group {
+  display: flex;
+  gap: 0.85rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ====================================================
+   TRADITIONAL JAPANESE THEME CARDS (NIPPON NO DENTOSHOKU)
+   Washi & Ink Aesthetic with Harmonic Color Variety
+   ==================================================== */
+
+.study-cards-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+  margin-bottom: 1.4rem;
+}
+
+.study-content-card {
+  position: relative;
+  background: #FFFFFF;
+  border: 1px solid var(--card-border, #E2D7CC);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(43, 33, 30, 0.04);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 200ms cubic-bezier(0.16, 1, 0.3, 1), border-color 200ms ease;
+}
+
+.study-content-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 33, 30, 0.07);
+}
+
+.study-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.study-card-badge-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.study-card-point-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.22rem 0.65rem;
+  border-radius: 999px;
+  background: var(--pill-bg, #EAE0D5);
+  color: var(--pill-text, #2B211E);
+}
+
+.study-card-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--card-title-color, #2B211E);
+  margin: 0;
+  line-height: 1.4;
+  font-family: 'Shippori Mincho', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+}
+
+.study-card-body-text {
+  font-size: 0.98rem;
+  line-height: 1.74;
+  color: #2D2723;
+  margin: 0;
+}
+
+.study-card-body-text p {
+  margin: 0 0 0.85rem 0;
+}
+.study-card-body-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Six Traditional Japanese Accent Variations */
+/* 1. Tema Aizome (Indigo Blue) */
+.study-content-card.theme-aizome {
+  --card-border: #D3E0EA;
+  --pill-bg: #E3ECF5;
+  --pill-text: #204E72;
+  --card-title-color: #1A4261;
+  background: #F7FAFC;
+}
+.study-content-card.theme-aizome:hover {
+  border-color: #AEC5D6;
+}
+
+/* 2. Tema Matcha (Tea Green) */
+.study-content-card.theme-matcha {
+  --card-border: #D0E7D7;
+  --pill-bg: #E0F2E5;
+  --pill-text: #1E663F;
+  --card-title-color: #165231;
+  background: #F5FAF6;
+}
+.study-content-card.theme-matcha:hover {
+  border-color: #A9D4B5;
+}
+
+/* 3. Tema Shu (Vermilion / Akane Rust) */
+.study-content-card.theme-shu {
+  --card-border: #EED8D2;
+  --pill-bg: #F7E4E0;
+  --pill-text: #B33B23;
+  --card-title-color: #962D18;
+  background: #FAF4F2;
+}
+.study-content-card.theme-shu:hover {
+  border-color: #DCB4AB;
+}
+
+/* 4. Tema Yamabuki (Golden Amber / Kuri) */
+.study-content-card.theme-yamabuki {
+  --card-border: #F3E6CB;
+  --pill-bg: #FAEDD4;
+  --pill-text: #8E5E10;
+  --card-title-color: #754B09;
+  background: #FDF9F1;
+}
+.study-content-card.theme-yamabuki:hover {
+  border-color: #E4CCA1;
+}
+
+/* 5. Tema Fuji (Wisteria Purple) */
+.study-content-card.theme-fuji {
+  --card-border: #E1D6EB;
+  --pill-bg: #EDE3F5;
+  --pill-text: #63437B;
+  --card-title-color: #4F3364;
+  background: #F8F4FA;
+}
+.study-content-card.theme-fuji:hover {
+  border-color: #C7B5D7;
+}
+
+/* 6. Tema Sakura (Cherry Blossom Rose) */
+.study-content-card.theme-sakura {
+  --card-border: #F5D8DE;
+  --pill-bg: #FCE6EB;
+  --pill-text: #A03E57;
+  --card-title-color: #822C42;
+  background: #FDF5F7;
+}
+.study-content-card.theme-sakura:hover {
+  border-color: #EAB9C4;
+}
+
+/* Interactive Card Segmented Filter Tabs */
+.section-card-tabs-bar {
+  display: flex;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.2rem 0.2rem 0.85rem 0.2rem;
+  margin-bottom: 0.9rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.btn-card-tab {
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E2D7CC);
+  color: var(--ink-soft, #5C554E);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 180ms ease;
+  user-select: none;
+}
+.btn-card-tab:hover {
+  background: #FAF7F2;
+  border-color: #C8B8A6;
+  color: var(--ink, #2B211E);
+}
+.btn-card-tab.active {
+  background: #2B211E;
+  border-color: #2B211E;
+  color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.15);
+}
+
+/* Interactive Japanese Audio Keyword Chips in text */
+.jp-audio-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.12rem 0.55rem;
+  background: rgba(43, 87, 122, 0.08);
+  border: 1px solid rgba(43, 87, 122, 0.22);
+  border-radius: 6px;
+  font-family: 'Shippori Mincho', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  font-weight: 700;
+  color: #1A4E75;
+  cursor: pointer;
+  font-size: 0.94em;
+  transition: all 150ms ease;
+  vertical-align: baseline;
+  text-decoration: none;
+}
+.jp-audio-chip:hover {
+  background: rgba(43, 87, 122, 0.16);
+  border-color: #1A4E75;
+  transform: translateY(-1px);
+}
+.jp-audio-chip:active {
+  transform: scale(0.96);
+}
+.jp-audio-chip svg {
+  opacity: 0.75;
+}
+
+/* Interactive 'Cek Pemahaman Cepat' Mini-Challenge Widget */
+.section-mini-challenge-box {
+  background: #FAF8F5;
+  border: 1.5px dashed #D8CFC4;
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 2px 6px rgba(43, 33, 30, 0.03);
+}
+.mini-challenge-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.7rem;
+}
+.mini-challenge-pill {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8E5E10;
+  background: #FAEDD4;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+.mini-challenge-prompt {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #2B211E;
+  margin-bottom: 1rem;
+  line-height: 1.5;
+}
+.mini-challenge-options-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+.btn-mini-opt {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.6rem 1.1rem;
+  background: #FFFFFF;
+  border: 1px solid #D8CFC4;
+  border-radius: 10px;
+  color: #2B211E;
+  cursor: pointer;
+  transition: all 180ms ease;
+  min-height: 44px;
+}
+.btn-mini-opt:hover:not(:disabled) {
+  border-color: #2B211E;
+  background: #FDFBF7;
+  transform: translateY(-1px);
+}
+.btn-mini-opt:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.btn-mini-opt.correct {
+  background: #ECFDF5 !important;
+  border-color: #10B981 !important;
+  color: #065F46 !important;
+  font-weight: 700;
+}
+.btn-mini-opt.wrong {
+  background: #FEF2F2 !important;
+  border-color: #EF4444 !important;
+  color: #991B1B !important;
+}
+.mini-challenge-feedback {
+  margin-top: 0.85rem;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: none;
+}
+.mini-challenge-feedback.show {
+  display: block;
+}
+.mini-challenge-feedback.correct {
+  background: #ECFDF5;
+  border: 1px solid #A7F3D0;
+  color: #065F46;
+}
+.mini-challenge-feedback.wrong {
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  color: #991B1B;
+}
+
+/* Interactive Expandable Insight Accordion */
+.interactive-insight-card {
+  background: #FFFFFF;
+  border: 1px solid #E2D7CC;
+  border-radius: 12px;
+  margin-top: 1.25rem;
+  overflow: hidden;
+  transition: border-color 200ms ease;
+}
+.insight-toggle-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.3rem;
+  background: #FAF7F2;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #2B211E;
+  transition: background 150ms ease;
+}
+.insight-toggle-btn:hover {
+  background: #F4EFE6;
+}
+.insight-content-panel {
+  display: none;
+  padding: 1.1rem 1.3rem;
+  font-size: 0.92rem;
+  line-height: 1.68;
+  color: #4A403A;
+  background: #FFFFFF;
+  border-top: 1px solid #EFEAE2;
+}
+.insight-content-panel.open {
+  display: block;
+}
+.insight-arrow-icon {
+  transition: transform 200ms ease;
+}
+.insight-toggle-btn.open .insight-arrow-icon {
+  transform: rotate(180deg);
+}
+
+/* Step 1: Target Checklist Cards */
+.study-goals-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+  margin-top: 0.85rem;
+}
+.goal-target-card {
+  background: #FFFFFF;
+  border: 1px solid #E5DCD1;
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  transition: all 180ms ease;
+}
+.goal-target-card:hover {
+  border-color: #2B577A;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+}
+.goal-check-icon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #E8F5E9;
+  color: #2E7D32;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.8rem;
+  font-weight: 800;
+  margin-top: 1px;
+}
+.goal-text-content {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: #2B211E;
+}
+
+/* Step 8: Wawasan Budaya Card Grid */
+.culture-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.1rem;
+  margin-top: 1rem;
+  margin-bottom: 1.4rem;
+}
+.culture-fact-card {
+  background: #FFFFFF;
+  border: 1px solid var(--culture-border, #E2D7CC);
+  border-radius: 14px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(43, 33, 30, 0.04);
+  transition: all 200ms ease;
+}
+.culture-fact-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(43, 33, 30, 0.07);
+}
+.culture-fact-card.theme-aizome {
+  --culture-border: #D3E0EA;
+  background: #F7FAFC;
+}
+.culture-fact-card.theme-matcha {
+  --culture-border: #D0E7D7;
+  background: #F5FAF6;
+}
+.culture-fact-card.theme-shu {
+  --culture-border: #EED8D2;
+  background: #FAF4F2;
+}
+.culture-fact-card.theme-yamabuki {
+  --culture-border: #F3E6CB;
+  background: #FDF9F1;
+}
+.culture-fact-card.theme-fuji {
+  --culture-border: #E1D6EB;
+  background: #F8F4FA;
+}
+.culture-fact-card.theme-sakura {
+  --culture-border: #F5D8DE;
+  background: #FDF5F7;
+}
+
+.culture-card-title {
+  font-family: 'Shippori Mincho', 'Noto Sans JP', 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 700;
+  margin-bottom: 0.6rem;
+  color: #2B211E;
+}
+.culture-card-desc {
+  font-size: 0.94rem;
+  line-height: 1.68;
+  color: #4A403A;
+  margin: 0;
+}

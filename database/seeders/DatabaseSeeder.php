@@ -50,13 +50,24 @@ class DatabaseSeeder extends Seeder
         );
 
         // 2. Kotak Level
+        $lvlPengantar = MateriLevel::firstOrCreate(
+            ['code' => 'pengantar'],
+            [
+                'name' => 'Pengantar',
+                'sub' => '15 Modul Dasar Persiapan Bahasa Jepang',
+                'accent_color' => '#B33E2B',
+                'order' => 1,
+                'is_active' => true,
+            ]
+        );
+
         $lvlN5 = MateriLevel::firstOrCreate(
             ['code' => 'n5'],
             [
                 'name' => 'Pengetahuan Umum Jepang',
                 'sub' => 'Fondasi, Aksara & Wisata',
                 'accent_color' => '#D9383A',
-                'order' => 1,
+                'order' => 2,
                 'is_active' => true,
             ]
         );
@@ -1585,5 +1596,8 @@ JSON
                 'points' => $q['points'],
             ]);
         }
+
+        // 5. Seed Minigame Questions & Configs
+        $this->call(MinigameSeeder::class);
     }
 }

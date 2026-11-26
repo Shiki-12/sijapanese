@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+        <linearGradient id="bgM02K3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFF8E7"/>
+      <stop offset="60%" stop-color="#FFE0B2"/>
+      <stop offset="100%" stop-color="#FFCC80"/>
+    </linearGradient>
+  </defs>
+    <rect width="800" height="600" fill="url(#bgM02K3)"/>
+
+  <!-- Pohon Maple Momiji Berdaun Merah & Oranye Terang -->
+  <path d="M0,80 Q200,120 380,60" stroke="#4A2E1B" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <circle cx="180" cy="70" r="60" fill="#BA3D27" opacity="0.85"/>
+  <circle cx="280" cy="50" r="55" fill="#E2583E" opacity="0.9"/>
+  <circle cx="360" cy="75" r="50" fill="#B58428" opacity="0.85"/>
+
+  <!-- Bukit Taman & Karpet Daun Berguguran -->
+  <path d="M0,470 Q400,430 800,470 L800,600 L0,600 Z" fill="#C26A3E"/>
+  <rect x="0" y="520" width="800" height="80" fill="#8C3825"/>
+
+  <!-- Dedaunan Maple di Tanah -->
+  <polygon points="120,530 130,515 145,528 155,510 160,535 140,545" fill="#BA3D27"/>
+  <polygon points="350,540 360,525 375,538 385,520 390,545 370,555" fill="#E5B24E"/>
+  <polygon points="620,535 630,520 645,533 655,515 660,540 640,550" fill="#BA3D27"/>
+
+  <!-- RIN (Kiri, Memakai Sweter Rajut & Memegang Daun Maple Merah di Tangannya) -->
+  <g transform="translate(300, 260)">
+    <rect x="-24" y="170" width="16" height="80" fill="#3B312B" rx="4"/>
+    <rect x="10" y="170" width="16" height="80" fill="#3B312B" rx="4"/>
+    <ellipse cx="-16" cy="250" rx="15" ry="8" fill="#2B211E"/>
+    <ellipse cx="18" cy="250" rx="15" ry="8" fill="#2B211E"/>
+
+    <!-- Rok Cokelat & Sweter Rajut Hangat Mustard -->
+    <path d="M-36,115 L36,115 L44,170 L-44,170 Z" fill="#8C4A32"/>
+    <path d="M-38,35 L38,35 L34,118 L-34,118 Z" fill="#B58428" rx="8"/>
+    <!-- Syal Merah Anggun Melingkar di Leher -->
+    <path d="M-22,32 Q0,45 22,32" stroke="#BA3D27" stroke-width="14" fill="none" stroke-linecap="round"/>
+    <rect x="6" y="38" width="12" height="35" fill="#BA3D27" rx="3"/>
+
+    <!-- Tangan Memegang Satu Daun Maple Merah Sempurna -->
+    <path d="M25,55 L65,40" stroke="#B58428" stroke-width="14" stroke-linecap="round"/>
+    <circle cx="68" cy="38" r="8" fill="#FDEFE5"/>
+    <!-- Daun Maple Momiji di Tangan -->
+    <polygon points="75,25 82,10 95,22 105,8 108,30 90,40" fill="#BA3D27"/>
+
+    <g transform="translate(0, -15)">
+      <circle cx="0" cy="0" r="48" fill="#543325"/>
+      <circle cx="0" cy="5" r="40" fill="#FDEFE5"/>
+      <circle cx="-16" cy="15" r="7" fill="#F2A8A8" opacity="0.65"/>
+      <circle cx="16" cy="15" r="7" fill="#F2A8A8" opacity="0.65"/>
+      <!-- Mata Berbinar Indah Menatap Daun -->
+      <circle cx="-14" cy="5" r="8.5" fill="#2B211E"/>
+      <circle cx="-11" cy="2" r="3" fill="#FFFFFF"/>
+      <circle cx="14" cy="5" r="8.5" fill="#2B211E"/>
+      <circle cx="17" cy="2" r="3" fill="#FFFFFF"/>
+      <path d="M-6,22 Q0,28 6,22 Z" fill="#BA3D27"/>
+      <path d="M-40,-12 Q-18,-28 0,-16 Q18,-28 40,-12 Z" fill="#543325"/>
+      <polygon points="-30,-30 -14,-20 -22,-10" fill="#BA3D27"/>
+    </g>
+  </g>
+
+  <!-- Daun-daun Maple Berterbangan Lembut di Udara -->
+  <g fill="#BA3D27" opacity="0.9">
+    <polygon points="420,180 426,170 435,178 442,168 445,185 432,192"/>
+    <polygon points="560,240 566,230 575,238 582,228 585,245 572,252"/>
+    <polygon points="220,320 226,310 235,318 242,308 245,325 232,332"/>
+  </g>
+</svg>

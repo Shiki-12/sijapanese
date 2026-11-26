@@ -14,26 +14,58 @@
   --surface-border: #E8DEC8;
   --surface-border-subtle: #F0EAE0;
 
-  /* Warm Topic Palettes (Rotated modulo 4) */
+  /* Traditional Japanese Aesthetic Color Spectrum */
+  /* Akane (Hanko Vermilion) - Brand primary */
   --hue-0-solid: #B33E2B;
   --hue-0-ink: #782315;
   --hue-0-tint: #F9EFEA;
   --hue-0-border: rgba(179, 62, 43, 0.22);
 
-  --hue-1-solid: #C8641E;
-  --hue-1-ink: #783508;
-  --hue-1-tint: #FAF0E6;
-  --hue-1-border: rgba(200, 100, 30, 0.22);
+  /* Aizome (Japanese Indigo) - Hiragana & deep grammar accent */
+  --hue-indigo-solid: #2B577A;
+  --hue-indigo-ink: #1B3B54;
+  --hue-indigo-tint: #EEF4F8;
+  --hue-indigo-border: rgba(43, 87, 122, 0.22);
 
-  --hue-2-solid: #B8862B;
-  --hue-2-ink: #654609;
-  --hue-2-tint: #FAF3E5;
-  --hue-2-border: rgba(184, 134, 43, 0.22);
+  /* Asagi / Ruri (Teal / Mountain Sky) - Katakana & foreign loanwords */
+  --hue-teal-solid: #2E7278;
+  --hue-teal-ink: #1A464A;
+  --hue-teal-tint: #EDF6F6;
+  --hue-teal-border: rgba(46, 114, 120, 0.22);
 
-  --hue-3-solid: #A94F5F;
-  --hue-3-ink: #6A2332;
-  --hue-3-tint: #F8EEF0;
-  --hue-3-border: rgba(169, 79, 95, 0.22);
+  /* Kodai-kin (Yamabuki Gold / Warm Ochre) - Mini Games & Achievements */
+  --hue-gold-solid: #B58428;
+  --hue-gold-ink: #6A4B0C;
+  --hue-gold-tint: #FAF4E6;
+  --hue-gold-border: rgba(181, 132, 40, 0.24);
+
+  /* Fuji / Murasaki (Soft Wisteria Plum) - Kosakata & Cultural nuances */
+  --hue-plum-solid: #8A4C68;
+  --hue-plum-ink: #54293D;
+  --hue-plum-tint: #F7EFF3;
+  --hue-plum-border: rgba(138, 76, 104, 0.22);
+
+  /* Koke / Matcha Herbal Green - Mastery & Modules */
+  --hue-matcha-solid: #346848;
+  --hue-matcha-ink: #1E422C;
+  --hue-matcha-tint: #ECF5EF;
+  --hue-matcha-border: rgba(52, 104, 72, 0.22);
+
+  /* Warm Topic Palettes (Rotated modulo 4) */
+  --hue-1-solid: var(--hue-indigo-solid);
+  --hue-1-ink: var(--hue-indigo-ink);
+  --hue-1-tint: var(--hue-indigo-tint);
+  --hue-1-border: var(--hue-indigo-border);
+
+  --hue-2-solid: var(--hue-gold-solid);
+  --hue-2-ink: var(--hue-gold-ink);
+  --hue-2-tint: var(--hue-gold-tint);
+  --hue-2-border: var(--hue-gold-border);
+
+  --hue-3-solid: var(--hue-plum-solid);
+  --hue-3-ink: var(--hue-plum-ink);
+  --hue-3-tint: var(--hue-plum-tint);
+  --hue-3-border: var(--hue-plum-border);
 
   /* Status Selesai (Khusus Hijau Matcha — hanya untuk status selesai, BUKAN filter/chip aktif) */
   --ok-solid: #216147;
@@ -540,6 +572,50 @@
   background: transparent !important;
 }
 
+#bottom-nav .mob-nav-btn[data-page="materi"].active {
+  color: var(--hue-matcha-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="materi"].active .svg-icon {
+  stroke: var(--hue-matcha-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="materi"].active .mob-label {
+  color: var(--hue-matcha-solid) !important;
+}
+
+#bottom-nav .mob-nav-btn[data-page="hiragana"].active {
+  color: var(--hue-indigo-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="hiragana"].active .kana-badge {
+  background: var(--hue-indigo-tint) !important;
+  color: var(--hue-indigo-solid) !important;
+  border-color: var(--hue-indigo-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="hiragana"].active .mob-label {
+  color: var(--hue-indigo-solid) !important;
+}
+
+#bottom-nav .mob-nav-btn[data-page="katakana"].active {
+  color: var(--hue-teal-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="katakana"].active .kana-badge {
+  background: var(--hue-teal-tint) !important;
+  color: var(--hue-teal-solid) !important;
+  border-color: var(--hue-teal-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="katakana"].active .mob-label {
+  color: var(--hue-teal-solid) !important;
+}
+
+#bottom-nav .mob-nav-btn[data-page="games"].active {
+  color: var(--hue-gold-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="games"].active .svg-icon {
+  stroke: var(--hue-gold-solid) !important;
+}
+#bottom-nav .mob-nav-btn[data-page="games"].active .mob-label {
+  color: var(--hue-gold-solid) !important;
+}
+
 #bottom-nav .mob-nav-btn.active .kana-badge {
   background: var(--hue-0-tint) !important;
   color: var(--hue-0-solid) !important;
@@ -850,15 +926,103 @@
 }
 
 #page-vocabulary .vocab-cat-btn.active {
-  background: var(--hue-0-solid) !important;
-  border-color: var(--hue-0-solid) !important;
+  background: var(--hue-plum-solid) !important;
+  border-color: var(--hue-plum-solid) !important;
   color: #FFFFFF !important;
 }
 
 #page-vocabulary .vocab-card-cat {
-  color: var(--hue-0-ink) !important;
-  background: var(--hue-0-tint) !important;
-  border: 1px solid var(--hue-0-border) !important;
+  color: var(--hue-plum-ink) !important;
+  background: var(--hue-plum-tint) !important;
+  border: 1px solid var(--hue-plum-border) !important;
+}
+
+/* Authentic Japanese Palette Accents per Module/Page */
+#page-hiragana .shell-page-glyph {
+  color: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .shell-chip.active,
+#page-hiragana .shell-chip[aria-pressed="true"] {
+  background: var(--hue-indigo-solid) !important;
+  border-color: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .shell-segment-item.active,
+#page-hiragana .shell-segment-item[aria-selected="true"] {
+  color: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .shell-switch-btn[aria-checked="true"] .shell-switch-track {
+  background: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .shell-section-badge {
+  background: var(--hue-indigo-tint) !important;
+  color: var(--hue-indigo-ink) !important;
+  border-color: var(--hue-indigo-border) !important;
+}
+#page-hiragana .kana-section-panel .char-card:hover {
+  border-color: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .kana-section-panel .char-card:active,
+#page-hiragana .kana-section-panel .char-card.is-speaking {
+  background: var(--hue-indigo-tint) !important;
+  border-color: var(--hue-indigo-solid) !important;
+}
+#page-hiragana .quiz-container .quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--hue-indigo-solid) !important;
+  background: var(--hue-indigo-tint) !important;
+}
+#page-hiragana .quiz-container .quiz-btn-primary {
+  background: var(--hue-indigo-solid) !important;
+  border-color: var(--hue-indigo-ink) !important;
+}
+
+#page-katakana .shell-page-glyph {
+  color: var(--hue-teal-solid) !important;
+}
+#page-katakana .shell-chip.active,
+#page-katakana .shell-chip[aria-pressed="true"] {
+  background: var(--hue-teal-solid) !important;
+  border-color: var(--hue-teal-solid) !important;
+}
+#page-katakana .shell-segment-item.active,
+#page-katakana .shell-segment-item[aria-selected="true"] {
+  color: var(--hue-teal-solid) !important;
+}
+#page-katakana .shell-switch-btn[aria-checked="true"] .shell-switch-track {
+  background: var(--hue-teal-solid) !important;
+}
+#page-katakana .shell-section-badge {
+  background: var(--hue-teal-tint) !important;
+  color: var(--hue-teal-ink) !important;
+  border-color: var(--hue-teal-border) !important;
+}
+#page-katakana .kana-section-panel .char-card:hover {
+  border-color: var(--hue-teal-solid) !important;
+}
+#page-katakana .kana-section-panel .char-card:active,
+#page-katakana .kana-section-panel .char-card.is-speaking {
+  background: var(--hue-teal-tint) !important;
+  border-color: var(--hue-teal-solid) !important;
+}
+#page-katakana .quiz-container .quiz-option-btn:hover:not(:disabled) {
+  border-color: var(--hue-teal-solid) !important;
+  background: var(--hue-teal-tint) !important;
+}
+#page-katakana .quiz-container .quiz-btn-primary {
+  background: var(--hue-teal-solid) !important;
+  border-color: var(--hue-teal-ink) !important;
+}
+
+#page-games .shell-chip.active,
+#page-games .shell-chip[aria-pressed="true"],
+#page-games .game-filter-btn.active {
+  background: var(--hue-gold-solid) !important;
+  border-color: var(--hue-gold-solid) !important;
+}
+
+#page-materi .module-chip.active,
+#page-materi .shell-chip.active {
+  background: var(--hue-matcha-solid) !important;
+  border-color: var(--hue-matcha-solid) !important;
 }
 
 .quiz-container .quiz-btn-primary,

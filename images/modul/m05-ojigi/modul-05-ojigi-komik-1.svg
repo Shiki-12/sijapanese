@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+        <linearGradient id="bgK1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FAF4EB"/>
+      <stop offset="100%" stop-color="#EEDAC3"/>
+    </linearGradient>
+    <filter id="drop" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#2B211E" flood-opacity="0.1"/>
+    </filter>
+  </defs>
+    <rect width="800" height="600" fill="url(#bgK1)"/>
+
+  <!-- Tiang Gerbang Sekolah di Sisi Kiri -->
+  <rect x="60" y="80" width="55" height="520" fill="#3B312B" rx="4"/>
+  <rect x="50" y="65" width="75" height="25" fill="#241B18" rx="4"/>
+  <rect x="75" y="150" width="25" height="90" fill="#FAF6F0" rx="2"/>
+  <!-- Papan Nama Sekolah Huruf Kanji Halus -->
+  <line x1="87" y1="165" x2="87" y2="225" stroke="#2B211E" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Lantai Paving Halaman Sekolah -->
+  <rect x="0" y="490" width="800" height="110" fill="#D2C3B0"/>
+  <line x1="0" y1="490" x2="800" y2="490" stroke="#FAF6F0" stroke-width="4"/>
+
+  <!-- Ranting Sakura Lembut di Kanan Atas -->
+  <path d="M800,80 Q650,110 560,70" stroke="#3A302C" stroke-width="8" fill="none" stroke-linecap="round"/>
+  <circle cx="610" cy="65" r="18" fill="#F2AEC1"/>
+  <circle cx="560" cy="75" r="22" fill="#F8C8D5"/>
+  <circle cx="670" cy="95" r="16" fill="#F2AEC1"/>
+
+  <!-- Bayangan Rin di Tanah -->
+  <ellipse cx="440" cy="525" rx="70" ry="15" fill="#2B211E" opacity="0.15"/>
+
+  <!-- Karakter Rin: Berdiri Tegak Gugup Memegang Tali Ransel -->
+  <g id="rin-nervous" transform="translate(440, 240)">
+    <!-- Ransel Sekolah Cokelat Kemerahan di Belakang -->
+    <rect x="-48" y="70" width="24" height="90" fill="#8C4A32" rx="8"/>
+
+    <!-- Kaki & Kaus Kaki Tinggi Pelajar -->
+    <rect x="-24" y="190" width="16" height="85" fill="#2B577A" rx="4"/>
+    <rect x="10" y="190" width="16" height="85" fill="#2B577A" rx="4"/>
+    <ellipse cx="-16" cy="275" rx="15" ry="8" fill="#2B211E"/>
+    <ellipse cx="18" cy="275" rx="15" ry="8" fill="#2B211E"/>
+
+    <!-- Rok Lipit Navy -->
+    <path d="M-38,135 L38,135 L48,190 L-48,190 Z" fill="#2B577A"/>
+
+    <!-- Tubuh Blazer Pelajar -->
+    <path d="M-40,55 L40,55 L36,138 L-36,138 Z" fill="#3E76A3" rx="6"/>
+    <!-- Kerah & Dasi Merah -->
+    <path d="M-22,55 L0,98 L22,55 Z" fill="#FFFFFF"/>
+    <polygon points="0,70 -6,110 0,120 6,110" fill="#BA3D27"/>
+
+    <!-- Lengan Memegang Tali Ransel di Dada (Pose Gugup) -->
+    <path d="M-40,65 Q-20,100 -12,110" stroke="#3E76A3" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="-12" cy="110" r="10" fill="#FDEFE5"/>
+    <path d="M40,65 Q20,100 12,110" stroke="#3E76A3" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <circle cx="12" cy="110" r="10" fill="#FDEFE5"/>
+    <!-- Tali Ransel Kulit -->
+    <path d="M-28,60 L-14,140" stroke="#543325" stroke-width="5" fill="none"/>
+    <path d="M28,60 L14,140" stroke="#543325" stroke-width="5" fill="none"/>
+
+    <!-- Kepala Rin (Chibi Cute Ekspresi Gugup/Dokidoki) -->
+    <g transform="translate(0, 0)">
+      <!-- Rambut Belakang -->
+      <circle cx="0" cy="0" r="50" fill="#543325"/>
+      <path d="M-46,15 C-52,75 -24,95 -12,90" stroke="#543325" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <path d="M46,15 C52,75 24,95 12,90" stroke="#543325" stroke-width="14" fill="none" stroke-linecap="round"/>
+      <!-- Wajah Kulit -->
+      <circle cx="0" cy="5" r="42" fill="#FDEFE5"/>
+      <!-- Blush Tebal Gugup -->
+      <ellipse cx="-20" cy="18" rx="10" ry="6" fill="#F2A8A8" opacity="0.75"/>
+      <ellipse cx="20" cy="18" rx="10" ry="6" fill="#F2A8A8" opacity="0.75"/>
+      <!-- Mata Membulat Lebar Gugup Khas Manga -->
+      <circle cx="-16" cy="8" r="9" fill="#2B211E"/>
+      <circle cx="-14" cy="5" r="3.5" fill="#FFFFFF"/>
+      <circle cx="-18" cy="10" r="2" fill="#FFFFFF"/>
+      <circle cx="16" cy="8" r="9" fill="#2B211E"/>
+      <circle cx="18" cy="5" r="3.5" fill="#FFFFFF"/>
+      <circle cx="14" cy="10" r="2" fill="#FFFFFF"/>
+      <!-- Alis Agak Naik Gugup -->
+      <path d="M-24,-4 Q-16,-10 -8,-3" stroke="#543325" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <path d="M8,-3 Q16,-10 24,-4" stroke="#543325" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <!-- Mulut Kecil Terbuka Sedikit: "waa..." -->
+      <ellipse cx="0" cy="26" rx="5" ry="6" fill="#BA3D27"/>
+
+      <!-- Tetes Keringat Gugup Khas Anime di Pelipis Kanan -->
+      <path d="M38,-6 C42,-14 48,-14 48,-6 C48,0 42,4 38,-6 Z" fill="#3E76A3" opacity="0.85"/>
+
+      <!-- Poni Rambut -->
+      <path d="M-42,-12 Q-18,-30 0,-18 Q18,-30 42,-12 Q30,10 12,0 Q-12,0 -30,10 Z" fill="#543325"/>
+      <!-- Pita Merah Khas Rin -->
+      <polygon points="-32,-32 -14,-22 -24,-10" fill="#BA3D27"/>
+      <circle cx="-20" cy="-22" r="6" fill="#D84931"/>
+    </g>
+  </g>
+</svg>

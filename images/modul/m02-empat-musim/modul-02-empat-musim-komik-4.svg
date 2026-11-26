@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+        <linearGradient id="bgM02K4" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="60%" stop-color="#CBD5E1"/>
+      <stop offset="100%" stop-color="#F1F5F9"/>
+    </linearGradient>
+  </defs>
+    <rect width="800" height="600" fill="url(#bgM02K4)"/>
+
+  <!-- Bukit Salju Putih Bersih Bertingkat -->
+  <path d="M0,380 Q250,330 500,370 T800,340 L800,600 L0,600 Z" fill="#F8FAFC"/>
+  <path d="M0,440 Q380,410 760,430 T800,430 L800,600 L0,600 Z" fill="#EDF2F7"/>
+
+  <!-- Boneka Salju Khas Jepang (Yukidaruma Dua Bulatan Sempurna) -->
+  <g transform="translate(400, 360)">
+    <!-- Badan Bawah -->
+    <circle cx="0" cy="80" r="65" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <!-- Kepala Atas -->
+    <circle cx="0" cy="-5" r="48" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="3"/>
+    <!-- Mata Arang Batu Hitam -->
+    <circle cx="-16" cy="-12" r="6" fill="#2B211E"/>
+    <circle cx="16" cy="-12" r="6" fill="#2B211E"/>
+    <!-- Hidung Kerucut Wortel Oranye -->
+    <polygon points="0,-4 25,0 0,6" fill="#E2583E"/>
+    <!-- Syal Merah Melingkar di Leher Boneka Salju -->
+    <path d="M-35,32 Q0,45 35,32" stroke="#BA3D27" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <rect x="15" y="38" width="14" height="40" fill="#BA3D27" rx="4"/>
+    <!-- Ember Kecil di Kepala Boneka Salju -->
+    <polygon points="-24,-45 24,-45 18,-75 -18,-75" fill="#3D6B4F" rx="3"/>
+  </g>
+
+  <!-- RIN (Kiri Boneka Salju, Memakai Mantel Musim Dingin Tebal & Earmuffs) -->
+  <g transform="translate(230, 270)">
+    <!-- Celana Panjang & Sepatu Bot Salju -->
+    <rect x="-24" y="170" width="16" height="75" fill="#2B577A" rx="4"/>
+    <rect x="10" y="170" width="16" height="75" fill="#2B577A" rx="4"/>
+    <rect x="-26" y="235" width="20" height="15" fill="#3B312B" rx="5"/>
+    <rect x="8" y="235" width="20" height="15" fill="#3B312B" rx="5"/>
+
+    <!-- Mantel Musim Dingin Merah Cerah dengan Bulu Putih di Kerah -->
+    <path d="M-38,45 L38,45 L44,175 L-44,175 Z" fill="#BA3D27" rx="8"/>
+    <path d="M-26,40 Q0,55 26,40" stroke="#FFFFFF" stroke-width="16" fill="none" stroke-linecap="round"/>
+
+    <!-- Sarung Tangan Wol Putih (Mittens) Menempel di Pipi Menahan Dingin -->
+    <circle cx="-25" cy="55" r="10" fill="#FFFFFF"/>
+    <circle cx="25" cy="55" r="10" fill="#FFFFFF"/>
+
+    <g transform="translate(0, -5)">
+      <!-- Penutup Telinga Wol Earmuffs -->
+      <path d="M-38,0 A38,38 0 0,1 38,0" stroke="#BA3D27" stroke-width="5" fill="none"/>
+      <circle cx="-38" cy="0" r="12" fill="#FFFFFF"/>
+      <circle cx="38" cy="0" r="12" fill="#FFFFFF"/>
+
+      <circle cx="0" cy="0" r="44" fill="#543325"/>
+      <circle cx="0" cy="5" r="36" fill="#FDEFE5"/>
+      <!-- Hidung & Pipi Memerah Dingin -->
+      <ellipse cx="-16" cy="15" r="8" fill="#F2A8A8" opacity="0.8"/>
+      <ellipse cx="16" cy="15" r="8" fill="#F2A8A8" opacity="0.8"/>
+      <circle cx="0" cy="10" r="4.5" fill="#F2A8A8" opacity="0.75"/>
+      <!-- Mata Mengedip Menahan Hawa Dingin yang Lucu -->
+      <circle cx="-14" cy="5" r="7.5" fill="#2B211E"/>
+      <circle cx="-12" cy="3" r="2.5" fill="#FFFFFF"/>
+      <circle cx="14" cy="5" r="7.5" fill="#2B211E"/>
+      <circle cx="16" cy="3" r="2.5" fill="#FFFFFF"/>
+      <ellipse cx="0" cy="22" rx="4" ry="5" fill="#BA3D27"/>
+
+      <path d="M-36,-10 Q-15,-25 0,-15 Q15,-25 36,-10 Z" fill="#543325"/>
+    </g>
+  </g>
+
+  <!-- Butiran Kepingan Salju Berjatuhan dari Langit -->
+  <g fill="#FFFFFF" opacity="0.9">
+    <circle cx="120" cy="80" r="5"/>
+    <circle cx="280" cy="120" r="4"/>
+    <circle cx="450" cy="70" r="6"/>
+    <circle cx="620" cy="110" r="5"/>
+    <circle cx="710" cy="190" r="6"/>
+    <circle cx="320" cy="220" r="4.5"/>
+    <circle cx="530" cy="260" r="5"/>
+  </g>
+</svg>
