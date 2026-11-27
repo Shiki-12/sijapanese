@@ -3,12 +3,14 @@
 <meta name="description" content="SIJapanese - Platform Edukasi Bahasa Jepang Interaktif untuk Menguasai Hiragana, Katakana, Kosakata, dan Sky Atk Defense." />
 <title>@yield('title', 'SIJapanese - Belajar Bahasa Jepang Interaktif')</title>
 <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+<link rel="dns-prefetch" href="https://fonts.googleapis.com" />
 <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=2" as="style" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" />
-<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=2" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" media="print" onload="this.media='all'" />
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
+<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=3" as="style" />
+<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=3" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {

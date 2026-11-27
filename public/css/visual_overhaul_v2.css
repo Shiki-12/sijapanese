@@ -413,10 +413,17 @@ html, body {
 
 /* 1. HERO ACTIONS: Selebar kontainer (100%), tinggi sama, rata kiri, jarak konsisten */
 @media (max-width: 767px) {
+  .hero {
+    align-items: flex-start !important;
+    text-align: left !important;
+  }
+
   .hero-inner {
     padding: 0 16px !important;
     display: flex !important;
     flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
     gap: 24px !important;
   }
 
@@ -424,7 +431,20 @@ html, body {
     width: 100% !important;
     max-width: 100% !important;
     padding: 0 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
     text-align: left !important;
+  }
+
+  .hero-title {
+    text-align: left !important;
+    width: 100% !important;
+  }
+
+  .hero-subtitle {
+    text-align: left !important;
+    width: 100% !important;
   }
 
   .hero-title {
