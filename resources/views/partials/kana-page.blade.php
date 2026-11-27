@@ -59,7 +59,7 @@
     </nav>
 
     <!-- KANA TABLE VIEW (ALL SECTIONS) -->
-    <div id="{{ $kanaType }}-learn-mode" class="char-grid-container kana-table-unified"></div>
+    <div id="{{ $kanaType }}-learn-mode" class="char-grid-container kana-table-unified">{!! \App\Support\KanaData::renderGridHtml($kanaType) !!}</div>
 
     <!-- FULLSCREEN QUIZ OVERLAY (FASE 3) -->
     <div id="{{ $kanaType }}-quiz-mode" class="quiz-container kana-quiz-fullscreen hidden" role="region" aria-label="Latihan Kuis {{ $title }}">

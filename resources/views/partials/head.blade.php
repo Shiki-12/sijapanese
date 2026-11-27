@@ -6,24 +6,26 @@
 <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" href="{{ asset('css/style.css') }}?v=18" as="style" />
-<link rel="preload" href="{{ asset('css/shell.css') }}?v=1" as="style" />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&family=Shippori+Mincho:wght@500;700&family=Klee+One:wght@400;600&display=swap" /></noscript>
-<link rel="stylesheet" href="{{ asset('css/style.css') }}?v=18" />
-<link rel="stylesheet" href="{{ asset('css/shell.css') }}?v=1" />
-<link rel="stylesheet" href="{{ asset('css/mobile_vibrant.css') }}?v=18" />
-<link rel="stylesheet" href="{{ asset('css/visual_overhaul_v2.css') }}?v=18" />
+<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=1" as="style" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" />
+<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=1" />
 @if(($currentPage ?? '') === 'materi')
 <link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=18" />
-@else
-<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=18" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=18" /></noscript>
 @endif
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=18" media="print" onload="this.media='all'" />
-<noscript><link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=18" /></noscript>
+@if(request()->is('login*') || request()->is('register*'))
+<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=18" />
+@endif
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
+  .sij-modal-backdrop, .sij-loading-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 9999;
+  }
   a, a:hover, a:focus, a:active, a:visited,
   .hero-act-card, .hero-act-card *,
   .mob-nav-btn, .mob-nav-btn *,

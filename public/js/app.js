@@ -668,6 +668,11 @@ function runPageInit(page) {
   if (page === 'vocabulary') {
     if (typeof initVocabularySystem === 'function') initVocabularySystem();
   }
+  if (page === 'game') {
+    if (typeof GameConfigManager !== 'undefined' && typeof GameConfigManager.syncFromDatabase === 'function') {
+      GameConfigManager.syncFromDatabase();
+    }
+  }
   if (page === 'home') {
     if (typeof updateProgressBars === 'function') updateProgressBars();
     const sc = document.getElementById('sakura-container');
@@ -1118,6 +1123,11 @@ function toggleRomajiVisibility(type) {
   const container = document.getElementById(type + '-learn-mode');
   if (container) {
     container.classList.toggle('hide-romaji', !romajiVisibility[type]);
+  if (container.children.length > 0 && container.querySelector('.kana-section-panel')) {
+    initKanaScrollSpy(type);
+    syncKanaActionBar(type, 'Dasar');
+    return;
+  }
   }
   const toggleBtn = document.getElementById(type + '-romaji-toggle');
   if (toggleBtn) {
@@ -3816,11 +3826,9 @@ window.GameConfigManager = GameConfigManager;
 
 // Otomatis sinkronisasi kosakata minigames dari database SQLite
 if (typeof window !== 'undefined') {
-  setTimeout(() => {
-    try {
-      GameConfigManager.syncFromDatabase();
-    } catch (e) {}
-  }, 100);
+  if (document.body && document.body.dataset.page === 'game') {
+    setTimeout(() => { try { GameConfigManager.syncFromDatabase(); } catch (e) {} }, 100);
+  }
 }
 
 // ===== MINI GAMES =====

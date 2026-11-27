@@ -123,7 +123,7 @@ function initAuthSystem() {
 // Helper untuk render elemen avatar (Mendukung SVG / PNG / JPG / WebP gambar, Base64 maupun teks)
 function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
   if (!avatar) {
-    return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" />`;
+    return `<img src="/img/avatar_default.svg" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" />`;
   }
   const isImage = avatar.startsWith('img/') || 
                   avatar.startsWith('uploads/') || 
@@ -134,7 +134,7 @@ function renderAvatarHtml(avatar, altText = 'Avatar', extraClass = '') {
                   /\.(svg|png|jpg|jpeg|webp|gif)(\?.*)?$/i.test(avatar);
 
   if (isImage) {
-    return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
+    return `<img src="${avatar}" alt="${escapeHtml(altText)}" class="${extraClass}" width="40" height="40" style="object-fit:cover;" onerror="this.onerror=null;this.src='/img/avatar_default.svg';" />`;
   }
   return `<span class="${extraClass}">${escapeHtml(avatar)}</span>`;
 }
@@ -323,7 +323,7 @@ function injectAuthModals() {
 
   const modalHtml = `
     <!-- LOADING OVERLAY ANIMASI (TIAP PINDAH LOGIN / AKUN) -->
-    <div class="sij-loading-overlay" id="sij-loading-overlay">
+    <div class="sij-loading-overlay" id="sij-loading-overlay" style="display:none;">
       <div class="sij-loading-card">
         <div class="sij-spinner-ring">
           <div class="sij-spinner-inner">
@@ -341,7 +341,7 @@ function injectAuthModals() {
     </div>
 
     <!-- MODAL PROFIL PESERTA & SERTIFIKAT (MUNCUL PAS MENCET PROFIL) -->
-    <div class="sij-modal-backdrop" id="modal-user-profile" onclick="handleBackdropClick(event, 'modal-user-profile')">
+    <div class="sij-modal-backdrop" id="modal-user-profile" style="display:none;" onclick="handleBackdropClick(event, 'modal-user-profile')">
       <div class="sij-modal-card">
         <div class="sij-modal-header">
           <div class="sij-modal-titles">
@@ -469,6 +469,13 @@ function handleModalPhotoSelected(event) {
 }
 
 function openProfileModal() {
+  if (!document.getElementById("auth-css-link")) {
+    const link = document.createElement("link");
+    link.id = "auth-css-link";
+    link.rel = "stylesheet";
+    link.href = "/css/auth.css?v=18";
+    document.head.appendChild(link);
+  }
   if (!currentUser) {
     goToLogin();
     return;
