@@ -220,31 +220,40 @@ button, input, select, textarea {
 
 /* Topic Accordion Groups */
 .materi-topic-group {
-  margin-bottom: 22px;
+  margin-bottom: 16px;
+  background: #FFFFFF;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(43, 33, 30, 0.03);
+  transition: border-color 140ms ease, box-shadow 140ms ease;
 }
 .materi-topic-accordion-btn {
   width: 100%;
-  min-height: 56px;
+  min-height: 58px;
   background: #FFFFFF;
-  border: 1px solid var(--surface-border);
-  border-radius: 12px;
-  padding: 10px 14px;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 12px 16px;
   display: grid;
   grid-template-columns: 38px 1fr 32px;
   gap: 12px;
   align-items: center;
   cursor: pointer;
-  transition: background 140ms ease, border-color 140ms ease;
+  transition: background 140ms ease;
   box-sizing: border-box;
   text-align: left;
 }
+.materi-topic-group:not(.is-collapsed) .materi-topic-accordion-btn {
+  background: #FAF7F2;
+  border-bottom: 1px solid var(--surface-border, #E8DEC8) !important;
+}
 .materi-topic-accordion-btn:hover {
   background: #FAF7F2;
-  border-color: #D6D0C7;
 }
 .materi-topic-accordion-btn:focus-visible {
   outline: 2px solid var(--topic-solid);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 .topic-kanji-badge {
   width: 38px;
@@ -333,14 +342,15 @@ button, input, select, textarea {
   overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  padding-top: 10px;
+  gap: 0 !important;
+  padding: 0 !important;
+  background: #FFFFFF;
 }
 @media (min-width: 768px) {
   .materi-topic-grid {
     display: grid !important;
     grid-template-columns: repeat(2, 1fr) !important;
-    gap: 12px !important;
+    gap: 0 !important;
   }
 }
 
@@ -352,31 +362,39 @@ button, input, select, textarea {
   display: grid !important;
   grid-template-columns: 44px 1fr auto !important;
   column-gap: 12px !important;
-  align-items: start !important;
-  background: rgba(255, 255, 255, 0.95);
-  border: 1px solid var(--surface-border);
-  border-radius: 12px;
-  padding: 14px 16px;
+  align-items: center !important;
+  background: #FFFFFF !important;
+  border: none !important;
+  border-bottom: 1px solid var(--surface-border-subtle, #F0EAE0) !important;
+  border-radius: 0 !important;
+  padding: 12px 16px !important;
   text-decoration: none !important;
   color: var(--ink) !important;
   cursor: pointer;
-  min-height: 44px;
+  min-height: 48px;
   box-sizing: border-box;
-  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  transition: background 120ms ease;
   position: relative;
   content-visibility: auto;
-  contain-intrinsic-size: 1px 95px;
+  contain-intrinsic-size: 1px 85px;
+  box-shadow: none !important;
+  transform: none !important;
+}
+.materi-lesson-card:last-child {
+  border-bottom: none !important;
 }
 .materi-lesson-card:hover {
-  transform: translateY(-1px);
-  box-shadow: 0 4px 12px rgba(43, 33, 30, 0.05);
+  background: #FAF7F2 !important;
+  transform: none !important;
+  box-shadow: none !important;
 }
 .materi-lesson-card:active {
-  transform: scale(0.99);
+  background: #F4EDE3 !important;
+  transform: none !important;
 }
 .materi-lesson-card:focus-visible {
   outline: 2px solid var(--hue-0-solid);
-  outline-offset: 2px;
+  outline-offset: -2px;
 }
 
 /* Kolom 1 */
@@ -420,9 +438,7 @@ button, input, select, textarea {
 
 /* Status 2: Berikutnya */
 .materi-lesson-card.status-is-next {
-  border: 2px solid var(--hue-0-solid) !important;
-  box-shadow: 0 4px 16px rgba(179, 62, 43, 0.12) !important;
-  background: #FFFFFF !important;
+  background: #FAF3EE !important;
 }
 .materi-lesson-card.status-is-next .materi-num-badge {
   background: var(--hue-0-solid) !important;

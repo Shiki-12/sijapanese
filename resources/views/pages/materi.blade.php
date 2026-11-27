@@ -15,22 +15,22 @@
           <x-page-header
             title="Modul Pembelajaran"
             glyph="文法"
-            subtitle="Kurikulum bertahap tata bahasa, percakapan situasional, dan budaya praktis Jepang."
+            subtitle="Kurikulum bertahap tata bahasa & budaya Jepang."
           />
 
           @php
-            $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五', 6 => '序'];
+            $kanjiNums = [1 => '一', 2 => '二', 3 => '三', 4 => '四', 5 => '五', 6 => '六'];
             $topicMilestones = [
-              6 => ['title' => 'Tingkat Pengantar: Geografi & Etika Budaya', 'sub' => 'Pelajaran 17 – 19', 'lessons' => [17, 18, 19]],
               1 => ['title' => 'Fondasi Bahasa & Budaya Jepang', 'sub' => 'Pelajaran 1 – 3', 'lessons' => [1, 2, 3]],
               2 => ['title' => 'Perkenalan Diri & Lingkungan Belajar', 'sub' => 'Pelajaran 4 – 6', 'lessons' => [4, 5, 6]],
               3 => ['title' => 'Karakter, Minat & Satuan Waktu', 'sub' => 'Pelajaran 7 – 9', 'lessons' => [7, 8, 9]],
               4 => ['title' => 'Aktivitas Harian & Navigasi Praktis', 'sub' => 'Pelajaran 10 – 12', 'lessons' => [10, 11, 12]],
               5 => ['title' => 'Eksplorasi Kehidupan & Budaya Jepang', 'sub' => 'Pelajaran 13 – 16', 'lessons' => [13, 14, 15, 16]],
+              6 => ['title' => 'Tingkat Lanjutan: Geografi & Etika Budaya', 'sub' => 'Pelajaran 17 – 19', 'lessons' => [17, 18, 19]],
             ];
 
-            $firstMilestoneLessons = reset($topicMilestones)['lessons'] ?? [17];
-            $firstLessonId = $firstMilestoneLessons[0] ?? 17;
+            $firstMilestoneLessons = reset($topicMilestones)['lessons'] ?? [1];
+            $firstLessonId = $firstMilestoneLessons[0] ?? 1;
             $firstLesson = $lessons->get($firstLessonId) ?? $lessons->first();
           @endphp
 
