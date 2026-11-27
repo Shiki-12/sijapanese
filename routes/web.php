@@ -15,8 +15,14 @@ use Illuminate\Support\Facades\Route;
 
 // Halaman Utama Siswa & Aplikasi Interaktif
 Route::get('/', [PageController::class, 'home'])->name('home');
-Route::get('/hiragana', [PageController::class, 'hiragana'])->name('hiragana');
-Route::get('/katakana', [PageController::class, 'katakana'])->name('katakana');
+Route::get('/aksara', [PageController::class, 'aksaraIndex'])->name('aksara');
+Route::get('/aksara/hiragana', [PageController::class, 'hiragana'])->name('aksara.hiragana');
+Route::get('/aksara/katakana', [PageController::class, 'katakana'])->name('aksara.katakana');
+
+// 301 Redirect rute lama /hiragana dan /katakana
+Route::get('/hiragana', [PageController::class, 'redirectOldHiragana'])->name('hiragana');
+Route::get('/katakana', [PageController::class, 'redirectOldKatakana'])->name('katakana');
+
 Route::get('/kosakata', [PageController::class, 'kosakata'])->name('vocabulary');
 Route::get('/materi', [PageController::class, 'materi'])->name('materi');
 Route::get('/games', [PageController::class, 'games'])->name('games');

@@ -14,14 +14,35 @@ class PageController extends Controller
         return view('pages.home', ['currentPage' => 'home']);
     }
 
+    public function aksaraIndex(): RedirectResponse
+    {
+        return redirect()->route('aksara.hiragana');
+    }
+
     public function hiragana(): View
     {
-        return view('pages.hiragana', ['currentPage' => 'hiragana']);
+        return view('pages.hiragana', [
+            'currentPage' => 'aksara',
+            'kanaType' => 'hiragana',
+        ]);
     }
 
     public function katakana(): View
     {
-        return view('pages.katakana', ['currentPage' => 'katakana']);
+        return view('pages.katakana', [
+            'currentPage' => 'aksara',
+            'kanaType' => 'katakana',
+        ]);
+    }
+
+    public function redirectOldHiragana(): RedirectResponse
+    {
+        return redirect()->route('aksara.hiragana', [], 301);
+    }
+
+    public function redirectOldKatakana(): RedirectResponse
+    {
+        return redirect()->route('aksara.katakana', [], 301);
     }
 
     public function kosakata(): View

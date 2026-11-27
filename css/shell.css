@@ -769,6 +769,43 @@
   margin-bottom: 4px !important;
 }
 
+/* Two-Option Segment: Hiragana | Katakana (Fase 2) */
+.aksara-type-segment {
+  display: flex !important;
+  background: #EFE6DD !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+  margin-top: 10px !important;
+  gap: 4px !important;
+}
+
+.aksara-segment-btn {
+  flex: 1 1 50% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 8px !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  text-decoration: none !important;
+  transition: background-color 0.15s ease, color 0.15s ease !important;
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.aksara-segment-btn.active,
+.aksara-segment-btn[aria-current="page"] {
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
 .kana-header-main-row {
   display: flex !important;
   align-items: center !important;

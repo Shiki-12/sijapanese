@@ -3,13 +3,13 @@
 @endphp
 <div id="page-{{ $kanaType }}" class="page active kana-page-wrap">
   <div class="shell-container kana-shell-container">
-    <!-- COMPACT KANA HEADER (FASE 1) -->
+    <!-- AKSARA HEADER WITH TWO-OPTION SEGMENT (FASE 2) -->
     <header class="kana-hero-header">
       <div class="kana-header-main-row">
         <div class="kana-header-info">
           <h1 class="kana-hero-title">
-            <span class="kana-title-text">{{ $title }}</span>
-            <span class="kana-title-glyph" lang="ja" aria-hidden="true">{{ $glyph }}</span>
+            <span class="kana-title-text">Aksara</span>
+            <span class="kana-title-glyph" lang="ja" aria-hidden="true">{{ $kanaType === 'hiragana' ? 'あ' : 'ア' }}</span>
           </h1>
           <p class="kana-hero-subtitle">Ketuk huruf untuk mendengar suaranya</p>
         </div>
@@ -24,9 +24,25 @@
           />
         </div>
       </div>
+
+      <!-- SEGMENT DUA PILIHAN: HIRAGANA | KATAKANA (LINK TAUTAN aria-current) -->
+      <nav class="aksara-type-segment" aria-label="Pilih jenis aksara">
+        <a href="{{ route('aksara.hiragana') }}"
+           class="aksara-segment-btn {{ $kanaType === 'hiragana' ? 'active' : '' }}"
+           @if($kanaType === 'hiragana') aria-current="page" @endif
+           onclick="if(window.recordLastAksaraType) recordLastAksaraType('hiragana')">
+          <span>Hiragana</span>
+        </a>
+        <a href="{{ route('aksara.katakana') }}"
+           class="aksara-segment-btn {{ $kanaType === 'katakana' ? 'active' : '' }}"
+           @if($kanaType === 'katakana') aria-current="page" @endif
+           onclick="if(window.recordLastAksaraType) recordLastAksaraType('katakana')">
+          <span>Katakana</span>
+        </a>
+      </nav>
     </header>
 
-    <!-- STICKY CATEGORY TABS (FASE 1) -->
+    <!-- STICKY CATEGORY TABS (FASE 1 & 3) -->
     <nav class="kana-cat-tabs-bar" id="{{ $kanaType }}-cat-tabs" aria-label="Kategori Huruf {{ $title }}">
       <button type="button" class="kana-cat-tab active" data-target="sec-{{ $kanaType }}-dasar" onclick="scrollToKanaSection('{{ $kanaType }}', 'dasar')">
         <span>Dasar</span>
@@ -51,7 +67,7 @@
     </div>
   </div>
 
-  <!-- STICKY ACTION BAR ABOVE BOTTOM NAV (FASE 2) -->
+  <!-- STICKY ACTION BAR ABOVE BOTTOM NAV (FASE 2 & 3) -->
   <aside class="kana-bottom-action-bar" id="{{ $kanaType }}-action-bar" aria-label="Aksi Latihan {{ $title }}">
     <div class="kana-action-summary">
       <span class="kana-action-heading">Latihan</span>
@@ -62,7 +78,7 @@
     </button>
   </aside>
 
-  <!-- PRACTICE CONFIG BOTTOM SHEET MODAL (FASE 2) -->
+  <!-- PRACTICE CONFIG BOTTOM SHEET MODAL -->
   <dialog id="{{ $kanaType }}-practice-sheet" class="kana-practice-sheet-dialog" aria-labelledby="{{ $kanaType }}-sheet-title">
     <div class="kana-sheet-scrim" onclick="closeKanaPracticeSheet('{{ $kanaType }}')"></div>
     <div class="kana-sheet-panel" role="document">
