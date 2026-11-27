@@ -1,0 +1,22 @@
+{
+  "360": {
+    "viewport": {
+      "width": 360,
+      "height": 780,
+      "name": "360"
+    },
+    "docHeight": 63942,
+    "domCount": 5325,
+    "cardHeight": 312.859375
+  },
+  "390": {
+    "viewport": {
+      "width": 390,
+      "height": 844,
+      "name": "390"
+    },
+    "docHeight": 63359,
+    "domCount": 5325,
+    "cardHeight": 293.15625
+  }
+}
