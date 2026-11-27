@@ -6,6 +6,13 @@
 
 return [
     [
+        'name' => 'home',
+        'label' => 'Beranda',
+        'route' => 'home',
+        'active_patterns' => ['home'],
+        'icon' => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>',
+    ],
+    [
         'name' => 'materi',
         'label' => 'Materi',
         'route' => 'materi',
@@ -13,18 +20,11 @@ return [
         'icon' => '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5Z"/><path d="M12 6v14"/></svg>',
     ],
     [
-        'name' => 'hiragana',
-        'label' => 'Hiragana',
-        'route' => 'hiragana',
-        'active_patterns' => ['hiragana', 'hiragana.*'],
+        'name' => 'aksara',
+        'label' => 'Aksara',
+        'route' => 'aksara',
+        'active_patterns' => ['aksara', 'aksara.*', 'hiragana', 'katakana'],
         'icon' => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-family="\'Shippori Mincho\', \'Klee One\', serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">あ</text></svg>',
-    ],
-    [
-        'name' => 'katakana',
-        'label' => 'Katakana',
-        'route' => 'katakana',
-        'active_patterns' => ['katakana', 'katakana.*'],
-        'icon' => '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><text x="12" y="16.5" font-family="\'Shippori Mincho\', \'Klee One\', serif" font-size="13" font-weight="600" text-anchor="middle" fill="currentColor">ア</text></svg>',
     ],
     [
         'name' => 'vocabulary',
