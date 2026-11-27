@@ -654,8 +654,13 @@ async function fetchAndMountPage(pageName, targetUrl) {
 }
 
 function runPageInit(page) {
-  if (page === 'hiragana') {
-    if (typeof renderCharGrid === 'function') renderCharGrid('hiragana');
+  if (page === 'aksara' || page === 'hiragana') {
+    let type = 'hiragana';
+    try {
+      type = localStorage.getItem('sijapanese_last_aksara_type') || 'hiragana';
+    } catch(e) {}
+    if (typeof window !== 'undefined' && window.location && window.location.pathname.includes('katakana')) type = 'katakana';
+    if (typeof renderCharGrid === 'function') renderCharGrid(type);
   }
   if (page === 'katakana') {
     if (typeof renderCharGrid === 'function') renderCharGrid('katakana');
@@ -676,7 +681,14 @@ function runPageInit(page) {
     if (typeof initMonsterLobby === 'function') initMonsterLobby();
   }
   if (page === 'materi') {
-    if (typeof initMateriPage === 'function') initMateriPage();
+    if (typeof initMateriPage === 'function') {
+      initMateriPage();
+    } else {
+      const s = document.createElement('script');
+      s.src = '/js/materi.js?v=18';
+      s.onload = () => { if (typeof initMateriPage === 'function') initMateriPage(); };
+      document.body.appendChild(s);
+    }
   }
 }
 
@@ -819,10 +831,20 @@ async function navigateToPage(page, targetUrl = null, fromPopState = false) {
 
   // Run page-specific initialization
   runPageInit(page);
+
+  // Ensure kana grid renders if container is empty
+  const hContainer = document.getElementById('hiragana-learn-mode');
+  if (hContainer && hContainer.children.length === 0 && typeof renderCharGrid === 'function') {
+    renderCharGrid('hiragana');
+  }
+  const kContainer = document.getElementById('katakana-learn-mode');
+  if (kContainer && kContainer.children.length === 0 && typeof renderCharGrid === 'function') {
+    renderCharGrid('katakana');
+  }
 }
 
 function showPage(page, fromPopState = false) {
-  navigateToPage(page, null, fromPopState);
+  return navigateToPage(page, null, fromPopState);
 }
 window.showPage = showPage;
 window.navigateToPage = navigateToPage;
@@ -947,7 +969,7 @@ function initSeamlessNavigation() {
   });
 
   // Start background prefetch of student pages during idle time
-  prefetchAllStudentPages();
+  // prefetchAllStudentPages(); // Disabled for mobile performance & network relief
 }
 
 // ===== ELEGANT SAKURA ANIMATION (NO-FREEZE, 3D FLUTTER & NATURAL WIND) =====

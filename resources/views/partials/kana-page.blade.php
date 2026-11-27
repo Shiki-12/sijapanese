@@ -170,4 +170,18 @@
       </div>
     </div>
   </dialog>
+
+  <script>
+    (function() {
+      function bootKana() {
+        var kType = '<?php echo $kanaType; ?>';
+        if (typeof renderCharGrid === 'function') {
+          renderCharGrid(kType);
+        } else {
+          document.addEventListener('DOMContentLoaded', bootKana, { once: true });
+        }
+      }
+      bootKana();
+    })();
+  </script>
 </div>
