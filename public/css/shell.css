@@ -2125,3 +2125,1065 @@ body.game-active #page-games #games-filter-bar,
 }
 
 
+
+
+/* ====================================================
+   SECTION 8: REDESIGN KOSAKATA (COMPACT LIST & ACCORDION)
+   ==================================================== */
+
+.vocab-page-wrap {
+  padding-bottom: calc(72px + 76px + env(safe-area-inset-bottom, 0px) + 24px) !important;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .vocab-page-wrap {
+    padding-bottom: calc(72px + 32px) !important;
+  }
+}
+
+.vocab-shell-container {
+  max-width: 680px !important;
+  margin: 0 auto !important;
+  padding: 0 20px !important; /* Unified 20px margin horizontal */
+  box-sizing: border-box !important;
+}
+
+/* 1. Header Kosakata */
+.vocab-hero-header {
+  padding: 12px 0 6px !important;
+  margin-bottom: 4px !important;
+}
+
+.vocab-header-main-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.vocab-header-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.vocab-hero-title {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.vocab-title-glyph {
+  font-size: 1.25rem !important;
+  color: #B33E2B !important;
+  font-weight: 600 !important;
+}
+
+.vocab-hero-subtitle {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6B5E55 !important;
+  margin: 2px 0 0 0 !important;
+  line-height: 1.3 !important;
+}
+
+.vocab-header-switch-wrap {
+  flex-shrink: 0;
+}
+
+.vocab-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track,
+.vocab-hide-mastered-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track {
+  background: #B33E2B !important;
+}
+
+/* 2. Search Field Compact (44px height, font >= 16px to prevent iOS auto-zoom) */
+.vocab-search-row {
+  margin: 12px 0 8px !important;
+  width: 100% !important;
+}
+
+.vocab-search-field {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  height: 44px !important;
+  background: #FFFDF9 !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 12px !important;
+  box-sizing: border-box !important;
+  transition: border-color 140ms ease !important;
+}
+
+.vocab-search-field:focus-within {
+  border-color: #B33E2B !important;
+}
+
+.vocab-search-icon {
+  position: absolute !important;
+  left: 14px !important;
+  width: 18px !important;
+  height: 18px !important;
+  color: #8C7B70 !important;
+  pointer-events: none !important;
+}
+
+.vocab-search-input-compact {
+  width: 100% !important;
+  height: 100% !important;
+  border: none !important;
+  background: transparent !important;
+  padding: 0 42px 0 42px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 500 !important;
+  color: #2B211E !important;
+  outline: none !important;
+}
+
+.vocab-search-input-compact::placeholder {
+  color: #A3968B !important;
+  font-size: 14px !important;
+}
+
+.vocab-search-clear-btn-compact {
+  position: absolute !important;
+  right: 6px !important;
+  width: 32px !important;
+  height: 32px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: #8C7B70 !important;
+  cursor: pointer !important;
+  border-radius: 50% !important;
+}
+
+.vocab-search-clear-btn-compact:hover {
+  color: #B33E2B !important;
+}
+
+/* 3. Sticky Category Tabs Bar (Scroll-snap, horizontal scroll, edge fade) */
+.vocab-cat-tabs-bar {
+  position: sticky !important;
+  top: 56px !important;
+  z-index: 100 !important;
+  display: flex !important;
+  background: #FAF4EE !important;
+  border-bottom: 1px solid #E6DACB !important;
+  margin: 4px -20px 10px -20px !important;
+  padding: 0 20px !important;
+  overflow-x: auto !important;
+  scroll-snap-type: x mandatory !important;
+  -webkit-overflow-scrolling: touch !important;
+  box-sizing: border-box !important;
+  scrollbar-width: none !important;
+}
+
+.vocab-cat-tabs-bar::-webkit-scrollbar {
+  display: none !important;
+}
+
+@media (min-width: 768px) {
+  .vocab-cat-tabs-bar {
+    top: 64px !important;
+  }
+}
+
+.vocab-cat-tab {
+  flex: 0 0 auto !important;
+  scroll-snap-align: start !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6B5E55 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  padding: 0 12px !important;
+  white-space: nowrap !important;
+  transition: color 120ms ease, border-color 120ms ease !important;
+}
+
+.vocab-cat-tab:hover {
+  color: #B33E2B !important;
+}
+
+.vocab-cat-tab.active {
+  color: #B33E2B !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #B33E2B !important;
+}
+
+/* 4. Info Row */
+.vocab-info-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 0 10px !important;
+  border-bottom: 1px solid #EFE6DD !important;
+  margin-bottom: 6px !important;
+  gap: 12px !important;
+}
+
+.vocab-info-meta {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+}
+
+.vocab-hide-mastered-wrap {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.vocab-toggle-label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  white-space: nowrap !important;
+}
+
+/* 5. Compact Row List (Grid 1fr 1fr 44px, min-height 60px) */
+.vocab-list-container {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+}
+
+.vocab-compact-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr 44px !important;
+  align-items: center !important;
+  min-height: 60px !important;
+  padding: 8px 4px !important;
+  border-bottom: 1px solid #EFE6DD !important;
+  cursor: pointer !important;
+  background: transparent !important;
+  border-radius: 8px !important;
+  transition: background-color 100ms ease !important;
+  content-visibility: auto !important;
+  contain-intrinsic-size: auto 60px !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+.vocab-compact-row:active {
+  background: #FAF1EE !important;
+}
+
+.vocab-compact-row.is-learned .col-meaning {
+  color: #2B211E !important;
+}
+
+.vocab-col-jp {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+  padding-right: 8px !important;
+  min-width: 0 !important;
+}
+
+.vocab-row-jp {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 22px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  line-height: 1.15 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.vocab-row-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #8C7B70 !important;
+  line-height: 1.2 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.vocab-page-wrap.hide-romaji .vocab-row-romaji {
+  display: none !important;
+}
+
+.vocab-col-meaning {
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  padding-right: 8px !important;
+  min-width: 0 !important;
+}
+
+.vocab-row-meaning {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #4A3E39 !important;
+  line-height: 1.35 !important;
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  overflow: hidden !important;
+}
+
+.vocab-check-mastered {
+  flex-shrink: 0 !important;
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  background: #DCFCE7 !important;
+  color: #15803D !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+}
+
+.vocab-col-sound {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+}
+
+.btn-vocab-row-sound {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border-radius: 50% !important;
+  border: 1px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  color: #B33E2B !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+}
+
+.btn-vocab-row-sound:hover {
+  background: #FAF1EE !important;
+}
+
+.btn-vocab-row-sound:active {
+  transform: scale(0.92) !important;
+}
+
+/* Accordion Rows on Tab "Semua" */
+.vocab-accordion-item {
+  border-bottom: 1px solid #E6DACB !important;
+}
+
+.vocab-accordion-header {
+  width: 100% !important;
+  min-height: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 12px 6px !important;
+  background: transparent !important;
+  border: none !important;
+  cursor: pointer !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  text-align: left !important;
+  user-select: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+  box-sizing: border-box !important;
+}
+
+.vocab-accordion-header:active {
+  background: #FAF1EE !important;
+}
+
+.vocab-acc-info {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.vocab-acc-title {
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.vocab-acc-meta {
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  color: #8C7B70 !important;
+}
+
+.vocab-acc-chevron {
+  width: 20px !important;
+  height: 20px !important;
+  color: #8C7B70 !important;
+  transition: transform 180ms ease !important;
+}
+
+.vocab-accordion-item.is-open .vocab-acc-chevron {
+  transform: rotate(180deg) !important;
+  color: #B33E2B !important;
+}
+
+.vocab-accordion-body {
+  padding: 0 4px 10px !important;
+}
+
+/* Empty State */
+.vocab-empty-state {
+  padding: 36px 16px !important;
+  text-align: center !important;
+}
+
+.empty-state-card {
+  background: #FFFDF9 !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 16px !important;
+  padding: 24px 20px !important;
+}
+
+.empty-state-title {
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 0 8px !important;
+}
+
+.empty-state-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  color: #6B5E55 !important;
+  margin: 0 0 16px !important;
+}
+
+.btn-clear-search-action {
+  height: 44px !important;
+  padding: 0 18px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+/* 6. Sticky Action Bar Above Bottom Nav */
+.vocab-bottom-action-bar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  height: 72px !important;
+  background: #FAF4EE !important;
+  border-top: 1px solid #E6DACB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 20px !important;
+  z-index: 1000 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  .vocab-bottom-action-bar {
+    bottom: 0 !important;
+  }
+}
+
+.vocab-action-summary {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.vocab-action-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.vocab-action-meta {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #8C7B70 !important;
+}
+
+.btn-start-vocab-practice {
+  height: 48px !important;
+  padding: 0 22px !important;
+  border-radius: 12px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 8px rgba(179, 62, 43, 0.22) !important;
+}
+
+/* 7. Bottom Sheet Dialog Detail Kata & Latihan */
+.vocab-sheet-dialog,
+.vocab-practice-sheet-dialog {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2500 !important;
+  display: none;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.vocab-sheet-dialog[open],
+.vocab-practice-sheet-dialog[open] {
+  display: flex !important;
+}
+
+.vocab-sheet-scrim {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(43, 33, 30, 0.48) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 1;
+}
+
+.vocab-sheet-panel {
+  position: relative !important;
+  z-index: 2;
+  width: 100% !important;
+  max-width: 560px !important;
+  max-height: 90dvh !important;
+  max-height: 90vh !important;
+  background: #FFFDF9 !important;
+  border-top-left-radius: 20px !important;
+  border-top-right-radius: 20px !important;
+  border: 1px solid #E6DACB !important;
+  border-bottom: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  box-sizing: border-box !important;
+  animation: sheetSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.vocab-sheet-handle-bar {
+  width: 100% !important;
+  height: 20px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0;
+}
+
+.vocab-sheet-handle {
+  width: 40px !important;
+  height: 4px !important;
+  border-radius: 2px !important;
+  background: #D9C8B7 !important;
+}
+
+.vocab-sheet-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 20px 8px !important;
+  border-bottom: 1px solid #EFE6DD !important;
+}
+
+.vocab-sheet-meta-tag {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #8C7B70 !important;
+}
+
+.vocab-sheet-close-btn {
+  width: 44px !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+  border-radius: 50% !important;
+}
+
+.vocab-sheet-body {
+  padding: 16px 20px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.vocab-sheet-word-zone {
+  text-align: center !important;
+  padding: 8px 0 !important;
+}
+
+.vocab-sheet-jp {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+  line-height: 1.1 !important;
+}
+
+.vocab-sheet-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+  margin-top: 4px !important;
+}
+
+.vocab-sheet-id {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 19px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin-top: 8px !important;
+}
+
+.vocab-sheet-example-box {
+  background: #FAF4EE !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 12px !important;
+  padding: 14px 16px !important;
+}
+
+.example-box-label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  color: #8C7B70 !important;
+  display: block !important;
+  margin-bottom: 6px !important;
+}
+
+.example-box-jp {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 17px !important;
+  font-weight: 600 !important;
+  color: #2B211E !important;
+  line-height: 1.4 !important;
+}
+
+.example-box-id {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  color: #6B5E55 !important;
+  margin-top: 4px !important;
+  line-height: 1.35 !important;
+}
+
+.vocab-sheet-action-row {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+  margin-top: 4px !important;
+}
+
+.btn-sheet-audio,
+.btn-sheet-master {
+  height: 48px !important;
+  min-height: 48px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  border-radius: 12px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.btn-sheet-audio {
+  background: #FAF4EE !important;
+  border: 1px solid #E6DACB !important;
+  color: #B33E2B !important;
+}
+
+.btn-sheet-master {
+  background: #FAF4EE !important;
+  border: 1px solid #E6DACB !important;
+  color: #6B5E55 !important;
+}
+
+.btn-sheet-master.is-mastered {
+  background: #DCFCE7 !important;
+  border-color: #86EFAC !important;
+  color: #15803D !important;
+}
+
+.vocab-sheet-footer {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 20px !important;
+  border-top: 1px solid #EFE6DD !important;
+  background: #FFFDF9 !important;
+}
+
+.vocab-sheet-nav-btn {
+  width: 44px !important;
+  height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 10px !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+}
+
+.vocab-sheet-nav-counter {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+}
+
+/* Practice Sheet Form Elements */
+.vocab-practice-mode-grid {
+  display: grid !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 10px !important;
+}
+
+.vocab-mode-card {
+  height: 56px !important;
+  border: 1.5px solid #E6DACB !important;
+  border-radius: 12px !important;
+  background: #FFFDF9 !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 0 12px !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+}
+
+.vocab-mode-card.active {
+  border-color: #B33E2B !important;
+  background: #FFF8F6 !important;
+}
+
+.mode-card-inner {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  width: 100% !important;
+}
+
+.mode-card-badge {
+  color: #B33E2B !important;
+  display: flex !important;
+  align-items: center !important;
+}
+
+.mode-card-info {
+  display: flex !important;
+  flex-direction: column !important;
+  min-width: 0 !important;
+}
+
+.mode-card-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.mode-card-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 11px !important;
+  color: #8C7B70 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.vocab-scope-segments,
+.vocab-count-segments {
+  display: flex !important;
+  background: #EFE6DD !important;
+  border-radius: 10px !important;
+  padding: 3px !important;
+  gap: 4px !important;
+}
+
+.vocab-scope-seg,
+.vocab-count-seg {
+  flex: 1 1 0 !important;
+  height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+}
+
+.vocab-scope-seg.active,
+.vocab-count-seg.active {
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* 8. Fullscreen Exercise Overlays */
+.vocab-fullscreen-exercise {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 3000 !important;
+  background: #FAF4EE !important;
+  display: none;
+  flex-direction: column !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+.vocab-fullscreen-exercise:not(.hidden) {
+  display: flex !important;
+}
+
+body.in-vocab-exercise #bottom-nav,
+body.in-vocab-exercise #vocab-action-bar,
+body.in-vocab-exercise .navbar {
+  display: none !important;
+}
+
+.exercise-fullscreen-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  padding: 16px 20px 24px !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.exercise-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin-bottom: 20px !important;
+}
+
+.btn-exercise-exit {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 12px !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+}
+
+.exercise-progress-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.exercise-progress-track {
+  flex: 1 1 auto !important;
+  height: 6px !important;
+  background: #E6DACB !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+}
+
+.exercise-progress-fill {
+  height: 100% !important;
+  background: #B33E2B !important;
+  transition: width 240ms ease !important;
+}
+
+.exercise-progress-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #6B5E55 !important;
+  white-space: nowrap !important;
+}
+
+/* Flashcard Specifics */
+.flashcard-interactive-card {
+  flex: 1 1 auto !important;
+  min-height: 280px !important;
+  max-height: 380px !important;
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E6DACB !important;
+  border-radius: 20px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 24px 20px !important;
+  cursor: pointer !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  margin-bottom: 20px !important;
+  user-select: none !important;
+}
+
+.flashcard-interactive-card.flipped .flashcard-front {
+  display: none !important;
+}
+
+.flashcard-interactive-card:not(.flipped) .flashcard-back {
+  display: none !important;
+}
+
+.flashcard-main-jp {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 52px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  line-height: 1.15 !important;
+}
+
+.flashcard-tap-hint {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  color: #8C7B70 !important;
+  margin-top: 14px !important;
+}
+
+.flashcard-reading {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+}
+
+.flashcard-meaning {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin-top: 8px !important;
+}
+
+.flashcard-thumb-actions {
+  display: grid !important;
+  grid-template-columns: 80px 1fr 1fr !important;
+  gap: 10px !important;
+  margin-top: auto !important;
+}
+
+.btn-flash-action {
+  height: 56px !important;
+  min-height: 56px !important;
+  border-radius: 14px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 3px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+}
+
+.btn-flash-sound {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E6DACB !important;
+  color: #B33E2B !important;
+}
+
+.btn-flash-review {
+  background: #FFFDF9 !important;
+  border: 1.5px solid #E6DACB !important;
+  color: #6B5E55 !important;
+}
+
+.btn-flash-master {
+  background: #B33E2B !important;
+  border: none !important;
+  color: #FFFFFF !important;
+}
+
+/* Result Overlay for Fullscreen Exercises */
+.exercise-result-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  background: #FAF4EE !important;
+  z-index: 10 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px !important;
+  box-sizing: border-box !important;
+}
+
+.exercise-result-overlay.hidden {
+  display: none !important;
+}
+
+.vocab-prompt-jp {
+  font-size: 64px !important;
+}

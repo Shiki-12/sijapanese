@@ -1888,18 +1888,29 @@ window.startQuiz = startQuiz;
 
 
 // ====================================================
-// VOCABULARY 3-MODE SYSTEM ENGINE (ZERO ICONS / ZERO EMOJIS)
-// Mode 1: Kamus & Eksplorasi (Search, Categories, Audio, Master)
-// Mode 2: Flashcard Audio (Flip Card, Deck Selector, Review/Mastered)
-// Mode 3: Latihan & Kuis Kosakata (10 Questions, Score 0-100, Teacher Assessment Integration)
+// ====================================================
+// VOCABULARY ENGINE REDESIGN (FASE 1, 2, 3)
 // ====================================================
 
 let activeVocabMode = 'explore';
 let currentVocabCategory = 'all';
 let currentVocabSearchQuery = '';
+let isVocabHideMastered = false;
+let isVocabRomajiVisible = true;
+
+// State untuk Detail Sheet Navigasi
+let currentFilteredVocabList = [];
+let currentDetailVocabIndex = 0;
+
+// State untuk Atur Latihan
+let vocabPracticeConfig = {
+  mode: 'flashcard',      // 'flashcard' | 'quiz'
+  scope: 'current',       // 'current' | 'all' | 'unmastered'
+  batch: '15'             // '10' | '15' | '30' | 'all'
+};
 
 const VOCAB_CATEGORIES_CONFIG = [
-  { key: 'all', label: 'Semua Kosakata' },
+  { key: 'all', label: 'Semua' },
   { key: 'greetings', label: 'Salam & Sapaan' },
   { key: 'questions', label: 'Kata Tanya' },
   { key: 'food', label: 'Makanan & Minuman' },
@@ -1910,6 +1921,19 @@ const VOCAB_CATEGORIES_CONFIG = [
   { key: 'family', label: 'Keluarga' },
   { key: 'places', label: 'Tempat & Transportasi' }
 ];
+
+const VOCAB_CATEGORIES_MAP = {
+  all: 'Semua Kosakata',
+  greetings: 'Salam & Sapaan',
+  questions: 'Kata Tanya',
+  food: 'Makanan & Minuman',
+  verbs: 'Kata Kerja Harian',
+  adjectives: 'Kata Sifat',
+  school: 'Sekolah & Benda Kelas',
+  numbers_time: 'Angka & Waktu',
+  family: 'Keluarga',
+  places: 'Tempat & Transportasi'
+};
 
 function getAllVocabList() {
   let list = [];
@@ -1937,891 +1961,850 @@ function getVocabListByCategory(catKey) {
 }
 
 function initVocabularySystem() {
-  if (!currentVocabCategory || !VOCAB_CATEGORIES_CONFIG.some(c => c.key === currentVocabCategory)) {
-    currentVocabCategory = 'all';
+  // 1. Baca parameter dari URL (?kategori=...&q=...)
+  if (typeof window !== 'undefined' && window.location) {
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get('q');
+    const catParam = params.get('kategori');
+
+    if (catParam && VOCAB_CATEGORIES_CONFIG.some(c => c.key === catParam)) {
+      currentVocabCategory = catParam;
+    } else {
+      currentVocabCategory = 'all';
+    }
+
+    if (qParam) {
+      currentVocabSearchQuery = qParam.trim().toLowerCase();
+      const input = document.getElementById('vocab-search-input');
+      if (input) input.value = qParam;
+    }
   }
+
+  // 2. Baca Romaji visibility dari localStorage
+  try {
+    const savedRomaji = localStorage.getItem('sijapanese_vocab_romaji_visibility');
+    if (savedRomaji !== null) {
+      isVocabRomajiVisible = (savedRomaji === 'true');
+    }
+  } catch (e) {}
+
+  const romajiToggle = document.getElementById('vocab-romaji-toggle');
+  if (romajiToggle) {
+    romajiToggle.setAttribute('aria-checked', isVocabRomajiVisible ? 'true' : 'false');
+  }
+  const pageWrap = document.getElementById('page-vocabulary');
+  if (pageWrap) {
+    pageWrap.classList.toggle('hide-romaji', !isVocabRomajiVisible);
+  }
+
+  // 3. Render Tabs & Konten
   renderVocabCategoriesBar();
-  switchVocabMode(activeVocabMode || 'explore');
+  renderVocabExplore();
+  syncVocabPracticeActionBar();
 }
 window.initVocabularySystem = initVocabularySystem;
 
-// Mode Switching (Explore / Flashcard / Quiz)
-function switchVocabMode(mode) {
-  activeVocabMode = mode;
-  
-  // Update Buttons
-  const btnExplore = document.getElementById('btn-vocab-mode-explore');
-  const btnFlash = document.getElementById('btn-vocab-mode-flashcard');
-  const btnQuiz = document.getElementById('btn-vocab-mode-quiz');
-  
-  if (btnExplore) btnExplore.classList.toggle('active', mode === 'explore');
-  if (btnFlash) btnFlash.classList.toggle('active', mode === 'flashcard');
-  if (btnQuiz) btnQuiz.classList.toggle('active', mode === 'quiz');
+function syncVocabUrlState() {
+  if (typeof window === 'undefined' || !window.history || !window.history.replaceState) return;
+  const url = new URL(window.location.href);
+  if (currentVocabCategory && currentVocabCategory !== 'all') {
+    url.searchParams.set('kategori', currentVocabCategory);
+  } else {
+    url.searchParams.delete('kategori');
+  }
+  if (currentVocabSearchQuery) {
+    url.searchParams.set('q', currentVocabSearchQuery);
+  } else {
+    url.searchParams.delete('q');
+  }
+  window.history.replaceState({}, '', url.pathname + url.search);
+}
 
-  // Update Containers
-  const viewExplore = document.getElementById('vocab-view-explore');
-  const viewFlash = document.getElementById('vocab-view-flashcard');
-  const viewQuiz = document.getElementById('vocab-view-quiz');
-
-  if (viewExplore) viewExplore.classList.toggle('hidden', mode !== 'explore');
-  if (viewFlash) viewFlash.classList.toggle('hidden', mode !== 'flashcard');
-  if (viewQuiz) viewQuiz.classList.toggle('hidden', mode !== 'quiz');
-
-  if (mode === 'explore') {
-    renderVocabExplore();
-  } else if (mode === 'flashcard') {
-    initFlashcardMode(true);
-  } else if (mode === 'quiz') {
-    backToVocabLobby(true);
+function toggleVocabRomajiVisibility() {
+  isVocabRomajiVisible = !isVocabRomajiVisible;
+  try {
+    localStorage.setItem('sijapanese_vocab_romaji_visibility', String(isVocabRomajiVisible));
+  } catch (e) {}
+  const pageWrap = document.getElementById('page-vocabulary');
+  if (pageWrap) {
+    pageWrap.classList.toggle('hide-romaji', !isVocabRomajiVisible);
+  }
+  const romajiToggle = document.getElementById('vocab-romaji-toggle');
+  if (romajiToggle) {
+    romajiToggle.setAttribute('aria-checked', isVocabRomajiVisible ? 'true' : 'false');
   }
 }
-window.switchVocabMode = switchVocabMode;
+window.toggleVocabRomajiVisibility = toggleVocabRomajiVisibility;
 
-// ===== MODE 1: KAMUS & EKSPLORASI =====
+function toggleVocabHideMastered() {
+  isVocabHideMastered = !isVocabHideMastered;
+  const toggle = document.getElementById('vocab-hide-mastered-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-checked', isVocabHideMastered ? 'true' : 'false');
+  }
+  renderVocabExplore();
+}
+window.toggleVocabHideMastered = toggleVocabHideMastered;
+
 function renderVocabCategoriesBar() {
-  const container = document.getElementById('vocab-categories-bar');
+  const container = document.getElementById('vocab-cat-tabs-bar');
   if (!container) return;
 
-  container.innerHTML = VOCAB_CATEGORIES_CONFIG.map(cat => `
-    <button type="button" class="vocab-cat-btn ${currentVocabCategory === cat.key ? 'active' : ''}" onclick="selectVocabCategory('${cat.key}')">
-      ${cat.label}
-    </button>
-  `).join('');
+  const frag = document.createDocumentFragment();
+  VOCAB_CATEGORIES_CONFIG.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = `vocab-cat-tab ${currentVocabCategory === cat.key ? 'active' : ''}`;
+    btn.setAttribute('data-category', cat.key);
+    btn.textContent = cat.label;
+    btn.onclick = () => selectVocabCategory(cat.key);
+    frag.appendChild(btn);
+  });
+
+  container.innerHTML = '';
+  container.appendChild(frag);
+
+  // Scroll active tab into view smoothly
+  const activeBtn = container.querySelector('.vocab-cat-tab.active');
+  if (activeBtn && typeof activeBtn.scrollIntoView === 'function') {
+    activeBtn.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+  }
 }
 
 function selectVocabCategory(catKey) {
-  if (catKey === 'numbers') catKey = 'numbers_time';
-  if (catKey === 'jlpt_n5') catKey = 'all';
-  if (!catKey || !VOCAB_CATEGORIES_CONFIG.some(c => c.key === catKey)) {
-    catKey = 'all';
-  }
-  currentVocabCategory = catKey;
+  currentVocabCategory = catKey || 'all';
   renderVocabCategoriesBar();
+  syncVocabUrlState();
   renderVocabExplore();
+  syncVocabPracticeActionBar();
 }
 window.selectVocabCategory = selectVocabCategory;
 
-// Backwards compatibility for older code
-function showVocabCategory(cat) {
-  selectVocabCategory(cat);
-}
-window.showVocabCategory = showVocabCategory;
-
 function handleVocabSearch(query) {
   currentVocabSearchQuery = (query || '').trim().toLowerCase();
+  const clearBtn = document.getElementById('vocab-search-clear-btn');
+  if (clearBtn) {
+    clearBtn.classList.toggle('hidden', !currentVocabSearchQuery);
+  }
+  syncVocabUrlState();
   renderVocabExplore();
+  syncVocabPracticeActionBar();
 }
 window.handleVocabSearch = handleVocabSearch;
 
 function clearVocabSearch() {
   const input = document.getElementById('vocab-search-input');
   if (input) input.value = '';
+  const clearBtn = document.getElementById('vocab-search-clear-btn');
+  if (clearBtn) clearBtn.classList.add('hidden');
   currentVocabSearchQuery = '';
+  syncVocabUrlState();
   renderVocabExplore();
+  syncVocabPracticeActionBar();
 }
 window.clearVocabSearch = clearVocabSearch;
 
-function renderVocabExplore() {
-  const grid = document.getElementById('vocab-grid');
-  const summaryEl = document.getElementById('vocab-results-summary');
-  if (!grid) return;
-
-  let items = getVocabListByCategory(currentVocabCategory);
-
+// Filter item berdasarkan query dan isVocabHideMastered
+function filterVocabItems(items) {
+  let res = items;
+  if (isVocabHideMastered) {
+    res = res.filter(item => {
+      const mainWord = item.kana || item.jp;
+      return !state.learnedVocab.has(item.jp) && !state.learnedVocab.has(mainWord);
+    });
+  }
   if (currentVocabSearchQuery) {
     const q = currentVocabSearchQuery;
-    items = items.filter(item => 
+    res = res.filter(item =>
       (item.jp && item.jp.toLowerCase().includes(q)) ||
       (item.kana && item.kana.toLowerCase().includes(q)) ||
       (item.reading && item.reading.toLowerCase().includes(q)) ||
-      (item.id && item.id.toLowerCase().includes(q)) ||
-      (item.example && item.example.toLowerCase().includes(q))
+      (item.id && item.id.toLowerCase().includes(q))
     );
   }
+  return res;
+}
 
-  if (summaryEl) {
-    const catObj = VOCAB_CATEGORIES_CONFIG.find(c => c.key === currentVocabCategory);
-    const catLabel = catObj ? catObj.label : 'Semua';
-    summaryEl.textContent = `Menampilkan ${items.length} kosakata (${catLabel})${currentVocabSearchQuery ? ` untuk pencarian "${currentVocabSearchQuery}"` : ''}`;
-  }
+// Render Kompak Baris Kosakata
+function renderVocabRowElement(item, index, listRef) {
+  const row = document.createElement('div');
+  const mainWord = item.kana || item.jp;
+  const isMastered = state.learnedVocab.has(item.jp) || state.learnedVocab.has(mainWord);
 
-  if (items.length === 0) {
-    grid.innerHTML = `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 40px 20px; background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);">
-        <h4 style="font-size: 1.15rem; font-weight: 800; color: var(--text); margin-bottom: 6px;">Tidak ada kosakata yang cocok</h4>
-        <p style="font-size: 0.9rem; color: var(--text-soft);">Coba gunakan kata kunci pencarian lain atau pilih kategori Semua Kosakata.</p>
-      </div>
-    `;
+  row.className = `vocab-compact-row vocab-item ${isMastered ? 'is-learned' : ''}`;
+  row.setAttribute('data-word', mainWord);
+  row.setAttribute('data-index', String(index));
+
+  // Kolom 1: Kata Jepang & Romaji
+  const colJp = document.createElement('div');
+  colJp.className = 'vocab-col-jp';
+  colJp.innerHTML = `
+    <span class="vocab-row-jp" lang="ja">${mainWord}</span>
+    <span class="vocab-row-romaji">${item.reading || ''}</span>
+  `;
+
+  // Kolom 2: Arti & Checkmark
+  const colMeaning = document.createElement('div');
+  colMeaning.className = 'vocab-col-meaning';
+  colMeaning.innerHTML = `
+    <span class="vocab-row-meaning">${item.id || ''}</span>
+    ${isMastered ? '<span class="vocab-check-mastered" aria-label="Dikuasai" title="Dikuasai">✓</span>' : ''}
+  `;
+
+  // Kolom 3: Tombol Suara (44px)
+  const colSound = document.createElement('div');
+  colSound.className = 'vocab-col-sound';
+  const soundBtn = document.createElement('button');
+  soundBtn.type = 'button';
+  soundBtn.className = 'btn-vocab-row-sound';
+  soundBtn.setAttribute('aria-label', `Putar suara ${mainWord}`);
+  soundBtn.innerHTML = `
+    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+  `;
+  soundBtn.onclick = (e) => {
+    e.stopPropagation();
+    if (typeof speakJapanese === 'function') {
+      speakJapanese(mainWord);
+    }
+  };
+  colSound.appendChild(soundBtn);
+
+  row.appendChild(colJp);
+  row.appendChild(colMeaning);
+  row.appendChild(colSound);
+
+  // Mengetuk baris membuka Bottom Sheet Detail Kata
+  row.onclick = () => {
+    openVocabDetailSheet(item, index, listRef, row);
+  };
+
+  return row;
+}
+
+// Render Tab "Semua" (Ringkasan Akordion) atau Kategori Tunggal (Baris Ringkas)
+let activeAccordionCategoryKey = null;
+
+function renderVocabExplore() {
+  const container = document.getElementById('vocab-list-container');
+  const emptyState = document.getElementById('vocab-empty-state');
+  const infoMeta = document.getElementById('vocab-info-meta');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  const isSearchActive = !!currentVocabSearchQuery;
+
+  // KASUS A: Tab "Semua" TANPA PENCARIAN -> Tampilan Ringkasan Akordion (1 baris per kategori)
+  if (currentVocabCategory === 'all' && !isSearchActive) {
+    let totalAllWords = 0;
+    let totalMasteredWords = 0;
+
+    const frag = document.createDocumentFragment();
+
+    VOCAB_CATEGORIES_CONFIG.filter(c => c.key !== 'all').forEach(cat => {
+      const rawItems = getVocabListByCategory(cat.key);
+      const items = isVocabHideMastered ? rawItems.filter(it => {
+        const mw = it.kana || it.jp;
+        return !state.learnedVocab.has(it.jp) && !state.learnedVocab.has(mw);
+      }) : rawItems;
+
+      const catMastered = rawItems.filter(it => {
+        const mw = it.kana || it.jp;
+        return state.learnedVocab.has(it.jp) || state.learnedVocab.has(mw);
+      }).length;
+
+      totalAllWords += rawItems.length;
+      totalMasteredWords += catMastered;
+
+      const accItem = document.createElement('div');
+      accItem.className = `vocab-accordion-item vocab-item ${activeAccordionCategoryKey === cat.key ? 'is-open' : ''}`;
+      accItem.id = `vocab-acc-${cat.key}`;
+
+      const headerBtn = document.createElement('button');
+      headerBtn.type = 'button';
+      headerBtn.className = 'vocab-accordion-header';
+      headerBtn.setAttribute('aria-expanded', activeAccordionCategoryKey === cat.key ? 'true' : 'false');
+      headerBtn.innerHTML = `
+        <div class="vocab-acc-info">
+          <span class="vocab-acc-title">${cat.label}</span>
+          <span class="vocab-acc-meta">${rawItems.length} kata · ${catMastered} dikuasai</span>
+        </div>
+        <svg viewBox="0 0 24 24" class="vocab-acc-chevron" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="6 9 12 15 18 9"/>
+        </svg>
+      `;
+
+      const bodyDiv = document.createElement('div');
+      bodyDiv.className = 'vocab-accordion-body';
+      bodyDiv.style.display = (activeAccordionCategoryKey === cat.key) ? 'block' : 'none';
+
+      if (activeAccordionCategoryKey === cat.key) {
+        const rowFrag = document.createDocumentFragment();
+        items.forEach((item, idx) => {
+          rowFrag.appendChild(renderVocabRowElement(item, idx, items));
+        });
+        bodyDiv.appendChild(rowFrag);
+      }
+
+      headerBtn.onclick = () => {
+        if (activeAccordionCategoryKey === cat.key) {
+          activeAccordionCategoryKey = null;
+        } else {
+          activeAccordionCategoryKey = cat.key;
+        }
+        renderVocabExplore();
+      };
+
+      accItem.appendChild(headerBtn);
+      accItem.appendChild(bodyDiv);
+      frag.appendChild(accItem);
+    });
+
+    container.appendChild(frag);
+
+    if (infoMeta) {
+      infoMeta.textContent = `Semua Kosakata · ${totalAllWords} kata (${totalMasteredWords} dikuasai)`;
+    }
+    if (emptyState) emptyState.classList.add('hidden');
     return;
   }
 
-  grid.innerHTML = items.map((item, index) => {
-    const mainWord = item.kana || item.jp;
-    const isLearned = state.learnedVocab.has(item.jp) || state.learnedVocab.has(mainWord);
-    const levelBadge = item.level || 'Dasar';
-    const safeWord = mainWord.replace(/'/g, "\\'");
-
-    return `
-      <div class="vocab-card ${isLearned ? 'learned' : ''}" id="vocab-card-${index}">
-        <div class="vocab-card-header">
-          <span class="vocab-card-level-chip">${levelBadge}</span>
-          <span class="vocab-card-num">#${index + 1}</span>
-        </div>
-        <div class="vocab-card-body">
-          <div class="vocab-jp-row">
-            <span class="vocab-jp">${mainWord}</span>
-          </div>
-          <div class="vocab-reading">${item.reading}</div>
-          <div class="vocab-id">${item.id}</div>
-          ${item.example ? `
-            <div class="vocab-example-box">
-              <div class="vocab-example-text-jp">${item.example}</div>
-            </div>
-          ` : ''}
-        </div>
-        <div class="vocab-card-footer">
-          <button type="button" class="btn-vocab-sound" onclick="speakJapanese('${safeWord}')">
-            Dengar Audio
-          </button>
-          <button type="button" class="btn-vocab-master ${isLearned ? 'is-mastered' : ''}" onclick="toggleVocabMastered('${safeWord}', this)">
-            ${isLearned ? 'Sudah Dikuasai' : 'Tandai Hafal'}
-          </button>
-        </div>
-      </div>
-    `;
-  }).join('');
-}
-
-function toggleVocabMastered(jpWord, btn) {
-  if (!state.learnedVocab.has(jpWord)) {
-    state.learnedVocab.add(jpWord);
-    saveState();
-    showToast(`Kosakata "${jpWord}" ditandai sudah dikuasai!`, 'success');
-    if (btn) {
-      btn.classList.add('is-mastered');
-      btn.textContent = 'Sudah Dikuasai';
-      const card = btn.closest('.vocab-card');
-      if (card) card.classList.add('learned');
-    }
-    updateProgressBars();
+  // KASUS B: Kategori Tunggal ATAU Ada Pencarian Aktif
+  let itemsToRender = [];
+  if (currentVocabCategory === 'all') {
+    itemsToRender = filterVocabItems(getAllVocabList());
   } else {
-    state.learnedVocab.delete(jpWord);
-    saveState();
-    showToast(`Kosakata "${jpWord}" dihapus dari daftar hafal`, 'info');
-    if (btn) {
-      btn.classList.remove('is-mastered');
-      btn.textContent = 'Tandai Hafal';
-      const card = btn.closest('.vocab-card');
-      if (card) card.classList.remove('learned');
-    }
-    updateProgressBars();
+    itemsToRender = filterVocabItems(getVocabListByCategory(currentVocabCategory));
   }
+
+  currentFilteredVocabList = itemsToRender;
+
+  if (itemsToRender.length === 0) {
+    if (emptyState) emptyState.classList.remove('hidden');
+    if (infoMeta) infoMeta.textContent = '0 kata ditemukan';
+    return;
+  }
+
+  if (emptyState) emptyState.classList.add('hidden');
+
+  const catObj = VOCAB_CATEGORIES_CONFIG.find(c => c.key === currentVocabCategory);
+  const catLabel = catObj ? catObj.label : 'Semua Kosakata';
+  if (infoMeta) {
+    infoMeta.textContent = `${catLabel} · ${itemsToRender.length} kata${isSearchActive ? ` untuk "${currentVocabSearchQuery}"` : ''}`;
+  }
+
+  const frag = document.createDocumentFragment();
+  itemsToRender.forEach((item, index) => {
+    frag.appendChild(renderVocabRowElement(item, index, itemsToRender));
+  });
+  container.appendChild(frag);
 }
-window.toggleVocabMastered = toggleVocabMastered;
 
 // ====================================================
-// MODE 2: FLASHCARD AUDIO INTERAKTIF (QUIZLET SYSTEM)
-// BATCH TARGET (15/30/45/60/ALL), ROUND-BASED REPETITION,
-// SESSION MEMORY & RESUME MODAL, AUTO-SYNC GURU DB
+// FASE 2: DETAIL KATA BOTTOM SHEET DIALOG
 // ====================================================
-const VOCAB_CATEGORIES_MAP = {
-  all: 'Semua Kosakata',
-  greetings: 'Salam & Sapaan',
-  questions: 'Kata Tanya & Bertanya',
-  food: 'Makanan & Minuman',
-  verbs: 'Kata Kerja Harian',
-  adjectives: 'Kata Sifat & Kondisi',
-  school: 'Sekolah & Benda Kelas',
-  numbers_time: 'Angka, Hari & Waktu',
-  family: 'Keluarga',
-  places: 'Tempat & Transportasi'
-};
 
-let flashcardBatchSize = '30';
-let flashcardOriginalDeck = [];
-let flashcardRoundQueue = [];
-let flashcardRoundUnmastered = [];
-let flashcardMasteredSet = new Set();
-let flashcardReviewCount = 0;
-let flashcardRoundNumber = 1;
-let currentFlashcardIndex = 0;
-let isFlashcardFlipped = false;
-let currentFlashcardDeckKey = 'all';
+let lastActiveRowTrigger = null;
+let currentSheetItem = null;
 
-function changeFlashcardBatch(batchVal) {
-  flashcardBatchSize = batchVal || '30';
-  localStorage.removeItem('sijapanese_active_flashcard_session');
-  changeFlashcardDeck(currentFlashcardDeckKey);
-}
-window.changeFlashcardBatch = changeFlashcardBatch;
+function openVocabDetailSheet(item, index, listRef, triggerElement = null) {
+  currentSheetItem = item;
+  currentDetailVocabIndex = index;
+  currentFilteredVocabList = listRef || [item];
+  lastActiveRowTrigger = triggerElement;
 
-async function initFlashcardMode(checkResume = true) {
-  const select = document.getElementById('vocab-flashcard-deck-select');
-  const batchSelect = document.getElementById('vocab-flashcard-batch-select');
-  
-  if (checkResume) {
-    try {
-      const savedRaw = localStorage.getItem('sijapanese_active_flashcard_session');
-      if (savedRaw) {
-        const saved = JSON.parse(savedRaw);
-        if (saved && saved.originalDeck && saved.originalDeck.length > 0) {
-          const totalCards = saved.originalDeck.length;
-          const masteredCount = (saved.masteredWords || []).length;
-          const remainingCount = totalCards - masteredCount;
+  syncVocabDetailSheetUI();
 
-          if (remainingCount > 0) {
-            const deckName = VOCAB_CATEGORIES_MAP[saved.deckKey] || saved.deckKey || 'Kosakata';
-            const doResume = await showCustomConfirm({
-              title: 'Lanjutkan Sesi Belajar?',
-              message: `Ditemukan sesi tersimpan di kategori <strong>${deckName}</strong> dengan sisa <strong>${remainingCount} dari ${totalCards} kartu</strong> yang belum tuntas.<br><br>Apakah ingin melanjutkan sesi ini atau mulai dari awal?`,
-              confirmText: `Lanjutkan Sesi (${remainingCount} Kartu)`,
-              cancelText: 'Mulai Dari Awal',
-              isDanger: false
-            });
+  const dialog = document.getElementById('vocab-detail-sheet');
+  if (!dialog) return;
 
-            if (doResume) {
-              restoreSavedFlashcardSession(saved);
-              return;
-            } else {
-              localStorage.removeItem('sijapanese_active_flashcard_session');
-            }
-          }
-        }
-      }
-    } catch (e) {}
-  }
-
-  const deckKey = select ? select.value : 'all';
-  if (batchSelect) flashcardBatchSize = batchSelect.value || '30';
-  changeFlashcardDeck(deckKey);
-}
-window.initFlashcardMode = initFlashcardMode;
-
-function restoreSavedFlashcardSession(saved) {
-  currentFlashcardDeckKey = saved.deckKey || 'all';
-  flashcardBatchSize = saved.batchSize || '30';
-  flashcardOriginalDeck = saved.originalDeck || [];
-  flashcardRoundQueue = saved.roundQueue || [...flashcardOriginalDeck];
-  flashcardRoundUnmastered = saved.roundUnmastered || [];
-  flashcardMasteredSet = new Set(saved.masteredWords || []);
-  flashcardRoundNumber = saved.roundNumber || 1;
-  currentFlashcardIndex = saved.currentIndex || 0;
-  flashcardReviewCount = saved.reviewCount || 0;
-  isFlashcardFlipped = false;
-
-  const select = document.getElementById('vocab-flashcard-deck-select');
-  if (select) select.value = currentFlashcardDeckKey;
-  const batchSelect = document.getElementById('vocab-flashcard-batch-select');
-  if (batchSelect) batchSelect.value = flashcardBatchSize;
-
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
-
-  if (saved.isCheckpoint && flashcardRoundUnmastered.length > 0) {
-    if (cardScene) cardScene.classList.add('hidden');
-    if (actionControls) actionControls.classList.add('hidden');
-    if (checkpointScreen) checkpointScreen.classList.remove('hidden');
-    if (completeScreen) completeScreen.classList.add('hidden');
-
-    const roundNumEl = document.getElementById('flash-checkpoint-round-num');
-    const masteredEl = document.getElementById('flash-checkpoint-mastered-count');
-    const unmasteredEl = document.getElementById('flash-checkpoint-unmastered-count');
-    const nextCountEl = document.getElementById('flash-checkpoint-next-count');
-
-    if (roundNumEl) roundNumEl.textContent = flashcardRoundNumber;
-    if (masteredEl) masteredEl.textContent = `${flashcardMasteredSet.size} Kartu`;
-    if (unmasteredEl) unmasteredEl.textContent = `${flashcardRoundUnmastered.length} Kartu`;
-    if (nextCountEl) nextCountEl.textContent = `${flashcardRoundUnmastered.length}`;
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
   } else {
-    if (cardScene) cardScene.classList.remove('hidden');
-    if (actionControls) actionControls.classList.remove('hidden');
-    if (checkpointScreen) checkpointScreen.classList.add('hidden');
-    if (completeScreen) completeScreen.classList.add('hidden');
+    dialog.setAttribute('open', '');
+  }
+}
+window.openVocabDetailSheet = openVocabDetailSheet;
 
-    renderCurrentFlashcard();
+function closeVocabDetailSheet() {
+  const dialog = document.getElementById('vocab-detail-sheet');
+  if (dialog) {
+    if (typeof dialog.close === 'function') {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+  if (lastActiveRowTrigger && typeof lastActiveRowTrigger.focus === 'function') {
+    lastActiveRowTrigger.focus();
+  }
+}
+window.closeVocabDetailSheet = closeVocabDetailSheet;
+
+function syncVocabDetailSheetUI() {
+  if (!currentSheetItem) return;
+  const item = currentSheetItem;
+  const mainWord = item.kana || item.jp;
+  const isMastered = state.learnedVocab.has(item.jp) || state.learnedVocab.has(mainWord);
+
+  const catName = VOCAB_CATEGORIES_MAP[item.categoryKey] || 'Kosakata';
+  const metaTag = document.getElementById('vocab-sheet-meta-tag');
+  if (metaTag) metaTag.textContent = `${catName} · ${item.level || 'N5'}`;
+
+  const jpEl = document.getElementById('vocab-sheet-word-title');
+  if (jpEl) jpEl.textContent = mainWord;
+
+  const romajiEl = document.getElementById('vocab-sheet-romaji');
+  if (romajiEl) romajiEl.textContent = item.reading || '';
+
+  const idEl = document.getElementById('vocab-sheet-id');
+  if (idEl) idEl.textContent = item.id || '';
+
+  // Contoh kalimat (split Jepang dan terjemahan jika dalam tanda kurung)
+  const exampleJpEl = document.getElementById('vocab-sheet-example-jp');
+  const exampleIdEl = document.getElementById('vocab-sheet-example-id');
+  if (item.example) {
+    const match = item.example.match(/^(.*?)\((.*?)\)$/);
+    if (match) {
+      if (exampleJpEl) exampleJpEl.textContent = match[1].trim();
+      if (exampleIdEl) exampleIdEl.textContent = match[2].trim();
+    } else {
+      if (exampleJpEl) exampleJpEl.textContent = item.example;
+      if (exampleIdEl) exampleIdEl.textContent = '';
+    }
+  } else {
+    if (exampleJpEl) exampleJpEl.textContent = '-';
+    if (exampleIdEl) exampleIdEl.textContent = '';
   }
 
-  showToast(`Sesi belajar kategori "${VOCAB_CATEGORIES_MAP[currentFlashcardDeckKey] || 'Kosakata'}" berhasil dipulihkan!`, 'info');
+  // Mastered button toggle state
+  const masterBtn = document.getElementById('vocab-sheet-master-btn');
+  const masterText = document.getElementById('vocab-sheet-master-text');
+  if (masterBtn && masterText) {
+    masterBtn.classList.toggle('is-mastered', isMastered);
+    masterText.textContent = isMastered ? 'Sudah Dikuasai ✓' : 'Tandai Sudah Dikuasai';
+  }
+
+  // Navigation counter ("3 dari 18")
+  const counterEl = document.getElementById('vocab-sheet-nav-counter');
+  if (counterEl) {
+    counterEl.textContent = `${currentDetailVocabIndex + 1} dari ${currentFilteredVocabList.length}`;
+  }
+
+  const prevBtn = document.getElementById('vocab-sheet-prev-btn');
+  const nextBtn = document.getElementById('vocab-sheet-next-btn');
+  if (prevBtn) prevBtn.disabled = (currentDetailVocabIndex <= 0);
+  if (nextBtn) nextBtn.disabled = (currentDetailVocabIndex >= currentFilteredVocabList.length - 1);
 }
 
-function saveActiveFlashcardSession(isCheckpoint = false) {
-  if (!flashcardOriginalDeck || flashcardOriginalDeck.length === 0) return;
+function playCurrentSheetAudio() {
+  if (!currentSheetItem) return;
+  const word = currentSheetItem.kana || currentSheetItem.jp;
+  if (typeof speakJapanese === 'function') {
+    speakJapanese(word);
+  }
+}
+window.playCurrentSheetAudio = playCurrentSheetAudio;
+
+function toggleCurrentSheetMastered() {
+  if (!currentSheetItem) return;
+  const word = currentSheetItem.kana || currentSheetItem.jp;
+
+  if (state.learnedVocab.has(currentSheetItem.jp) || state.learnedVocab.has(word)) {
+    state.learnedVocab.delete(currentSheetItem.jp);
+    state.learnedVocab.delete(word);
+    showToast(`Kosakata "${word}" dihapus dari daftar hafal`, 'info');
+  } else {
+    state.learnedVocab.add(currentSheetItem.jp);
+    state.learnedVocab.add(word);
+    showToast(`Kosakata "${word}" berhasil dikuasai!`, 'success');
+  }
+
+  saveState();
+  updateProgressBars();
+  syncVocabDetailSheetUI();
+  renderVocabExplore();
+}
+window.toggleCurrentSheetMastered = toggleCurrentSheetMastered;
+
+function navVocabDetail(delta) {
+  const nextIdx = currentDetailVocabIndex + delta;
+  if (nextIdx >= 0 && nextIdx < currentFilteredVocabList.length) {
+    currentDetailVocabIndex = nextIdx;
+    currentSheetItem = currentFilteredVocabList[nextIdx];
+    syncVocabDetailSheetUI();
+  }
+}
+window.navVocabDetail = navVocabDetail;
+
+// ====================================================
+// FASE 3: BAR AKSI STICKY & SHEET ATUR LATIHAN
+// ====================================================
+
+function syncVocabPracticeActionBar() {
+  const metaEl = document.getElementById('vocab-action-meta');
+  if (!metaEl) return;
+  const catName = VOCAB_CATEGORIES_MAP[currentVocabCategory] || 'Semua Kosakata';
+  const items = (currentVocabCategory === 'all') ? getAllVocabList() : getVocabListByCategory(currentVocabCategory);
+  metaEl.textContent = `${catName} · ${items.length} kata`;
+}
+
+function openVocabPracticeSheet() {
+  // Muat opsi tersimpan
   try {
-    const payload = {
-      deckKey: currentFlashcardDeckKey,
-      batchSize: flashcardBatchSize,
-      originalDeck: flashcardOriginalDeck,
-      roundQueue: flashcardRoundQueue,
-      roundUnmastered: flashcardRoundUnmastered,
-      masteredWords: Array.from(flashcardMasteredSet),
-      roundNumber: flashcardRoundNumber,
-      currentIndex: currentFlashcardIndex,
-      reviewCount: flashcardReviewCount,
-      isCheckpoint: isCheckpoint,
-      updatedAt: Date.now()
-    };
-    localStorage.setItem('sijapanese_active_flashcard_session', JSON.stringify(payload));
+    const raw = localStorage.getItem('sijapanese_vocab_practice_config');
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (parsed.mode) vocabPracticeConfig.mode = parsed.mode;
+      if (parsed.scope) vocabPracticeConfig.scope = parsed.scope;
+      if (parsed.batch) vocabPracticeConfig.batch = parsed.batch;
+    }
+  } catch (e) {}
+
+  syncVocabPracticeSheetUI();
+
+  const dialog = document.getElementById('vocab-practice-sheet');
+  if (!dialog) return;
+
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+}
+window.openVocabPracticeSheet = openVocabPracticeSheet;
+
+function closeVocabPracticeSheet() {
+  const dialog = document.getElementById('vocab-practice-sheet');
+  if (dialog) {
+    if (typeof dialog.close === 'function') {
+      dialog.close();
+    } else {
+      dialog.removeAttribute('open');
+    }
+  }
+}
+window.closeVocabPracticeSheet = closeVocabPracticeSheet;
+
+function setPracticeMode(mode) {
+  vocabPracticeConfig.mode = mode;
+  savePracticeConfig();
+  syncVocabPracticeSheetUI();
+}
+window.setPracticeMode = setPracticeMode;
+
+function setPracticeScope(scope) {
+  vocabPracticeConfig.scope = scope;
+  savePracticeConfig();
+  syncVocabPracticeSheetUI();
+}
+window.setPracticeScope = setPracticeScope;
+
+function setPracticeBatch(batch) {
+  vocabPracticeConfig.batch = batch;
+  savePracticeConfig();
+  syncVocabPracticeSheetUI();
+}
+window.setPracticeBatch = setPracticeBatch;
+
+function savePracticeConfig() {
+  try {
+    localStorage.setItem('sijapanese_vocab_practice_config', JSON.stringify(vocabPracticeConfig));
   } catch (e) {}
 }
 
-function changeFlashcardDeck(deckKey, customCards = null) {
-  currentFlashcardDeckKey = deckKey || 'all';
-  const batchSelect = document.getElementById('vocab-flashcard-batch-select');
-  if (batchSelect) {
-    flashcardBatchSize = batchSelect.value || flashcardBatchSize || '30';
+function syncVocabPracticeSheetUI() {
+  const dialog = document.getElementById('vocab-practice-sheet');
+  if (!dialog) return;
+
+  // 1. Mode Card
+  dialog.querySelectorAll('.vocab-mode-card').forEach(card => {
+    const input = card.querySelector('input[name="practice_mode"]');
+    const isAct = (input && input.value === vocabPracticeConfig.mode);
+    card.classList.toggle('active', isAct);
+    if (input) input.checked = isAct;
+  });
+
+  // 2. Scope Button
+  const catLabel = VOCAB_CATEGORIES_MAP[currentVocabCategory] || 'Kategori Ini';
+  const scopeCurrentLabel = document.getElementById('scope-current-label');
+  if (scopeCurrentLabel) {
+    scopeCurrentLabel.textContent = (currentVocabCategory === 'all') ? 'Semua Kata' : catLabel;
   }
 
-  if (customCards && Array.isArray(customCards)) {
-    flashcardOriginalDeck = [...customCards];
+  dialog.querySelectorAll('.vocab-scope-seg').forEach(btn => {
+    const id = btn.id;
+    const isAct = (id === `btn-scope-${vocabPracticeConfig.scope}`);
+    btn.classList.toggle('active', isAct);
+  });
+
+  // 3. Batch Segment
+  dialog.querySelectorAll('.vocab-count-seg').forEach(btn => {
+    const cnt = btn.getAttribute('data-count');
+    const isAct = (cnt === String(vocabPracticeConfig.batch));
+    btn.classList.toggle('active', isAct);
+  });
+
+  // Submit button label
+  const submitBtn = document.getElementById('vocab-btn-practice-submit');
+  if (submitBtn) {
+    const cntLabel = vocabPracticeConfig.batch === 'all' ? 'Semua' : `${vocabPracticeConfig.batch} kata`;
+    submitBtn.textContent = `Mulai · ${cntLabel}`;
+  }
+}
+
+function submitVocabPracticeSheet() {
+  closeVocabPracticeSheet();
+
+  let pool = [];
+  if (vocabPracticeConfig.scope === 'all') {
+    pool = getAllVocabList();
+  } else if (vocabPracticeConfig.scope === 'unmastered') {
+    const source = (currentVocabCategory === 'all') ? getAllVocabList() : getVocabListByCategory(currentVocabCategory);
+    pool = source.filter(it => {
+      const mw = it.kana || it.jp;
+      return !state.learnedVocab.has(it.jp) && !state.learnedVocab.has(mw);
+    });
+    if (pool.length === 0) {
+      showToast('Seluruh kata pada pilihan ini telah dikuasai! Memulai dengan semua kata.', 'info');
+      pool = source;
+    }
   } else {
-    let pool = (deckKey === 'all') ? getAllVocabList() : getVocabListByCategory(deckKey);
-    if (!pool || pool.length === 0) {
-      pool = getAllVocabList();
-    }
-    
-    // Acak urutan kartu agar sesi variatif
-    pool = shuffle([...pool]);
-
-    let targetCount = pool.length;
-    if (flashcardBatchSize !== 'all') {
-      const num = parseInt(flashcardBatchSize, 10);
-      if (!isNaN(num) && num > 0) {
-        targetCount = Math.min(num, pool.length);
-      }
-    }
-    flashcardOriginalDeck = pool.slice(0, targetCount);
+    pool = getVocabListByCategory(currentVocabCategory);
   }
 
-  flashcardRoundQueue = [...flashcardOriginalDeck];
-  flashcardRoundUnmastered = [];
-  flashcardMasteredSet = new Set();
-  flashcardReviewCount = 0;
-  flashcardRoundNumber = 1;
-  currentFlashcardIndex = 0;
-  isFlashcardFlipped = false;
+  if (vocabPracticeConfig.mode === 'flashcard') {
+    startVocabFullscreenFlashcard(pool, vocabPracticeConfig.batch);
+  } else {
+    startVocabFullscreenQuiz(pool, vocabPracticeConfig.batch);
+  }
+}
+window.submitVocabPracticeSheet = submitVocabPracticeSheet;
 
-  const flipper = document.getElementById('vocab-flipper');
-  if (flipper) flipper.classList.remove('is-flipped');
+// ====================================================
+// FASE 3: FULLSCREEN EXERCISE ENGINE (FLASHCARD & QUIZ)
+// ====================================================
 
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
+let activeExerciseMode = null;
 
-  if (cardScene) cardScene.classList.remove('hidden');
-  if (actionControls) actionControls.classList.remove('hidden');
-  if (checkpointScreen) checkpointScreen.classList.add('hidden');
-  if (completeScreen) completeScreen.classList.add('hidden');
+function confirmExitVocabExercise(mode) {
+  if (confirm('Latihan sedang berjalan. Yakin ingin keluar?')) {
+    exitVocabFullscreenExercise(mode);
+  }
+}
+window.confirmExitVocabExercise = confirmExitVocabExercise;
 
-  saveActiveFlashcardSession(false);
+function exitVocabFullscreenExercise(mode) {
+  activeExerciseMode = null;
+  document.body.classList.remove('in-vocab-exercise');
+
+  const fcView = document.getElementById('vocab-view-flashcard');
+  const qzView = document.getElementById('vocab-view-quiz');
+  if (fcView) fcView.classList.add('hidden');
+  if (qzView) qzView.classList.add('hidden');
+
+  renderVocabExplore();
+  syncVocabPracticeActionBar();
+}
+window.exitVocabFullscreenExercise = exitVocabFullscreenExercise;
+
+// --- FLASHCARD ENGINE ---
+let fcDeck = [];
+let fcCurrentIdx = 0;
+let fcRoundUnmastered = [];
+let fcMasteredCount = 0;
+let fcRoundNum = 1;
+
+function startVocabFullscreenFlashcard(pool, batchSize) {
+  activeExerciseMode = 'flashcard';
+  document.body.classList.add('in-vocab-exercise');
+
+  const fcView = document.getElementById('vocab-view-flashcard');
+  if (fcView) fcView.classList.remove('hidden');
+
+  const checkpoint = document.getElementById('flash-checkpoint-modal');
+  if (checkpoint) checkpoint.classList.add('hidden');
+
+  const shuffled = shuffle([...pool]);
+  let targetCount = shuffled.length;
+  if (batchSize !== 'all') {
+    const num = parseInt(batchSize, 10);
+    if (!isNaN(num) && num > 0) targetCount = Math.min(num, shuffled.length);
+  }
+
+  fcDeck = shuffled.slice(0, targetCount);
+  fcCurrentIdx = 0;
+  fcRoundUnmastered = [];
+  fcMasteredCount = 0;
+  fcRoundNum = 1;
+
   renderCurrentFlashcard();
 }
-window.changeFlashcardDeck = changeFlashcardDeck;
-
-function restartCurrentFlashcardDeck() {
-  localStorage.removeItem('sijapanese_active_flashcard_session');
-  changeFlashcardDeck(currentFlashcardDeckKey);
-}
-window.restartCurrentFlashcardDeck = restartCurrentFlashcardDeck;
 
 function renderCurrentFlashcard() {
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
-
-  if (!flashcardRoundQueue || flashcardRoundQueue.length === 0) {
-    if (flashcardOriginalDeck && flashcardOriginalDeck.length > 0) {
-      if (flashcardRoundUnmastered && flashcardRoundUnmastered.length > 0) {
-        showFlashcardCheckpoint();
-      } else {
-        finishFlashcardSession();
-      }
-    }
+  if (fcCurrentIdx >= fcDeck.length) {
+    showFlashcardCheckpoint();
     return;
   }
 
-  if (cardScene) cardScene.classList.remove('hidden');
-  if (actionControls) actionControls.classList.remove('hidden');
-  if (checkpointScreen) checkpointScreen.classList.add('hidden');
-  if (completeScreen) completeScreen.classList.add('hidden');
+  const card = fcDeck[fcCurrentIdx];
+  const mainWord = card.kana || card.jp;
 
-  if (currentFlashcardIndex >= flashcardRoundQueue.length) {
-    currentFlashcardIndex = 0;
+  const cardEl = document.getElementById('flashcard-card');
+  if (cardEl) cardEl.classList.remove('flipped');
+
+  const fillEl = document.getElementById('flashcard-progress-fill');
+  if (fillEl) {
+    fillEl.style.width = `${Math.round(((fcCurrentIdx + 1) / fcDeck.length) * 100)}%`;
   }
 
-  const item = flashcardRoundQueue[currentFlashcardIndex];
-  if (!item) return;
+  const counterEl = document.getElementById('flashcard-counter-text');
+  if (counterEl) {
+    counterEl.textContent = `${fcCurrentIdx + 1} / ${fcDeck.length}`;
+  }
 
-  const totalOriginal = flashcardOriginalDeck.length || 1;
-  const currentRoundTotal = flashcardRoundQueue.length;
-  const currentRoundNum = currentFlashcardIndex + 1;
-  const masteredCount = flashcardMasteredSet.size;
-  const progressPct = Math.min(100, Math.round((masteredCount / totalOriginal) * 100));
-
-  // Counter & Badges
   const roundBadge = document.getElementById('flashcard-round-badge');
-  const counterText = document.getElementById('flashcard-counter-text');
-  const progressFill = document.getElementById('flashcard-progress-fill');
-  const masteredText = document.getElementById('flashcard-mastered-text');
-  const reviewBadge = document.getElementById('flashcard-review-badge');
+  if (roundBadge) roundBadge.textContent = `Putaran ${fcRoundNum}`;
 
-  if (roundBadge) roundBadge.textContent = `Putaran ${flashcardRoundNumber}`;
-  if (counterText) counterText.textContent = `Kartu ${currentRoundNum} dari ${currentRoundTotal} (Target: ${totalOriginal})`;
-  if (progressFill) progressFill.style.width = `${progressPct}%`;
-  if (masteredText) masteredText.textContent = `${masteredCount} Dikuasai`;
-  if (reviewBadge) reviewBadge.textContent = `${flashcardRoundUnmastered.length} Perlu Ulang`;
-
-  // Front Elements
-  const frontLevel = document.getElementById('flash-front-level');
-  const frontJp = document.getElementById('flash-front-jp');
-  const frontKana = document.getElementById('flash-front-kana');
-  const frontRomaji = document.getElementById('flash-front-romaji');
-
-  const mainWord = item.kana || item.jp;
-  if (frontLevel) frontLevel.textContent = item.level || 'Dasar';
+  const frontJp = document.getElementById('flashcard-front-jp');
   if (frontJp) frontJp.textContent = mainWord;
-  if (frontKana) frontKana.textContent = '';
-  if (frontRomaji) frontRomaji.textContent = item.reading || '';
 
-  // Back Elements
-  const backLevel = document.getElementById('flash-back-level');
-  const backMeaning = document.getElementById('flash-back-meaning');
-  const backExJp = document.getElementById('flash-back-example-jp');
-  const backExId = document.getElementById('flash-back-example-id');
+  const backReading = document.getElementById('flashcard-back-reading');
+  if (backReading) backReading.textContent = card.reading || '';
 
-  if (backLevel) backLevel.textContent = item.level || 'N5';
-  if (backMeaning) backMeaning.textContent = item.id;
-  
-  if (item.example) {
-    const parts = item.example.split('(');
-    const jpPart = parts[0] ? parts[0].trim() : item.example;
-    const idPart = parts[1] ? parts[1].replace(')', '').trim() : '';
-    if (backExJp) backExJp.textContent = jpPart;
-    if (backExId) backExId.textContent = idPart;
-  } else {
-    if (backExJp) backExJp.textContent = item.jp;
-    if (backExId) backExId.textContent = item.id;
+  const backMeaning = document.getElementById('flashcard-back-meaning');
+  if (backMeaning) backMeaning.textContent = card.id || '';
+
+  const backExample = document.getElementById('flashcard-back-example');
+  if (backExample) backExample.textContent = card.example || '';
+
+  if (typeof speakJapanese === 'function') {
+    speakJapanese(mainWord);
   }
-
-  // Reset kartu menghadap depan
-  isFlashcardFlipped = false;
-  const flipper = document.getElementById('vocab-flipper');
-  if (flipper) flipper.classList.remove('is-flipped');
 }
 
 function flipFlashcard() {
-  const flipper = document.getElementById('vocab-flipper');
-  if (!flipper) return;
-  isFlashcardFlipped = !isFlashcardFlipped;
-  flipper.classList.toggle('is-flipped', isFlashcardFlipped);
+  const cardEl = document.getElementById('flashcard-card');
+  if (cardEl) cardEl.classList.toggle('flipped');
 }
 window.flipFlashcard = flipFlashcard;
 
-function prevFlashcard() {
-  if (flashcardRoundQueue.length === 0) return;
-  currentFlashcardIndex = (currentFlashcardIndex - 1 + flashcardRoundQueue.length) % flashcardRoundQueue.length;
+function playCurrentFlashcardAudio(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+  if (fcDeck[fcCurrentIdx]) {
+    const mw = fcDeck[fcCurrentIdx].kana || fcDeck[fcCurrentIdx].jp;
+    if (typeof speakJapanese === 'function') speakJapanese(mw);
+  }
+}
+window.playCurrentFlashcardAudio = playCurrentFlashcardAudio;
+
+function markFlashcardReview(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+  const currentCard = fcDeck[fcCurrentIdx];
+  fcRoundUnmastered.push(currentCard);
+  if (typeof playNegativeTone === 'function') playNegativeTone();
+  fcCurrentIdx++;
   renderCurrentFlashcard();
-}
-window.prevFlashcard = prevFlashcard;
-
-function nextFlashcard() {
-  if (flashcardRoundQueue.length === 0) return;
-  currentFlashcardIndex = (currentFlashcardIndex + 1) % flashcardRoundQueue.length;
-  renderCurrentFlashcard();
-}
-window.nextFlashcard = nextFlashcard;
-
-function playFlashcardAudio() {
-  if (!flashcardRoundQueue || flashcardRoundQueue.length === 0) return;
-  const item = flashcardRoundQueue[currentFlashcardIndex];
-  if (item) {
-    speakJapanese(item.kana || item.jp);
-  }
-}
-window.playFlashcardAudio = playFlashcardAudio;
-
-// PERSIS QUIZLET: Tombol "Sudah Hafal" mencatat kartu dikuasai dan lanjut
-function markFlashcardMastered() {
-  if (!flashcardRoundQueue || flashcardRoundQueue.length === 0) return;
-  const item = flashcardRoundQueue[currentFlashcardIndex];
-  if (!item) return;
-
-  const keyWord = item.kana || item.jp;
-  flashcardMasteredSet.add(item.jp);
-  flashcardMasteredSet.add(keyWord);
-
-  // Jika sebelumnya tercatat di unmastered putaran ini, hapus
-  flashcardRoundUnmastered = flashcardRoundUnmastered.filter(x => x.jp !== item.jp && (x.kana || x.jp) !== keyWord);
-
-  if (!state.learnedVocab.has(item.jp) && !state.learnedVocab.has(keyWord)) {
-    state.learnedVocab.add(item.jp);
-    state.learnedVocab.add(keyWord);
-    saveState();
-    showToast(`Hafal "${keyWord}"!`, 'success');
-    updateProgressBars();
-  } else {
-    showToast(`Hafal "${keyWord}"!`, 'success');
-  }
-
-  advanceFlashcardProgress();
-}
-window.markFlashcardMastered = markFlashcardMastered;
-
-// PERSIS QUIZLET: Tombol "Belum Hafal" mencatat kartu untuk diulang di putaran berikutnya
-function markFlashcardReview() {
-  if (!flashcardRoundQueue || flashcardRoundQueue.length === 0) return;
-  const item = flashcardRoundQueue[currentFlashcardIndex];
-  if (!item) return;
-
-  flashcardReviewCount++;
-  if (!flashcardRoundUnmastered.some(x => x.jp === item.jp)) {
-    flashcardRoundUnmastered.push(item);
-  }
-
-  const wordName = item.kana || item.jp;
-  showToast(`"${wordName}" dicatat untuk diulang di putaran berikutnya!`, 'info');
-
-  advanceFlashcardProgress();
 }
 window.markFlashcardReview = markFlashcardReview;
 
-function advanceFlashcardProgress() {
-  if (currentFlashcardIndex < flashcardRoundQueue.length - 1) {
-    currentFlashcardIndex++;
-    saveActiveFlashcardSession(false);
-    renderCurrentFlashcard();
-  } else {
-    // Selesai putaran ini
-    if (flashcardRoundUnmastered.length === 0) {
-      finishFlashcardSession();
-    } else {
-      showFlashcardCheckpoint();
-    }
-  }
+function markFlashcardMastered(e) {
+  if (e && typeof e.stopPropagation === 'function') e.stopPropagation();
+  const currentCard = fcDeck[fcCurrentIdx];
+  const mw = currentCard.kana || currentCard.jp;
+
+  state.learnedVocab.add(currentCard.jp);
+  state.learnedVocab.add(mw);
+  saveState();
+  updateProgressBars();
+
+  fcMasteredCount++;
+  if (typeof playPositiveChime === 'function') playPositiveChime();
+
+  fcCurrentIdx++;
+  renderCurrentFlashcard();
 }
+window.markFlashcardMastered = markFlashcardMastered;
 
 function showFlashcardCheckpoint() {
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
+  const checkpoint = document.getElementById('flash-checkpoint-modal');
+  if (!checkpoint) return;
 
-  if (cardScene) cardScene.classList.add('hidden');
-  if (actionControls) actionControls.classList.add('hidden');
-  if (completeScreen) completeScreen.classList.add('hidden');
-  if (checkpointScreen) checkpointScreen.classList.remove('hidden');
-
-  const roundNumEl = document.getElementById('flash-checkpoint-round-num');
   const masteredEl = document.getElementById('flash-checkpoint-mastered-count');
+  if (masteredEl) masteredEl.textContent = `${fcMasteredCount}`;
+
   const unmasteredEl = document.getElementById('flash-checkpoint-unmastered-count');
-  const nextCountEl = document.getElementById('flash-checkpoint-next-count');
+  if (unmasteredEl) unmasteredEl.textContent = `${fcRoundUnmastered.length} kartu perlu diulang`;
 
-  if (roundNumEl) roundNumEl.textContent = flashcardRoundNumber;
-  if (masteredEl) masteredEl.textContent = `${flashcardMasteredSet.size} Kartu`;
-  if (unmasteredEl) unmasteredEl.textContent = `${flashcardRoundUnmastered.length} Kartu`;
-  if (nextCountEl) nextCountEl.textContent = `${flashcardRoundUnmastered.length}`;
-
-  saveActiveFlashcardSession(true);
-}
-
-function continueFlashcardNextRound() {
-  if (flashcardRoundUnmastered.length === 0) {
-    finishFlashcardSession();
-    return;
-  }
-
-  flashcardRoundNumber++;
-  flashcardRoundQueue = [...flashcardRoundUnmastered];
-  flashcardRoundUnmastered = [];
-  currentFlashcardIndex = 0;
-  isFlashcardFlipped = false;
-
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
-
-  if (cardScene) cardScene.classList.remove('hidden');
-  if (actionControls) actionControls.classList.remove('hidden');
-  if (checkpointScreen) checkpointScreen.classList.add('hidden');
-  if (completeScreen) completeScreen.classList.add('hidden');
-
-  saveActiveFlashcardSession(false);
-  renderCurrentFlashcard();
-
-  showToast(`Putaran ${flashcardRoundNumber} dimulai dengan sisa ${flashcardRoundQueue.length} kartu!`, 'info');
-}
-window.continueFlashcardNextRound = continueFlashcardNextRound;
-
-function finishFlashcardSession() {
-  localStorage.removeItem('sijapanese_active_flashcard_session');
-
-  const cardScene = document.querySelector('.vocab-card-scene');
-  const actionControls = document.querySelector('.vocab-flashcard-actions');
-  const checkpointScreen = document.getElementById('vocab-flashcard-checkpoint');
-  const completeScreen = document.getElementById('vocab-flashcard-complete');
-  const counterText = document.getElementById('flashcard-counter-text');
-  const progressFill = document.getElementById('flashcard-progress-fill');
-  const masteredText = document.getElementById('flashcard-mastered-text');
-
-  if (cardScene) cardScene.classList.add('hidden');
-  if (actionControls) actionControls.classList.add('hidden');
-  if (checkpointScreen) checkpointScreen.classList.add('hidden');
-  if (completeScreen) completeScreen.classList.remove('hidden');
-
-  const total = flashcardOriginalDeck.length || flashcardMasteredSet.size || 0;
-  if (counterText) counterText.textContent = `Selesai: Semua ${total} kartu tuntas!`;
-  if (progressFill) progressFill.style.width = '100%';
-  if (masteredText) masteredText.textContent = `${total} Dikuasai (100%)`;
-
-  const totalEl = document.getElementById('flash-result-total');
-  const reviewsEl = document.getElementById('flash-result-reviews');
-  const pointsEl = document.getElementById('flash-result-points');
-  const earnedBonus = Math.max(30, total * 3);
-
-  if (totalEl) totalEl.textContent = `${total} Kartu`;
-  if (reviewsEl) reviewsEl.textContent = `${flashcardReviewCount}x Ulang`;
-  if (pointsEl) pointsEl.textContent = '100%';
-
-  // Efek audio selesai
-  if (typeof playSoundEffect === 'function') {
-    playSoundEffect('victory');
-  }
-
-  showToast('Seluruh flashcard deck ini tuntas dihafal dan tersimpan.', 'success');
-
-  // Sinkronisasi data penguasaan flashcard ke Database Guru
-  syncFlashcardToGuruDatabase(total, flashcardReviewCount, 0);
-}
-window.finishFlashcardSession = finishFlashcardSession;
-
-function syncFlashcardToGuruDatabase(totalCards, reviewCount, bonusPoints) {
-  const select = document.getElementById('vocab-flashcard-deck-select');
-  const deckName = select && select.options[select.selectedIndex] ? select.options[select.selectedIndex].text : 'Kosakata N5';
-  const exerciseTitle = `Flashcard Kosakata: ${deckName}`;
-
-  // 1. Submit ke Backend API (Laravel SQLite -> Guru Dashboard)
-  try {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-    fetch('/api/auth/assessment', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
-      },
-      body: JSON.stringify({
-        lesson_id: 998,
-        exercise_title: exerciseTitle,
-        exercise_type: 'flashcard',
-        total_questions: totalCards,
-        correct_count: totalCards,
-        wrong_count: reviewCount,
-        score: 100,
-        points: bonusPoints
-      })
-    }).then(r => r.json()).then(data => {
-      if (data.new_score && typeof currentUser !== 'undefined' && currentUser) {
-        currentUser.score = data.new_score;
-        if (typeof saveUser === 'function') saveUser(currentUser);
-        if (typeof renderUserWidget === 'function') renderUserWidget();
-      }
-    }).catch(() => {});
-  } catch (err) {}
-
-  // 2. Synchronize ke LocalStorage untuk Instant Live Display Dashboard Guru
-  try {
-    const localAssessments = JSON.parse(localStorage.getItem('sijapanese_student_assessments') || '[]');
-    const activeUser = JSON.parse(localStorage.getItem('sijapanese_active_user') || '{}');
-    localAssessments.unshift({
-      id: Date.now(),
-      user_name: activeUser.name || 'Siswa',
-      user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
-      lesson_id: 998,
-      exercise_title: exerciseTitle,
-      total_questions: totalCards,
-      correct_count: totalCards,
-      wrong_count: reviewCount,
-      score: 100,
-      grade: 'A+',
-      status: 'lulus',
-      created_at: new Date().toISOString()
-    });
-    localStorage.setItem('sijapanese_student_assessments', JSON.stringify(localAssessments.slice(0, 50)));
-  } catch (e) {}
-}
-window.syncFlashcardToGuruDatabase = syncFlashcardToGuruDatabase;
-
-// ====================================================
-// MODE 3: LATIHAN & KUIS KOSAKATA (EVALUASI GURU)
-// BATCH TARGET (10/15/30/45/60/ALL), PERSISTENCE & RESUME,
-// RETRY MISSED QUESTIONS ONLY (QUIZLET LEARN STYLE)
-// ====================================================
-let vocabQuizQuestions = [];
-let currentVocabQuizIndex = 0;
-let vocabQuizLiveScore = 0;
-let vocabQuizCorrectCount = 0;
-let vocabQuizWrongCount = 0;
-let vocabQuizActivePacket = 'greetings';
-let vocabQuizActivePacketTitle = 'Salam & Sapaan Sehari-hari';
-let isVocabQuizAnswerLocked = false;
-let vocabQuizMissedQuestions = [];
-
-const VOCAB_QUIZ_PACKET_NAMES = {
-  greetings: 'Salam & Sapaan Sehari-hari',
-  questions: 'Kata Tanya & Interaksi',
-  food: 'Makanan & Minuman Praktis',
-  verbs: 'Kata Kerja Harian N5',
-  adjectives: 'Kata Sifat & Kondisi',
-  school: 'Sekolah & Perlengkapan Belajar',
-  numbers_time: 'Angka, Hari & Waktu',
-  family: 'Keluarga & Panggilan',
-  places: 'Tempat & Transportasi',
-  mixed: 'Campuran Semua Kosakata'
-};
-
-function checkQuizResumeState() {
-  const badge = document.getElementById('vocab-quiz-resume-badge');
-  const savedRaw = localStorage.getItem('sijapanese_active_quiz_session');
-  if (savedRaw) {
-    try {
-      const saved = JSON.parse(savedRaw);
-      if (saved && saved.questions && saved.index < saved.questions.length) {
-        if (badge) badge.classList.remove('hidden');
-        return saved;
-      }
-    } catch (e) {}
-  }
-  if (badge) badge.classList.add('hidden');
-  return null;
-}
-
-async function backToVocabLobby(checkResume = false) {
-  const lobby = document.getElementById('vocab-quiz-lobby');
-  const play = document.getElementById('vocab-quiz-play');
-  const result = document.getElementById('vocab-quiz-result');
-
-  if (lobby) lobby.classList.remove('hidden');
-  if (play) play.classList.add('hidden');
-  if (result) result.classList.add('hidden');
-
-  const saved = checkQuizResumeState();
-  if (checkResume && saved) {
-    const doResume = await showCustomConfirm({
-      title: 'Lanjutkan Kuis Sebelumnya?',
-      message: `Ditemukan sesi latihan <strong>${saved.packetTitle}</strong> yang belum tuntas (Soal <strong>${saved.index + 1} dari ${saved.questions.length}</strong>).<br><br>Apakah Anda ingin melanjutkan kuis ini?`,
-      confirmText: 'Lanjutkan Kuis',
-      cancelText: 'Pilih Paket Baru',
-      isDanger: false
-    });
-    if (doResume) {
-      resumeSavedQuizSession(saved);
+  const nextBtn = document.getElementById('btn-flash-next-round');
+  if (nextBtn) {
+    if (fcRoundUnmastered.length > 0) {
+      nextBtn.style.display = 'flex';
+      nextBtn.textContent = `Lanjut Putaran ${fcRoundNum + 1} (${fcRoundUnmastered.length} Kartu)`;
+    } else {
+      nextBtn.style.display = 'none';
     }
   }
-}
-window.backToVocabLobby = backToVocabLobby;
 
-function resumeSavedQuizSession(session = null) {
-  const saved = session || checkQuizResumeState();
-  if (!saved) return;
-
-  vocabQuizActivePacket = saved.packetKey;
-  vocabQuizActivePacketTitle = saved.packetTitle;
-  vocabQuizQuestions = saved.questions;
-  currentVocabQuizIndex = saved.index || 0;
-  vocabQuizLiveScore = saved.score || 0;
-  vocabQuizCorrectCount = saved.correct || 0;
-  vocabQuizWrongCount = saved.wrong || 0;
-  vocabQuizMissedQuestions = saved.missed || [];
-  isVocabQuizAnswerLocked = false;
-
-  const lobby = document.getElementById('vocab-quiz-lobby');
-  const play = document.getElementById('vocab-quiz-play');
-  const result = document.getElementById('vocab-quiz-result');
-
-  if (lobby) lobby.classList.add('hidden');
-  if (play) play.classList.remove('hidden');
-  if (result) result.classList.add('hidden');
-
-  renderVocabQuizQuestion();
-  showToast(`Sesi kuis "${vocabQuizActivePacketTitle}" dilanjutkan!`, 'info');
-}
-window.resumeSavedQuizSession = resumeSavedQuizSession;
-
-function saveActiveQuizSession() {
-  if (!vocabQuizQuestions || vocabQuizQuestions.length === 0) return;
-  try {
-    localStorage.setItem('sijapanese_active_quiz_session', JSON.stringify({
-      packetKey: vocabQuizActivePacket,
-      packetTitle: vocabQuizActivePacketTitle,
-      questions: vocabQuizQuestions,
-      index: currentVocabQuizIndex,
-      score: vocabQuizLiveScore,
-      correct: vocabQuizCorrectCount,
-      wrong: vocabQuizWrongCount,
-      missed: vocabQuizMissedQuestions,
-      updatedAt: Date.now()
-    }));
-    checkQuizResumeState();
-  } catch (e) {}
+  checkpoint.classList.remove('hidden');
 }
 
-async function quitVocabQuiz() {
-  const confirmed = await showCustomConfirm({
-    title: 'Keluar dari Kuis',
-    message: 'Apakah Anda yakin ingin keluar dari latihan ini? Progres tersimpan dan Anda dapat melanjutkannya nanti.',
-    confirmText: 'Ya, Keluar',
-    cancelText: 'Lanjutkan Kuis',
-    isDanger: false
-  });
-  if (confirmed) {
-    backToVocabLobby();
+function continueToNextFlashcardRound() {
+  if (fcRoundUnmastered.length === 0) {
+    exitVocabFullscreenExercise('flashcard');
+    return;
   }
+  fcDeck = shuffle([...fcRoundUnmastered]);
+  fcCurrentIdx = 0;
+  fcRoundUnmastered = [];
+  fcRoundNum++;
+
+  const checkpoint = document.getElementById('flash-checkpoint-modal');
+  if (checkpoint) checkpoint.classList.add('hidden');
+
+  renderCurrentFlashcard();
 }
-window.quitVocabQuiz = quitVocabQuiz;
+window.continueToNextFlashcardRound = continueToNextFlashcardRound;
 
-function selectVocabQuizPacket(packetKey, customPool = null) {
-  vocabQuizActivePacket = packetKey;
-  vocabQuizActivePacketTitle = VOCAB_QUIZ_PACKET_NAMES[packetKey] || 'Latihan Kosakata';
-  vocabQuizMissedQuestions = [];
+// --- QUIZ ENGINE ---
+let vqQuestions = [];
+let vqCurrentIdx = 0;
+let vqCorrect = 0;
+let vqMissed = [];
+let vqAnswerLocked = false;
 
-  let pool = [];
-  if (customPool && Array.isArray(customPool) && customPool.length > 0) {
-    pool = [...customPool];
-  } else if (packetKey === 'mixed') {
-    pool = getAllVocabList();
-  } else {
-    pool = getVocabListByCategory(packetKey);
-  }
+function startVocabFullscreenQuiz(pool, batchSize) {
+  activeExerciseMode = 'quiz';
+  document.body.classList.add('in-vocab-exercise');
 
-  if (pool.length < 4) {
-    pool = getAllVocabList();
-  }
+  const qzView = document.getElementById('vocab-view-quiz');
+  if (qzView) qzView.classList.remove('hidden');
 
-  // Ambil opsi jumlah soal dari dropdown selector
-  const countSelect = document.getElementById('vocab-quiz-count-select');
-  const selectedCountVal = countSelect ? countSelect.value : '15';
+  const playScreen = document.getElementById('vocab-quiz-play');
+  if (playScreen) playScreen.classList.remove('hidden');
+
+  const resultScreen = document.getElementById('vocab-quiz-result');
+  if (resultScreen) resultScreen.classList.add('hidden');
 
   const shuffledPool = shuffle([...pool]);
   let targetCount = shuffledPool.length;
-  if (selectedCountVal !== 'all' && (!customPool || customPool.length === 0)) {
-    const num = parseInt(selectedCountVal, 10);
-    if (!isNaN(num) && num > 0) {
-      targetCount = Math.min(num, shuffledPool.length);
-    }
+  if (batchSize !== 'all') {
+    const num = parseInt(batchSize, 10);
+    if (!isNaN(num) && num > 0) targetCount = Math.min(num, shuffledPool.length);
   }
 
   const quizWords = shuffledPool.slice(0, targetCount);
 
-  // Buat paket soal
-  vocabQuizQuestions = quizWords.map((targetWord, qIndex) => {
+  // Generate Questions
+  vqQuestions = quizWords.map((targetWord, qIndex) => {
     const mainWord = targetWord.kana || targetWord.jp;
     const distractors = shuffle(shuffledPool.filter(w => (w.kana || w.jp) !== mainWord)).slice(0, 3);
     const formatType = (qIndex % 3 === 0) ? 'meaning' : ((qIndex % 3 === 1) ? 'reading' : 'audio');
-    
+
     let prompt = '';
     let typeBadge = '';
     let correctText = '';
@@ -2834,313 +2817,205 @@ function selectVocabQuizPacket(packetKey, customPool = null) {
       options = shuffle([targetWord.id, ...distractors.map(d => d.id)]);
     } else if (formatType === 'reading') {
       typeBadge = 'Tebak Cara Baca';
-      prompt = `Pilih cara baca (Romaji) yang tepat untuk: "${mainWord}" (${targetWord.id})`;
+      prompt = `Pilih cara baca (Romaji) yang tepat untuk: "${mainWord}"`;
       correctText = targetWord.reading;
-      options = shuffle([
-        targetWord.reading,
-        ...distractors.map(d => d.reading)
-      ]);
+      options = shuffle([targetWord.reading, ...distractors.map(d => d.reading)]);
     } else {
       typeBadge = 'Pendengaran (Audio)';
-      prompt = 'Dengarkan suara pelafalan audio di bawah, lalu pilih arti yang sesuai:';
+      prompt = 'Dengarkan audio, lalu pilih arti yang sesuai:';
       correctText = targetWord.id;
       options = shuffle([targetWord.id, ...distractors.map(d => d.id)]);
     }
 
     return {
-      target: targetWord,
-      mainWord: mainWord,
-      formatType: formatType,
-      typeBadge: typeBadge,
-      prompt: prompt,
-      correctText: correctText,
-      options: options
+      word: targetWord,
+      mainWord,
+      formatType,
+      typeBadge,
+      prompt,
+      correctText,
+      options
     };
   });
 
-  currentVocabQuizIndex = 0;
-  vocabQuizLiveScore = 0;
-  vocabQuizCorrectCount = 0;
-  vocabQuizWrongCount = 0;
-  isVocabQuizAnswerLocked = false;
+  vqCurrentIdx = 0;
+  vqCorrect = 0;
+  vqMissed = [];
+  vqAnswerLocked = false;
 
-  const lobby = document.getElementById('vocab-quiz-lobby');
-  const play = document.getElementById('vocab-quiz-play');
-  const result = document.getElementById('vocab-quiz-result');
-
-  if (lobby) lobby.classList.add('hidden');
-  if (play) play.classList.remove('hidden');
-  if (result) result.classList.add('hidden');
-
-  saveActiveQuizSession();
-  renderVocabQuizQuestion();
+  renderVocabQuizFullscreenQuestion();
 }
-window.selectVocabQuizPacket = selectVocabQuizPacket;
 
-function renderVocabQuizQuestion() {
-  if (currentVocabQuizIndex >= vocabQuizQuestions.length) {
-    finishVocabQuiz();
+function renderVocabQuizFullscreenQuestion() {
+  if (vqCurrentIdx >= vqQuestions.length) {
+    renderVocabQuizFullscreenResult();
     return;
   }
 
-  isVocabQuizAnswerLocked = false;
-  const q = vocabQuizQuestions[currentVocabQuizIndex];
-  const totalQ = vocabQuizQuestions.length;
-  const currentNum = currentVocabQuizIndex + 1;
-  const progressPct = Math.round((currentNum / totalQ) * 100);
+  vqAnswerLocked = false;
+  const q = vqQuestions[vqCurrentIdx];
 
-  // Header Bar Info
-  const titleEl = document.getElementById('vocab-quiz-packet-title');
-  const stepEl = document.getElementById('vocab-quiz-step-text');
-  const liveScoreEl = document.getElementById('vocab-quiz-live-score');
-  const progressFill = document.getElementById('vocab-quiz-progress-fill');
+  const fillEl = document.getElementById('vocab-quiz-progress-fill');
+  if (fillEl) {
+    fillEl.style.width = `${Math.round(((vqCurrentIdx + 1) / vqQuestions.length) * 100)}%`;
+  }
 
-  if (titleEl) titleEl.textContent = `Paket: ${vocabQuizActivePacketTitle}`;
-  if (stepEl) stepEl.textContent = `Soal ${currentNum} dari ${totalQ}`;
-  if (liveScoreEl) liveScoreEl.textContent = vocabQuizLiveScore;
-  if (progressFill) progressFill.style.width = `${progressPct}%`;
+  const stepText = document.getElementById('vocab-quiz-step-text');
+  if (stepText) {
+    stepText.textContent = `${vqCurrentIdx + 1} / ${vqQuestions.length}`;
+  }
 
-  // Question Prompt & Box
-  const typeBadgeEl = document.getElementById('vocab-q-type-badge');
+  const typeBadge = document.getElementById('vocab-q-type-badge');
+  if (typeBadge) typeBadge.textContent = q.typeBadge;
+
   const promptEl = document.getElementById('vocab-q-prompt');
-  const mainJpEl = document.getElementById('vocab-q-main-jp');
-  const subReadingEl = document.getElementById('vocab-q-sub-reading');
-  const optionsGrid = document.getElementById('vocab-quiz-options-container');
-  const feedbackBox = document.getElementById('vocab-quiz-feedback-box');
-
-  if (typeBadgeEl) typeBadgeEl.textContent = q.typeBadge;
   if (promptEl) promptEl.textContent = q.prompt;
 
-  if (q.formatType === 'audio') {
-    if (mainJpEl) mainJpEl.textContent = '???';
-    if (subReadingEl) subReadingEl.textContent = 'Dengarkan suara audio untuk menjawab';
-    setTimeout(() => {
-      speakJapanese(q.mainWord);
-    }, 300);
-  } else if (q.formatType === 'reading') {
-    if (mainJpEl) mainJpEl.textContent = q.mainWord;
-    if (subReadingEl) subReadingEl.textContent = `Arti: ${q.target.id}`;
-  } else {
-    if (mainJpEl) mainJpEl.textContent = q.mainWord;
-    if (subReadingEl) subReadingEl.textContent = `Cara baca: ${q.target.reading}`;
+  const jpEl = document.getElementById('vocab-q-main-jp');
+  if (jpEl) {
+    jpEl.textContent = (q.formatType === 'audio') ? '???' : q.mainWord;
   }
 
+  const readingEl = document.getElementById('vocab-q-sub-reading');
+  if (readingEl) {
+    readingEl.textContent = (q.formatType === 'audio' || q.formatType === 'reading') ? '' : (q.word.reading || '');
+  }
+
+  const feedbackBox = document.getElementById('vocab-quiz-feedback-box');
   if (feedbackBox) {
-    feedbackBox.className = 'vocab-quiz-feedback-box';
-    feedbackBox.textContent = '';
+    feedbackBox.className = 'quiz-feedback-bar hidden';
+    feedbackBox.innerHTML = '';
   }
 
-  // Render 4 Options
-  if (optionsGrid) {
-    optionsGrid.innerHTML = q.options.map((optText) => {
-      const isCorrect = (optText === q.correctText);
-      const safeOpt = optText.replace(/"/g, '&quot;');
-      return `
-        <button type="button" class="btn-vocab-opt" data-correct="${isCorrect ? '1' : '0'}" onclick="handleVocabQuizAnswer(this)">
-          ${safeOpt}
-        </button>
-      `;
-    }).join('');
+  const optionsContainer = document.getElementById('vocab-quiz-options-container');
+  if (optionsContainer) {
+    optionsContainer.innerHTML = q.options.map((opt, idx) => `
+      <button type="button" class="btn-quiz-answer" id="vqz-opt-${idx}" data-val="${escapeHtml(opt)}" onclick="answerVocabFullscreenQuiz('${escapeHtml(opt)}', 'vqz-opt-${idx}')">
+        <span>${escapeHtml(opt)}</span>
+      </button>
+    `).join('');
+  }
+
+  if (q.formatType === 'audio') {
+    if (typeof speakJapanese === 'function') speakJapanese(q.mainWord);
   }
 }
 
 function playQuizTargetAudio() {
-  if (currentVocabQuizIndex < vocabQuizQuestions.length) {
-    const q = vocabQuizQuestions[currentVocabQuizIndex];
-    if (q && q.mainWord) {
-      speakJapanese(q.mainWord);
-    }
+  if (vqQuestions[vqCurrentIdx]) {
+    const mw = vqQuestions[vqCurrentIdx].mainWord;
+    if (typeof speakJapanese === 'function') speakJapanese(mw);
   }
 }
 window.playQuizTargetAudio = playQuizTargetAudio;
 
-function handleVocabQuizAnswer(btn) {
-  if (isVocabQuizAnswerLocked) return;
-  isVocabQuizAnswerLocked = true;
+function answerVocabFullscreenQuiz(chosen, btnId) {
+  if (vqAnswerLocked) return;
+  vqAnswerLocked = true;
 
-  const isCorrect = btn.dataset.correct === '1';
-  const q = vocabQuizQuestions[currentVocabQuizIndex];
-  const feedbackBox = document.getElementById('vocab-quiz-feedback-box');
-  const liveScoreEl = document.getElementById('vocab-quiz-live-score');
+  const q = vqQuestions[vqCurrentIdx];
+  const isCorrect = (chosen === q.correctText);
 
-  // Disable all options
-  document.querySelectorAll('.btn-vocab-opt').forEach(b => {
-    b.disabled = true;
-    if (b.dataset.correct === '1') {
-      b.classList.add('correct');
+  if (isCorrect) {
+    vqCorrect++;
+    if (typeof playPositiveChime === 'function') playPositiveChime();
+  } else {
+    vqMissed.push(q.word);
+    if (typeof playNegativeTone === 'function') playNegativeTone();
+  }
+
+  document.querySelectorAll('#vocab-quiz-options-container .btn-quiz-answer').forEach(btn => {
+    btn.disabled = true;
+    const val = btn.getAttribute('data-val');
+    if (val === q.correctText) {
+      btn.classList.add('is-correct');
+      btn.innerHTML = `<span>${val}</span> <span class="answer-status-label">(Benar)</span>`;
+    } else if (btn.id === btnId) {
+      btn.classList.add('is-wrong');
+      btn.innerHTML = `<span>${val}</span> <span class="answer-status-label">(Salah)</span>`;
     }
   });
 
-  if (isCorrect) {
-    btn.classList.add('correct');
-    vocabQuizCorrectCount++;
-    vocabQuizLiveScore += 10;
-    playPositiveChime();
-    if (liveScoreEl) liveScoreEl.textContent = vocabQuizLiveScore;
-    if (feedbackBox) {
-      feedbackBox.className = 'vocab-quiz-feedback-box correct';
-      feedbackBox.textContent = `Jawaban Benar! (+10 Nilai)`;
-    }
-  } else {
-    btn.classList.add('wrong');
-    vocabQuizWrongCount++;
-    playNegativeTone();
-    if (q && q.target && !vocabQuizMissedQuestions.some(m => m.jp === q.target.jp)) {
-      vocabQuizMissedQuestions.push(q.target);
-    }
-    if (feedbackBox) {
-      feedbackBox.className = 'vocab-quiz-feedback-box wrong';
-      feedbackBox.textContent = `Kurang Tepat. Jawaban yang benar adalah: ${q.correctText}`;
-    }
+  const feedbackBox = document.getElementById('vocab-quiz-feedback-box');
+  if (feedbackBox) {
+    feedbackBox.classList.remove('hidden');
+    feedbackBox.innerHTML = `
+      <div class="feedback-msg ${isCorrect ? 'msg-correct' : 'msg-wrong'}">
+        ${isCorrect ? 'Jawaban tepat!' : `Jawaban tepat: <strong>${escapeHtml(q.correctText)}</strong>`}
+      </div>
+      <button type="button" class="btn-quiz-next" id="btn-vocab-quiz-next" onclick="nextVocabQuizQuestion()">
+        Lanjut
+      </button>
+    `;
+    const nextBtn = document.getElementById('btn-vocab-quiz-next');
+    if (nextBtn) nextBtn.focus();
   }
-
-  saveActiveQuizSession();
-
-  // Maju ke soal berikutnya setelah jeda 1.1s
-  setTimeout(() => {
-    currentVocabQuizIndex++;
-    if (currentVocabQuizIndex >= vocabQuizQuestions.length) {
-      finishVocabQuiz();
-    } else {
-      saveActiveQuizSession();
-      renderVocabQuizQuestion();
-    }
-  }, 1100);
 }
-window.handleVocabQuizAnswer = handleVocabQuizAnswer;
+window.answerVocabFullscreenQuiz = answerVocabFullscreenQuiz;
 
-function finishVocabQuiz() {
-  localStorage.removeItem('sijapanese_active_quiz_session');
-  checkQuizResumeState();
+function nextVocabQuizQuestion() {
+  vqCurrentIdx++;
+  renderVocabQuizFullscreenQuestion();
+}
+window.nextVocabQuizQuestion = nextVocabQuizQuestion;
 
-  const totalQuestions = vocabQuizQuestions.length || 10;
-  const scorePercent = Math.round((vocabQuizCorrectCount / totalQuestions) * 100);
+function renderVocabQuizFullscreenResult() {
+  const playScreen = document.getElementById('vocab-quiz-play');
+  if (playScreen) playScreen.classList.add('hidden');
 
-  const isPassed = scorePercent >= 70;
-  const grade = scorePercent >= 85 ? 'A' : (scorePercent >= 70 ? 'B' : (scorePercent >= 60 ? 'C' : 'D'));
+  const resultScreen = document.getElementById('vocab-quiz-result');
+  if (!resultScreen) return;
+  resultScreen.classList.remove('hidden');
 
-  // Update evaluasi siswa & navbar
+  const total = vqQuestions.length || 1;
+  const score = Math.round((vqCorrect / total) * 100);
+  const isPassed = score >= 70;
+  const grade = score >= 85 ? 'Grade A' : (score >= 70 ? 'Grade B' : (score >= 60 ? 'Grade C' : 'Grade D'));
+
+  // Sinkronkan rapor guru
   if (typeof window.recordStudentEvaluation === 'function') {
-    window.recordStudentEvaluation(scorePercent, 999, `Latihan Kosakata: ${vocabQuizActivePacketTitle}`);
+    window.recordStudentEvaluation(score, 901, 'Kuis Kosakata');
   }
 
-  // 1. Submit ke Backend API (Laravel SQLite)
-  try {
-    const csrfToken = document.querySelector('meta[name="csrf-token"]')?.getAttribute('content');
-    fetch('/api/auth/assessment', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Accept': 'application/json',
-        ...(csrfToken ? { 'X-CSRF-TOKEN': csrfToken } : {})
-      },
-      body: JSON.stringify({
-        lesson_id: 999,
-        exercise_title: `Latihan Kosakata: ${vocabQuizActivePacketTitle}`,
-        exercise_type: 'vocabulary',
-        total_questions: totalQuestions,
-        correct_count: vocabQuizCorrectCount,
-        wrong_count: vocabQuizWrongCount,
-        score: scorePercent,
-        points: scorePercent
-      })
-    }).then(r => r.json()).then(data => {
-      if (data.new_score && typeof currentUser !== 'undefined' && currentUser) {
-        currentUser.score = data.new_score;
-        if (typeof saveUser === 'function') saveUser(currentUser);
-        if (typeof renderUserWidget === 'function') renderUserWidget();
-      }
-    }).catch(() => {});
-  } catch (err) {}
+  const scoreEl = document.getElementById('vocab-result-score-val');
+  if (scoreEl) scoreEl.textContent = String(score);
 
-  // 2. Synchronize ke LocalStorage untuk Instant Live Display Dashboard Guru
-  try {
-    const localAssessments = JSON.parse(localStorage.getItem('sijapanese_student_assessments') || '[]');
-    const activeUser = JSON.parse(localStorage.getItem('sijapanese_active_user') || '{}');
-    localAssessments.unshift({
-      id: Date.now(),
-      user_name: activeUser.name || 'Siswa',
-      user_avatar: activeUser.avatar || 'img/avatar_anggata.svg',
-      lesson_id: 999,
-      exercise_title: `Latihan Kosakata: ${vocabQuizActivePacketTitle}`,
-      total_questions: totalQuestions,
-      correct_count: vocabQuizCorrectCount,
-      wrong_count: vocabQuizWrongCount,
-      score: scorePercent,
-      grade: grade,
-      status: isPassed ? 'lulus' : 'remedial',
-      created_at: new Date().toISOString()
-    });
-    localStorage.setItem('sijapanese_student_assessments', JSON.stringify(localAssessments.slice(0, 50)));
-  } catch (e) {}
-
-  // Show Result UI
-  const play = document.getElementById('vocab-quiz-play');
-  const result = document.getElementById('vocab-quiz-result');
-
-  if (play) play.classList.add('hidden');
-  if (result) result.classList.remove('hidden');
-
-  // Fill Result Elements
-  const gradePill = document.getElementById('vocab-result-grade-pill');
-  const headingEl = document.getElementById('vocab-result-heading');
-  const scoreValEl = document.getElementById('vocab-result-score-val');
-  const correctCountEl = document.getElementById('vocab-result-correct-count');
-  const wrongCountEl = document.getElementById('vocab-result-wrong-count');
-  const pointsValEl = document.getElementById('vocab-result-points-val');
-  const statusTextEl = document.getElementById('vocab-result-status-text');
-
-  if (gradePill) {
-    gradePill.textContent = `Grade ${grade} - ${grade === 'A' ? 'Sangat Baik' : (grade === 'B' ? 'Baik' : (grade === 'C' ? 'Cukup' : 'Perlu Bimbingan'))}`;
-    gradePill.style.background = isPassed ? '#ECFDF5' : '#FEF2F2';
-    gradePill.style.color = isPassed ? '#065F46' : '#991B1B';
-    gradePill.style.borderColor = isPassed ? '#A7F3D0' : '#FECACA';
+  const statusEl = document.getElementById('vocab-result-status-text');
+  if (statusEl) {
+    statusEl.className = `quiz-result-badge-status ${isPassed ? 'status-pass' : 'status-remedial'}`;
+    statusEl.textContent = isPassed ? 'LULUS EVALUASI' : 'REMEDIAL';
   }
 
-  if (headingEl) {
-    headingEl.textContent = isPassed ? 'Selamat, Anda Lulus Latihan!' : 'Hasil Latihan: Perlu Remedial';
-  }
-  if (scoreValEl) scoreValEl.textContent = scorePercent;
-  if (correctCountEl) correctCountEl.textContent = `${vocabQuizCorrectCount} Soal`;
-  if (wrongCountEl) wrongCountEl.textContent = `${vocabQuizWrongCount} Soal`;
-  if (pointsValEl) pointsValEl.textContent = `Grade ${grade}`;
-  if (statusTextEl) {
-    statusTextEl.textContent = isPassed ? 'LULUS (Tuntas)' : 'REMEDIAL (<70)';
-    statusTextEl.style.color = isPassed ? '#059669' : '#DC2626';
-  }
+  const pointsEl = document.getElementById('vocab-result-points-val');
+  if (pointsEl) pointsEl.textContent = grade;
 
-  // Tombol Quizlet Learn Style: Latih Soal yang Salah Saja
-  const retryMissedBtn = document.getElementById('btn-quiz-retry-missed');
-  const missedCountBadge = document.getElementById('quiz-missed-count-badge');
-  if (retryMissedBtn) {
-    if (vocabQuizWrongCount > 0 && vocabQuizMissedQuestions.length > 0) {
-      retryMissedBtn.classList.remove('hidden');
-      retryMissedBtn.style.display = 'inline-block';
-      if (missedCountBadge) missedCountBadge.textContent = vocabQuizMissedQuestions.length;
+  const correctEl = document.getElementById('vocab-result-correct-count');
+  if (correctEl) correctEl.textContent = `${vqCorrect} dari ${total} benar`;
+
+  const missedBox = document.getElementById('vocab-quiz-missed-box');
+  const missedGrid = document.getElementById('vocab-quiz-missed-grid');
+  if (missedBox && missedGrid) {
+    if (vqMissed.length > 0) {
+      missedBox.classList.remove('hidden');
+      missedGrid.innerHTML = vqMissed.map(m => {
+        const mw = m.kana || m.jp;
+        return `
+          <button type="button" class="quiz-missed-chip" onclick="speakJapanese('${mw}')" aria-label="${mw}, ${m.reading}">
+            <span class="m-char" lang="ja">${mw}</span>
+            <span class="m-romaji">${m.id}</span>
+          </button>
+        `;
+      }).join('');
     } else {
-      retryMissedBtn.classList.add('hidden');
-      retryMissedBtn.style.display = 'none';
+      missedBox.classList.add('hidden');
     }
   }
-
-  showToast(`Kuis Selesai! Nilai: ${scorePercent} (${isPassed ? 'LULUS' : 'REMEDIAL'})`, isPassed ? 'success' : 'info');
 }
 
 function retryCurrentVocabQuiz() {
-  selectVocabQuizPacket(vocabQuizActivePacket);
+  startVocabFullscreenQuiz(vqQuestions.map(q => q.word), String(vqQuestions.length));
 }
 window.retryCurrentVocabQuiz = retryCurrentVocabQuiz;
-
-function retryMissedVocabQuiz() {
-  if (!vocabQuizMissedQuestions || vocabQuizMissedQuestions.length === 0) {
-    showToast('Tidak ada soal yang salah pada latihan ini!', 'info');
-    return;
-  }
-  const missedPool = [...vocabQuizMissedQuestions];
-  selectVocabQuizPacket(vocabQuizActivePacket, missedPool);
-  showToast(`Memulai latihan ulang khusus ${missedPool.length} soal yang salah!`, 'info');
-}
-window.retryMissedVocabQuiz = retryMissedVocabQuiz;
 
 
 // ====================================================
