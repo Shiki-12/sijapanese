@@ -8221,10 +8221,12 @@ document.addEventListener('DOMContentLoaded', () => {
     initFloatingCards();
   }
   initAksaraNavLinks();
-  if (!isMultiPage || document.body.dataset.page === 'hiragana' || document.body.dataset.page === 'aksara') {
+  const isKatakanaPage = (document.body && document.body.dataset && (document.body.dataset.kanaType === 'katakana' || document.body.dataset.page === 'katakana')) || !!document.getElementById('katakana-learn-mode') || (typeof window !== 'undefined' && window.location && window.location.pathname.includes('/katakana'));
+  const isHiraganaPage = (document.body && document.body.dataset && (document.body.dataset.kanaType === 'hiragana' || document.body.dataset.page === 'hiragana')) || (!isKatakanaPage && (document.body && document.body.dataset && document.body.dataset.page === 'aksara')) || !!document.getElementById('hiragana-learn-mode');
+  if (!isMultiPage || isHiraganaPage) {
     renderCharGrid('hiragana', 'Semua');
   }
-  if (!isMultiPage || document.body.dataset.page === 'katakana') {
+  if (!isMultiPage || isKatakanaPage) {
     renderCharGrid('katakana', 'Semua');
   }
   if (!isMultiPage || document.body.dataset.page === 'vocabulary') {

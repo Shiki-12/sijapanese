@@ -3,7 +3,7 @@
 <head>
   @include('partials.head')
 </head>
-<body data-page="{{ $currentPage ?? 'home' }}" data-home-layout="flat-v6">
+<body data-page="{{ $currentPage ?? 'home' }}" @if(isset($kanaType)) data-kana-type="{{ $kanaType }}" @endif data-home-layout="flat-v6">
 
   <div id="app">
     @include('partials.header', ['currentPage' => $currentPage ?? 'home'])
@@ -40,10 +40,10 @@
     @endif
   </script>
 
-  <script src="{{ asset('js/data.js') }}?v=18"></script>
-  <script src="{{ asset('js/app.js') }}?v=18"></script>
-  <script src="{{ asset('js/materi.js') }}?v=18"></script>
-  <script src="{{ asset('js/auth.js') }}?v=18"></script>
+  <script src="{{ asset('js/data.js') }}?v=18" defer></script>
+  <script src="{{ asset('js/app.js') }}?v=18" defer></script>
+  <script src="{{ asset('js/materi.js') }}?v=18" defer></script>
+  <script src="{{ asset('js/auth.js') }}?v=18" defer></script>
   @stack('scripts')
   <script>
     // Multi-page init: call the right init function based on current page
@@ -66,11 +66,11 @@
           if (typeof updateProgressBars === 'function') updateProgressBars();
           if (typeof initDailyWordCard === 'function') initDailyWordCard();
           break;
+        case 'aksara':
         case 'hiragana':
-          if (typeof renderCharGrid === 'function') renderCharGrid('hiragana');
-          break;
         case 'katakana':
-          if (typeof renderCharGrid === 'function') renderCharGrid('katakana');
+          var kanaType = document.body.dataset.kanaType || (window.location.pathname.includes('katakana') ? 'katakana' : 'hiragana');
+          if (typeof renderCharGrid === 'function') renderCharGrid(kanaType);
           break;
         case 'vocabulary':
           if (typeof initVocabularySystem === 'function') initVocabularySystem();

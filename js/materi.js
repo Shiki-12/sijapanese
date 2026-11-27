@@ -3208,6 +3208,15 @@ const LESSON_CATALOG_DATA = [
 
 // Inisialisasi Halaman Materi
 function initMateriPage() {
+  // Guard: Hanya jalankan jika elemen target materi ada di halaman atau rute materi
+  const isMateriTarget = (document.body && document.body.dataset && document.body.dataset.page === 'materi')
+    || document.getElementById('lesson-catalog-list')
+    || document.getElementById('page-materi')
+    || (typeof window !== 'undefined' && window.location && window.location.pathname.startsWith('/materi'));
+  if (!isMateriTarget) {
+    return;
+  }
+
   // Bersihkan state filter lama jika pernah tersimpan di browser
   try {
     localStorage.removeItem('sijapanese_active_materi_level');
@@ -6436,13 +6445,21 @@ window.speakJapanese = speakJapanese;
 window.LESSON_DETAIL_DATA = LESSON_DETAIL_DATA;
 window.LESSON_CATALOG_DATA = LESSON_CATALOG_DATA;
 
-// Auto-inisialisasi katalog modul materi jika DOM sudah siap
+// Auto-inisialisasi katalog modul materi jika DOM sudah siap & berada di halaman materi
+function checkAndInitMateriPage() {
+  const isMateriTarget = (document.body && document.body.dataset && document.body.dataset.page === 'materi')
+    || document.getElementById('lesson-catalog-list')
+    || document.getElementById('page-materi')
+    || (typeof window !== 'undefined' && window.location && window.location.pathname.startsWith('/materi'));
+  if (isMateriTarget) {
+    initMateriPage();
+  }
+}
+
 if (typeof document !== 'undefined') {
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', () => {
-      initMateriPage();
-    });
+    document.addEventListener('DOMContentLoaded', checkAndInitMateriPage);
   } else {
-    initMateriPage();
+    checkAndInitMateriPage();
   }
 }
