@@ -1,0 +1,98 @@
+{
+  "hiragana_360": {
+    "firstCardY": 547,
+    "firstRowY": 547,
+    "firstHeadingY": 459,
+    "totalValidCards": 113,
+    "sections": [
+      {
+        "title": "Huruf Dasar",
+        "count": 55
+      },
+      {
+        "title": "Huruf Tenten",
+        "count": 20
+      },
+      {
+        "title": "Huruf Maru",
+        "count": 5
+      },
+      {
+        "title": "Huruf Gabungan",
+        "count": 33
+      }
+    ]
+  },
+  "katakana_360": {
+    "firstCardY": 547,
+    "firstRowY": 547,
+    "firstHeadingY": 459,
+    "totalValidCards": 113,
+    "sections": [
+      {
+        "title": "Huruf Dasar",
+        "count": 55
+      },
+      {
+        "title": "Huruf Tenten",
+        "count": 20
+      },
+      {
+        "title": "Huruf Maru",
+        "count": 5
+      },
+      {
+        "title": "Huruf Gabungan",
+        "count": 33
+      }
+    ]
+  },
+  "hiragana_390": {
+    "firstCardY": 547,
+    "firstRowY": 547,
+    "firstHeadingY": 459,
+    "totalValidCards": 113,
+    "sections": [
+      {
+        "title": "Huruf Dasar",
+        "count": 55
+      },
+      {
+        "title": "Huruf Tenten",
+        "count": 20
+      },
+      {
+        "title": "Huruf Maru",
+        "count": 5
+      },
+      {
+        "title": "Huruf Gabungan",
+        "count": 33
+      }
+    ]
+  },
+  "katakana_390": {
+    "firstCardY": 547,
+    "firstRowY": 547,
+    "firstHeadingY": 459,
+    "totalValidCards": 113,
+    "sections": [
+      {
+        "title": "Huruf Dasar",
+        "count": 55
+      },
+      {
+        "title": "Huruf Tenten",
+        "count": 20
+      },
+      {
+        "title": "Huruf Maru",
+        "count": 5
+      },
+      {
+        "title": "Huruf Gabungan",
+        "count": 33
+      }
+    ]
+  }
+}
