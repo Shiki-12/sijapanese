@@ -742,57 +742,191 @@
 }
 
 /* ====================================================
-   7. KANA PAGES (Hiragana & Katakana unified layout)
+   7. KANA PAGES (Hiragana & Katakana Redesign Mobile First)
    ==================================================== */
-.kana-script-switch-wrap {
-  margin-bottom: 1rem;
+.kana-page-wrap {
+  background: #FAF4EE !important;
+  min-height: 100vh;
+  padding-bottom: calc(76px + 72px + 28px + env(safe-area-inset-bottom, 0px)) !important;
+  box-sizing: border-box;
 }
 
-.kana-control-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 1rem;
-  flex-wrap: nowrap;
+@media (min-width: 768px) {
+  .kana-page-wrap {
+    padding-bottom: calc(72px + 32px) !important;
+  }
 }
 
-.kana-filter-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 1.25rem;
+.kana-shell-container {
+  max-width: 680px !important;
+  margin: 0 auto !important;
+  padding: 0 12px !important;
 }
 
-.kana-filter-row {
-  display: flex;
-  align-items: center;
-  gap: 10px;
+/* Compact Hero Header (Fase 1: Drop 35%+ height above table) */
+.kana-hero-header {
+  padding: 12px 4px 6px !important;
+  margin-bottom: 4px !important;
 }
 
-.kana-filter-caption {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  min-width: 56px;
+.kana-header-main-row {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 12px !important;
+}
+
+.kana-header-info {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.kana-hero-title {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 1.45rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+  line-height: 1.2 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+}
+
+.kana-title-glyph {
+  font-size: 1.35rem !important;
+  color: #B33E2B !important;
+  font-weight: 600 !important;
+}
+
+.kana-hero-subtitle {
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6B5E55 !important;
+  margin: 2px 0 0 0 !important;
+  line-height: 1.3 !important;
+}
+
+.kana-header-switch-wrap {
   flex-shrink: 0;
 }
 
-.kana-filter-row .shell-chip-bar {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin-bottom: 0;
+/* Romaji Switch: Unified Cinnabar Color */
+.kana-header-switch-wrap .shell-switch-btn[aria-checked="true"] .shell-switch-track,
+.shell-switch-btn[aria-checked="true"] .shell-switch-track {
+  background: #B33E2B !important;
+}
+
+/* Sticky Category Tabs (Dasar, Tenten, Maru, Gabungan) */
+.kana-cat-tabs-bar {
+  position: sticky !important;
+  top: 56px !important;
+  z-index: 100 !important;
+  display: flex !important;
+  background: #FAF4EE !important;
+  border-bottom: 1px solid #E6DACB !important;
+  margin: 4px -12px 12px -12px !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  .kana-cat-tabs-bar {
+    top: 64px !important;
+  }
+}
+
+.kana-cat-tab {
+  flex: 1 1 0 !important;
+  min-width: 0 !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-bottom: 2px solid transparent !important;
+  color: #6B5E55 !important;
+  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  transition: color 120ms ease, border-color 120ms ease !important;
+  padding: 0 4px !important;
+  white-space: nowrap !important;
+}
+
+.kana-cat-tab:hover {
+  color: #B33E2B !important;
+}
+
+.kana-cat-tab.active {
+  color: #B33E2B !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #B33E2B !important;
+}
+
+/* Sections & Gojuon Table */
+.kana-table-unified {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 20px !important;
 }
 
 .kana-section-panel {
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  padding: 16px;
-  margin-bottom: 1.25rem;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  box-shadow: none !important;
+  scroll-margin-top: 110px !important;
 }
 
+.kana-section-panel .shell-section-heading {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  padding: 8px 4px !important;
+  margin-bottom: 6px !important;
+}
+
+.kana-section-panel .shell-section-title {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 20px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+}
+
+.kana-section-panel .shell-section-count {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+  margin-left: auto !important;
+}
+
+.kana-section-panel .shell-section-badge {
+  width: 26px !important;
+  height: 26px !important;
+  min-width: 26px !important;
+  border-radius: 6px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border: 1px solid var(--topic-border, #E6DACB) !important;
+  background: var(--topic-tint, #F7EFE8) !important;
+  color: var(--topic-ink, #2B211E) !important;
+}
+
+/* Sticky Gojuon Header Row */
 .kana-section-panel .gojuon-table-wrap {
   overflow: visible !important;
   border: none !important;
@@ -802,318 +936,1030 @@
 }
 
 .kana-section-panel .gojuon-header-row {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: 44px repeat(5, 1fr);
-  gap: 6px;
-  padding: 8px 4px;
-  background: rgba(255, 255, 255, 0.96);
-  border-bottom: 1px solid var(--surface-border);
-  margin-bottom: 8px;
+  position: sticky !important;
+  top: 100px !important;
+  z-index: 90 !important;
+  display: grid !important;
+  grid-template-columns: 32px repeat(5, 58px) !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
+  padding: 6px 4px !important;
+  background: #FAF4EE !important;
+  border-bottom: 1px solid #E6DACB !important;
+  margin-bottom: 6px !important;
+}
+
+@media (min-width: 768px) {
+  .kana-section-panel .gojuon-header-row {
+    top: 108px !important;
+  }
 }
 
 .kana-section-panel .gojuon-header-row.header-combo {
-  grid-template-columns: 44px repeat(3, 1fr);
+  grid-template-columns: 32px repeat(3, 1fr) !important;
+  justify-content: normal !important;
 }
 
 .kana-section-panel .gojuon-head-col {
-  font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--ink-muted);
-  text-align: center;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #8C7B70 !important;
+  text-align: center !important;
+  text-transform: uppercase !important;
+  letter-spacing: 0.02em !important;
 }
 
 .kana-section-panel .gojuon-head-col.label-head {
-  text-align: left;
+  text-align: left !important;
+  font-size: 11px !important;
 }
 
+/* Gojuon Rows & Grid */
 .kana-section-panel .gojuon-rows-list {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 6px !important;
 }
 
 .kana-section-panel .gojuon-row {
-  display: grid;
-  grid-template-columns: 44px 1fr;
-  gap: 6px;
-  align-items: center;
+  display: grid !important;
+  grid-template-columns: 32px 1fr !important;
+  gap: 6px !important;
+  align-items: center !important;
 }
 
 .kana-section-panel .gojuon-row-badge {
-  width: 40px;
-  min-height: 44px;
-  border-radius: 8px;
-  background: var(--topic-tint, var(--surface-subtle));
-  color: var(--topic-ink, var(--ink));
-  border: 1px solid var(--topic-border, var(--surface-border));
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 12px;
-  font-weight: 700;
+  width: 32px !important;
+  height: 62px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+}
+
+.kana-section-panel .row-badge-key {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #6B5E55 !important;
 }
 
 .kana-section-panel .gojuon-cells-grid {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 6px;
+  display: grid !important;
+  grid-template-columns: repeat(5, 58px) !important;
+  justify-content: space-between !important;
+  gap: 4px !important;
 }
 
 .kana-section-panel .gojuon-cells-grid.cells-combo {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, 1fr) !important;
+  justify-content: normal !important;
 }
 
+/* 58x62px Kana Cards (Button, Zero Speaker Icon) */
 .kana-section-panel .char-card {
-  width: 100%;
-  min-height: 56px;
-  padding: 6px 4px;
-  border-radius: 10px;
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
-  color: var(--ink);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
-  cursor: pointer;
-  position: relative;
-  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease;
-  -webkit-appearance: none;
-  appearance: none;
-  box-sizing: border-box;
+  width: 58px !important;
+  height: 62px !important;
+  min-width: 50px !important;
+  max-width: 58px !important;
+  padding: 4px 2px !important;
+  border-radius: 10px !important;
+  border: 1px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  color: #2B211E !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 2px !important;
+  cursor: pointer !important;
+  position: relative !important;
+  transition: background 120ms ease, border-color 120ms ease, transform 120ms ease !important;
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  box-sizing: border-box !important;
+}
+
+.kana-section-panel .gojuon-cells-grid.cells-combo .char-card {
+  width: 100% !important;
+  max-width: 100% !important;
 }
 
 .kana-section-panel .char-card:hover {
-  border-color: var(--topic-solid, var(--hue-0-solid));
-  background: var(--washi);
+  border-color: #B33E2B !important;
+  background: #FFF9F5 !important;
 }
 
 .kana-section-panel .char-card:active,
 .kana-section-panel .char-card.is-speaking {
-  background: var(--topic-tint, var(--hue-0-tint)) !important;
-  border-color: var(--topic-solid, var(--hue-0-solid)) !important;
-  transform: scale(0.97);
+  background: #FAF1EE !important;
+  border-color: #B33E2B !important;
+  transform: scale(0.96) !important;
 }
 
 .kana-section-panel .char-card:focus-visible {
-  outline: 2px solid var(--hue-0-solid);
-  outline-offset: 2px;
+  outline: 2px solid #B33E2B !important;
+  outline-offset: 1px !important;
 }
 
+.kana-section-panel .char-card.empty,
 .kana-section-panel .char-card.char-card-empty {
-  background: var(--washi);
-  border: 1px dashed var(--surface-border-subtle);
-  color: var(--ink-subtle);
-  cursor: default;
-  pointer-events: none;
+  background: transparent !important;
+  border: 1px dashed rgba(230, 218, 203, 0.4) !important;
+  color: transparent !important;
+  cursor: default !important;
+  pointer-events: none !important;
 }
 
 .kana-section-panel .char-main {
-  font-family: 'Klee One', 'Shippori Mincho', serif;
-  font-size: 1.35rem;
-  font-weight: 600;
-  color: var(--ink);
-  line-height: 1.15;
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 22px !important;
+  font-weight: 600 !important;
+  color: #2B211E !important;
+  line-height: 1.15 !important;
 }
 
 .kana-section-panel .char-main.char-combo {
-  font-size: 1.1rem;
+  font-size: 18px !important;
 }
 
-#page-hiragana .kana-section-panel .char-romaji,
-#page-katakana .kana-section-panel .char-romaji,
 .kana-section-panel .char-romaji {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--ink-muted) !important;
-  line-height: 1.1;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 11px !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  line-height: 1 !important;
 }
 
 .char-grid-container.hide-romaji .char-romaji {
-  visibility: hidden;
-  opacity: 0;
+  visibility: hidden !important;
+  opacity: 0 !important;
 }
 
-/* Quiz Mode alignment with Washi & Ink */
-.char-grid-container.hidden,
-.quiz-container.hidden {
+/* ====================================================
+   FASE 2: STICKY ACTION BAR & BOTTOM SHEET
+   ==================================================== */
+.kana-bottom-action-bar {
+  position: fixed !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
+  height: 72px !important;
+  background: #FAF4EE !important;
+  border-top: 1px solid #E6DACB !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 0 16px !important;
+  z-index: 1000 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 768px) {
+  .kana-bottom-action-bar {
+    bottom: 0 !important;
+  }
+}
+
+.kana-action-summary {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 2px !important;
+}
+
+.kana-action-heading {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.kana-action-meta {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #6B5E55 !important;
+}
+
+.btn-start-practice {
+  height: 48px !important;
+  min-height: 48px !important;
+  min-width: 140px !important;
+  padding: 0 20px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: opacity 120ms ease, transform 120ms ease !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.btn-start-practice:hover {
+  opacity: 0.92 !important;
+}
+
+.btn-start-practice:active {
+  opacity: 0.8 !important;
+  transform: scale(0.98) !important;
+}
+
+/* Bottom Sheet Modal Dialog (Plain RGBA, ZERO BLUR) */
+.kana-practice-sheet-dialog {
+  border: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2500 !important;
+  display: none;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+}
+
+.kana-practice-sheet-dialog[open] {
+  display: flex !important;
+}
+
+.kana-sheet-scrim {
+  position: fixed !important;
+  inset: 0 !important;
+  background: rgba(43, 33, 30, 0.48) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  z-index: 1;
+}
+
+.kana-sheet-panel {
+  position: relative !important;
+  z-index: 2 !important;
+  width: 100% !important;
+  max-width: 560px !important;
+  max-height: 90dvh !important;
+  background: #FFFDF9 !important;
+  border: 1px solid #E6DACB !important;
+  border-bottom: none !important;
+  border-top-left-radius: 20px !important;
+  border-top-right-radius: 20px !important;
+  box-shadow: 0 -8px 24px rgba(43, 33, 30, 0.12) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  animation: sheetSlideUp 200ms cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+@keyframes sheetSlideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.kana-sheet-handle-bar {
+  padding: 8px 0 4px !important;
+  display: flex !important;
+  justify-content: center !important;
+}
+
+.kana-sheet-handle {
+  width: 36px !important;
+  height: 4px !important;
+  background: #D5C7B8 !important;
+  border-radius: 2px !important;
+}
+
+.kana-sheet-header {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 4px 20px 12px !important;
+  border-bottom: 1px solid #F0E8DE !important;
+}
+
+.kana-sheet-title {
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 1.25rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 !important;
+}
+
+.kana-sheet-close-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 10px !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+  transition: color 120ms ease, background 120ms ease !important;
+}
+
+.kana-sheet-close-btn:hover {
+  color: #B33E2B !important;
+  background: #FAF1EE !important;
+}
+
+.kana-sheet-body {
+  padding: 16px 20px !important;
+  overflow-y: auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+}
+
+.kana-sheet-section {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
+}
+
+.kana-sheet-label {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+/* 1. Aksara Scope Chips (44px) */
+.kana-sheet-chips-group {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 8px !important;
+}
+
+.kana-scope-chip {
+  min-height: 44px !important;
+  padding: 8px 12px !important;
+  border-radius: 10px !important;
+  border: 1px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  color: #6B5E55 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+}
+
+.kana-scope-chip .chip-check {
   display: none !important;
+  font-weight: 800 !important;
 }
 
-.quiz-container {
-  margin-top: 1rem;
+.kana-scope-chip .chip-count {
+  margin-left: auto !important;
+  font-size: 12px !important;
+  opacity: 0.8 !important;
 }
 
-.quiz-container .quiz-card-wrap {
-  background: var(--surface);
-  border: 1px solid var(--surface-border);
-  border-radius: 16px;
-  padding: 20px;
-}
-
-.quiz-container .quiz-score-bar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--ink-muted);
-  padding-bottom: 12px;
-  margin-bottom: 16px;
-  border-bottom: 1px solid var(--surface-border-subtle);
-}
-
-.quiz-container .quiz-option-btn {
-  min-height: 48px;
-  border-radius: 10px;
-  border: 1px solid var(--surface-border);
-  background: var(--surface);
-  color: var(--ink);
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 15px;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  cursor: pointer;
-  transition: border-color 140ms ease, background 140ms ease;
-}
-
-.quiz-container .quiz-option-btn:hover:not(:disabled) {
-  border-color: var(--hue-0-solid);
-  background: var(--hue-0-tint);
-}
-
-.quiz-container .quiz-option-btn.correct {
-  background: var(--ok-tint) !important;
-  border-color: var(--ok-solid) !important;
-  color: var(--ok-ink) !important;
-}
-
-.quiz-container .quiz-option-btn.wrong {
-  background: var(--hue-0-tint) !important;
-  border-color: var(--hue-0-solid) !important;
-  color: var(--hue-0-ink) !important;
-}
-
-/* Games & Vocab WCAG contrast & heading normalization */
-#page-games .game-card h2 {
-  font-family: 'Shippori Mincho', Georgia, serif;
-  font-size: 1.18rem;
-  font-weight: 700;
-  color: var(--ink);
-  margin: 0 0 6px 0;
-}
-
-#page-games .game-badge-tag.tag-yellow {
-  color: var(--hue-2-ink) !important;
-  background: var(--hue-2-tint) !important;
-  border-color: var(--hue-2-border) !important;
-}
-
-#page-games .game-watermark-kanji {
-  color: var(--ink-subtle) !important;
-  opacity: 0.14;
-}
-
-#page-vocabulary .vocab-cat-btn.active {
-  background: var(--hue-plum-solid) !important;
-  border-color: var(--hue-plum-solid) !important;
+.kana-scope-chip.active {
+  background: #B33E2B !important;
+  border-color: #B33E2B !important;
   color: #FFFFFF !important;
 }
 
-#page-vocabulary .vocab-card-cat {
-  color: var(--hue-plum-ink) !important;
-  background: var(--hue-plum-tint) !important;
-  border: 1px solid var(--hue-plum-border) !important;
+.kana-scope-chip.active .chip-check {
+  display: inline-block !important;
 }
 
-/* Authentic Japanese Palette Accents per Module/Page */
-#page-hiragana .shell-page-glyph {
-  color: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .shell-chip.active,
-#page-hiragana .shell-chip[aria-pressed="true"] {
-  background: var(--hue-indigo-solid) !important;
-  border-color: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .shell-segment-item.active,
-#page-hiragana .shell-segment-item[aria-selected="true"] {
-  color: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .shell-switch-btn[aria-checked="true"] .shell-switch-track {
-  background: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .shell-section-badge {
-  background: var(--hue-indigo-tint) !important;
-  color: var(--hue-indigo-ink) !important;
-  border-color: var(--hue-indigo-border) !important;
-}
-#page-hiragana .kana-section-panel .char-card:hover {
-  border-color: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .kana-section-panel .char-card:active,
-#page-hiragana .kana-section-panel .char-card.is-speaking {
-  background: var(--hue-indigo-tint) !important;
-  border-color: var(--hue-indigo-solid) !important;
-}
-#page-hiragana .quiz-container .quiz-option-btn:hover:not(:disabled) {
-  border-color: var(--hue-indigo-solid) !important;
-  background: var(--hue-indigo-tint) !important;
-}
-#page-hiragana .quiz-container .quiz-btn-primary {
-  background: var(--hue-indigo-solid) !important;
-  border-color: var(--hue-indigo-ink) !important;
+.kana-sheet-error {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #B33E2B !important;
+  margin: 4px 0 0 0 !important;
 }
 
-#page-katakana .shell-page-glyph {
-  color: var(--hue-teal-solid) !important;
-}
-#page-katakana .shell-chip.active,
-#page-katakana .shell-chip[aria-pressed="true"] {
-  background: var(--hue-teal-solid) !important;
-  border-color: var(--hue-teal-solid) !important;
-}
-#page-katakana .shell-segment-item.active,
-#page-katakana .shell-segment-item[aria-selected="true"] {
-  color: var(--hue-teal-solid) !important;
-}
-#page-katakana .shell-switch-btn[aria-checked="true"] .shell-switch-track {
-  background: var(--hue-teal-solid) !important;
-}
-#page-katakana .shell-section-badge {
-  background: var(--hue-teal-tint) !important;
-  color: var(--hue-teal-ink) !important;
-  border-color: var(--hue-teal-border) !important;
-}
-#page-katakana .kana-section-panel .char-card:hover {
-  border-color: var(--hue-teal-solid) !important;
-}
-#page-katakana .kana-section-panel .char-card:active,
-#page-katakana .kana-section-panel .char-card.is-speaking {
-  background: var(--hue-teal-tint) !important;
-  border-color: var(--hue-teal-solid) !important;
-}
-#page-katakana .quiz-container .quiz-option-btn:hover:not(:disabled) {
-  border-color: var(--hue-teal-solid) !important;
-  background: var(--hue-teal-tint) !important;
-}
-#page-katakana .quiz-container .quiz-btn-primary {
-  background: var(--hue-teal-solid) !important;
-  border-color: var(--hue-teal-ink) !important;
+/* 2. Jenis Soal Radio Card (56px) */
+.kana-qtype-radios {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 8px !important;
 }
 
+.kana-qtype-card {
+  min-height: 56px !important;
+  padding: 8px 14px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  cursor: pointer !important;
+  display: flex !important;
+  align-items: center !important;
+  transition: border-color 120ms ease, background 120ms ease !important;
+}
+
+.kana-qtype-card.active,
+.kana-qtype-card:has(input:checked) {
+  border-color: #B33E2B !important;
+  background: #FFF9F5 !important;
+}
+
+.qtype-card-inner {
+  display: flex !important;
+  align-items: center !important;
+  width: 100% !important;
+  gap: 12px !important;
+}
+
+.qtype-icon-badge {
+  width: 40px !important;
+  height: 40px !important;
+  border-radius: 8px !important;
+  background: #FAF1EE !important;
+  color: #B33E2B !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  gap: 3px !important;
+}
+
+.qtype-info {
+  display: flex !important;
+  flex-direction: column !important;
+  flex: 1 1 auto !important;
+}
+
+.qtype-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.qtype-desc {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  color: #6B5E55 !important;
+}
+
+.qtype-radio-dot {
+  width: 18px !important;
+  height: 18px !important;
+  border-radius: 50% !important;
+  border: 2px solid #D5C7B8 !important;
+  position: relative !important;
+  flex-shrink: 0 !important;
+}
+
+.kana-qtype-card.active .qtype-radio-dot,
+.kana-qtype-card:has(input:checked) .qtype-radio-dot {
+  border-color: #B33E2B !important;
+}
+
+.kana-qtype-card.active .qtype-radio-dot::after,
+.kana-qtype-card:has(input:checked) .qtype-radio-dot::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 3px !important;
+  left: 3px !important;
+  width: 8px !important;
+  height: 8px !important;
+  border-radius: 50% !important;
+  background: #B33E2B !important;
+}
+
+/* 3. Jumlah Soal Segmented */
+.kana-count-segments {
+  display: flex !important;
+  background: #F4ECE3 !important;
+  padding: 3px !important;
+  border-radius: 10px !important;
+  gap: 2px !important;
+}
+
+.kana-count-seg {
+  flex: 1 1 0 !important;
+  height: 40px !important;
+  min-height: 40px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  border: none !important;
+  border-radius: 8px !important;
+  background: transparent !important;
+  color: #6B5E55 !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+}
+
+.kana-count-seg.active {
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+/* Sheet Footer */
+.kana-sheet-footer {
+  padding: 12px 20px 20px !important;
+  border-top: 1px solid #F0E8DE !important;
+}
+
+.btn-sheet-submit {
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  border-radius: 12px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  transition: opacity 120ms ease, transform 120ms ease !important;
+}
+
+.btn-sheet-submit:hover:not(:disabled) {
+  opacity: 0.92 !important;
+}
+
+.btn-sheet-submit:active:not(:disabled) {
+  opacity: 0.82 !important;
+  transform: scale(0.98) !important;
+}
+
+.btn-sheet-submit:disabled {
+  background: #D5C7B8 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7 !important;
+}
+
+/* ====================================================
+   FASE 3: FULLSCREEN KUIS LAYAR PENUH
+   ==================================================== */
+.kana-quiz-fullscreen {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 3000 !important;
+  background: #FAF4EE !important;
+  display: none;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  box-sizing: border-box !important;
+}
+
+.kana-quiz-fullscreen.active {
+  display: flex !important;
+}
+
+.quiz-fullscreen-layout {
+  display: flex !important;
+  flex-direction: column !important;
+  min-height: 100vh !important;
+  min-height: 100dvh !important;
+  padding: 16px 20px 24px !important;
+  max-width: 560px !important;
+  margin: 0 auto !important;
+  width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+/* Top Bar: Close button + Thin Progress */
+.quiz-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  gap: 16px !important;
+  margin-bottom: 24px !important;
+}
+
+.btn-quiz-exit {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 12px !important;
+  color: #6B5E55 !important;
+  cursor: pointer !important;
+  transition: color 120ms ease, border-color 120ms ease !important;
+}
+
+.btn-quiz-exit:hover {
+  color: #B33E2B !important;
+  border-color: #B33E2B !important;
+}
+
+.quiz-progress-wrap {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+}
+
+.quiz-progress-track {
+  flex: 1 1 auto !important;
+  height: 6px !important;
+  background: #E6DACB !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+}
+
+.quiz-progress-fill {
+  height: 100% !important;
+  background: #B33E2B !important;
+  transition: width 240ms ease !important;
+}
+
+.quiz-progress-text {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #6B5E55 !important;
+  white-space: nowrap !important;
+}
+
+/* Prompt Zone */
+.quiz-prompt-zone {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 20px 0 !important;
+  gap: 12px !important;
+}
+
+.quiz-prompt-char {
+  font-family: 'Shippori Mincho', 'Klee One', serif !important;
+  font-size: 104px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  line-height: 1 !important;
+  user-select: none !important;
+}
+
+.btn-quiz-sound {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 44px !important;
+  min-height: 44px !important;
+  border-radius: 50% !important;
+  border: 1px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  color: #B33E2B !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: all 120ms ease !important;
+}
+
+.btn-quiz-sound:hover {
+  background: #FAF1EE !important;
+}
+
+.btn-quiz-sound:active {
+  transform: scale(0.95) !important;
+}
+
+.quiz-prompt-instruction {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #6B5E55 !important;
+  margin: 0 !important;
+}
+
+/* Answers Zone (Thumb Zone) */
+.quiz-answers-zone {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 12px !important;
+  margin-top: auto !important;
+}
+
+.quiz-options-grid {
+  display: grid !important;
+  grid-template-columns: repeat(2, 1fr) !important;
+  gap: 10px !important;
+}
+
+.btn-quiz-answer {
+  height: 58px !important;
+  min-height: 58px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  color: #2B211E !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: border-color 120ms ease, background 120ms ease !important;
+}
+
+.btn-quiz-answer:hover:not(:disabled) {
+  border-color: #B33E2B !important;
+  background: #FFF9F5 !important;
+}
+
+.btn-quiz-answer:active:not(:disabled) {
+  transform: scale(0.98) !important;
+}
+
+.btn-quiz-answer.is-correct {
+  border-color: #15803D !important;
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+.btn-quiz-answer.is-wrong {
+  border-color: #DC2626 !important;
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+
+.answer-status-label {
+  font-size: 12px !important;
+  font-weight: 600 !important;
+}
+
+/* Feedback & Next Button */
+.quiz-feedback-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 10px !important;
+  animation: feedbackFadeIn 160ms ease !important;
+}
+
+@keyframes feedbackFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.feedback-msg {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 10px 14px !important;
+  border-radius: 10px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+}
+
+.feedback-msg.msg-correct {
+  background: #DCFCE7 !important;
+  color: #166534 !important;
+}
+
+.feedback-msg.msg-wrong {
+  background: #FEE2E2 !important;
+  color: #991B1B !important;
+}
+
+.feedback-hint strong {
+  font-weight: 700 !important;
+  text-decoration: underline !important;
+}
+
+.btn-quiz-next {
+  width: 100% !important;
+  height: 52px !important;
+  min-height: 52px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  border-radius: 12px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+  transition: opacity 120ms ease !important;
+}
+
+.btn-quiz-next:active {
+  opacity: 0.85 !important;
+}
+
+/* Result Screen */
+.result-layout {
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.quiz-result-card-v2 {
+  width: 100% !important;
+  max-width: 480px !important;
+  background: #FFFDF9 !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 20px !important;
+  padding: 28px 24px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+}
+
+.quiz-result-badge-status {
+  padding: 4px 14px !important;
+  border-radius: 50px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  margin-bottom: 12px !important;
+}
+
+.quiz-result-badge-status.status-pass {
+  background: #DCFCE7 !important;
+  color: #15803D !important;
+}
+
+.quiz-result-badge-status.status-remedial {
+  background: #FEE2E2 !important;
+  color: #DC2626 !important;
+}
+
+.quiz-result-heading {
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+  margin: 0 0 16px 0 !important;
+}
+
+.quiz-result-score-circle {
+  display: flex !important;
+  align-items: baseline !important;
+  gap: 4px !important;
+  margin-bottom: 6px !important;
+}
+
+.quiz-result-score-circle .score-number {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 3.5rem !important;
+  font-weight: 800 !important;
+  color: #B33E2B !important;
+  line-height: 1 !important;
+}
+
+.quiz-result-score-circle .score-total {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #8C7B70 !important;
+}
+
+.quiz-result-meta-row {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 14px !important;
+  font-weight: 600 !important;
+  color: #6B5E55 !important;
+  margin-bottom: 20px !important;
+}
+
+/* Missed characters box */
+.quiz-missed-box {
+  width: 100% !important;
+  background: #FAF4EE !important;
+  border: 1px solid #E6DACB !important;
+  border-radius: 12px !important;
+  padding: 12px !important;
+  margin-bottom: 20px !important;
+  text-align: left !important;
+}
+
+.quiz-missed-title {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  color: #8C7B70 !important;
+  margin: 0 0 8px 0 !important;
+}
+
+.quiz-missed-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+.quiz-missed-chip {
+  height: 38px !important;
+  padding: 4px 10px !important;
+  border-radius: 8px !important;
+  border: 1px solid #E6DACB !important;
+  background: #FFFDF9 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 6px !important;
+  cursor: pointer !important;
+}
+
+.quiz-missed-chip:hover {
+  border-color: #B33E2B !important;
+}
+
+.quiz-missed-chip .m-char {
+  font-family: 'Shippori Mincho', serif !important;
+  font-size: 18px !important;
+  font-weight: 700 !important;
+  color: #2B211E !important;
+}
+
+.quiz-missed-chip .m-romaji {
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #B33E2B !important;
+}
+
+.quiz-result-actions-v2 {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  gap: 10px !important;
+}
+
+.btn-quiz-retry {
+  width: 100% !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: #B33E2B !important;
+  color: #FFFFFF !important;
+  border: none !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  cursor: pointer !important;
+}
+
+.btn-quiz-back-table {
+  width: 100% !important;
+  height: 48px !important;
+  border-radius: 12px !important;
+  background: transparent !important;
+  color: #6B5E55 !important;
+  border: 1px solid #E6DACB !important;
+  font-family: 'Plus Jakarta Sans', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+}
+
+.btn-quiz-back-table:hover {
+  background: #FAF1EE !important;
+  color: #B33E2B !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kana-sheet-panel {
+    animation: none !important;
+  }
+  .btn-start-practice,
+  .kana-scope-chip,
+  .kana-count-seg,
+  .btn-quiz-answer {
+    transition: none !important;
+  }
+}
+
+/* Authentic Japanese Palette Accents */
 #page-games .shell-chip.active,
 #page-games .shell-chip[aria-pressed="true"],
 #page-games .game-filter-btn.active {
