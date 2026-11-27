@@ -6,15 +6,9 @@
 <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=1" as="style" />
+<link rel="preload" href="{{ asset('css/bundle.min.css') }}?v=2" as="style" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&display=optional" />
-<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=1" />
-@if(($currentPage ?? '') === 'materi')
-<link rel="stylesheet" href="{{ asset('css/materi.css') }}?v=18" />
-@endif
-@if(request()->is('login*') || request()->is('register*'))
-<link rel="stylesheet" href="{{ asset('css/auth.css') }}?v=18" />
-@endif
+<link rel="stylesheet" href="{{ asset('css/bundle.min.css') }}?v=2" />
 <meta name="csrf-token" content="{{ csrf_token() }}">
 <style>
   .sij-modal-backdrop, .sij-loading-overlay {
