@@ -607,6 +607,10 @@ function finishPageLoader() {
 }
 
 function mountPageElement(newPageEl) {
+  if (newPageEl && newPageEl.id) {
+    const existing = document.getElementById(newPageEl.id);
+    if (existing && existing !== newPageEl) existing.remove();
+  }
   const appContainer = document.getElementById('app');
   if (!appContainer) {
     document.body.appendChild(newPageEl);
@@ -1993,6 +1997,10 @@ function getVocabListByCategory(catKey) {
 }
 
 function initVocabularySystem() {
+  if (typeof VOCABULARY === 'undefined' || !Object.keys(VOCABULARY).length) {
+    setTimeout(initVocabularySystem, 50);
+    return;
+  }
   // 1. Baca parameter dari URL (?kategori=...&q=...)
   if (typeof window !== 'undefined' && window.location) {
     const params = new URLSearchParams(window.location.search);
@@ -2222,6 +2230,11 @@ let activeAccordionCategoryKey = null;
 
 function renderVocabExplore() {
   const container = document.getElementById('vocab-list-container');
+  if (!container) return;
+  if (typeof VOCABULARY === 'undefined' || !Object.keys(VOCABULARY).length) {
+    setTimeout(renderVocabExplore, 50);
+    return;
+  }
   const emptyState = document.getElementById('vocab-empty-state');
   const infoMeta = document.getElementById('vocab-info-meta');
   if (!container) return;
