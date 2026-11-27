@@ -3821,6 +3821,12 @@ function openLesson(lessonId) {
     lessonView.classList.add('active');
   }
 
+  // Sembunyikan bottom nav global saat masuk detail pelajaran agar fokus & tidak bentrok
+  const bottomNavEl = document.querySelector('.mobile-bottom-nav, #bottom-nav');
+  if (bottomNavEl) {
+    bottomNavEl.style.display = 'none';
+  }
+
   // Update URL history state untuk browser back
   try {
     if (!window.location.hash.includes('lesson-' + lesson.id)) {
@@ -3854,6 +3860,12 @@ function closeLessonToCatalog(pushHistory = true) {
     catalogView.classList.remove('hidden');
     catalogView.hidden = false;
     catalogView.removeAttribute('hidden');
+  }
+
+  // Tampilkan kembali bottom nav global
+  const bottomNavEl = document.querySelector('.mobile-bottom-nav, #bottom-nav');
+  if (bottomNavEl) {
+    bottomNavEl.style.display = '';
   }
 
   try {
