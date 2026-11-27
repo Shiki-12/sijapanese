@@ -79,7 +79,7 @@ body {
 /* ====================================================
    3. SMARTPHONE RESPONSIVE (MAX-WIDTH: 768px & 480px)
    ==================================================== */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   /* Set exact page top padding to match mobile navbar height (56px) */
   #app {
     padding-top: 0 !important;
@@ -1686,7 +1686,7 @@ body.game-locked .page-header {
 /* ====================================================
    KOSAKATA (VOCABULARY) MOBILE RESPONSIVE
    ==================================================== */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   /* Mode Switcher Nav: 3 Kolom Rapi & Kompak (Tidak Memakan Ruang Vertikal) */
   .vocab-mode-nav-wrap {
     padding: 0 16px 14px !important;

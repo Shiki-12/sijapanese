@@ -260,7 +260,7 @@ h1, .hero-title, .page-header h1 {
   padding: 48px 6% 36px !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .navbar {
     padding: 0 16px !important;
     height: 60px !important;
@@ -412,7 +412,7 @@ html, body {
 }
 
 /* 1. HERO ACTIONS: Selebar kontainer (100%), tinggi sama, rata kiri, jarak konsisten */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .hero-inner {
     padding: 0 16px !important;
     display: flex !important;
@@ -607,7 +607,7 @@ html, body {
    FASE 2: RESPONSIVITAS HALAMAN BELAJAR (KANA, KOSAKATA, MATERI) & GURU
    ========================================================================== */
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   /* Halaman Kana: Grid 4 atau 5 kolom proporsional di mobile */
   .kana-catalog-grid {
     display: grid !important;
@@ -756,7 +756,7 @@ body[data-home-layout="flat-v5"],
 }
 
 /* Container Horizontal Padding Uniform 20px Across Sections */
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #page-home .hero,
   #page-home .features-section,
   #page-home .footer-inner {
@@ -1019,7 +1019,7 @@ body[data-home-layout="flat-v5"],
   box-sizing: border-box !important;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   #page-home .features-section {
     padding: 40px 20px 48px !important;
   }
