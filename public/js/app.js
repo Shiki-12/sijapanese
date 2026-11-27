@@ -1,3 +1,23 @@
+
+function recordLastAksaraType(type) {
+  try {
+    localStorage.setItem('sijapanese_last_aksara_type', type);
+  } catch (e) {}
+}
+window.recordLastAksaraType = recordLastAksaraType;
+
+function initAksaraNavLinks() {
+  let lastType = 'hiragana';
+  try {
+    lastType = localStorage.getItem('sijapanese_last_aksara_type') || 'hiragana';
+  } catch (e) {}
+  const targetUrl = (lastType === 'katakana') ? '/aksara/katakana' : '/aksara/hiragana';
+
+  document.querySelectorAll('a[data-page="aksara"]').forEach(a => {
+    a.href = targetUrl;
+  });
+}
+
 // ====================================================
 // にほんごGO! - Main App Logic & Educational Engine
 // ====================================================
@@ -516,8 +536,9 @@ const spaPageHistory = [];
 
 const APP_ROUTES = {
   home: { url: '/', id: 'page-home', title: 'SIJapanese - Platform Pembelajaran Bahasa Jepang Interaktif' },
-  hiragana: { url: '/hiragana', id: 'page-hiragana', title: 'Hiragana - SIJapanese' },
-  katakana: { url: '/katakana', id: 'page-katakana', title: 'Katakana - SIJapanese' },
+  aksara: { url: '/aksara', id: 'page-hiragana', title: 'Aksara - SIJapanese' },
+  hiragana: { url: '/aksara/hiragana', id: 'page-hiragana', title: 'Hiragana - SIJapanese' },
+  katakana: { url: '/aksara/katakana', id: 'page-katakana', title: 'Katakana - SIJapanese' },
   vocabulary: { url: '/kosakata', id: 'page-vocabulary', title: 'Bank Kosakata - SIJapanese' },
   materi: { url: '/materi', id: 'page-materi', title: 'Modul Pembelajaran - SIJapanese' },
   games: { url: '/games', id: 'page-games', title: 'Mini Games - SIJapanese' },
@@ -527,6 +548,9 @@ const APP_ROUTES = {
 const URL_TO_PAGE_MAP = {
   '/': 'home',
   '/index.html': 'home',
+  '/aksara': 'aksara',
+  '/aksara/hiragana': 'hiragana',
+  '/aksara/katakana': 'katakana',
   '/hiragana': 'hiragana',
   '/katakana': 'katakana',
   '/kosakata': 'vocabulary',
@@ -1101,16 +1125,9 @@ function handleKanaCellClick(btn, char, type) {
 }
 window.handleKanaCellClick = handleKanaCellClick;
 
-function filterKanaCategory(type, category) {
-  kanaFilterState[type].category = category;
-  kanaFilterState[type].group = 'Semua';
-  renderCharGrid(type);
-}
 
-function filterKanaGroup(type, groupKey) {
-  kanaFilterState[type].group = groupKey;
-  renderCharGrid(type);
-}
+
+
 
 function renderKanaCardHtml(c, type, learned) {
   if (!c) {
@@ -1129,6 +1146,7 @@ function renderKanaCardHtml(c, type, learned) {
   `;
 }
 
+// Section 1: renderCharGrid & Navigation
 function renderCharGrid(type) {
   const data = type === 'hiragana' ? HIRAGANA : KATAKANA;
   const container = document.getElementById(type + '-learn-mode');
@@ -1137,106 +1155,21 @@ function renderCharGrid(type) {
   container.classList.toggle('hide-romaji', !romajiVisibility[type]);
 
   const learned = type === 'hiragana' ? state.learnedHiragana : state.learnedKatakana;
-  const currentCat = kanaFilterState[type].category;
-  const currentGrp = kanaFilterState[type].group;
+  const isH = (type === 'hiragana');
 
-  // Categories list with topic hues (NO green for active filter)
-  const categories = [
-    { id: 'Semua', name: 'Semua', count: data.length, hue: 0 },
-    { id: 'Dasar', name: 'Dasar', count: data.filter(c => c.category === 'Dasar').length, hue: 0 },
-    { id: 'Tenten', name: 'Tenten', count: data.filter(c => c.category === 'Tenten').length, hue: 1 },
-    { id: 'Maru', name: 'Maru', count: data.filter(c => c.category === 'Maru').length, hue: 2 },
-    { id: 'Gabungan', name: 'Gabungan', count: data.filter(c => c.category === 'Gabungan').length, hue: 3 }
+  const secMeta = [
+    { id: 'dasar', title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar, hue: 0, badge: isH ? 'あ' : 'ア' },
+    { id: 'tenten', title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten, hue: 1, badge: isH ? 'が' : 'ガ' },
+    { id: 'maru', title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru, hue: 2, badge: isH ? 'ぱ' : 'パ' },
+    { id: 'gabungan', title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan, hue: 3, badge: isH ? 'きゃ' : 'キャ' }
   ];
 
-  // Build row pills based on category in strict Gojuon order
-  let rowPillList = [{ id: 'Semua', label: 'Semua' }];
-  if (currentCat === 'Semua' || currentCat === 'Dasar') {
-    KANA_ROW_DEFS.Dasar.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
-  } else if (currentCat === 'Tenten') {
-    KANA_ROW_DEFS.Tenten.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
-  } else if (currentCat === 'Maru') {
-    KANA_ROW_DEFS.Maru.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
-  } else if (currentCat === 'Gabungan') {
-    KANA_ROW_DEFS.Gabungan.forEach(r => rowPillList.push({ id: r.key, label: r.key }));
-  }
+  let html = '';
 
-  // HTML Generation using shared shell-chip-row
-  let html = `
-    <div class="kana-filter-stack">
-      <div class="kana-filter-row">
-        <span class="kana-filter-caption">Kategori</span>
-        <div class="shell-chip-bar">
-          <div class="shell-chip-row" role="group" aria-label="Filter kategori ${type}">
-            ${categories.map(cat => {
-              const isAct = (currentCat === cat.id);
-              return `
-                <button type="button"
-                        class="shell-chip ${isAct ? 'active' : ''}"
-                        style="--chip-hue: var(--hue-${cat.hue}-solid);"
-                        aria-pressed="${isAct ? 'true' : 'false'}"
-                        onclick="filterKanaCategory('${type}', '${cat.id}')">
-                  <span>${cat.name}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-
-      <div class="kana-filter-row">
-        <span class="kana-filter-caption">Baris</span>
-        <div class="shell-chip-bar">
-          <div class="shell-chip-row" role="group" aria-label="Filter baris ${type}">
-            ${rowPillList.map(g => {
-              const isAct = (currentGrp === g.id);
-              return `
-                <button type="button"
-                        class="shell-chip ${isAct ? 'active' : ''}"
-                        style="--chip-hue: var(--hue-0-solid);"
-                        aria-pressed="${isAct ? 'true' : 'false'}"
-                        onclick="filterKanaGroup('${type}', '${g.id}')">
-                  <span>${g.label}</span>
-                </button>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      </div>
-    </div>
-  `;
-
-  // Determine which sections to render
-  const isH = (type === 'hiragana');
-  const secMeta = {
-    Dasar: { title: 'Huruf Dasar', count: 46, rows: KANA_ROW_DEFS.Dasar, hue: 0, badge: isH ? 'あ' : 'ア' },
-    Tenten: { title: 'Huruf Tenten', count: 20, rows: KANA_ROW_DEFS.Tenten, hue: 1, badge: isH ? 'が' : 'ガ' },
-    Maru: { title: 'Huruf Maru', count: 5, rows: KANA_ROW_DEFS.Maru, hue: 2, badge: isH ? 'ぱ' : 'パ' },
-    Gabungan: { title: 'Huruf Gabungan', count: 33, rows: KANA_ROW_DEFS.Gabungan, hue: 3, badge: isH ? 'きゃ' : 'キャ' }
-  };
-
-  const sectionsToRender = [];
-  if (currentCat === 'Semua') {
-    sectionsToRender.push(secMeta.Dasar);
-    if (currentGrp === 'Semua') {
-      sectionsToRender.push(secMeta.Tenten, secMeta.Maru, secMeta.Gabungan);
-    }
-  } else if (secMeta[currentCat]) {
-    sectionsToRender.push(secMeta[currentCat]);
-  }
-
-  // Render each section table inside single flat panel + shared section-heading
-  sectionsToRender.forEach(sec => {
-    let rows = sec.rows;
-    if (currentGrp !== 'Semua') {
-      rows = rows.filter(r => r.key === currentGrp);
-    }
-    if (rows.length === 0) return;
-
-    const isYoon = (sec.title === 'Huruf Gabungan');
-
+  secMeta.forEach(sec => {
+    const isYoon = (sec.id === 'gabungan');
     html += `
-      <section class="kana-section-panel topic-hue-${sec.hue}">
+      <section class="kana-section-panel topic-hue-${sec.hue}" id="sec-${type}-${sec.id}" data-category="${sec.id}">
         <div class="shell-section-heading">
           <span class="shell-section-badge" lang="ja" aria-hidden="true">${sec.badge}</span>
           <h2 class="shell-section-title">${sec.title}</h2>
@@ -1259,9 +1192,8 @@ function renderCharGrid(type) {
             `}
           </div>
 
-          <!-- Gojuon Rows in strict A-Ka-Sa-Ta-Na-Ha-Ma-Ya-Ra-Wa order -->
           <div class="gojuon-rows-list">
-            ${rows.map(rowDef => `
+            ${sec.rows.map(rowDef => `
               <div class="gojuon-row ${isYoon ? 'row-combo' : ''}">
                 <div class="gojuon-row-badge" title="${rowDef.label}">
                   <span class="row-badge-key">${rowDef.key}</span>
@@ -1284,7 +1216,197 @@ function renderCharGrid(type) {
   });
 
   container.innerHTML = html;
+  initKanaScrollSpy(type);
+  syncKanaActionBar(type, 'Dasar');
 }
+
+function scrollToKanaSection(type, secKey) {
+  const target = document.getElementById(`sec-${type}-${secKey}`);
+  if (!target) return;
+  const navbar = document.getElementById('navbar');
+  const tabsBar = document.getElementById(`${type}-cat-tabs`);
+  const navH = (navbar && window.getComputedStyle(navbar).display !== 'none') ? navbar.offsetHeight : 0;
+  const tabH = tabsBar ? tabsBar.offsetHeight : 44;
+  const totalOffset = navH + tabH + 8;
+  const elemRect = target.getBoundingClientRect();
+  const targetY = window.pageYOffset + elemRect.top - totalOffset;
+
+  window.scrollTo({
+    top: Math.max(0, targetY),
+    behavior: 'smooth'
+  });
+
+  const tabsWrap = document.getElementById(`${type}-cat-tabs`);
+  if (tabsWrap) {
+    tabsWrap.querySelectorAll('.kana-cat-tab').forEach(t => {
+      t.classList.toggle('active', t.getAttribute('data-target') === `sec-${type}-${secKey}`);
+    });
+  }
+}
+window.scrollToKanaSection = scrollToKanaSection;
+
+let kanaScrollSpyObservers = {};
+function initKanaScrollSpy(type) {
+  if (typeof IntersectionObserver === 'undefined') return;
+  if (kanaScrollSpyObservers[type]) {
+    kanaScrollSpyObservers[type].disconnect();
+  }
+
+  const sections = ['dasar', 'tenten', 'maru', 'gabungan'].map(k => document.getElementById(`sec-${type}-${k}`)).filter(Boolean);
+  if (sections.length === 0) return;
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const catKey = entry.target.getAttribute('data-category');
+        const tabsWrap = document.getElementById(`${type}-cat-tabs`);
+        if (tabsWrap) {
+          tabsWrap.querySelectorAll('.kana-cat-tab').forEach(t => {
+            const isTarget = t.getAttribute('data-target') === entry.target.id;
+            t.classList.toggle('active', isTarget);
+          });
+        }
+        syncKanaActionBar(type, catKey);
+      }
+    });
+  }, {
+    rootMargin: '-100px 0px -60% 0px',
+    threshold: 0.1
+  });
+
+  sections.forEach(sec => observer.observe(sec));
+  kanaScrollSpyObservers[type] = observer;
+}
+
+function syncKanaActionBar(type, catKey) {
+  const metaEl = document.getElementById(`${type}-action-meta`);
+  if (!metaEl) return;
+  const labels = {
+    dasar: 'Dasar · 46 huruf',
+    tenten: 'Tenten · 20 huruf',
+    maru: 'Maru · 5 huruf',
+    gabungan: 'Gabungan · 33 huruf'
+  };
+  const key = (catKey || 'dasar').toLowerCase();
+  metaEl.textContent = labels[key] || 'Dasar · 46 huruf';
+}
+
+// Practice Sheet controller
+let kanaSheetConfig = {
+  hiragana: { scopes: ['Dasar'], count: 10 },
+  katakana: { scopes: ['Dasar'], count: 10 }
+};
+
+function loadKanaSheetConfig(type) {
+  try {
+    const raw = localStorage.getItem(`sijapanese_kana_quiz_config_${type}`);
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.scopes) && parsed.scopes.length > 0) {
+        kanaSheetConfig[type].scopes = parsed.scopes;
+      }
+      if (parsed.count !== undefined) {
+        kanaSheetConfig[type].count = parsed.count;
+      }
+    }
+  } catch (e) {}
+}
+
+function saveKanaSheetConfig(type) {
+  try {
+    localStorage.setItem(`sijapanese_kana_quiz_config_${type}`, JSON.stringify(kanaSheetConfig[type]));
+  } catch (e) {}
+}
+
+function openKanaPracticeSheet(type) {
+  loadKanaSheetConfig(type);
+  const dialog = document.getElementById(`${type}-practice-sheet`);
+  if (!dialog) return;
+  syncKanaSheetUI(type);
+  if (typeof dialog.showModal === 'function') {
+    dialog.showModal();
+  } else {
+    dialog.setAttribute('open', '');
+  }
+}
+window.openKanaPracticeSheet = openKanaPracticeSheet;
+
+function closeKanaPracticeSheet(type) {
+  const dialog = document.getElementById(`${type}-practice-sheet`);
+  if (!dialog) return;
+  if (typeof dialog.close === 'function') {
+    dialog.close();
+  } else {
+    dialog.removeAttribute('open');
+  }
+}
+window.closeKanaPracticeSheet = closeKanaPracticeSheet;
+
+function toggleKanaSheetScope(type, scope) {
+  const cfg = kanaSheetConfig[type];
+  const idx = cfg.scopes.indexOf(scope);
+  if (idx > -1) {
+    if (cfg.scopes.length <= 1) {
+      const errEl = document.getElementById(`${type}-scope-error`);
+      if (errEl) errEl.classList.remove('hidden');
+      return;
+    }
+    cfg.scopes.splice(idx, 1);
+  } else {
+    cfg.scopes.push(scope);
+  }
+  const errEl = document.getElementById(`${type}-scope-error`);
+  if (errEl) errEl.classList.add('hidden');
+  saveKanaSheetConfig(type);
+  syncKanaSheetUI(type);
+}
+window.toggleKanaSheetScope = toggleKanaSheetScope;
+
+function setKanaSheetCount(type, count) {
+  kanaSheetConfig[type].count = count;
+  saveKanaSheetConfig(type);
+  syncKanaSheetUI(type);
+}
+window.setKanaSheetCount = setKanaSheetCount;
+
+function syncKanaSheetUI(type) {
+  const cfg = kanaSheetConfig[type];
+  const dialog = document.getElementById(`${type}-practice-sheet`);
+  if (!dialog) return;
+
+  dialog.querySelectorAll('.kana-scope-chip').forEach(chip => {
+    const s = chip.getAttribute('data-scope');
+    const isAct = cfg.scopes.includes(s);
+    chip.classList.toggle('active', isAct);
+    chip.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+  });
+
+  dialog.querySelectorAll('.kana-count-seg').forEach(seg => {
+    const cntVal = seg.getAttribute('data-count');
+    const match = (String(cfg.count) === cntVal);
+    seg.classList.toggle('active', match);
+    seg.setAttribute('aria-checked', match ? 'true' : 'false');
+  });
+
+  const submitBtn = document.getElementById(`${type}-btn-sheet-submit`);
+  if (submitBtn) {
+    const cntLabel = cfg.count === 'all' ? 'semua' : `${cfg.count} soal`;
+    submitBtn.textContent = `Mulai · ${cntLabel}`;
+  }
+}
+
+function submitKanaPracticeSheet(type) {
+  const cfg = kanaSheetConfig[type];
+  if (!cfg.scopes || cfg.scopes.length === 0) {
+    const errEl = document.getElementById(`${type}-scope-error`);
+    if (errEl) errEl.classList.remove('hidden');
+    return;
+  }
+  closeKanaPracticeSheet(type);
+  startKanaFullscreenQuiz(type, cfg);
+}
+window.submitKanaPracticeSheet = submitKanaPracticeSheet;
+
 
 // ===== CHARACTER DETAIL MODAL =====
 function openModal(charOrObj, type) {
@@ -1484,104 +1606,186 @@ function setMode(type, mode) {
   if (mode === 'quiz') startQuiz(type);
 }
 
-function startQuiz(type) {
+// Section 2: Fullscreen Quiz Engine
+function startKanaFullscreenQuiz(type, cfg = null) {
   const data = type === 'hiragana' ? HIRAGANA : KATAKANA;
-  const shuffled = shuffle([...data]);
-  const questions = shuffled.slice(0, 15);
+  const config = cfg || kanaSheetConfig[type] || { scopes: ['Dasar'], count: 10 };
 
-  quizState[type] = { questions, current: 0, correct: 0, answered: false };
-  renderQuizQuestion(type);
+  const pool = data.filter(c => {
+    if (!config.scopes || config.scopes.length === 0) return true;
+    return config.scopes.includes(c.category);
+  });
+
+  const dataset = pool.length > 0 ? pool : data;
+  const shuffled = shuffle([...dataset]);
+  let questionCount = config.count === 'all' ? shuffled.length : parseInt(config.count, 10);
+  if (isNaN(questionCount) || questionCount <= 0) questionCount = 10;
+  questionCount = Math.min(questionCount, shuffled.length);
+
+  const questions = shuffled.slice(0, questionCount);
+
+  quizState[type] = {
+    questions,
+    current: 0,
+    correct: 0,
+    answered: false,
+    missed: [],
+    config
+  };
+
+  const quizOverlay = document.getElementById(`${type}-quiz-mode`);
+  if (quizOverlay) {
+    quizOverlay.classList.remove('hidden');
+    quizOverlay.classList.add('active');
+  }
+  document.body.classList.add('in-quiz-mode');
+
+  renderKanaFullscreenQuestion(type);
 }
+window.startKanaFullscreenQuiz = startKanaFullscreenQuiz;
 
-function renderQuizQuestion(type) {
+function renderKanaFullscreenQuestion(type) {
   const qs = quizState[type];
-  const wrap = document.getElementById(type + '-quiz-wrap');
+  const wrap = document.getElementById(`${type}-quiz-wrap`);
   if (!wrap) return;
 
   if (qs.current >= qs.questions.length) {
-    renderQuizResult(type);
+    renderKanaFullscreenResult(type);
     return;
   }
 
   const q = qs.questions[qs.current];
   const data = type === 'hiragana' ? HIRAGANA : KATAKANA;
-  const wrong = shuffle(data.filter(c => c.romaji !== q.romaji)).slice(0, 3).map(c => c.romaji);
+  const wrongPool = data.filter(c => c.romaji !== q.romaji);
+  const wrong = shuffle(wrongPool).slice(0, 3).map(c => c.romaji);
   const options = shuffle([q.romaji, ...wrong]);
 
-  const currentScorePct = Math.round((qs.correct / qs.questions.length) * 100);
+  const progressPct = Math.round(((qs.current + 1) / qs.questions.length) * 100);
+
   wrap.innerHTML = `
-    <div class="quiz-score-bar">
-      <span>Soal ${qs.current + 1} dari ${qs.questions.length}</span>
-      <span>${qs.correct} Jawaban Benar</span>
-      <span>Nilai: ${currentScorePct} / 100</span>
-    </div>
-    <div class="quiz-question-card">
-      <div class="quiz-char-row">
-        <span class="quiz-char">${q.char}</span>
-        <button class="quiz-sound-btn" onclick="speakJapanese('${q.char}')" title="Dengarkan Suara">
-          <svg viewBox="0 0 24 24" class="svg-icon-mini"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
+    <div class="quiz-fullscreen-layout">
+      <!-- Top Bar: Exit button & Progress -->
+      <div class="quiz-top-bar">
+        <button type="button" class="btn-quiz-exit" onclick="confirmExitKanaQuiz('${type}')" aria-label="Keluar dari kuis">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
         </button>
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-track">
+            <div class="quiz-progress-fill" style="width: ${progressPct}%;"></div>
+          </div>
+          <span class="quiz-progress-text">${qs.current + 1} / ${qs.questions.length}</span>
+        </div>
       </div>
-      <p class="quiz-instruction">Pilih bacaan romaji yang tepat:</p>
-    </div>
-    <div class="quiz-options">
-      ${options.map((opt, idx) => `
-        <button class="quiz-option-btn" id="qopt-${idx}" data-val="${opt}" onclick="answerQuiz('${type}', '${opt}', '${q.romaji}', 'qopt-${idx}')">
-          ${opt}
+
+      <!-- Prompt Zone -->
+      <div class="quiz-prompt-zone">
+        <div class="quiz-prompt-char" lang="ja">${q.char}</div>
+        <button type="button" class="btn-quiz-sound" onclick="speakJapanese('${q.char}')" aria-label="Dengar audio pelafalan huruf ${q.char}">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
         </button>
-      `).join('')}
+        <p class="quiz-prompt-instruction">Pilih bacaan romaji yang tepat</p>
+      </div>
+
+      <!-- Answers Zone (Thumb Zone) -->
+      <div class="quiz-answers-zone">
+        <div class="quiz-options-grid" id="quiz-options-grid">
+          ${options.map((opt, idx) => `
+            <button type="button"
+                    class="btn-quiz-answer"
+                    id="kq-opt-${idx}"
+                    data-val="${opt}"
+                    onclick="answerKanaFullscreenQuiz('${type}', '${opt}', '${q.romaji}', 'kq-opt-${idx}')">
+              <span>${opt}</span>
+            </button>
+          `).join('')}
+        </div>
+
+        <div class="quiz-feedback-bar hidden" id="quiz-feedback-bar">
+          <div class="feedback-msg" id="quiz-feedback-msg"></div>
+          <button type="button" class="btn-quiz-next" id="btn-quiz-next" onclick="nextKanaFullscreenQuestion('${type}')">
+            Lanjut
+          </button>
+        </div>
+      </div>
     </div>
   `;
 
-  // Auto speak kana prompt
   speakJapanese(q.char);
 }
 
-function answerQuiz(type, chosen, correct, btnId) {
+function answerKanaFullscreenQuiz(type, chosen, correct, btnId) {
   const qs = quizState[type];
   if (qs.answered) return;
   qs.answered = true;
 
-  const isCorrect = chosen === correct;
+  const currentQ = qs.questions[qs.current];
+  const isCorrect = (chosen === correct);
+
   if (isCorrect) {
     qs.correct++;
-    playPositiveChime();
-    showToast('Tepat sekali! (' + correct + ')', 'success');
+    if (typeof playPositiveChime === 'function') playPositiveChime();
   } else {
-    playNegativeTone();
-    showToast('Kurang tepat. Jawaban yang benar: ' + correct, 'error');
+    qs.missed.push(currentQ);
+    if (typeof playNegativeTone === 'function') playNegativeTone();
   }
 
-  document.querySelectorAll('.quiz-option-btn').forEach(btn => {
+  document.querySelectorAll('.btn-quiz-answer').forEach(btn => {
     btn.disabled = true;
     const val = btn.getAttribute('data-val');
     if (val === correct) {
-      btn.classList.add('correct');
-      btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>${val} (Benar)</span>`;
+      btn.classList.add('is-correct');
+      btn.innerHTML = `<span>${val}</span> <span class="answer-status-label">(Benar)</span>`;
     } else if (btn.id === btnId) {
-      btn.classList.add('wrong');
-      btn.innerHTML = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg><span>${val} (Salah)</span>`;
+      btn.classList.add('is-wrong');
+      btn.innerHTML = `<span>${val}</span> <span class="answer-status-label">(Salah)</span>`;
     }
   });
 
-  setTimeout(() => {
-    qs.current++;
-    qs.answered = false;
-    renderQuizQuestion(type);
-  }, 1100);
-}
+  const feedbackBar = document.getElementById('quiz-feedback-bar');
+  const feedbackMsg = document.getElementById('quiz-feedback-msg');
+  if (feedbackBar && feedbackMsg) {
+    feedbackBar.classList.remove('hidden');
+    if (isCorrect) {
+      feedbackMsg.className = 'feedback-msg msg-correct';
+      feedbackMsg.textContent = 'Jawaban tepat!';
+    } else {
+      feedbackMsg.className = 'feedback-msg msg-wrong';
+      feedbackMsg.innerHTML = `Jawaban tepat: <strong>${correct}</strong>`;
+    }
+  }
 
-function renderQuizResult(type) {
+  const nextBtn = document.getElementById('btn-quiz-next');
+  if (nextBtn) nextBtn.focus();
+}
+window.answerKanaFullscreenQuiz = answerKanaFullscreenQuiz;
+
+function nextKanaFullscreenQuestion(type) {
   const qs = quizState[type];
-  const wrap = document.getElementById(type + '-quiz-wrap');
+  if (!qs) return;
+  qs.current++;
+  qs.answered = false;
+  renderKanaFullscreenQuestion(type);
+}
+window.nextKanaFullscreenQuestion = nextKanaFullscreenQuestion;
+
+function renderKanaFullscreenResult(type) {
+  const qs = quizState[type];
+  const wrap = document.getElementById(`${type}-quiz-wrap`);
   if (!wrap) return;
 
-  const pct = Math.round(qs.correct / qs.questions.length * 100);
+  const total = qs.questions.length || 1;
+  const pct = Math.round((qs.correct / total) * 100);
   const isPassed = pct >= 70;
   const grade = pct >= 85 ? 'Grade A' : (pct >= 70 ? 'Grade B' : (pct >= 60 ? 'Grade C' : 'Grade D'));
-  const msg = isPassed ? `Selamat, Kamu Lulus Kuis ${type.toUpperCase()}!` : `Hasil Evaluasi: Perlu Remedial Kuis ${type.toUpperCase()}`;
+  const titleText = isPassed ? `Kuis ${type.toUpperCase()} Lulus` : `Perlu Remedial Kuis ${type.toUpperCase()}`;
 
-  // Catat penilaian akademik siswa
   if (typeof window.recordStudentEvaluation === 'function') {
     window.recordStudentEvaluation(pct, 900, `Kuis ${type.toUpperCase()}`);
   }
@@ -1596,9 +1800,9 @@ function renderQuizResult(type) {
       lesson_id: 900,
       exercise_title: `Kuis ${type.toUpperCase()}`,
       exercise_type: 'kuis_kana',
-      total_questions: qs.questions.length,
+      total_questions: total,
       correct_count: qs.correct,
-      wrong_count: qs.questions.length - qs.correct,
+      wrong_count: total - qs.correct,
       score: pct,
       grade: pct >= 85 ? 'A' : (pct >= 70 ? 'B' : (pct >= 60 ? 'C' : 'D')),
       status: isPassed ? 'lulus' : 'remedial',
@@ -1608,26 +1812,80 @@ function renderQuizResult(type) {
   } catch (e) {}
 
   wrap.innerHTML = `
-    <div class="quiz-result-card">
-      <div class="quiz-result-crest">
-        <svg viewBox="0 0 64 64" class="svg-crest-large">
-          <circle cx="32" cy="32" r="28" fill="#1E293B"/>
-          <polygon points="32 12 37 23 49 24 40 33 43 45 32 39 21 45 24 33 15 24 27 23" fill="#F59E0B"/>
-        </svg>
+    <div class="quiz-fullscreen-layout result-layout">
+      <div class="quiz-result-card-v2">
+        <span class="quiz-result-badge-status ${isPassed ? 'status-pass' : 'status-remedial'}">
+          ${isPassed ? 'LULUS EVALUASI' : 'REMEDIAL'}
+        </span>
+        <h2 class="quiz-result-heading">${titleText}</h2>
+
+        <div class="quiz-result-score-circle">
+          <span class="score-number">${pct}</span>
+          <span class="score-total">/ 100</span>
+        </div>
+
+        <div class="quiz-result-meta-row">
+          <span>${grade}</span>
+          <span>·</span>
+          <span>${qs.correct} dari ${total} benar</span>
+        </div>
+
+        ${qs.missed && qs.missed.length > 0 ? `
+          <div class="quiz-missed-box">
+            <h3 class="quiz-missed-title">Aksara yang perlu diulang:</h3>
+            <div class="quiz-missed-grid">
+              ${qs.missed.map(m => `
+                <button type="button" class="quiz-missed-chip" onclick="speakJapanese('${m.char}')" aria-label="${m.char}, ${m.romaji}">
+                  <span class="m-char" lang="ja">${m.char}</span>
+                  <span class="m-romaji">${m.romaji}</span>
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        ` : ''}
+
+        <div class="quiz-result-actions-v2">
+          <button type="button" class="btn-quiz-retry" onclick="startKanaFullscreenQuiz('${type}')">
+            Ulangi Kuis
+          </button>
+          <button type="button" class="btn-quiz-back-table" onclick="exitKanaFullscreenQuiz('${type}')">
+            Kembali ke Tabel
+          </button>
+        </div>
       </div>
-      <div class="quiz-result-title">${msg}</div>
-      <p class="quiz-result-subtitle">Nilai Evaluasi Resmi (KKM 70):</p>
-      <div class="quiz-result-score" style="font-size:2.4rem; font-weight:900; color:${isPassed ? '#15803D' : '#DC2626'};">${pct} / 100</div>
-      <div class="quiz-result-pct" style="font-weight:700; color:#475569; margin-bottom:1rem;">
-        ${grade} • ${isPassed ? 'Status: LULUS' : 'Status: REMEDIAL'} (${qs.correct} dari ${qs.questions.length} benar)
-      </div>
-      <button class="quiz-result-restart" onclick="startQuiz('${type}')">
-        <svg viewBox="0 0 24 24" class="svg-icon-mini"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/></svg>
-        <span>Mulai Ulang Kuis</span>
-      </button>
     </div>
   `;
 }
+
+function confirmExitKanaQuiz(type) {
+  const qs = quizState[type];
+  if (qs && qs.current > 0 && qs.current < qs.questions.length) {
+    if (confirm('Progres latihan akan hilang. Yakin ingin keluar?')) {
+      exitKanaFullscreenQuiz(type);
+    }
+  } else {
+    exitKanaFullscreenQuiz(type);
+  }
+}
+window.confirmExitKanaQuiz = confirmExitKanaQuiz;
+
+function exitKanaFullscreenQuiz(type) {
+  const quizOverlay = document.getElementById(`${type}-quiz-mode`);
+  if (quizOverlay) {
+    quizOverlay.classList.remove('active');
+    quizOverlay.classList.add('hidden');
+  }
+  document.body.classList.remove('in-quiz-mode');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+}
+window.exitKanaFullscreenQuiz = exitKanaFullscreenQuiz;
+
+function startQuiz(type) {
+  startKanaFullscreenQuiz(type);
+}
+window.startQuiz = startQuiz;
+
 
 // ====================================================
 // VOCABULARY 3-MODE SYSTEM ENGINE (ZERO ICONS / ZERO EMOJIS)
@@ -8087,7 +8345,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initDailyWordCard();
     initFloatingCards();
   }
-  if (!isMultiPage || document.body.dataset.page === 'hiragana') {
+  initAksaraNavLinks();
+  if (!isMultiPage || document.body.dataset.page === 'hiragana' || document.body.dataset.page === 'aksara') {
     renderCharGrid('hiragana', 'Semua');
   }
   if (!isMultiPage || document.body.dataset.page === 'katakana') {
