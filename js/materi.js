@@ -3495,7 +3495,7 @@ function renderLessonCatalogList() {
       const nextNum = currentNextLesson.lesson_number || currentNextLesson.num || currentNextLesson.id;
       progActionWrap.innerHTML = `<button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson(${currentNextLesson.id})"><span>Lanjutkan Pelajaran ${nextNum}</span></button>`;
     } else {
-      progActionWrap.innerHTML = `<span class="badge-all-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Semua pelajaran selesai</span>`;
+      progActionWrap.innerHTML = `<span class="badge-all-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Semua pelajaran selesai</span>`;
     }
   }
 
@@ -3531,11 +3531,13 @@ function renderLessonCatalogList() {
       const timeStr = escapeHtml(les.time || '15 menit');
 
       card.classList.remove('status-is-done', 'status-is-next', 'status-is-pending');
+      card.removeAttribute('aria-current');
       if (isDone) {
         card.classList.add('status-is-done');
         card.setAttribute('aria-label', `Pelajaran ${lesNum}, selesai, ${timeStr}: ${escapeHtml(les.title)}`);
       } else if (isCurrent) {
         card.classList.add('status-is-next');
+        card.setAttribute('aria-current', 'step');
         card.setAttribute('aria-label', `Pelajaran ${lesNum}, berikutnya, ${timeStr}: ${escapeHtml(les.title)}`);
       } else {
         card.classList.add('status-is-pending');
@@ -3545,7 +3547,7 @@ function renderLessonCatalogList() {
       const node = document.getElementById('lesson-node-' + les.id);
       if (node) {
         if (isDone) {
-          node.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+          node.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
         } else {
           node.textContent = String(lesNum).padStart(2, '0');
         }
@@ -3554,7 +3556,7 @@ function renderLessonCatalogList() {
       const metaStatus = document.getElementById('lesson-meta-status-' + les.id);
       if (metaStatus) {
         if (isDone) {
-          metaStatus.innerHTML = '<span class="meta-dot">·</span> <span class="materi-meta-status-done">Selesai</span>';
+          metaStatus.innerHTML = '';
         } else {
           metaStatus.innerHTML = '';
         }
@@ -3605,7 +3607,7 @@ function renderLessonCatalogList() {
           <div class="materi-card-badge-col">
             <div class="materi-num-badge" id="lesson-node-${les.id}">
               ${isDone
-                ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
+                ? '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>'
                 : String(lesNum).padStart(2, '0')
               }
             </div>
@@ -3620,7 +3622,7 @@ function renderLessonCatalogList() {
                 <span>${timeStr}</span>
               </span>
               <span class="materi-meta-status" id="lesson-meta-status-${les.id}">
-                ${isDone ? '<span class="meta-dot">·</span> <span class="materi-meta-status-done">Selesai</span>' : ''}
+                
               </span>
             </div>
 
@@ -5089,7 +5091,7 @@ function enhanceTextWithAudioChips(text) {
     if (hasJp || hasRomajiKey) {
       const cleanVoice = inner.split(/[:\/\-–—]/)[0].trim();
       return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(cleanVoice)}')">
-        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+        <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <span>${inner}</span>
       </button>`;
     }
@@ -5100,7 +5102,7 @@ function enhanceTextWithAudioChips(text) {
   const keywordsRegex = /\b(Nihon|Nippon|Hokkaido|Honshu|Shikoku|Kyushu|Tokyo|Kyoto|Osaka|Yokohama|Nagoya|Sapporo|Eshaku|Keirei|Saikeirei|Shiki|Hanami|Hanabi|Momijigari|Yuki Matsuri|Shun|Tatami|Genkan|Surippa|Itadakimasu|Gochisousama|Tatebashi|Ojigi|Hinomaru|Nisshoki|Nihongo)\b(?![^<]*>)/g;
   processed = processed.replace(keywordsRegex, (match) => {
     return `<button type="button" class="jp-audio-chip" onclick="speakJapanese('${escapeHtml(match)}')">
-      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
+      <svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" style="vertical-align:-1px;"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
       <span>${match}</span>
     </button>`;
   });
@@ -6098,7 +6100,7 @@ function renderStepTambahan(lesson) {
       <div class="interactive-insight-card">
         <button type="button" class="insight-toggle-btn" onclick="toggleInsightAccordion(this)">
           <span>Tahukah Kamu? Catatan Budaya untuk Siswa SMK</span>
-          <svg class="insight-arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          <svg class="insight-arrow-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <div class="insight-content-panel">
           Pemahaman budaya (*Nihon Jijou*) merupakan modal berharga bagi calon lulusan SMK yang ingin mengikuti program magang kerja (*Kenshuusei*) atau studi ke Jepang. Kebiasaan menjaga kebersihan, ketepatan waktu, dan kepekaan sosial seringkali menjadi pertimbangan utama evaluasi industri Jepang.

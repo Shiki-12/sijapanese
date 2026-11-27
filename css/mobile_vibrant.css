@@ -233,7 +233,9 @@ body {
     stroke: #8C7B70 !important;
   }
 
-  /* Migrated to shell.css (Fase 2) */
+  /* ===== BOTTOM NAVIGATION ===== */
+  /* Migrated to shell.css (Fase 2 unified) */
+
   /* Toast Notification melayang nyaman di atas mobile bottom dock navigation */
   .toast {
     bottom: calc(76px + env(safe-area-inset-bottom, 0px)) !important;
@@ -839,10 +841,7 @@ body {
     color: #94A3B8 !important;
   }
 
-  .materi-lesson-card {
-    padding: 16px 14px !important;
-    border-radius: 18px !important;
-  }
+  /* materi-lesson-card handled unified in materi.css */
 
   .lesson-card-header {
     flex-direction: column !important;

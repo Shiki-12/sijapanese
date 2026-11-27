@@ -339,33 +339,49 @@ button, input, select, textarea {
   visibility: hidden;
 }
 .materi-topic-grid {
+  position: relative;
   overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 0 !important;
   padding: 0 !important;
-  background: #FFFFFF;
+  background: #FAF8F5;
+  border-radius: 0 0 14px 14px;
 }
 @media (min-width: 768px) {
   .materi-topic-grid {
-    display: grid !important;
-    grid-template-columns: repeat(2, 1fr) !important;
+    display: flex !important;
+    flex-direction: column !important;
     gap: 0 !important;
   }
 }
+/* Satu garis vertikal menerus untuk SEMUA baris dalam panel topik */
+.materi-topic-grid::before {
+  content: "";
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 37px;
+  width: 2px;
+  background: #E8DEC8;
+  z-index: 1;
+  pointer-events: none;
+}
 
 /* ====================================================
-   FASE 1: UNIFIED 3-COLUMN COMPACT LESSON CARDS
-   Left aligned, 44px badge, -30%+ height reduction
+   FASE 1: SATU KOMPONEN/CSS BARIS SERAGAM UNTUK SEMUA STATUS
+   Latar, border, radius, shadow, padding, min-height IDENTIK.
    ==================================================== */
 .materi-lesson-card {
+  position: relative;
+  z-index: 2;
   display: grid !important;
   grid-template-columns: 44px 1fr auto !important;
   column-gap: 12px !important;
   align-items: center !important;
-  background: #FFFFFF !important;
+  background: transparent !important;
   border: none !important;
-  border-bottom: 1px solid var(--surface-border-subtle, #F0EAE0) !important;
+  border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
   border-radius: 0 !important;
   padding: 12px 16px !important;
   text-decoration: none !important;
@@ -374,7 +390,6 @@ button, input, select, textarea {
   min-height: 48px;
   box-sizing: border-box;
   transition: background 120ms ease;
-  position: relative;
   content-visibility: auto;
   contain-intrinsic-size: 1px 85px;
   box-shadow: none !important;
@@ -384,12 +399,12 @@ button, input, select, textarea {
   border-bottom: none !important;
 }
 .materi-lesson-card:hover {
-  background: #FAF7F2 !important;
+  background: rgba(43, 33, 30, 0.03) !important;
   transform: none !important;
   box-shadow: none !important;
 }
 .materi-lesson-card:active {
-  background: #F4EDE3 !important;
+  background: rgba(43, 33, 30, 0.06) !important;
   transform: none !important;
 }
 .materi-lesson-card:focus-visible {
@@ -399,6 +414,8 @@ button, input, select, textarea {
 
 /* Kolom 1 */
 .materi-card-badge-col {
+  position: relative;
+  z-index: 3;
   width: 44px;
   height: 44px;
   display: flex;
@@ -418,44 +435,45 @@ button, input, select, textarea {
   font-size: 14px;
   font-weight: 700;
   box-sizing: border-box;
+  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(43, 33, 30, 0.05);
 }
 
-/* Status 1: Selesai */
+/* Status 1: Selesai - HANYA ikon centang yang berbeda */
 .materi-lesson-card.status-is-done {
   background: transparent !important;
   border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
 }
-.materi-lesson-card.status-is-done .materi-num-badge {
-  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(0,0,0,0.06);
+.materi-lesson-card:last-child.status-is-done {
+  border-bottom: none !important;
 }
 .materi-lesson-card.status-is-done .materi-num-badge {
-  background: #D8EADE !important;
-  color: var(--ok-ink) !important;
-  border: 1px solid rgba(33, 97, 71, 0.25) !important;
+  background: #FFFFFF !important;
+  color: var(--ok-ink, #174733) !important;
+  border: 1.5px solid var(--surface-border, #E8DEC8) !important;
 }
-.materi-meta-status-done {
-  color: var(--ok-ink);
-  font-weight: 600;
-  font-size: 12px;
+.materi-lesson-card.status-is-done .materi-num-badge svg {
+  stroke-width: 2px;
+  stroke: var(--ok-ink, #174733);
 }
 
-/* Status 2: Berikutnya */
+/* Status 2: Berikutnya - Kotak terisi cinnabar, latar baris tetap datar transparan */
 .materi-lesson-card.status-is-next {
-  background: rgba(179, 62, 43, 0.04) !important;
+  background: transparent !important;
   border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
 }
+.materi-lesson-card:last-child.status-is-next {
+  border-bottom: none !important;
+}
 .materi-lesson-card.status-is-next .materi-num-badge {
+  background: var(--hue-0-solid, #B33E2B) !important;
+  color: #FFFFFF !important;
+  border: 1.5px solid var(--hue-0-solid, #B33E2B) !important;
   box-shadow: 0 0 0 3px #FAF8F5, 0 2px 6px rgba(179, 62, 43, 0.25);
 }
-.materi-lesson-card.status-is-next .materi-num-badge {
-  background: var(--hue-0-solid) !important;
-  color: #FAF4EE !important;
-  border: none !important;
-}
 .cta-next-btn-44 {
-  min-height: 44px;
-  height: 44px;
-  padding: 0 14px;
+  min-height: 34px;
+  height: 34px;
+  padding: 0 12px;
   background: var(--hue-0-solid);
   color: #FFFFFF !important;
   border-radius: 8px;
@@ -467,21 +485,26 @@ button, input, select, textarea {
   gap: 4px;
   border: none;
   white-space: nowrap;
-  box-shadow: 0 2px 6px rgba(179, 62, 43, 0.2);
+  box-shadow: 0 1px 3px rgba(179, 62, 43, 0.2);
   transition: background 140ms ease;
 }
 .cta-next-btn-44:hover {
   background: #9E3321;
 }
 
-/* Status 3: Belum */
-.materi-lesson-card.status-is-pending .materi-num-badge {
-  background: #FFFFFF;
-  border: 1.5px solid var(--surface-border);
-  color: var(--ink-muted);
-  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(0,0,0,0.06);
+/* Status 3: Belum - Kotak nomor angka normal */
+.materi-lesson-card.status-is-pending {
+  background: transparent !important;
+  border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
 }
-
+.materi-lesson-card:last-child.status-is-pending {
+  border-bottom: none !important;
+}
+.materi-lesson-card.status-is-pending .materi-num-badge {
+  background: #FFFFFF !important;
+  border: 1.5px solid var(--surface-border, #E8DEC8) !important;
+  color: var(--ink-muted, #5C524C) !important;
+}
 /* Kolom 2: Body Left Aligned */
 .materi-card-body-col {
   display: flex;
@@ -2829,54 +2852,3 @@ button, input, select, textarea {
 }
 
 
-/* Timeline rail inside expanded accordion topic */
-.materi-topic-grid {
-  position: relative;
-  background: #FAF8F5;
-  border-radius: 0 0 16px 16px;
-  padding: 8px 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-
-.materi-topic-grid::before {
-  content: "";
-  position: absolute;
-  top: 28px;
-  bottom: 28px;
-  left: 35px;
-  width: 2px;
-  background: #E8DEC8;
-  z-index: 1;
-}
-
-.materi-lesson-card {
-  position: relative;
-  z-index: 2;
-  background: transparent !important;
-  box-shadow: none !important;
-  border: none !important;
-  border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
-  border-radius: 0 !important;
-  padding: 14px 16px;
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-
-.materi-topic-grid .materi-lesson-card:last-child {
-  border-bottom: none !important;
-}
-
-.materi-card-badge-col {
-  position: relative;
-  z-index: 3;
-  flex-shrink: 0;
-}
-
-.materi-card-badge-col .badge-circle {
-  background: #FFFFFF;
-  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(0,0,0,0.08);
-}

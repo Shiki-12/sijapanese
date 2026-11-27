@@ -841,10 +841,7 @@ body {
     color: #94A3B8 !important;
   }
 
-  .materi-lesson-card {
-    padding: 16px 14px !important;
-    border-radius: 18px !important;
-  }
+  /* materi-lesson-card handled unified in materi.css */
 
   .lesson-card-header {
     flex-direction: column !important;

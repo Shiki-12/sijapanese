@@ -1,0 +1,107 @@
+{
+  "viewports": {
+    "320": {
+      "consoleErrors": 0,
+      "horizontalScroll": false,
+      "touchTargetGte44": true
+    },
+    "360": {
+      "consoleErrors": 0,
+      "horizontalScroll": false,
+      "touchTargetGte44": true
+    },
+    "390": {
+      "consoleErrors": 0,
+      "horizontalScroll": false,
+      "touchTargetGte44": true
+    },
+    "768": {
+      "consoleErrors": 0,
+      "horizontalScroll": false,
+      "touchTargetGte44": true
+    },
+    "1280": {
+      "consoleErrors": 0,
+      "horizontalScroll": false,
+      "touchTargetGte44": true
+    }
+  },
+  "consistencyTable": [
+    {
+      "status": "Selesai",
+      "lessonId": 4,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "",
+      "borderBottom": "1px solid rgba(232, 222, 200, 0.6)",
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "12px 16px",
+      "minHeight": "48px",
+      "margin": "0px",
+      "badgeX": 33,
+      "bodyX": 89,
+      "actionRightX": 357,
+      "badgeBg": "rgb(255, 255, 255)",
+      "badgeColor": "rgb(23, 71, 51)",
+      "badgeBorder": "1px solid rgb(232, 222, 200)",
+      "metaStatusText": "",
+      "ariaLabel": "Pelajaran 4, selesai, 18 menit: Kalimat Pengenalan Diri (Jikoshoukai) &amp; Keluarga (Kazoku)",
+      "ariaCurrent": null
+    },
+    {
+      "status": "Berikutnya",
+      "lessonId": 6,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "0px none rgb(43, 33, 30)",
+      "borderBottom": "0px none rgb(43, 33, 30)",
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "12px 16px",
+      "minHeight": "48px",
+      "margin": "0px",
+      "badgeX": 33,
+      "bodyX": 89,
+      "actionRightX": 357,
+      "badgeBg": "rgb(179, 62, 43)",
+      "badgeColor": "rgb(255, 255, 255)",
+      "badgeBorder": "1px solid rgb(179, 62, 43)",
+      "metaStatusText": "",
+      "ariaLabel": "Pelajaran 6, berikutnya, 15 menit: Keberadaan: Arimasu dan Imasu",
+      "ariaCurrent": "step"
+    },
+    {
+      "status": "Belum",
+      "lessonId": 11,
+      "bg": "rgba(0, 0, 0, 0)",
+      "border": "",
+      "borderBottom": "1px solid rgba(232, 222, 200, 0.6)",
+      "radius": "0px",
+      "shadow": "none",
+      "padding": "12px 16px",
+      "minHeight": "48px",
+      "margin": "0px",
+      "badgeX": 33,
+      "bodyX": 89,
+      "actionRightX": 357,
+      "badgeBg": "rgb(255, 255, 255)",
+      "badgeColor": "rgb(92, 82, 76)",
+      "badgeBorder": "1px solid rgb(232, 222, 200)",
+      "metaStatusText": "",
+      "ariaLabel": "Pelajaran 11, belum selesai, 18 menit: Keinginan (&quot;Ingin&quot;), Ajakan (&quot;Ayo&quot;) &amp; Izin/Larangan (&quot;Boleh / Tidak Boleh&quot;)",
+      "ariaCurrent": null
+    }
+  ],
+  "timelineRail": {
+    "gridHeight": 417.46875,
+    "distanceFirstToLastCenter": 272.046875,
+    "railWidth": "2px",
+    "railBg": "rgb(232, 222, 200)",
+    "railLeft": "37px",
+    "railTop": "24px",
+    "railBottom": "24px",
+    "continuousOverDoneRows": true
+  },
+  "navigationTest": {
+    "clickOpensLesson6": true
+  }
+}
