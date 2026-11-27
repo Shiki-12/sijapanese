@@ -422,8 +422,11 @@ button, input, select, textarea {
 
 /* Status 1: Selesai */
 .materi-lesson-card.status-is-done {
-  background: #FCFDFD !important;
-  border-color: rgba(33, 97, 71, 0.22) !important;
+  background: transparent !important;
+  border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
+}
+.materi-lesson-card.status-is-done .materi-num-badge {
+  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(0,0,0,0.06);
 }
 .materi-lesson-card.status-is-done .materi-num-badge {
   background: #D8EADE !important;
@@ -438,7 +441,11 @@ button, input, select, textarea {
 
 /* Status 2: Berikutnya */
 .materi-lesson-card.status-is-next {
-  background: #FAF3EE !important;
+  background: rgba(179, 62, 43, 0.04) !important;
+  border-bottom: 1px solid rgba(232, 222, 200, 0.6) !important;
+}
+.materi-lesson-card.status-is-next .materi-num-badge {
+  box-shadow: 0 0 0 3px #FAF8F5, 0 2px 6px rgba(179, 62, 43, 0.25);
 }
 .materi-lesson-card.status-is-next .materi-num-badge {
   background: var(--hue-0-solid) !important;
@@ -472,6 +479,7 @@ button, input, select, textarea {
   background: #FFFFFF;
   border: 1.5px solid var(--surface-border);
   color: var(--ink-muted);
+  box-shadow: 0 0 0 3px #FAF8F5, 0 1px 3px rgba(0,0,0,0.06);
 }
 
 /* Kolom 2: Body Left Aligned */
