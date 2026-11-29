@@ -10,6 +10,7 @@ use App\Models\MinigameQuestion;
 use App\Models\StudentAssessment;
 use App\Models\User;
 use Database\Seeders\MinigameSeeder;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -619,6 +620,38 @@ class GuruMasterController extends Controller
     // ==========================================
     // 4. MANAJEMEN MINIGAMES & BANK SOAL KOSAKATA (DATABASE)
     // ==========================================
+    public function getMinigameQuestions(Request $request): JsonResponse
+    {
+        $query = MinigameQuestion::query()
+            ->where('is_active', true)
+            ->orderBy('order', 'asc');
+
+        if ($request->filled('game_id')) {
+            $query->where('game_id', $request->string('game_id')->toString());
+        }
+
+        if ($request->filled('sub_mode')) {
+            $query->where('sub_mode', $request->string('sub_mode')->toString());
+        }
+
+        $questions = $query->get()->map(function (MinigameQuestion $q): array {
+            return [
+                'id' => (string) $q->id,
+                'game_id' => $q->game_id,
+                'char' => $q->char,
+                'romaji' => $q->romaji,
+                'mean' => $q->meaning,
+                'mode' => $q->sub_mode,
+                'extra_data' => $q->extra_data,
+            ];
+        });
+
+        return response()->json([
+            'success' => true,
+            'data' => $questions,
+        ]);
+    }
+
     public function getMinigameConfig()
     {
         $configs = MinigameConfig::all();
