@@ -172,46 +172,46 @@ const LESSON_DETAIL_DATA = {
     "nextLessonId": 2,
     "comicPanels": [
         {
-                "panel": 1,
-                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-1.svg",
-                "alt": "Rin memegang globe dengan wajah penasaran",
-                "speaker": "Rin",
-                "jp": "<ruby>日本<rt>にほん</rt></ruby>って どんな <ruby>国<rt>くに</rt></ruby>？",
-                "romaji": "Nihon tte donna kuni?",
-                "meaning": "Jepang itu negara seperti apa?",
-                "audio": "にほんって どんな くに？"
+            "panel": 1,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-1.svg",
+            "alt": "Rin gugup di depan gerbang sekolah",
+            "speaker": "Rin",
+            "jp": "どきどき…",
+            "romaji": "Dokidoki…",
+            "meaning": "Deg-degan…",
+            "audio": "どきどき"
         },
         {
-                "panel": 2,
-                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-2.svg",
-                "alt": "Sensei menunjuk Jepang di peta",
-                "speaker": "Sensei",
-                "jp": "ここは <ruby>日本<rt>にほん</rt></ruby> です",
-                "romaji": "Koko wa Nihon desu",
-                "meaning": "Ini Jepang",
-                "audio": "ここは にほん です"
+            "panel": 2,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-2.svg",
+            "alt": "Sensei membungkuk menyapa di gerbang sekolah",
+            "speaker": "Sensei",
+            "jp": "おはようございます",
+            "romaji": "Ohayou gozaimasu",
+            "meaning": "Selamat pagi",
+            "audio": "おはようございます"
         },
         {
-                "panel": 3,
-                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-3.svg",
-                "alt": "Sensei menggambar empat pulau besar di papan tulis",
-                "speaker": "Sensei",
-                "jp": "<ruby>大<rt>おお</rt></ruby>きい <ruby>島<rt>しま</rt></ruby> が <ruby>四<rt>よっ</rt></ruby>つ あります",
-                "romaji": "Ookii shima ga yottsu arimasu",
-                "meaning": "Ada empat pulau besar",
-                "audio": "おおきい しま が よっつ あります"
+            "panel": 3,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-3.svg",
+            "alt": "Rin menyodorkan tangan saat Sensei membungkuk",
+            "speaker": "Rin",
+            "jp": "あれ？",
+            "romaji": "Are?",
+            "meaning": "Eh? (Mau jabat tangan)",
+            "audio": "あれ？"
         },
         {
-                "panel": 4,
-                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-4.svg",
-                "alt": "Rin senang memegang bendera kecil Jepang",
-                "speaker": "Rin",
-                "jp": "すごい！",
-                "romaji": "Sugoi!",
-                "meaning": "Hebat!",
-                "audio": "すごい！"
+            "panel": 4,
+            "img": "images/modul/m05-ojigi/modul-05-ojigi-komik-4.svg",
+            "alt": "Rin dan Sensei sama-sama membungkuk sopan",
+            "speaker": "Rin",
+            "jp": "おはようございます！",
+            "romaji": "Ohayou gozaimasu!",
+            "meaning": "Selamat pagi! (Ikut membungkuk)",
+            "audio": "おはようございます！"
         }
-],
+    ],
     "overview": [
       "Memahami budaya membungkuk (Ojigi) dengan 3 sudut utama: Eshaku (15°), Keirei (30°), dan Saikeirei (45°).",
       "Menguasai aturan masuk ruangan, area Genkan, sandal ruangan (Surippa), dan pantangan menginjak tikar Tatami.",
@@ -4084,6 +4084,7 @@ function renderStepMulai(lesson) {
     <div class="nihongo-study-card">
       ${(function() {
         const coverSrc = lesson.cover_image || (
+          lesson.id === 1 ? 'images/modul/m05-ojigi/modul-05-ojigi-cover.svg' :
           lesson.id === 17 ? 'images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-cover.svg' :
           lesson.id === 18 ? 'images/modul/m02-empat-musim/modul-02-empat-musim-cover.svg' :
           lesson.id === 19 ? 'images/modul/m05-ojigi/modul-05-ojigi-cover.svg' : ''
