@@ -694,7 +694,7 @@ function runPageInit(page) {
       initMateriPage();
     } else {
       const s = document.createElement('script');
-      s.src = '/js/materi.js?v=18';
+      s.src = '/js/materi.js?v=19';
       s.onload = () => { if (typeof initMateriPage === 'function') initMateriPage(); };
       document.body.appendChild(s);
     }

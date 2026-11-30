@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Klee+One:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Shippori+Mincho:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="css/style.css?v=18" />
-  <link rel="stylesheet" href="css/materi.css?v=18" />
+  <link rel="stylesheet" href="css/materi.css?v=19" />
   <link rel="stylesheet" href="css/auth.css?v=18" />
   <link rel="stylesheet" href="css/mobile_vibrant.css?v=18" />
   <link rel="stylesheet" href="css/visual_overhaul_v2.css?v=18" />
@@ -3116,7 +3116,7 @@
 
   <script src="js/data.js?v=18"></script>
   <script src="js/app.js?v=18"></script>
-  <script src="js/materi.js?v=18"></script>
+  <script src="js/materi.js?v=19"></script>
   <script src="js/auth.js?v=18"></script>
 </body>
 </html>

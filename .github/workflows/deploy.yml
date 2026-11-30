@@ -1,0 +1,67 @@
+name: Deploy to Production VM
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    name: Deploy to Production VM
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Execute deployment commands via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.IP_VM }}
+          username: ${{ secrets.SSH_USER || 'ubuntu' }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT || 22 }}
+          script_stop: true
+          script: |
+            echo "Starting deployment..."
+            
+            # Cari path direktori project di VM
+            PROJECT_PATH="/var/www/sijapanese"
+            if [ -n "${{ secrets.DEPLOY_PATH }}" ]; then
+              PROJECT_PATH="${{ secrets.DEPLOY_PATH }}"
+            elif [ ! -d "$PROJECT_PATH" ] && [ -d "/var/www/html" ]; then
+              PROJECT_PATH="/var/www/html"
+            fi
+            
+            echo "Target directory: $PROJECT_PATH"
+            cd "$PROJECT_PATH"
+            
+            # Tarik commit terbaru
+            sudo git fetch origin main
+            sudo git reset --hard origin/main
+            
+            # Izin direktori Laravel storage & cache jika ada
+            if [ -d "storage" ] && [ -d "bootstrap/cache" ]; then
+              sudo chown -R www-data:www-data storage bootstrap/cache 2>/dev/null || true
+              sudo chmod -R 775 storage bootstrap/cache 2>/dev/null || true
+            fi
+            
+            # Bersihkan dan optimasi cache Laravel jika php & artisan ada
+            if command -v php >/dev/null 2>&1 && [ -f "artisan" ]; then
+              sudo php artisan optimize:clear || true
+              sudo php artisan config:cache || true
+              sudo php artisan route:cache || true
+              sudo php artisan view:cache || true
+            fi
+            
+            # Reload web server (Nginx atau Apache) jika ada
+            if systemctl is-active --quiet nginx; then
+              sudo systemctl reload nginx
+              echo "Nginx reloaded."
+            elif systemctl is-active --quiet apache2; then
+              sudo systemctl reload apache2
+              echo "Apache reloaded."
+            fi
+            
+            echo "Deployment completed successfully!"

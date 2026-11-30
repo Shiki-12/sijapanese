@@ -3484,7 +3484,23 @@ function renderLessonCatalogList() {
 
   const totalLessonsCount = orderedLessons.length;
   const completedCount = orderedLessons.filter(l => completedLessons.includes(l.id)).length;
-  const currentNextLesson = orderedLessons.find(l => !completedLessons.includes(l.id));
+
+  // Prioritaskan modul terakhir yang dibuka (baik sudah selesai maupun belum)
+  let lastVisitedId = null;
+  try {
+    lastVisitedId = parseInt(localStorage.getItem('sijapanese_last_visited_lesson'), 10);
+  } catch (e) { }
+
+  let currentNextLesson = null;
+  if (lastVisitedId) {
+    currentNextLesson = orderedLessons.find(l => l.id === lastVisitedId);
+  }
+  if (!currentNextLesson) {
+    currentNextLesson = orderedLessons.find(l => !completedLessons.includes(l.id));
+  }
+  if (!currentNextLesson && orderedLessons.length > 0) {
+    currentNextLesson = orderedLessons[0];
+  }
   const currentLessonId = currentNextLesson ? currentNextLesson.id : null;
 
   // 1. Update Progress Overview Hero Panel
@@ -3678,7 +3694,7 @@ function renderLessonCatalogList() {
 
           <div class="materi-card-action-col" id="lesson-action-col-${les.id}">
             ${isCurrent
-              ? `<span class="cta-next-btn-44"><span>${completedCount === 0 ? 'Mulai' : 'Lanjutkan'}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>'
+              ? `<span class="cta-next-btn-44"><span>${completedCount === 0 ? 'Mulai' : 'Lanjutkan'}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>`
               : '<span class="card-chevron-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>'
             }
           </div>
@@ -3836,16 +3852,30 @@ let currentLessonStepIndex = 0;
 // Buka Pelajaran Tertentu
 let savedCatalogScrollY = 0;
 
-function openLesson(lessonId) {
+function openLesson(lessonId, initialStep = null) {
   const idNum = parseInt(lessonId, 10) || 1;
   const lesson = LESSON_DETAIL_DATA[idNum] || LESSON_DETAIL_DATA[1];
   currentLessonId = lesson.id;
   currentLessonQuizAnswers = {};
   currentLessonQuizScore = 0;
-  currentLessonStepIndex = 0;
+
+  // Ambil step sesi terakhir jika user paksa keluar di tengah modul
+  let startStepIdx = 0;
+  if (initialStep !== null && initialStep !== undefined) {
+    startStepIdx = parseInt(initialStep, 10) || 0;
+  } else {
+    try {
+      const savedStep = localStorage.getItem('sijapanese_last_visited_step_' + lesson.id);
+      if (savedStep !== null && savedStep !== undefined) {
+        startStepIdx = parseInt(savedStep, 10) || 0;
+      }
+    } catch (e) { }
+  }
+  currentLessonStepIndex = startStepIdx;
 
   try {
     sessionStorage.setItem('sijapanese_active_lesson_id', String(lesson.id));
+    localStorage.setItem('sijapanese_last_visited_lesson', String(lesson.id));
   } catch (e) { }
 
   // Simpan posisi scroll katalog sebelum masuk modul
@@ -3885,9 +3915,9 @@ function openLesson(lessonId) {
     titleEl.innerHTML = `<span class="lesson-chapter-label">Pelajaran ${num}</span>`;
   }
 
-  // Render tab stepper navigation & buka langkah 1 (Mulai)
+  // Render tab stepper navigation & buka langkah sesi terakhir
   renderLessonStepperTabs(lesson);
-  goToLessonStep(0);
+  goToLessonStep(currentLessonStepIndex || 0);
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
@@ -3966,6 +3996,10 @@ function goToLessonStep(stepIndex) {
 
   currentLessonStepIndex = stepIndex;
   const stepDef = steps[stepIndex];
+  try {
+    sessionStorage.setItem('sijapanese_active_step', String(stepIndex));
+    localStorage.setItem('sijapanese_last_visited_step_' + lesson.id, String(stepIndex));
+  } catch (e) { }
 
   // Update tab aktif
   steps.forEach((_, idx) => {
