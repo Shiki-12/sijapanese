@@ -170,6 +170,48 @@ const LESSON_DETAIL_DATA = {
     "estMinutes": 15,
     "rewardPoints": 50,
     "nextLessonId": 2,
+    "comicPanels": [
+        {
+                "panel": 1,
+                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-1.svg",
+                "alt": "Rin memegang globe dengan wajah penasaran",
+                "speaker": "Rin",
+                "jp": "<ruby>日本<rt>にほん</rt></ruby>って どんな <ruby>国<rt>くに</rt></ruby>？",
+                "romaji": "Nihon tte donna kuni?",
+                "meaning": "Jepang itu negara seperti apa?",
+                "audio": "にほんって どんな くに？"
+        },
+        {
+                "panel": 2,
+                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-2.svg",
+                "alt": "Sensei menunjuk Jepang di peta",
+                "speaker": "Sensei",
+                "jp": "ここは <ruby>日本<rt>にほん</rt></ruby> です",
+                "romaji": "Koko wa Nihon desu",
+                "meaning": "Ini Jepang",
+                "audio": "ここは にほん です"
+        },
+        {
+                "panel": 3,
+                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-3.svg",
+                "alt": "Sensei menggambar empat pulau besar di papan tulis",
+                "speaker": "Sensei",
+                "jp": "<ruby>大<rt>おお</rt></ruby>きい <ruby>島<rt>しま</rt></ruby> が <ruby>四<rt>よっ</rt></ruby>つ あります",
+                "romaji": "Ookii shima ga yottsu arimasu",
+                "meaning": "Ada empat pulau besar",
+                "audio": "おおきい しま が よっつ あります"
+        },
+        {
+                "panel": 4,
+                "img": "images/modul/m01-jepang-sekilas/modul-01-jepang-sekilas-komik-4.svg",
+                "alt": "Rin senang memegang bendera kecil Jepang",
+                "speaker": "Rin",
+                "jp": "すごい！",
+                "romaji": "Sugoi!",
+                "meaning": "Hebat!",
+                "audio": "すごい！"
+        }
+],
     "overview": [
       "Memahami budaya membungkuk (Ojigi) dengan 3 sudut utama: Eshaku (15°), Keirei (30°), dan Saikeirei (45°).",
       "Menguasai aturan masuk ruangan, area Genkan, sandal ruangan (Surippa), dan pantangan menginjak tikar Tatami.",
@@ -4180,7 +4222,7 @@ function renderStepKomik(lesson) {
     } catch (e) {
       // String biasa:
       // Jika Modul 1: string upload otomatis dipetakan ke Panel 1 agar Panel 2, 3, dan 4 tetap utuh!
-      if (lesson.id === 1) {
+      if (lesson.id === 1 && (!lesson.comicPanels || !lesson.comicPanels.length)) {
         panel1 = comicImage;
       } else {
         isSingleFullComic = true;
@@ -4189,7 +4231,7 @@ function renderStepKomik(lesson) {
   }
 
   // 1. Modul 1 (atau modul yang memiliki template strip komik ber-panel)
-  if (lesson.id === 1) {
+  if (lesson.id === 1 && (!lesson.comicPanels || !lesson.comicPanels.length)) {
     const sourceEl = document.getElementById('step-content-komik');
     let comicHtml = '';
     if (sourceEl) {
@@ -5960,7 +6002,7 @@ function switchLessonViewTab(tab) {
 // ----------------------------------------------------
 function renderStepTambahan(lesson) {
   // Hanya gunakan modul peta jika Pelajaran 1
-  if (lesson.id === 1) {
+  if (lesson.id === 1 && (!lesson.comicPanels || !lesson.comicPanels.length)) {
     const cities = getActiveJapanCities();
     const cityPills = cities.map(c => `
       <button type="button" id="japan-city-btn-${c.id}" class="japan-city-tab-btn ${c.id === activeJapanCityId ? 'active' : ''}" onclick="selectJapanCity('${c.id}')">
