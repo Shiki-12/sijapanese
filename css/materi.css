@@ -2852,3 +2852,74 @@ button, input, select, textarea {
 }
 
 
+
+/* Navigasi Nomor Soal & Tombol Sebelumnya Kuis Interaktif */
+.quiz-question-number-pills {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.85rem;
+  padding-top: 0.85rem;
+  border-top: 1px dashed var(--surface-border, #E8DEC8);
+  flex-wrap: wrap;
+}
+
+.quiz-q-pill-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--surface-border, #E8DEC8);
+  background: var(--surface-subtle, #FAF7F2);
+  color: var(--ink-soft, #5C554E);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 140ms ease;
+}
+
+.quiz-q-pill-btn:hover {
+  border-color: var(--hue-0-solid, #B33E2B);
+  color: var(--hue-0-solid, #B33E2B);
+}
+
+.quiz-q-pill-btn.active {
+  background: var(--hue-0-solid, #B33E2B);
+  border-color: var(--hue-0-solid, #B33E2B);
+  color: #FFFFFF;
+}
+
+.quiz-q-pill-btn.answered:not(.active) {
+  background: #F0FDF4;
+  border-color: #86EFAC;
+  color: #166534;
+}
+
+.btn-quiz-prev-question {
+  background: #FFFFFF;
+  color: var(--ink, #2B211E);
+  border: 1px solid var(--surface-border, #E8DEC8);
+  border-radius: 10px;
+  padding: 0.75rem 1.2rem;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 140ms ease;
+}
+
+.btn-quiz-prev-question:hover {
+  background: var(--surface-subtle, #FAF7F2);
+  border-color: #D6D0C7;
+}
+
+.quiz-action-bar {
+  margin-top: 1.25rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+}

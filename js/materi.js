@@ -154,10 +154,8 @@ function selectJapanCity(cityId) {
     `;
   }
 
-  // Play audio
-  if (typeof speakJapanese === 'function') {
-    speakJapanese(found.kana || found.name);
-  }
+  // Audio diputar hanya saat pengguna menekan tombol audio
+  // if (typeof speakJapanese === 'function') { speakJapanese(found.kana || found.name); }
 }
 
 const LESSON_DETAIL_DATA = {
@@ -3535,7 +3533,8 @@ function renderLessonCatalogList() {
   if (progActionWrap) {
     if (currentNextLesson) {
       const nextNum = currentNextLesson.lesson_number || currentNextLesson.num || currentNextLesson.id;
-      progActionWrap.innerHTML = `<button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson(${currentNextLesson.id})"><span>Lanjutkan Pelajaran ${nextNum}</span></button>`;
+      const heroBtnText = completedCount === 0 ? `Mulai Pelajaran ${nextNum}` : `Lanjutkan Pelajaran ${nextNum}`;
+      progActionWrap.innerHTML = `<button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson(${currentNextLesson.id})"><span>${heroBtnText}</span></button>`;
     } else {
       progActionWrap.innerHTML = `<span class="badge-all-done"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg> Semua pelajaran selesai</span>`;
     }
@@ -3607,7 +3606,8 @@ function renderLessonCatalogList() {
       const actionCol = document.getElementById('lesson-action-col-' + les.id);
       if (actionCol) {
         if (isCurrent) {
-          actionCol.innerHTML = '<span class="cta-next-btn-44"><span>Lanjutkan</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>';
+          const ctaText = completedCount === 0 ? 'Mulai' : 'Lanjutkan';
+          actionCol.innerHTML = `<span class="cta-next-btn-44"><span>${ctaText}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>`;
         } else {
           actionCol.innerHTML = '<span class="card-chevron-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>';
         }
@@ -3678,7 +3678,7 @@ function renderLessonCatalogList() {
 
           <div class="materi-card-action-col" id="lesson-action-col-${les.id}">
             ${isCurrent
-              ? '<span class="cta-next-btn-44"><span>Lanjutkan</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>'
+              ? `<span class="cta-next-btn-44"><span>${completedCount === 0 ? 'Mulai' : 'Lanjutkan'}</span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span>'
               : '<span class="card-chevron-btn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></span>'
             }
           </div>
@@ -4141,9 +4141,10 @@ function renderStepMulai(lesson) {
 // STEP 2: KOMIK / KASUS DIALOG (MULTI-PANEL COMIC STRIP)
 // ----------------------------------------------------
 function renderStepKomik(lesson) {
-  const dbLesson = (window.LARAVEL_LESSONS && (window.LARAVEL_LESSONS[lesson.id] || window.LARAVEL_LESSONS[String(lesson.id)])) || lesson;
+  const dbLesson = (Array.isArray(window.LARAVEL_LESSONS) ? window.LARAVEL_LESSONS.find(l => Number(l.id) === Number(lesson.id)) : (window.LARAVEL_LESSONS && (window.LARAVEL_LESSONS[lesson.id] || window.LARAVEL_LESSONS[String(lesson.id)]))) || lesson;
   const audioText = dbLesson.audio_text || lesson.audio_text;
-  const audioLabel = dbLesson.audio_label || lesson.audio_label || 'Dengarkan Pelafalan Komik';
+  const defaultAudioTitle = (dbLesson.title || lesson.title) ? ('Percakapan ' + (dbLesson.title || lesson.title)) : 'Dengarkan Pelafalan Komik';
+  const audioLabel = dbLesson.audio_label || lesson.audio_label || defaultAudioTitle;
 
   // Dukungan Komik 4-Panel Khusus Batch Pengantar
   if (lesson.comicPanels && Array.isArray(lesson.comicPanels) && lesson.comicPanels.length > 0) {
@@ -5632,7 +5633,7 @@ function renderStepKuis(lesson) {
               if (optIdx === correctIdx) optClass = 'correct';
               else if (optIdx === selectedIdx) optClass = 'wrong';
             }
-            const disabledAttr = (hasAnswered || isAlreadyDone) ? 'disabled' : '';
+            const disabledAttr = isAlreadyDone ? 'disabled' : '';
 
             return `
               <button type="button" class="btn-quiz-option ${optClass}" id="btn-quiz-opt-${qIdx}-${optIdx}" ${disabledAttr} onclick="handleLessonQuizAnswer(${qIdx}, ${optIdx})">
@@ -5651,14 +5652,20 @@ function renderStepKuis(lesson) {
           ) : ''}
         </div>
 
-        <div class="quiz-action-bar" id="quiz-action-bar-${qIdx}" style="display: ${hasAnswered && !isAlreadyDone ? 'flex' : 'none'};">
+        <div class="quiz-action-bar" id="quiz-action-bar-${qIdx}" style="display: ${!isAlreadyDone ? 'flex' : 'none'};">
+          ${qIdx > 0 ? `
+            <button type="button" class="btn-quiz-prev-question" onclick="goToNextQuizQuestion(${qIdx - 1})">
+              <span>&larr; Soal Sebelumnya</span>
+            </button>
+          ` : '<div></div>'}
+          
           ${qIdx < totalQuestions - 1 ? `
             <button type="button" class="btn-quiz-next-question" onclick="goToNextQuizQuestion(${qIdx + 1})">
-              <span>Lanjut ke Soal Berikutnya (${qIdx + 2}/${totalQuestions}) &rarr;</span>
+              <span>Soal Berikutnya (${qIdx + 2}/${totalQuestions}) &rarr;</span>
             </button>
           ` : `
-            <button type="button" class="btn-quiz-next-question" onclick="showQuizSummaryCard(${lesson.id})">
-              <span>Lihat Hasil Evaluasi Kuis &rarr;</span>
+            <button type="button" class="btn-quiz-next-question btn-quiz-submit-final" onclick="showQuizSummaryCard(${lesson.id})">
+              <span>Selesai & Kumpulkan Kuis &rarr;</span>
             </button>
           `}
         </div>
@@ -5684,6 +5691,13 @@ function renderStepKuis(lesson) {
         </div>
         <div class="quiz-progress-track">
           <div class="quiz-progress-fill" id="quiz-progress-fill-bar" style="width: ${Math.round((1 / totalQuestions) * 100)}%;"></div>
+        </div>
+        <div class="quiz-question-number-pills" id="quiz-question-number-pills">
+          ${quizList.map((_, pIdx) => {
+            const isAns = currentLessonQuizAnswers[pIdx] !== undefined;
+            const isCur = pIdx === currentActiveQuizIndex;
+            return `<button type="button" class="quiz-q-pill-btn ${isCur ? 'active' : ''} ${isAns ? 'answered' : ''}" id="quiz-q-pill-${pIdx}" onclick="goToNextQuizQuestion(${pIdx})" aria-label="Buka Soal ${pIdx + 1}">${pIdx + 1}</button>`;
+          }).join('')}
         </div>
       </div>
 
@@ -5742,10 +5756,14 @@ function goToNextQuizQuestion(nextIdx) {
     showQuizSummaryCard(lesson.id);
     return;
   }
+  if (nextIdx < 0) return;
 
   // Sembunyikan soal lama
   const prevCard = document.getElementById(`lesson-quiz-card-${currentActiveQuizIndex}`);
   if (prevCard) prevCard.style.display = 'none';
+
+  const prevPill = document.getElementById(`quiz-q-pill-${currentActiveQuizIndex}`);
+  if (prevPill) prevPill.classList.remove('active');
 
   currentActiveQuizIndex = nextIdx;
 
@@ -5756,6 +5774,9 @@ function goToNextQuizQuestion(nextIdx) {
     nextCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   }
 
+  const nextPill = document.getElementById(`quiz-q-pill-${nextIdx}`);
+  if (nextPill) nextPill.classList.add('active');
+
   // Update progress bar
   const stepText = document.getElementById('quiz-progress-step-text');
   const fillBar = document.getElementById('quiz-progress-fill-bar');
@@ -5764,8 +5785,17 @@ function goToNextQuizQuestion(nextIdx) {
 }
 window.goToNextQuizQuestion = goToNextQuizQuestion;
 
-// Tampilkan Layar Rangkuman Nilai
+// Tampilkan Layar Rangkuman Nilai & Rekam Hasil Akhir
 function showQuizSummaryCard(lessonId) {
+  const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
+  const quizList = lesson.quiz || [];
+  const totalQuestions = quizList.length || 1;
+  const correctCount = Object.values(currentLessonQuizAnswers).filter(a => a.isCorrect).length;
+  const currentScore = Math.round((correctCount / totalQuestions) * 100);
+
+  // Rekam penilaian saat user mengumpulkan/menyelesaikan kuis
+  finishLessonQuiz(lesson, correctCount, totalQuestions, currentScore);
+
   // Sembunyikan semua kartu soal
   const cardsWrap = document.getElementById('lesson-quiz-questions-wrap');
   if (cardsWrap) cardsWrap.style.display = 'none';
@@ -5794,14 +5824,12 @@ function retakeLessonQuiz(lessonId) {
 }
 window.retakeLessonQuiz = retakeLessonQuiz;
 
-// Menjawab Opsi Kuis Interaktif
+// Menjawab Opsi Kuis Interaktif (Bisa Diganti-Ganti Sebelum Selesai)
 function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
   const lesson = LESSON_DETAIL_DATA[currentLessonId] || LESSON_DETAIL_DATA[1];
   const qItem = (lesson.quiz || [])[qIdx];
   if (!qItem) return;
 
-  // Cek jika sudah pernah dijawab
-  if (currentLessonQuizAnswers[qIdx] !== undefined) return;
   const saved = getSavedLessonQuiz(lesson.id);
   if (saved) return;
 
@@ -5811,21 +5839,34 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
 
   const card = document.getElementById(`lesson-quiz-card-${qIdx}`);
   const feedbackEl = document.getElementById(`quiz-feedback-${qIdx}`);
-  const clickedBtn = document.getElementById(`btn-quiz-opt-${qIdx}-${selectedOptIdx}`);
-  const correctBtn = document.getElementById(`btn-quiz-opt-${qIdx}-${correctIdx}`);
   const actionBar = document.getElementById(`quiz-action-bar-${qIdx}`);
   const statusBadge = document.getElementById(`quiz-status-badge-${qIdx}`);
+  const pillBtn = document.getElementById(`quiz-q-pill-${qIdx}`);
 
-  // Disable all options in this question
+  if (pillBtn) {
+    pillBtn.classList.add('answered');
+  }
+
+  // Update styling opsi pada nomor soal ini (opsi lain tidak dinonaktifkan, bisa diubah)
   qItem.options.forEach((_, optIdx) => {
     const btn = document.getElementById(`btn-quiz-opt-${qIdx}-${optIdx}`);
-    if (btn) btn.disabled = true;
+    if (btn) {
+      btn.classList.remove('correct', 'wrong');
+      if (optIdx === correctIdx) {
+        btn.classList.add('correct');
+      } else if (optIdx === selectedOptIdx) {
+        btn.classList.add('wrong');
+      }
+    }
   });
+
+  if (card) {
+    card.classList.remove('answered-correct', 'answered-wrong');
+    card.classList.add(isCorrect ? 'answered-correct' : 'answered-wrong');
+  }
 
   if (isCorrect) {
     if (typeof playPositiveChime === 'function') playPositiveChime();
-    if (card) card.classList.add('answered-correct');
-    if (clickedBtn) clickedBtn.classList.add('correct');
     if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#16A34A;">✓ Jawaban Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show correct';
@@ -5833,9 +5874,6 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     }
   } else {
     if (typeof playNegativeTone === 'function') playNegativeTone();
-    if (card) card.classList.add('answered-wrong');
-    if (clickedBtn) clickedBtn.classList.add('wrong');
-    if (correctBtn) correctBtn.classList.add('correct');
     if (statusBadge) statusBadge.innerHTML = '<span style="font-size:0.82rem; font-weight:700; color:#DC2626;">✗ Belum Tepat</span>';
     if (feedbackEl) {
       feedbackEl.className = 'quiz-item-feedback show wrong';
@@ -5844,20 +5882,8 @@ function handleLessonQuizAnswer(qIdx, selectedOptIdx) {
     }
   }
 
-  // Tampilkan tombol navigasi lanjut
   if (actionBar) {
     actionBar.style.display = 'flex';
-  }
-
-  // Update skor kuis
-  const totalQuestions = (lesson.quiz || []).length || 1;
-  const answeredCount = Object.keys(currentLessonQuizAnswers).length;
-  const correctCount = Object.values(currentLessonQuizAnswers).filter(a => a.isCorrect).length;
-  const currentScore = Math.round((correctCount / totalQuestions) * 100);
-
-  // Jika seluruh soal selesai dijawab, rekam penilaian
-  if (answeredCount >= totalQuestions) {
-    finishLessonQuiz(lesson, correctCount, totalQuestions, currentScore);
   }
 }
 

@@ -67,7 +67,7 @@
 
             <div class="materi-progress-action-row" id="materi-progress-action-wrap">
               <button type="button" class="materi-hero-action-btn" id="materi-hero-action-btn" onclick="openLesson({{ $firstLesson->id ?? 17 }})">
-                <span>Lanjutkan Pelajaran {{ $firstLesson->lesson_number ?? $firstLesson->id ?? 17 }}</span>
+                <span>Mulai Pelajaran {{ $firstLesson->lesson_number ?? $firstLesson->id ?? 1 }}</span>
               </button>
             </div>
           </div>
